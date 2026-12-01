@@ -23,8 +23,8 @@ import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/actions/AppButton.vue'
 import NoticeBox from '@/components/test/NoticeBox.vue'
 
-// The Safari hint (ui/screens.md section 3, edge-cases.md section 17; kit History.jsx): Safari may
-// delete a site's storage, so the History screen recommends a JSON export there.
+// The Safari hint (ui/screens.md section 3, edge-cases.md section 17; kit History.dc.html): Safari
+// may delete a site's storage, so the History screen recommends a JSON export there.
 
 const emit = defineEmits<{ export: []; dismiss: [] }>()
 

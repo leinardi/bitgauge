@@ -18,8 +18,8 @@
  */
 // @vitest-environment jsdom
 
-// Continuous on the Settings screen (ui/screens.md section 4, kit Settings.jsx): its direction and
-// its optional run length in the preset's box, the durations gone and of the phases only idle
+// Continuous on the Settings screen (ui/screens.md section 4, kit Settings.dc.html): its direction
+// and its optional run length in the preset's box, the durations gone and of the phases only idle
 // latency to toggle; the direction stored only when it differs, the run length as whole seconds
 // with its display rule, both in the changed list and the shareable link.
 

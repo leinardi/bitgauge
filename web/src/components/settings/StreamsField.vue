@@ -26,8 +26,8 @@ import SettingRow from '@/components/settings/SettingRow.vue'
 import { NumberField, NumberFieldContent, NumberFieldDecrement, NumberFieldIncrement, NumberFieldInput } from '@/components/ui/number-field'
 import { RAMP_SEQUENCE, type TestSettings } from '@/engine/messages'
 
-// The stream mode (ui/screens.md section 4, kit Settings.jsx): auto, fixed with its count from 1 to
-// the server's maximum, or single.
+// The stream mode (ui/screens.md section 4, kit Settings.dc.html): auto, fixed with its count from
+// 1 to the server's maximum, or single.
 
 type Mode = TestSettings['streams']['mode']
 

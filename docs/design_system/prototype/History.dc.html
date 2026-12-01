@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>History</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/bitgaugedesignsystem_1ab699/tokens.css">
+<link rel="stylesheet" href="ds/bitgaugedesignsystem_1ab699/components/bundle.css">
+<script src="ds/bitgaugedesignsystem_1ab699/components/bundle.js"></script>
+<script src="/_blob/617d3ae52be676702a83651002efa788"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; background: var(--bg-base); color: var(--fg); font-family: var(--font-sans); min-height: 100%; height: {{rootHHeight}}; overflow: {{rootOvOverflow}}; display: flex; flex-direction: column">
+	<sc-if value="{{v.desktop}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Nav" variant="top" active="history" status="{{srvStatus}}"></x-import></sc-if>
+	<sc-if value="{{v.mobile}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Nav" variant="mobile-top" active="history" status="{{srvStatus2}}"></x-import></sc-if>
+	<main style="flex: 1; width: 100%; max-width: var(--layout-max); margin: 0 auto; box-sizing: border-box; padding: {{LPadPadding}}; display: flex; flex-direction: column; gap: {{LGapGap}}">
+		<header style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4)">
+			<div style="display: flex; align-items: baseline; gap: var(--space-2-5)">
+				<h1 style="margin: 0; font-size: {{LH1FontSize}}; font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight)">History</h1>
+				<span style="font-family: var(--font-mono); font-size: var(--text-sm); color: var(--fg-subtle)">{{countText}}</span>
+			</div>
+			<div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-left: auto">
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" size="sm" icon="upload" disabled="{{v.importDisabled}}">{{importLabel}}</x-import>
+				<sc-if value="{{v.hasData}}" hint-placeholder-val="{{true}}">
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Popover" open="{{showExport}}" modal="{{modal}}" on-close="{{onCloseOnDismiss}}" role="menu" label="Export" width="{{width}}">
+							<sc-for list="{{exportFormatsItems}}" as="item" hint-placeholder-count="3"><div role="group" aria-label="{{item.t}}" style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) var(--space-2-5)">
+										<div style="display: flex; align-items: flex-start; gap: var(--space-2-5)">
+											<span style="color: var(--fg-muted); display: flex; margin-top: var(--space-0-25)"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="{{item.icon}}" size="{{item.size}}"></x-import></span>
+											<span style="display: flex; flex-direction: column; gap: var(--space-0-5)">
+												<span style="font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--fg)">{{item.text}}</span>
+												<span style="font-size: var(--text-caption); color: var(--fg-subtle)">{{item.text2}}</span>
+											</span>
+										</div>
+										<div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-1-5); padding-left: 26px">
+											<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" size="sm" block="{{item.block}}" role="menuitem">{{item.total}}</x-import>
+											<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" size="sm" block="{{item.block2}}" role="menuitem">{{item.shownN}}</x-import>
+										</div>
+									</div></sc-for>
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.PopoverSeparator"></x-import>
+							<div style="display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-1-5) var(--space-2-5) var(--space-1)">
+								<span style="color: var(--warn); display: flex; margin-top: var(--space-0-25)"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="triangle-alert" size="{{size}}" stroke="{{stroke}}"></x-import></span>
+								<span style="font-size: var(--text-micro); color: var(--fg-muted); line-height: var(--lh-compact)">Contains client IP addresses, labels and notes. Files are created in your browser.</span>
+							</div>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="trigger"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" size="sm" icon="download" icon-after="chevron-down" aria-haspopup="menu" aria-expanded="{{v.exportAria}}">Export</x-import></x-import></x-import>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="danger" size="sm" icon="trash">Clear all</x-import>
+					</sc-if>
+			</div>
+		</header>
+		<sc-if value="{{v.showOrigin}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Notice" tone="info" icon="hard-drive" live="{{live}}">{{whyOpen}}<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title">Stored only in this browser, for <span class="ds-num">{{BGKIT}}</span></x-import><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm" aria-expanded="{{v.whyAria}}" on-click="{{v.toggleWhy}}">Why?</x-import></x-import></x-import></sc-if>
+		<sc-if value="{{v.safari}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Notice" tone="warn" title="Safari may delete this history" live="{{live2}}">Safari removes site data for sites you haven't opened in 7 days of browsing. Export a JSON copy to keep your results.<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions">
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" size="sm" icon="download">Export JSON</x-import>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm" icon-only="{{iconOnly}}" icon="x" aria-label="Dismiss"></x-import>
+				</x-import></x-import></sc-if>
+		<sc-if value="{{v.importing}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Notice" tone="neutral" icon="upload">
+				<span class="ds-num">Checking 9 of 16 results…</span>
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ProgressBar" value="{{value}}" max="{{max}}" label="Import progress" dc-props="{{props}}"></x-import>
+			<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title">Importing <span class="ds-num">bitgauge-2026-10-01.json</span></x-import><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm">Cancel</x-import></x-import></x-import></sc-if>
+		<sc-if value="{{v.importResult}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Notice" tone="ok">12 added, 3 skipped as duplicates, 1 rejected: result 16: schema version 3 is newer than this app<span style="display: flex; flex-wrap: wrap; gap: var(--space-1-5); margin-top: var(--space-1-5)">
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.StatusPill" tone="ok" size="sm">12 added</x-import>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.StatusPill" tone="neutral" size="sm" dot="{{dot}}">3 skipped</x-import>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.StatusPill" tone="warn" size="sm">1 rejected</x-import>
+				</span><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title">Imported <span class="ds-num">bitgauge-2026-10-01.json</span></x-import><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm" icon-only="{{iconOnly2}}" icon="x" aria-label="Dismiss"></x-import></x-import></x-import></sc-if>
+		<sc-if value="{{v.importError}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Notice" tone="danger" icon="file-json">Import accepts BitGauge JSON exports only. CSV exports are summaries and can't be restored. Nothing in your history was changed.<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title">Couldn't import <span class="ds-num">bitgauge-2026-10-01.csv</span></x-import><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions">
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" size="sm" icon="upload">Choose another file</x-import>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm" icon-only="{{iconOnly3}}" icon="x" aria-label="Dismiss"></x-import>
+				</x-import></x-import></sc-if>
+		<sc-if value="{{v.isEmpty}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" padded="{{padded}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.EmptyState" icon="history" title="No results yet">Each finished test is saved here automatically, with its label and note. Run a test on this device, or import a JSON export from another browser.<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions">
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="primary" icon="play">Start a test</x-import>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="secondary" icon="upload">Import JSON</x-import>
+					</x-import></x-import></x-import></sc-if>
+		<sc-if value="{{v.unavailable}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" padded="{{padded2}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.EmptyState" icon="hard-drive" title="History isn't available in this window">History is unavailable in this browser mode — results are not saved. The browser isn't letting this site store data, usually because this is a private window. Tests still run, and you can download each result as JSON. Open BitGauge in a normal window to keep history.<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="primary" icon="play">Start a test</x-import></x-import></x-import></x-import></sc-if>
+		<sc-if value="{{v.loading}}" hint-placeholder-val="{{true}}"><div aria-busy="true" style="display: flex; flex-direction: column; gap: {{LGapGap2}}">
+				<span role="status" class="sr-only">Loading history</span>
+				<div style="display: flex; gap: var(--space-1-5); overflow: hidden"><sc-for list="{{skChipsItems}}" as="item" hint-placeholder-count="3"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Skeleton" width="{{item.w}}" height="28px" dc-props="{{item.props}}"></x-import></sc-for></div>
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" padded="{{padded3}}" dc-props="{{LCardPad}}">
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Skeleton" width="180px" height="14px"></x-import>
+					<div style="display: grid; grid-template-columns: {{LTrendColsGridTemplateColumns}}; gap: var(--space-5)"><sc-for list="{{skTrendsItems}}" as="item" hint-placeholder-count="3"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Skeleton" height="{{v.L.thpx}}"></x-import></sc-for></div>
+				</x-import>
+				<sc-if value="{{v.desktop}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" padded="{{padded4}}" dc-props="{{props2}}">
+						<div style="height: 38px; border-bottom: 1px solid var(--border-default)"></div>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.SkeletonRows" rows="{{skRowsSr}}"></x-import>
+					</x-import></sc-if>
+				<sc-if value="{{v.mobile}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: var(--space-2)"><sc-for list="{{skRowsItems}}" as="sr" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: var(--space-2-5); padding: var(--space-3-5); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); background: var(--surface-2)">
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Skeleton" width="60%" height="13px"></x-import>
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Skeleton" width="90%" height="12px"></x-import>
+								</div></sc-for></div></sc-if>
+			</div></sc-if>
+		<sc-if value="{{v.showFilters}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-2-5)">
+				<div style="display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; max-width: 100%"><sc-for list="{{chipGroupsItems}}" as="item" hint-placeholder-count="3"><div role="group" aria-label="{{item.aria}}" style="display: flex; align-items: center; gap: var(--space-1-5); flex-wrap: {{item.LChipWrapFlexWrap}}; overflow-x: auto; max-width: 100%">
+								<span aria-hidden="true" style="flex: none; width: 56px; font-family: var(--font-cond); font-weight: var(--weight-semibold); font-size: var(--text-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-subtle)">{{item.text}}</span>
+								<sc-for list="{{item.chipsItems}}" as="item2" hint-placeholder-count="3"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Chip" selected="{{item2.on}}" count="{{item2.n}}" on-click="{{v.noop}}">{{item2.text}}</x-import></sc-for>
+							</div></sc-for></div>
+				<div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-left: {{LFilterMLMarginLeft}}; width: {{LFilterWWidth}}">
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Popover" open="{{showDate}}" on-close="{{onCloseOnDismiss2}}" role="dialog" label="Date range" width="{{width2}}">
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.OptionRows" label="Preset range" options="{{rangesRg}}" selected="{{rangesRg2}}"></x-import>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.PopoverSeparator"></x-import>
+						<span id="hist-range-h" class="ds-eyebrow" style="padding: var(--space-1) var(--space-2-5) var(--space-0-5)">Custom range</span>
+						<div role="group" aria-labelledby="hist-range-h" style="display: flex; align-items: center; gap: var(--space-1-5); padding: var(--space-1) var(--space-2-5) var(--space-2)">
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" type="date" size="sm" mono="{{mono}}" value="{{v.fromDate}}" max="{{v.toDate}}" aria-label="From date" on-change="{{v.noop}}" dc-props="{{props3}}"></x-import>
+							<span aria-hidden="true" style="color: var(--fg-subtle)">–</span>
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" type="date" size="sm" mono="{{mono2}}" value="{{v.toDate}}" min="{{v.fromDate}}" max="2026-10-08" aria-label="To date" on-change="{{v.noop}}" dc-props="{{props4}}"></x-import>
+						</div>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.PopoverFooter">
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm">Cancel</x-import>
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="primary" size="sm">Apply</x-import>
+						</x-import>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="trigger"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" size="sm" icon="calendar" icon-after="chevron-down" aria-haspopup="dialog" aria-expanded="{{v.dateAria}}">{{dateLabel}}</x-import></x-import></x-import>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" type="search" size="sm" icon="search" placeholder="Search labels and notes" aria-label="Search" value="{{v.searchVal}}" on-change="{{v.noop}}" dc-props="{{LSearchFlex}}"></x-import>
+				</div>
+			</div></sc-if>
+		<sc-if value="{{v.noMatch}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" padded="{{padded5}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.EmptyState" icon="search" title="No results match these filters">{{noMatchText}}<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="secondary" icon="x">Clear filters</x-import></x-import></x-import></x-import></sc-if>
+		<sc-if value="{{v.showResults}}" hint-placeholder-val="{{true}}">
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" labelled-by="trend-h" padded="{{padded6}}" dc-props="{{LCardPad2}}">
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3-5)">
+						<h2 id="trend-h" style="margin: 0; font-size: var(--text-base); font-weight: var(--weight-semibold)">Trend</h2>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Chip" size="sm" icon="shield">VPN</x-import>
+						<span style="font-size: var(--text-caption); color: var(--fg-subtle)">{{trendMeta}}</span>
+						<div role="list" aria-label="Legend" style="display: flex; flex-wrap: wrap; gap: var(--space-1-5) var(--space-3-5); margin-left: {{LLegendMLMarginLeft}}; font-size: var(--text-caption); color: var(--fg-muted)">
+							<span role="listitem" style="display: flex; align-items: center; gap: var(--space-1-5)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--fg-muted)"></span>Complete</span>
+							<span role="listitem" style="display: flex; align-items: center; gap: var(--space-1-5)"><span style="width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--fg-muted)"></span>Partial or error</span>
+						</div>
+						<sc-if value="{{v.mobile}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Segmented" size="sm" ariaLabel="Metric" options="{{options}}" value="Download"></x-import></sc-if>
+					</div>
+					<div style="display: grid; grid-template-columns: {{LTrendColsGridTemplateColumns2}}; gap: var(--space-5)"><sc-for list="{{trendsItems}}" as="tr" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: var(--space-2); min-width: 0">
+									<span style="display: flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-caption); color: var(--fg-muted)">
+										<span style="color: {{tr.styleColor}}; display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="{{tr.icon}}" size="{{tr.size}}" stroke="{{tr.stroke}}"></x-import></span>
+										{{tr.title2}}
+										<span style="margin-left: auto; font-family: var(--font-mono); color: var(--fg-subtle)">{{tr.scale2}}</span>
+									</span>
+									<div style="position: relative">
+										<svg width="{{tr.w}}" height="{{tr.h}}" style="display: block; overflow: visible" role="img" aria-label="{{tr.aria}}">
+											<sc-for list="{{tr.gridItems}}" as="gl" hint-placeholder-count="3"><line x1="{{tr.x0}}" y1="{{gl.y}}" x2="{{tr.x1}}" y2="{{gl.y}}" style="stroke: var(--border-subtle)"></line></sc-for>
+											<path d="{{tr.line}}" style="fill: none; stroke: {{tr.styleStroke}}; stroke-width: 1.5; stroke-linejoin: round"></path>
+											<sc-for list="{{tr.ptsItems}}" as="item" hint-placeholder-count="3"><circle cx="{{item.x}}" cy="{{item.y}}" r="{{item.r}}" style="fill: {{item.fillFill}}; stroke: {{item.styleStroke}}; stroke-width: 1.5"></circle></sc-for>
+										</svg>
+										<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; font-family: var(--font-mono); font-size: var(--text-nano); color: var(--fg-subtle)">
+											<sc-for list="{{tr.gridItems2}}" as="gl" hint-placeholder-count="3"><span style="position: absolute; left: {{gl.lxLeft}}; top: {{gl.styleTop}}; transform: translate(-100%,-50%)">{{gl.text}}</span></sc-for>
+											<sc-for list="{{tr.xtItems}}" as="xt" hint-placeholder-count="3"><span style="position: absolute; left: {{xt.styleLeft}}; top: {{xt.xyTop}}; transform: translateX(-50%); white-space: nowrap"><time dateTime="{{xt.iso}}">{{xt.text}}</time></span></sc-for>
+											<sc-if value="{{tr.lbl}}" hint-placeholder-val="{{true}}"><span style="position: absolute; left: {{tr.lblLeft}}; top: {{tr.lblTop}}; transform: translate(calc(-100% - 8px),-50%); white-space: nowrap; font-size: var(--text-caption); color: var(--fg)">{{tr.lbl2}}</span></sc-if>
+										</div>
+									</div>
+								</div></sc-for></div>
+					<sc-if value="{{v.trendSingle}}" hint-placeholder-val="{{true}}"><span style="font-size: var(--text-caption); color: var(--fg-subtle)">Trends appear from the second result.</span></sc-if>
+				</x-import>
+				<sc-if value="{{v.desktop}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" label="Results" padded="{{padded7}}" dc-props="{{props5}}">
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Table" on-row-click="{{v.noop}}" selected="{{rowsFlatMap}}" row-props="{{cardSub}}" rows="{{rows}}" columns="{{selLabel}}"></x-import>
+						<sc-if value="{{v.hasSel}}" hint-placeholder-val="{{true}}"><div role="toolbar" aria-label="Selection" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-2-5) var(--space-3-5); border-top: 1px solid var(--border-default); background: var(--surface-1)">
+								<span style="font-size: var(--text-sm); font-weight: var(--weight-semibold)">{{selN}} selected</span>
+								<span style="font-size: var(--text-caption); color: var(--fg-subtle)">{{selSummary}}</span>
+								<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2)">
+									<sc-if value="{{v.cmpHint}}" hint-placeholder-val="{{true}}"><span id="cmp-hint" style="display: flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-caption); color: var(--fg-muted)"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="info" size="{{size2}}"></x-import>Compare needs exactly 2</span></sc-if>
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm">Clear selection</x-import>
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="danger" size="sm" icon="trash">Delete selected</x-import>
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="primary" size="sm" icon="git-compare" disabled="{{v.cmpDisabled}}" aria-describedby="cmp-hint">Compare</x-import>
+								</div>
+							</div></sc-if>
+					</x-import></sc-if>
+				<sc-if value="{{v.mobile}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: var(--space-2)">
+						<div style="display: flex; align-items: center; justify-content: space-between; font-size: var(--text-caption); color: var(--fg-subtle)">
+							<span>Newest first</span>
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm" icon="sort-desc">Sort</x-import>
+						</div>
+						<sc-for list="{{rowsItems}}" as="item" hint-placeholder-count="3"><div class="{{item.sel2}}" style="{{item.cardBdCardBg}}">
+									<div style="flex: none; display: flex; align-items: flex-start"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Checkbox" touch="{{item.touch}}" checked="{{item.sel3}}" label="{{item.label2}}"></x-import></div>
+									<a href="#" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2-5); padding: var(--space-3) 0; color: var(--fg); text-decoration: none; min-height: 44px">
+										<div style="display: flex; align-items: center; gap: var(--space-2)">
+											<div style="display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; flex: 1">
+												<span style="font-weight: var(--weight-semibold); font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{item.label3}}</span>
+												<span style="font-family: var(--font-mono); font-size: var(--text-micro); color: var(--fg-subtle)"><time dateTime="{{item.iso}}">{{item.text}}</time> · {{item.proto2}}</span>
+											</div>
+											<sc-if value="{{item.flag}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.StatusPill" tone="warn" size="sm">{{item.flag2}}</x-import></sc-if>
+											<sc-if value="{{item.stM}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.StatusPill" tone="{{item.stTone}}" size="sm">{{item.st2}}</x-import></sc-if>
+											<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.GradeLetter" grade="{{item.g}}"></x-import>
+										</div>
+										<div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-sm)">
+											<span style="display: flex; align-items: center; gap: var(--space-1)">
+												<span style="color: var(--primary-text); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="arrow-down" size="{{item.size}}" stroke="{{item.stroke}}"></x-import></span>
+												{{item.down2}}
+												<span style="color: var(--fg-subtle); font-size: var(--text-nano)">{{item.du2}}</span>
+											</span>
+											<span style="display: flex; align-items: center; gap: var(--space-1)">
+												<span style="color: var(--series-upload); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="arrow-up" size="{{item.size2}}" stroke="{{item.stroke2}}"></x-import></span>
+												{{item.up2}}
+												<span style="color: var(--fg-subtle); font-size: var(--text-nano)">{{item.uu2}}</span>
+											</span>
+											<span style="display: flex; align-items: center; gap: var(--space-1)">
+												<span style="color: var(--series-latency); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="activity" size="{{item.size3}}" stroke="{{item.stroke3}}"></x-import></span>
+												{{item.lat2}}
+												<span style="color: var(--fg-subtle); font-size: var(--text-nano)">ms</span>
+											</span>
+										</div>
+									</a>
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Menu" label="{{item.label4}}" align="end" options="{{item.HISTORY_ROW_ACTIONS}}" dc-props="{{item.props2}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="trigger"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" icon-only="{{item.iconOnly}}" icon="ellipsis" aria-label="{{item.label5}}" dc-props="{{item.props}}"></x-import></x-import></x-import>
+								</div></sc-for>
+						<sc-if value="{{v.hasSel}}" hint-placeholder-val="{{true}}"><div role="toolbar" aria-label="Selection" style="position: sticky; bottom: 12px; display: flex; align-items: center; gap: var(--space-1); padding: var(--space-1-5) var(--space-1-5) var(--space-1-5) var(--space-3-5); border-radius: var(--radius-lg); background: var(--surface-3); border: 1px solid var(--border-default); box-shadow: var(--shadow-md)">
+								<span style="font-size: var(--text-sm); font-weight: var(--weight-semibold); margin-right: auto">{{selN2}} selected</span>
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" icon-only="{{iconOnly4}}" icon="x" aria-label="Clear selection" dc-props="{{props6}}"></x-import>
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" icon-only="{{iconOnly5}}" icon="trash" aria-label="Delete selected" dc-props="{{props7}}"></x-import>
+								<sc-if value="{{v.cmpHint}}" hint-placeholder-val="{{true}}"><span id="cmp-hint" class="sr-only">Compare needs exactly 2</span></sc-if>
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="primary" icon="git-compare" disabled="{{v.cmpDisabled}}" aria-describedby="{{cmpHint}}" dc-props="{{props8}}">Compare</x-import>
+							</div></sc-if>
+					</div></sc-if>
+			</sc-if>
+	</main>
+	<sc-if value="{{v.mobile}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Nav" variant="mobile-dock" active="history" status="{{srvStatus3}}"></x-import></sc-if>
+	<sc-if value="{{v.toast}}" hint-placeholder-val="{{true}}"><div style="position: absolute; left: {{LTLLeft}}; right: {{LTRRight}}; bottom: {{LTBBottom}}; z-index: var(--z-overlay); display: flex; justify-content: flex-end"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Toast" tone="info" icon="trash" title="2 results deleted." message="{{delN}}" on-dismiss="{{v.dismissDel}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="action"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" size="sm" icon="undo-2">Undo</x-import></x-import></x-import></div></sc-if>
+	<sc-if value="{{v.showCompareD}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Dialog" size="xl" flush="{{flush}}" icon="git-compare" title="Compare results" on-close="{{onCloseOnDismiss3}}" align="top">Change is B relative to A<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="body">
+				<sc-if value="{{v.cmpWarn}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Notice" tone="warn" attached="{{attached}}" live="{{live3}}" title="Not directly comparable">{{cmpWarn}}</x-import></sc-if>
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Table" fixed="{{fixed}}" groups="{{cmpGroupsRows}}" columns="{{cmpCardsCd}}"></x-import>
+				<div style="display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3-5) var(--space-5); border-top: 1px solid var(--border-subtle)">
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="secondary" icon="copy">Copy comparison</x-import>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="primary">Done</x-import>
+				</div>
+			</x-import></x-import></sc-if>
+	<sc-if value="{{v.showCompareM}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Modal" role="dialog" aria-modal="true" aria-labelledby="cmpm-t" on-key-down="{{onKeyDownOnDismissStopPropagation}}" dc-props="{{props9}}">
+			<div style="display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1-5) var(--space-2) var(--space-1-5) var(--space-4); border-bottom: 1px solid var(--border-subtle)">
+				<div style="display: flex; flex-direction: column; flex: 1; min-width: 0">
+					<h2 id="cmpm-t" style="margin: 0; font-size: var(--text-lg); font-weight: var(--weight-semibold)">Compare results</h2>
+					<span style="font-size: var(--text-caption); color: var(--fg-subtle)">Change is shown on B, relative to A</span>
+				</div>
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" icon-only="{{iconOnly6}}" icon="x" aria-label="Close" dc-props="{{props10}}"></x-import>
+			</div>
+			<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3) 0 var(--space-4)">
+				<sc-if value="{{v.cmpWarn}}" hint-placeholder-val="{{true}}"><div style="margin: 0 var(--space-4)"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Notice" tone="warn" live="{{live4}}" title="Not directly comparable">{{cmpWarn2}}</x-import></div></sc-if>
+				<div style="display: flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-2)">
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" icon-only="{{iconOnly7}}" icon="chevron-left" aria-label="Previous result" disabled="{{disabled}}" dc-props="{{props11}}"></x-import>
+					<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-1-5)">
+						<span aria-live="polite" style="font-size: var(--text-caption); color: var(--fg-muted)">Result A · 1 of 2</span>
+						<span aria-hidden="true" style="display: flex; gap: var(--space-1-5)">
+							<span style="width: 16px; height: 4px; border-radius: var(--radius-2xs); background: var(--primary)"></span>
+							<span style="width: 6px; height: 4px; border-radius: var(--radius-2xs); background: var(--border-strong)"></span>
+						</span>
+					</div>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" icon-only="{{iconOnly8}}" icon="chevron-right" aria-label="Next result" dc-props="{{props12}}"></x-import>
+				</div>
+				<div role="group" aria-label="Results, swipe to page" style="display: flex; gap: var(--space-2-5); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--space-4); scroll-padding: 0 16px"><sc-for list="{{cmpCardsItems}}" as="cd" hint-placeholder-count="3"><section aria-label="{{cd.aria}}" style="flex: 0 0 calc(100% - 28px); box-sizing: border-box; scroll-snap-align: start; display: flex; flex-direction: column; padding: var(--space-3-5); border-radius: var(--radius-lg); background: var(--surface-2); border: 1px solid var(--border-subtle)">
+								<a href="#" style="flex: none; display: flex; align-items: center; gap: var(--space-2-5); min-height: 44px; padding-bottom: var(--space-2-5); color: var(--fg); text-decoration: none">
+									<span style="flex: none; width: 26px; height: 26px; border-radius: var(--radius-sm); background: var(--surface-3); border: 1px solid var(--border-default); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: var(--weight-semibold); font-size: var(--text-caption)">{{cd.id2}}</span>
+									<span style="display: flex; flex-direction: column; min-width: 0; flex: 1">
+										<span style="font-size: var(--text-sm); font-weight: var(--weight-semibold)">{{cd.label2}}</span>
+										<time dateTime="{{cd.iso}}" style="font-family: var(--font-mono); font-size: var(--text-micro); color: var(--fg-subtle)">{{cd.date2}}</time>
+									</span>
+									<span style="flex: none; color: var(--fg-subtle); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="chevron-right" size="{{cd.size}}" stroke="{{cd.stroke}}"></x-import></span>
+								</a>
+								<span style="padding: var(--space-2) 0 var(--space-1); font-family: var(--font-cond); font-weight: var(--weight-semibold); font-size: var(--text-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-subtle)">Parameters</span>
+								<sc-for list="{{cd.paramsItems}}" as="item" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); padding: 7px 0; border-top: 1px solid var(--border-subtle); font-size: var(--text-sm)">
+											<span style="color: var(--fg-muted)">{{item.text}}</span>
+											<span style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-0-5); text-align: right">
+												<span style="font-family: var(--font-mono)">{{item.text2}}</span>
+												<sc-if value="{{item.ch}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: var(--space-1); color: {{item.dcColor}}; font-size: var(--text-micro)">
+														<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="{{item.di}}" size="{{item.size}}" stroke="{{item.stroke}}"></x-import>
+														{{item.dw2}}
+													</span></sc-if>
+											</span>
+										</div></sc-for>
+								<span style="padding: var(--space-3) 0 var(--space-1); font-family: var(--font-cond); font-weight: var(--weight-semibold); font-size: var(--text-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-subtle)">Results</span>
+								<sc-for list="{{cd.metricsItems}}" as="item" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); padding: 7px 0; border-top: 1px solid var(--border-subtle); font-size: var(--text-sm)">
+											<span style="color: var(--fg-muted)">{{item.text}}</span>
+											<span style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-0-5); text-align: right">
+												<span style="font-family: var(--font-mono)">{{item.text2}}</span>
+												<sc-if value="{{item.ch}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: var(--space-1); color: {{item.dcColor}}; font-size: var(--text-micro)">
+														<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="{{item.di}}" size="{{item.size}}" stroke="{{item.stroke}}"></x-import>
+														<sc-if value="{{item.d}}" hint-placeholder-val="{{true}}"><span style="font-family: var(--font-mono)">{{item.text3}}</span></sc-if>
+														{{item.dw2}}
+													</span></sc-if>
+											</span>
+										</div></sc-for>
+							</section></sc-for></div>
+			</div>
+			<div style="display: flex; gap: var(--space-2); padding: var(--space-2-5) var(--space-4) var(--space-4); border-top: 1px solid var(--border-subtle); background: var(--surface-1)">
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="secondary" icon="copy" dc-props="{{props13}}">Copy</x-import>
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="primary" dc-props="{{props14}}">Done</x-import>
+			</div>
+		</x-import></sc-if>
+	<sc-if value="{{v.showConfirm}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Dialog" align="{{mobile}}" footer-stack="{{v.mobile}}" on-close="{{onCloseOnDismiss4}}" dc-props="{{clearHistoryDialogDesktop}}"></x-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+var DS = window.BitGaugeDesignSystem_1ab699;
+function __a(f) { try { return f(); } catch (e) { return undefined; } }
+function __x(f) { try { var x = f(); return x == null || x === false || x === true ? null : [x]; } catch (e) { return null; } }
+function __c(f) { try { return !!f(); } catch (e) { return false; } }
+function __css(f, unitless) { try { var x = f(); return x == null || x === false ? '' : typeof x === 'number' && x !== 0 && !unitless ? x + 'px' : String(x); } catch (e) { return ''; } }
+// a list item keeps its own fields and gains the values its markup needs ($ holds a plain value)
+function __I(x, h) { return x && typeof x === 'object' && !Array.isArray(x) ? Object.assign({}, x, h) : Object.assign({ $: x }, h); }
+function __L(f, g) { var l; try { l = f(); } catch (e) { l = null; } return Array.isArray(l) ? l.map(g) : []; }
+/* BitGauge web UI kit — History
+ * Props:
+ *   variant: "populated" | "single" | "select3" | "deleted" | "compare" | "confirm" | "export" | "daterange" | "loading" | "nomatch" | "empty" | "unavailable" | "importing" | "importresult" | "importerror" | "safari"  (default "populated")
+ *   mobile: boolean  (default false)
+ *   whyOpen: boolean  (default false)
+ *   compareB: "h1" | "h2"  (default "h1") — Compare demo: B over HTTP/1.1 (RPM not comparable) or HTTP/2 (measured)
+ */
+// Row action menu (screens.md: open, delete).
+const HISTORY_ROW_ACTIONS = [{
+  value: 'open',
+  label: 'Open',
+  icon: 'chevron-right'
+}, {
+  value: 'delete',
+  label: 'Delete',
+  icon: 'trash',
+  danger: true
+}];
+class Component extends DCLogic {
+  renderVals() {
+    const v = this.__vals();
+    return {
+      v,
+      rootHHeight: __css(() => v.rootH, false),
+      rootOvOverflow: __css(() => v.rootOv, false),
+      srvStatus: __a(() => this.props.srvStatus || "connected"),
+      srvStatus2: __a(() => this.props.srvStatus || "connected"),
+      LPadPadding: __css(() => v.L?.pad, false),
+      LGapGap: __css(() => v.L?.gap, false),
+      LH1FontSize: __css(() => v.L?.h1, false),
+      countText: __x(() => v.countText),
+      importLabel: __x(() => v.importLabel),
+      showExport: __a(() => !!v.showExport),
+      modal: __a(() => true),
+      onCloseOnDismiss: __a(() => this.props.onDismiss),
+      width: __a(() => 320),
+      exportFormatsItems: __L(() => v.exportFormats || [], (f, $index) => {
+        return __I(f, {
+          size: __a(() => 16),
+          text: __x(() => f?.t),
+          text2: __x(() => f?.s),
+          block: __a(() => true),
+          total: __x(() => 'All results (' + v.total + ')'),
+          block2: __a(() => true),
+          shownN: __x(() => 'Current filter (' + v.shownN + ')')
+        });
+      }),
+      size: __a(() => 13),
+      stroke: __a(() => 2),
+      live: __a(() => false),
+      BGKIT: __x(() => BG.KIT.origin),
+      whyOpen: __x(() => v.whyOpen ? "Browsers keep site data per address — scheme, host and port. Opening BitGauge at another address, such as http://192.168.1.10:8080, shows a separate, empty history. The server keeps no results. Export JSON to move them." : null),
+      live2: __a(() => false),
+      iconOnly: __a(() => true),
+      value: __a(() => 9),
+      max: __a(() => 16),
+      props: __a(() => ({
+        style: {
+          marginTop: "var(--space-1-5)"
+        }
+      })),
+      iconOnly2: __a(() => true),
+      dot: __a(() => false),
+      iconOnly3: __a(() => true),
+      padded: __a(() => false),
+      padded2: __a(() => false),
+      LGapGap2: __css(() => v.L?.gap, false),
+      skChipsItems: __L(() => v.skChips || [], (c, $index) => {
+        return __I(c, {
+          props: __a(() => ({
+            style: {
+              flex: "none",
+              borderRadius: "var(--radius-full)"
+            }
+          }))
+        });
+      }),
+      padded3: __a(() => false),
+      LCardPad: __a(() => ({
+        style: {
+          padding: v.L?.cardPad,
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--space-3-5)"
+        }
+      })),
+      LTrendColsGridTemplateColumns: __css(() => v.L?.trendCols, false),
+      skTrendsItems: __L(() => v.skTrends || [], (t, $index) => {
+        return __I(t, {});
+      }),
+      padded4: __a(() => false),
+      props2: __a(() => ({
+        style: {
+          overflow: "hidden"
+        }
+      })),
+      skRowsSr: __a(() => (v.skRows || []).map(sr => (sr?.cols || []).map(sc => sc?.f === '1' ? '1fr' : sc?.w))),
+      skRowsItems: __L(() => v.skRows || [], (sr, $index) => {
+        return __I(sr, {});
+      }),
+      chipGroupsItems: __L(() => v.chipGroups || [], (g, $index) => {
+        return __I(g, {
+          LChipWrapFlexWrap: __css(() => v.L?.chipWrap, false),
+          text: __x(() => g?.t),
+          chipsItems: __L(() => g?.chips || [], (c, $index) => {
+            return __I(c, {
+              text: __x(() => c?.t)
+            });
+          })
+        });
+      }),
+      LFilterMLMarginLeft: __css(() => v.L?.filterML, false),
+      LFilterWWidth: __css(() => v.L?.filterW, false),
+      showDate: __a(() => !!v.showDate),
+      onCloseOnDismiss2: __a(() => this.props.onDismiss),
+      width2: __a(() => 300),
+      dateLabel: __x(() => v.dateLabel),
+      rangesRg: __a(() => (v.ranges || []).map(rg => ({
+        value: rg.t,
+        label: rg.t,
+        meta: rg.n
+      }))),
+      rangesRg2: __a(() => ((v.ranges || []).find(rg => rg.on) || {}).t),
+      mono: __a(() => true),
+      props3: __a(() => ({
+        style: {
+          flex: "1",
+          minWidth: "0"
+        }
+      })),
+      mono2: __a(() => true),
+      props4: __a(() => ({
+        style: {
+          flex: "1",
+          minWidth: "0"
+        }
+      })),
+      LSearchFlex: __a(() => ({
+        style: {
+          flex: v.L?.searchFlex,
+          width: v.L?.searchW,
+          minWidth: "0"
+        }
+      })),
+      padded5: __a(() => false),
+      noMatchText: __x(() => v.noMatchText),
+      padded6: __a(() => false),
+      LCardPad2: __a(() => ({
+        style: {
+          padding: v.L?.cardPad,
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--space-3)"
+        }
+      })),
+      trendMeta: __x(() => v.trendMeta),
+      LLegendMLMarginLeft: __css(() => v.L?.legendML, false),
+      options: __a(() => ["Download", "Upload", "Latency"]),
+      LTrendColsGridTemplateColumns2: __css(() => v.L?.trendCols, false),
+      trendsItems: __L(() => v.trends || [], (tr, $index) => {
+        return __I(tr, {
+          styleColor: __css(() => tr?.c, false),
+          size: __a(() => 13),
+          stroke: __a(() => 2),
+          title2: __x(() => tr?.title),
+          scale2: __x(() => tr?.scale),
+          gridItems: __L(() => tr?.grid || [], (gl, $index) => {
+            return __I(gl, {});
+          }),
+          styleStroke: __css(() => tr?.c, false),
+          ptsItems: __L(() => tr?.pts || [], (p, $index) => {
+            return __I(p, {
+              fillFill: __css(() => p?.fill, false),
+              styleStroke: __css(() => tr?.c, false)
+            });
+          }),
+          gridItems2: __L(() => tr?.grid || [], (gl, $index) => {
+            return __I(gl, {
+              lxLeft: __css(() => `${tr?.lx ?? ""}px`, false),
+              styleTop: __css(() => `${gl?.y ?? ""}px`, false),
+              text: __x(() => gl?.t)
+            });
+          }),
+          xtItems: __L(() => tr?.xt || [], (xt, $index) => {
+            return __I(xt, {
+              styleLeft: __css(() => `${xt?.x ?? ""}px`, false),
+              xyTop: __css(() => `${tr?.xy ?? ""}px`, false),
+              text: __x(() => xt?.t)
+            });
+          }),
+          lblLeft: __css(() => `${tr.lbl.x}px`, false),
+          lblTop: __css(() => `${tr.lbl.y}px`, false),
+          lbl2: __x(() => tr.lbl.t)
+        });
+      }),
+      padded7: __a(() => false),
+      props5: __a(() => ({
+        style: {
+          overflow: "hidden",
+          position: "relative"
+        }
+      })),
+      rowsFlatMap: __a(() => (v.rows || []).flatMap((r, i) => r?.sel ? [i] : [])),
+      cardSub: __a(() => r => ({
+        style: {
+          "--fg-subtle": r?.cardSub
+        }
+      })),
+      rows: __a(() => v.rows || []),
+      selLabel: __a(() => [{
+        key: "sel",
+        head: /*#__PURE__*/React.createElement("span", {
+          style: {
+            position: "absolute",
+            width: "1px",
+            height: "1px",
+            overflow: "hidden",
+            clip: "rect(0 0 0 0)"
+          }
+        }, "Select"),
+        headProps: {
+          style: {
+            width: "36px"
+          }
+        },
+        render: r => /*#__PURE__*/React.createElement(DS.Checkbox, {
+          checked: !!r?.sel,
+          label: `Select ${r?.label ?? ""}, ${r?.d ?? ""}`
+        })
+      }, {
+        key: "c1",
+        head: (v.cols || [])[0]?.t,
+        sort: (v.cols || [])[0]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[0]?.align
+          }
+        },
+        cellProps: r => ({
+          style: {
+            fontFamily: "var(--font-mono)",
+            fontSize: "var(--text-caption)",
+            color: "var(--fg-muted)",
+            whiteSpace: "nowrap"
+          }
+        }),
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("time", {
+          dateTime: r?.iso
+        }, r?.d))
+      }, {
+        key: "c2",
+        head: (v.cols || [])[1]?.t,
+        sort: (v.cols || [])[1]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[1]?.align
+          }
+        },
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+          style: {
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--space-1-5) var(--space-2)",
+            flexWrap: "wrap"
+          }
+        }, /*#__PURE__*/React.createElement("a", {
+          href: "#",
+          style: {
+            color: "var(--fg)",
+            fontWeight: "var(--weight-medium)",
+            textDecoration: "none"
+          }
+        }, r?.label), r?.flag ? /*#__PURE__*/React.createElement(DS.StatusPill, {
+          tone: "warn",
+          size: "sm"
+        }, r?.flag) : null))
+      }, {
+        key: "c3",
+        head: (v.cols || [])[2]?.t,
+        sort: (v.cols || [])[2]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[2]?.align
+          }
+        },
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(DS.StatusPill, {
+          tone: "neutral",
+          size: "sm",
+          icon: r?.cicon
+        }, r?.ctx))
+      }, {
+        key: "c4",
+        head: (v.cols || [])[3]?.t,
+        sort: (v.cols || [])[3]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[3]?.align
+          }
+        },
+        cellProps: r => ({
+          style: {
+            fontFamily: "var(--font-mono)",
+            fontSize: "var(--text-caption)",
+            color: "var(--fg-muted)",
+            whiteSpace: "nowrap"
+          }
+        }),
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, r?.proto)
+      }, {
+        key: "c5",
+        head: (v.cols || [])[4]?.t,
+        sort: (v.cols || [])[4]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[4]?.align
+          }
+        },
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(DS.StatusPill, {
+          tone: r?.stTone,
+          size: "sm",
+          dot: r?.stDot
+        }, r?.st))
+      }, {
+        key: "c6",
+        head: (v.cols || [])[5]?.t,
+        sort: (v.cols || [])[5]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[5]?.align
+          }
+        },
+        cellProps: r => ({
+          className: "num",
+          style: {
+            whiteSpace: "nowrap"
+          }
+        }),
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, r?.down, " ", /*#__PURE__*/React.createElement("span", {
+          style: {
+            color: "var(--fg-subtle)",
+            fontSize: "var(--text-micro)"
+          }
+        }, r?.du))
+      }, {
+        key: "c7",
+        head: (v.cols || [])[6]?.t,
+        sort: (v.cols || [])[6]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[6]?.align
+          }
+        },
+        cellProps: r => ({
+          className: "num",
+          style: {
+            whiteSpace: "nowrap"
+          }
+        }),
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, r?.up, " ", /*#__PURE__*/React.createElement("span", {
+          style: {
+            color: "var(--fg-subtle)",
+            fontSize: "var(--text-micro)"
+          }
+        }, r?.uu))
+      }, {
+        key: "c8",
+        head: (v.cols || [])[7]?.t,
+        sort: (v.cols || [])[7]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[7]?.align
+          }
+        },
+        cellProps: r => ({
+          className: "num",
+          style: {
+            whiteSpace: "nowrap"
+          }
+        }),
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, r?.lat, " ", /*#__PURE__*/React.createElement("span", {
+          style: {
+            color: "var(--fg-subtle)",
+            fontSize: "var(--text-micro)"
+          }
+        }, "ms"))
+      }, {
+        key: "c9",
+        head: (v.cols || [])[8]?.t,
+        sort: (v.cols || [])[8]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[8]?.align
+          }
+        },
+        cellProps: r => ({
+          className: "num",
+          style: {
+            whiteSpace: "nowrap"
+          }
+        }),
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, r?.jit, " ", /*#__PURE__*/React.createElement("span", {
+          style: {
+            color: "var(--fg-subtle)",
+            fontSize: "var(--text-micro)"
+          }
+        }, "ms"))
+      }, {
+        key: "c10",
+        head: (v.cols || [])[9]?.t,
+        sort: (v.cols || [])[9]?.aria,
+        headProps: {
+          style: {
+            textAlign: (v.cols || [])[9]?.align
+          }
+        },
+        cellProps: r => ({
+          style: {
+            textAlign: "center"
+          }
+        }),
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(DS.GradeLetter, {
+          grade: r?.g
+        }))
+      }, {
+        key: "act",
+        head: null,
+        headProps: {
+          style: {
+            width: "40px"
+          }
+        },
+        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(DS.Menu, {
+          label: `Actions for ${r?.label ?? ""}`,
+          align: "end",
+          placement: (v.rows || []).indexOf(r) >= (v.rows || []).length - 2 ? 'top' : 'bottom',
+          options: HISTORY_ROW_ACTIONS,
+          trigger: /*#__PURE__*/React.createElement(DS.Button, {
+            variant: "ghost",
+            size: "sm",
+            iconOnly: true,
+            icon: "ellipsis",
+            "aria-label": `Actions for ${r?.label ?? ""}`
+          })
+        }))
+      }]),
+      selN: __x(() => v.selN),
+      selSummary: __x(() => v.selSummary),
+      size2: __a(() => 13),
+      rowsItems: __L(() => v.rows || [], (r, $index) => {
+        return __I(r, {
+          sel2: __a(() => r?.sel ? "tinted" : undefined),
+          cardBdBorder: __css(() => `1px solid ${r?.cardBd ?? ""}`, false),
+          cardBgBackground: __css(() => r?.cardBg, false),
+          cardBdCardBg: __a(() => ({
+            display: "flex",
+            alignItems: "stretch",
+            borderRadius: "var(--radius-lg)",
+            border: `1px solid ${r?.cardBd ?? ""}`,
+            background: r?.cardBg,
+            "--fg-subtle": r?.cardSub
+          })),
+          touch: __a(() => true),
+          sel3: __a(() => !!r?.sel),
+          label2: __a(() => `Select ${r?.label ?? ""}, ${r?.d ?? ""}`),
+          label3: __x(() => r?.label),
+          text: __x(() => r?.d),
+          proto2: __x(() => r?.proto),
+          flag2: __x(() => r?.flag),
+          st2: __x(() => r?.st),
+          size: __a(() => 12),
+          stroke: __a(() => 2.25),
+          down2: __x(() => r?.down),
+          du2: __x(() => r?.du),
+          size2: __a(() => 12),
+          stroke2: __a(() => 2.25),
+          up2: __x(() => r?.up),
+          uu2: __x(() => r?.uu),
+          size3: __a(() => 12),
+          stroke3: __a(() => 2.25),
+          lat2: __x(() => r?.lat),
+          label4: __a(() => `Actions for ${r?.label ?? ""}`),
+          HISTORY_ROW_ACTIONS: __a(() => HISTORY_ROW_ACTIONS),
+          iconOnly: __a(() => true),
+          label5: __a(() => `Actions for ${r?.label ?? ""}`),
+          props: __a(() => ({
+            style: {
+              flex: "none",
+              width: "44px",
+              height: "44px",
+              marginTop: "var(--space-1)"
+            }
+          })),
+          props2: __a(() => ({
+            style: {
+              flex: "none",
+              alignSelf: "flex-start"
+            }
+          }))
+        });
+      }),
+      selN2: __x(() => v.selN),
+      iconOnly4: __a(() => true),
+      props6: __a(() => ({
+        style: {
+          width: "44px",
+          height: "44px"
+        }
+      })),
+      iconOnly5: __a(() => true),
+      props7: __a(() => ({
+        style: {
+          width: "44px",
+          height: "44px",
+          color: "var(--danger-fg)"
+        }
+      })),
+      cmpHint: __a(() => v.cmpHint ? "cmp-hint" : undefined),
+      props8: __a(() => ({
+        style: {
+          height: "44px"
+        }
+      })),
+      srvStatus3: __a(() => this.props.srvStatus || "connected"),
+      LTLLeft: __css(() => v.L?.tL, false),
+      LTRRight: __css(() => v.L?.tR, false),
+      LTBBottom: __css(() => v.L?.tB, false),
+      delN: __a(() => 'Undo within ' + v.delN + ' s.'),
+      flush: __a(() => true),
+      onCloseOnDismiss3: __a(() => this.props.onDismiss || (() => {})),
+      attached: __a(() => true),
+      live3: __a(() => false),
+      cmpWarn: __x(() => v.cmpWarn),
+      fixed: __a(() => true),
+      cmpGroupsRows: __a(() => (v.cmpGroups || []).map(g => ({
+        label: g?.k,
+        rows: g?.rows || []
+      }))),
+      cmpCardsCd: __a(() => [{
+        key: "metric",
+        head: "Metric",
+        headProps: {
+          scope: "col",
+          style: {
+            width: "30%",
+            background: "var(--surface-2)"
+          }
+        },
+        rowHeader: true,
+        render: c => c?.k
+      }, ...(v.cmpCards || []).map((cd, i) => ({
+        key: "card" + i,
+        head: /*#__PURE__*/React.createElement("a", {
+          href: "#",
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-end",
+            gap: "var(--space-0-5)",
+            textTransform: "none",
+            letterSpacing: "0",
+            textDecoration: "none"
+          }
+        }, /*#__PURE__*/React.createElement("span", {
+          style: {
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "var(--space-1)",
+            fontFamily: "var(--font-sans)",
+            fontSize: "var(--text-sm)",
+            color: "var(--fg)",
+            fontWeight: "var(--weight-semibold)"
+          }
+        }, cd?.id, " · ", cd?.label, /*#__PURE__*/React.createElement("span", {
+          style: {
+            color: "var(--fg-subtle)",
+            display: "flex"
+          }
+        }, /*#__PURE__*/React.createElement(DS.Icon, {
+          name: "chevron-right",
+          size: 13,
+          stroke: 2
+        }))), /*#__PURE__*/React.createElement("time", {
+          dateTime: cd?.iso,
+          style: {
+            fontFamily: "var(--font-mono)",
+            fontWeight: "var(--weight-regular)",
+            color: "var(--fg-subtle)"
+          }
+        }, cd?.date)),
+        headProps: {
+          scope: "col",
+          style: {
+            background: "var(--surface-2)",
+            textAlign: "right"
+          }
+        },
+        cellProps: c => ({
+          className: "num",
+          style: i ? {
+            color: "var(--fg)",
+            whiteSpace: "normal"
+          } : {
+            whiteSpace: "normal"
+          }
+        }),
+        render: c => i ? c?.b : c?.a
+      })), {
+        key: "change",
+        head: "Change",
+        headProps: {
+          scope: "col",
+          style: {
+            background: "var(--surface-2)",
+            textAlign: "right",
+            width: "24%"
+          }
+        },
+        cellProps: c => ({
+          style: {
+            textAlign: "right"
+          }
+        }),
+        render: c => /*#__PURE__*/React.createElement(React.Fragment, null, c?.nj ? null : /*#__PURE__*/React.createElement("span", {
+          style: {
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "var(--space-1-5)",
+            color: c?.dc,
+            fontSize: "var(--text-caption)"
+          }
+        }, /*#__PURE__*/React.createElement(DS.Icon, {
+          name: c?.di,
+          size: 13,
+          stroke: 2
+        }), c?.d ? /*#__PURE__*/React.createElement("span", {
+          style: {
+            fontFamily: "var(--font-mono)"
+          }
+        }, c?.d) : null, /*#__PURE__*/React.createElement("span", null, c?.dw)))
+      }]),
+      onKeyDownOnDismissStopPropagation: __a(() => e => {
+        if (e.key === 'Escape' && this.props.onDismiss) {
+          e.stopPropagation();
+          this.props.onDismiss();
+        }
+      }),
+      props9: __a(() => ({
+        style: {
+          position: "absolute",
+          inset: "0",
+          zIndex: "var(--z-popover)",
+          background: "var(--bg-base)",
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden"
+        }
+      })),
+      iconOnly6: __a(() => true),
+      props10: __a(() => ({
+        style: {
+          width: "44px",
+          height: "44px"
+        }
+      })),
+      live4: __a(() => false),
+      cmpWarn2: __x(() => v.cmpWarn),
+      iconOnly7: __a(() => true),
+      disabled: __a(() => true),
+      props11: __a(() => ({
+        style: {
+          width: "44px",
+          height: "44px"
+        }
+      })),
+      iconOnly8: __a(() => true),
+      props12: __a(() => ({
+        style: {
+          width: "44px",
+          height: "44px"
+        }
+      })),
+      cmpCardsItems: __L(() => v.cmpCards || [], (cd, $index) => {
+        return __I(cd, {
+          id2: __x(() => cd?.id),
+          label2: __x(() => cd?.label),
+          date2: __x(() => cd?.date),
+          size: __a(() => 16),
+          stroke: __a(() => 2),
+          paramsItems: __L(() => cd?.params || [], (p, $index) => {
+            return __I(p, {
+              text: __x(() => p?.k),
+              text2: __x(() => p?.v),
+              dcColor: __css(() => p?.dc, false),
+              size: __a(() => 11),
+              stroke: __a(() => 2),
+              dw2: __x(() => p?.dw)
+            });
+          }),
+          metricsItems: __L(() => cd?.metrics || [], (p, $index) => {
+            return __I(p, {
+              text: __x(() => p?.k),
+              text2: __x(() => p?.v),
+              dcColor: __css(() => p?.dc, false),
+              size: __a(() => 11),
+              stroke: __a(() => 2),
+              text3: __x(() => p?.d),
+              dw2: __x(() => p?.dw)
+            });
+          })
+        });
+      }),
+      props13: __a(() => ({
+        style: {
+          flex: "1",
+          height: "44px",
+          justifyContent: "center"
+        }
+      })),
+      props14: __a(() => ({
+        style: {
+          flex: "1",
+          height: "44px",
+          justifyContent: "center"
+        }
+      })),
+      mobile: __a(() => v.mobile ? 'top' : 'center'),
+      onCloseOnDismiss4: __a(() => this.props.onDismiss || (() => {})),
+      clearHistoryDialogDesktop: __a(() => ({
+        ...DS.clearHistoryDialog({
+          count: 48,
+          desktop: v.desktop
+        })
+      }))
+    };
+  }
+  state = {
+    why: null,
+    usage: null,
+    delN: 8
+  };
+  componentDidUpdate(pp) {
+    if (pp.variant !== this.props.variant) this._startDel();
+  }
+  componentWillUnmount() {
+    clearInterval(this._di);
+  }
+  // Delete toast: Undo stays available 8 s, the line counts down each second (screens.md §8).
+  _startDel() {
+    clearInterval(this._di);
+    if (this.props.variant !== 'deleted') return;
+    this.setState({
+      delN: 8
+    });
+    this._di = setInterval(() => {
+      if (this.state.delN <= 1) {
+        clearInterval(this._di);
+        this.setState({
+          delN: 0
+        });
+      } else this.setState(s => ({
+        delN: s.delN - 1
+      }));
+    }, 1000);
+  }
+  componentDidMount() {
+    this._startDel();
+    // Header: the storage this origin uses, where the browser reports it (screens.md §3).
+    const s = navigator.storage;
+    if (s && s.estimate) s.estimate().then(e => {
+      if (e && e.usage != null) this.setState({
+        usage: e.usage
+      });
+    }).catch(() => {});
+  }
+  __vals() {
+    const why = this.state.why ?? (this.props.whyOpen === true || this.props.whyOpen === 'true');
+    const m = !!this.props.mobile && this.props.mobile !== 'false';
+    const v = this.props.variant || 'populated';
+    const is = k => v === k;
+    const BG = window.BG;
+    const L = m ? {
+      pad: 'var(--space-4) var(--space-4) var(--space-6)',
+      gap: 'var(--space-3-5)',
+      h1: 'var(--text-3xl)',
+      chipWrap: 'nowrap',
+      filterML: '0',
+      filterW: '100%',
+      searchFlex: '1 1 160px',
+      searchW: 'auto',
+      legendML: '0',
+      cardPad: '14px',
+      trendCols: 'minmax(0,1fr)',
+      tw: 311,
+      th: 120,
+      thpx: '120px',
+      tL: '12px',
+      tR: '12px',
+      tB: '76px',
+      cfAlign: 'flex-end',
+      cfTop: '0',
+      cfW: '100%',
+      cfRad: 'var(--radius-xl) var(--radius-xl) 0 0'
+    } : {
+      pad: 'var(--space-6) var(--space-10) var(--space-12)',
+      gap: 'var(--space-4-5)',
+      h1: 'var(--text-4xl)',
+      chipWrap: 'wrap',
+      filterML: 'auto',
+      filterW: 'auto',
+      searchFlex: '0 0 auto',
+      searchW: '220px',
+      legendML: 'auto',
+      cardPad: '16px 20px',
+      trendCols: 'repeat(3, minmax(0,1fr))',
+      tw: 340,
+      th: 130,
+      thpx: '130px',
+      tL: 'auto',
+      tR: '24px',
+      tB: '24px',
+      cfAlign: 'flex-start',
+      cfTop: '140px',
+      cfW: '460px',
+      cfRad: 'var(--radius-xl)'
+    };
+    const empty = is('empty'),
+      unavail = is('unavailable'),
+      loading = is('loading'),
+      nomatch = is('nomatch'),
+      deleted = is('deleted');
+    const hasData = !empty && !unavail && !loading;
+    const single = is('single');
+    const total = single ? 1 : deleted ? 46 : is('importresult') ? 60 : 48;
+    // [startedAt (ISO instant), label, down, up, lat, jit, grade, flag, protocol, status]
+    const R = [['2026-10-08T06:41:00.000Z', 'VPN via 5G', 640e3, 210e3, 48, 9.4, 'D', 'Low confidence', 'HTTP/2', 'complete'], ['2026-10-07T17:12:00.000Z', 'VPN · hotel Wi-Fi', 38.4e6, 12.1e6, 61, 4.2, 'C', null, 'HTTP/1.1', 'complete'], ['2026-10-05T10:30:00.000Z', 'VPN via 5G', 84.2e6, 21.7e6, 39, 6.8, 'C', null, 'HTTP/2', 'complete'], ['2026-10-02T07:05:00.000Z', 'VPN · office', 241e6, 198e6, 14, 1.9, 'B', null, 'HTTP/1.1', 'complete'], ['2026-09-29T20:47:00.000Z', 'VPN via 5G', 52.9e6, null, 44, 7.1, 'D', null, 'HTTP/2', 'partial'], ['2026-09-26T16:20:00.000Z', 'VPN · office', 233e6, 187e6, 15, 2.2, 'B', null, 'HTTP/2', 'complete'], ['2026-09-21T05:58:00.000Z', 'VPN via 5G', null, null, 41, 5.9, null, null, 'HTTP/2', 'error'], ['2026-09-17T11:14:00.000Z', 'VPN · café', 19.6e6, 4.1e6, 72, 11.3, 'F', null, 'HTTP/2', 'complete']];
+    const selIdx = is('select3') ? [1, 3, 5] : deleted || single ? [] : [3, 5];
+    let list = R.map((r, i) => ({
+      r,
+      i,
+      sel: selIdx.includes(i)
+    }));
+    if (deleted) list = list.filter(x => x.i !== 3 && x.i !== 5);
+    // single: fresh install, first result taken today
+    if (single) list = [{
+      r: ['2026-10-08T07:14:00.000Z'].concat(R[3].slice(1)),
+      i: 3,
+      sel: false
+    }];
+    const selN = selIdx.length;
+    const fr = b => b == null ? {
+      n: '—',
+      u: ''
+    } : BG ? BG.rate(b) : {
+      n: '',
+      u: ''
+    };
+    const ST = {
+      complete: ['Complete', 'neutral', false],
+      partial: ['Partial', 'warn', true],
+      error: ['Error', 'danger', true]
+    };
+    const rows = list.map(({
+      r,
+      sel
+    }) => {
+      const [d, label, down, up, lat, jit, grade, flag, proto, st] = r;
+      const dn = fr(down),
+        un = fr(up),
+        S = ST[st];
+      return {
+        iso: d,
+        d: BG ? BG.date(d, 'dateTime') : d,
+        label,
+        down: dn.n,
+        du: dn.u,
+        up: un.n,
+        uu: un.u,
+        lat: String(lat),
+        jit: jit < 10 ? jit.toFixed(1) : String(Math.round(jit)),
+        g: grade,
+        flag,
+        proto,
+        st: S[0],
+        stTone: S[1],
+        stDot: S[2],
+        stM: st !== 'complete',
+        sel,
+        ctx: 'VPN',
+        cicon: 'shield',
+        cardBd: sel ? 'var(--primary-border)' : 'var(--border-subtle)',
+        cardBg: sel ? 'var(--primary-bg)' : 'var(--surface-2)',
+        cardSub: sel ? 'var(--fg-muted)' : undefined
+      };
+    });
+    const colDefs = [['Date', 'left', true], ['Label', 'left'], ['Context', 'left'], ['Protocol', 'left'], ['Status', 'left'], ['Download', 'right'], ['Upload', 'right'], ['Latency', 'right'], ['Jitter', 'right'], ['Grade', 'center']];
+    const cols = colDefs.map(([t, align, on]) => ({
+      t,
+      align,
+      on: !!on,
+      aria: on ? 'descending' : 'none',
+      icon: on ? 'chevron-down' : 'arrow-up-down',
+      c: on ? 'var(--primary-text)' : 'var(--fg-subtle)'
+    }));
+    const chip = ([t, n, on]) => ({
+      t,
+      n,
+      on: !!on
+    });
+    const byLabel = l => list.filter(x => x.r[1] === l).length;
+    const chipGroups = [{
+      t: 'Context',
+      aria: 'Filter by context label',
+      chips: (single ? [['All', total], ['VPN', 1, true]] : [['All', total], ['LAN', 21], ['VPN', list.length, true], ['Wi-Fi', 13], ['Mobile', 6]]).map(chip)
+    }, {
+      t: 'Label',
+      aria: 'Filter by label',
+      chips: [['Any label', list.length, true], ['VPN via 5G', byLabel('VPN via 5G')], ['VPN · office', byLabel('VPN · office')], ['VPN · hotel Wi-Fi', byLabel('VPN · hotel Wi-Fi')], ['VPN · café', byLabel('VPN · café')]].filter(c => c[1] > 0).map(chip)
+    }];
+
+    // Each point sits at its result's instant (ms), so it always falls on its row's date.
+    const pts = list.slice().reverse().map(({
+      r,
+      sel
+    }) => ({
+      t: Date.parse(r[0]),
+      down: r[2],
+      up: r[3],
+      lat: r[4],
+      done: r[9] === 'complete',
+      sel
+    }));
+    // Axis rules (components/charts.md § Trend chart axes)
+    // X: [T0, T1) = the date filter's window in local calendar days, from the start of its first day to the end of today.
+    // "All time" = first result → today, min 7 days. Day ticks sit mid-day, step back from today (3 / 10 days) and the
+    // last reads "Today"; spans over a month tick on the 1st of each month. Results outside the window are not drawn.
+    const TODAY = '2026-10-08'; // the kit's "today", a local calendar date
+    const dayAt = (s, n) => {
+      const [y, mo, d] = s.split('-').map(Number);
+      return new Date(y, mo - 1, d + n);
+    };
+    const isoDay = BG ? BG.isoDay : d => d.toISOString().slice(0, 10);
+    const custom = nomatch ? ['2026-10-02', TODAY] : null; // no-match: a custom range (screens.md: range=<from>..<to>)
+    const span = custom ? Math.round((dayAt(custom[1], 0) - dayAt(custom[0], 0)) / 864e5) + 1 : single ? 7 : 30;
+    const fromDay = custom ? custom[0] : isoDay(dayAt(TODAY, -(span - 1))),
+      toDay = custom ? custom[1] : TODAY;
+    const T0 = dayAt(fromDay, 0).getTime(),
+      T1 = dayAt(toDay, 1).getTime();
+    const fmtD = (v, k) => BG ? BG.date(v, k) : String(v);
+    const xTicks = [];
+    if (span <= 31) {
+      const step = span <= 7 ? 3 : 10;
+      for (let n = 0; n < span; n += step) {
+        const a = dayAt(toDay, -n),
+          b = dayAt(toDay, -n + 1),
+          iso = isoDay(a);
+        xTicks.unshift({
+          ms: (a.getTime() + b.getTime()) / 2,
+          iso,
+          t: iso === TODAY ? 'Today' : fmtD(iso, 'day')
+        });
+      }
+    } else {
+      const s = new Date(T0),
+        months = [];
+      for (let d = new Date(s.getFullYear(), s.getMonth() + 1, 1); d.getTime() < T1; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) months.push(d);
+      const k = Math.ceil(months.length / 4);
+      months.filter((_, i) => i % k === 0).forEach(d => {
+        const iso = isoDay(d).slice(0, 7);
+        xTicks.push({
+          ms: d.getTime(),
+          iso,
+          t: fmtD(iso, 'month')
+        });
+      });
+      const a = dayAt(TODAY, 0),
+        mid = (a.getTime() + dayAt(TODAY, 1).getTime()) / 2;
+      while (xTicks.length && mid - xTicks[xTicks.length - 1].ms < (T1 - T0) / 8) xTicks.pop();
+      xTicks.push({
+        ms: mid,
+        iso: TODAY,
+        t: 'Today'
+      });
+    }
+    const nice = v => {
+      const p = Math.pow(10, Math.floor(Math.log10(v)));
+      return [1, 2, 2.5, 5, 10].map(k => k * p).find(n => n >= v);
+    };
+    const mkTrend = (key, title, icon, c, log) => {
+      const w = L.tw,
+        h = L.th,
+        pl = 40,
+        pr = 8,
+        pt = 6,
+        pb = 20,
+        W = w - pl - pr,
+        H = h - pt - pb;
+      const X = t => pl + W * (t - T0) / (T1 - T0);
+      const vals = pts.map(p => p[key]).filter(v => v != null);
+      let Y, grid;
+      if (log) {
+        // whole decades around the data, at least 2 decades
+        const hi = Math.ceil(Math.log10(Math.max(...vals)));
+        let lo = Math.floor(Math.log10(Math.min(...vals)));
+        if (hi - lo < 2) lo = hi - 2;
+        Y = v => pt + H * (1 - (Math.log10(v) - lo) / (hi - lo));
+        grid = Array.from({
+          length: hi - lo + 1
+        }, (_, i) => Math.pow(10, lo + i)).map(v => ({
+          y: Y(v).toFixed(1),
+          t: v >= 1e9 ? v / 1e9 + 'G' : v >= 1e6 ? v / 1e6 + 'M' : v >= 1e3 ? v / 1e3 + 'k' : String(v)
+        }));
+      } else {
+        // 0 → max(80 ms, nice(max × 1.25))
+        const top = Math.max(80, nice(Math.max(...vals) * 1.25));
+        Y = v => pt + H * (1 - v / top);
+        grid = [0, top / 2, top].map(v => ({
+          y: Y(v).toFixed(1),
+          t: v + (v === top ? ' ms' : '')
+        }));
+      }
+      const P = [];
+      let line = '',
+        pen = false,
+        hollow = 0;
+      pts.forEach(p => {
+        const val = p[key];
+        if (val == null || p.t < T0 || p.t >= T1) {
+          pen = false;
+          return;
+        }
+        const x = X(p.t).toFixed(1),
+          y = Y(val).toFixed(1);
+        line += (pen ? 'L' : 'M') + x + ' ' + y;
+        pen = true;
+        if (!p.done) hollow++;
+        P.push({
+          x,
+          y,
+          r: p.sel ? 4.5 : p.done ? 3 : 3.5,
+          fill: p.done ? c : 'var(--surface-2)'
+        });
+      });
+      const xt = xTicks.map(k => ({
+        x: X(k.ms).toFixed(1),
+        t: k.t,
+        iso: k.iso
+      }));
+      let lbl = null;
+      if (P.length === 1) {
+        const v = vals[0],
+          f = log ? fr(v) : {
+            n: String(v),
+            u: 'ms'
+          };
+        lbl = {
+          x: P[0].x,
+          y: P[0].y,
+          t: f.n + ' ' + f.u
+        };
+      }
+      return {
+        title,
+        icon,
+        c,
+        w,
+        h,
+        grid,
+        pts: P,
+        line,
+        xt,
+        lbl,
+        x0: pl,
+        x1: pl + W,
+        lx: pl - 6,
+        xy: h - 14,
+        scale: log ? 'log' : 'linear',
+        aria: `${title} trend, ${P.length} results, ${hollow} partial or error`
+      };
+    };
+    let trends = [mkTrend('down', 'Download', 'arrow-down', 'var(--series-download)', true), mkTrend('up', 'Upload', 'arrow-up', 'var(--series-upload)', true), mkTrend('lat', 'Idle latency', 'activity', 'var(--series-latency)', false)];
+    if (m) trends = trends.slice(0, 1);
+    const ch = (d, w, dw) => ({
+      dc: w === 'better' ? 'var(--ok-fg)' : w === 'worse' || w === 'crit' ? 'var(--warn-fg)' : w === 'differs' ? 'var(--fg-muted)' : 'var(--fg-subtle)',
+      di: w === 'better' ? 'trending-up' : w === 'worse' || w === 'crit' ? 'triangle-alert' : w === 'differs' ? 'info' : 'minus',
+      d,
+      dw: dw || w
+    });
+    const CRIT = ['Label', 'Preset', 'Protocol'];
+    // compareB "h2" (demo): B ran over HTTP/2 too, so the download RPM is compared (both measured); default "h1" keeps B on
+    // HTTP/1.1, both responsiveness rows "not comparable".
+    const B2 = this.props.compareB === 'h2';
+    const params = [['Label', 'VPN · office', 'VPN · office'], ['Context', 'VPN', 'VPN'], ['Preset', 'Standard', 'Standard'], ['Protocol', 'HTTP/2', B2 ? 'HTTP/2' : 'HTTP/1.1'], ['Streams', 'Auto', 'Auto'], ['Data cap', 'Off', 'Off'], ['Browser', 'Firefox 131', 'Safari 18'], ['OS', 'Linux', 'macOS']].map(([k, a, b]) => {
+      const diff = a !== b,
+        crit = diff && CRIT.includes(k);
+      return Object.assign({
+        k,
+        a,
+        b,
+        diff,
+        crit
+      }, ch('', crit ? 'crit' : diff ? 'differs' : 'same', diff ? 'differs' : 'same'));
+    });
+    // Rates (download, upload, peak): B against A in percent, one decimal, within ±2 % reads "same" (screens.md §3).
+    const rs = b => {
+      const f = fr(b);
+      return f.n + ' ' + f.u;
+    };
+    const rate = (k, a, b) => {
+      const p = (b - a) / a * 100;
+      return [k, rs(a), rs(b), (p < 0 ? '−' : '+') + Math.abs(p).toFixed(1) + '\u00a0%', Math.abs(p) <= 2 ? 'same' : p > 0 ? 'better' : 'worse'];
+    };
+    // Probe timeouts, data used and duration: both values, no judgment.
+    const plain = (k, a, b) => [k, a, b, '', 'none'];
+    const RPMS = {
+      measured: 'measured',
+      uncertain: 'uncertain',
+      unavailable_h1: 'needs HTTP/2 or HTTP/3 at the reverse proxy',
+      unavailable_insufficient: 'not enough samples'
+    };
+    const rpmV = x => (x.rpm != null ? x.rpm.toLocaleString('en-US') + ' RPM · ' : '') + RPMS[x.state] + ' · ' + x.proto;
+    const rpmRow = (dir, a, b) => {
+      const k = 'HTTP loaded responsiveness — connection sharing not verifiable · ' + dir;
+      if (a.state !== 'measured' || b.state !== 'measured') return [k, rpmV(a), rpmV(b), '', 'differs', 'not comparable'];
+      const p = (b.rpm - a.rpm) / a.rpm * 100;
+      return [k, rpmV(a), rpmV(b), (p < 0 ? '−' : '+') + Math.abs(p).toFixed(1) + '\u00a0%', Math.abs(p) <= 2 ? 'same' : p > 0 ? 'better' : 'worse'];
+    };
+    const BANDS = ['bad', 'poor', 'average', 'good', 'great'],
+      cap = s => s[0].toUpperCase() + s.slice(1);
+    const bandRow = (k, a, b) => {
+      if (!a || !b) return ['Quality · ' + k, a ? cap(a) : 'not scored', b ? cap(b) : 'not scored', '', 'differs', 'not comparable'];
+      const d = BANDS.indexOf(b) - BANDS.indexOf(a);
+      return ['Quality · ' + k, cap(a), cap(b), '', d === 0 ? 'same' : d > 0 ? 'better' : 'worse'];
+    };
+    const metrics = [rate('Download', 233e6, 241e6), rate('Peak · download', 262e6, 268e6), rate('Upload', 187e6, 198e6), rate('Peak · upload', 211e6, 214e6), ['Idle latency', '15 ms', '14 ms', '−1 ms', 'better'], ['Jitter', '2.2 ms', '1.9 ms', '−0.3 ms', 'better'], plain('Idle probe timeouts', '0.0\u00a0%', '0.5\u00a0%'), ['Loaded latency · download', '31 ms', '29 ms', '−2 ms', 'better'], ['Loaded latency · upload', '58 ms', '71 ms', '+13 ms', 'worse'], ['Bufferbloat grade', 'B · Mild', 'B · Mild', '', 'same', 'same · +43 ms vs +57 ms']].concat([
+    // screens.md §3: one responsiveness row per direction, the RPM compared (higher better, ±2 % same) only
+    // when both sides are measured; otherwise both states and "not comparable". A runs over HTTP/2, B over HTTP/1.1.
+    rpmRow('download', {
+      state: 'measured',
+      rpm: 980,
+      proto: 'HTTP/2'
+    }, B2 ? {
+      state: 'measured',
+      rpm: 1010,
+      proto: 'HTTP/2'
+    } : {
+      state: 'unavailable_h1',
+      proto: 'HTTP/1.1'
+    }), rpmRow('upload', {
+      state: 'uncertain',
+      rpm: 610,
+      proto: 'HTTP/2'
+    }, B2 ? {
+      state: 'measured',
+      rpm: 640,
+      proto: 'HTTP/2'
+    } : {
+      state: 'unavailable_h1',
+      proto: 'HTTP/1.1'
+    }),
+    // One row per quality-score experience, compared by band order (great best, bad worst).
+    bandRow('Streaming', 'good', 'good'), bandRow('Gaming', 'good', 'average'), bandRow('Video calls', 'average', 'good')]).concat([plain('Data used', '1.21 GB', '1.27 GB'), plain('Duration', '48 s', '47 s')]).map(([k, a, b, d, w, dw]) => Object.assign({
+      k,
+      a,
+      b,
+      nj: w === 'none'
+    }, w === 'none' ? {} : ch(d, w, dw)));
+    const cmpWarn = params.filter(p => p.crit).map(p => `different ${p.k.toLowerCase()} (${p.a} vs ${p.b})`).join('; ');
+    const cmpGroups = [{
+      k: 'Parameters',
+      rows: params
+    }, {
+      k: 'Results',
+      rows: metrics
+    }];
+    const cmpCards = [{
+      id: 'A',
+      aria: 'Result A',
+      label: 'VPN · office',
+      iso: R[5][0],
+      date: fmtD(R[5][0], 'dateTime'),
+      params: params.map(p => ({
+        k: p.k,
+        v: p.a,
+        ch: false
+      })),
+      metrics: metrics.map(p => ({
+        k: p.k,
+        v: p.a,
+        ch: false
+      }))
+    }, {
+      id: 'B',
+      aria: 'Result B',
+      label: 'VPN · office',
+      iso: R[3][0],
+      date: fmtD(R[3][0], 'dateTime'),
+      params: params.map(p => ({
+        k: p.k,
+        v: p.b,
+        ch: p.diff,
+        dc: p.dc,
+        di: p.di,
+        dw: p.dw
+      })),
+      metrics: metrics.map(p => ({
+        k: p.k,
+        v: p.b,
+        ch: !p.nj,
+        d: p.d,
+        dc: p.dc,
+        di: p.di,
+        dw: p.dw
+      }))
+    }];
+    const shownN = list.length;
+    // Selection summary: two → "<label> · Sep 26 and Oct 2" (shared label only), more → their date range.
+    const selR = selIdx.map(i => R[i]),
+      selD = selR.map(r => r[0]).sort();
+    const selSummary = !BG || !selN ? '' : selN === 2 ? /*#__PURE__*/React.createElement(React.Fragment, null, selR[0][1] === selR[1][1] ? selR[0][1] + ' · ' : '', BG.timeList(selD, 'day')) : BG.timeRange(selD[0], selD[selD.length - 1], 'day');
+    const rangeEl = custom && BG ? BG.timeRange(custom[0], custom[1], 'date') : null;
+    const used = this.state.usage != null && BG && BG.bytes ? ' · ' + BG.bytes(this.state.usage) + ' used' : '';
+    const countText = empty ? '0 results' + used : unavail ? 'Not saved in this window' : loading ? 'Loading…' : (nomatch ? `0 of ${total} shown` : `${shownN} of ${total} shown`) + used;
+    const sk = (w, f) => ({
+      w,
+      f
+    });
+    return {
+      rootH: m && (is('compare') || is('confirm')) ? '100%' : 'auto',
+      rootOv: m && (is('compare') || is('confirm')) ? 'hidden' : 'visible',
+      mobile: m,
+      desktop: !m,
+      L,
+      total,
+      shownN,
+      countText,
+      isEmpty: empty,
+      unavailable: unavail,
+      loading,
+      hasData,
+      showFilters: hasData,
+      noMatch: nomatch,
+      showResults: hasData && !nomatch,
+      showOrigin: !unavail,
+      safari: is('safari'),
+      importing: is('importing'),
+      importResult: is('importresult'),
+      importError: is('importerror'),
+      importDisabled: unavail || loading || is('importing'),
+      importLabel: is('importing') ? 'Importing…' : 'Import JSON',
+      whyOpen: why,
+      whyAria: why ? 'true' : 'false',
+      toggleWhy: () => this.setState({
+        why: !why
+      }),
+      // CSV (frontend.md §5, not in the export): one row per result; the RPM columns are per direction —
+      // downloadRpm, downloadRpmState, uploadRpm, uploadRpmState — with each Continuous direction's minimum and maximum.
+      exportFormats: [{
+        t: 'Export JSON',
+        s: 'Full samples · re-importable',
+        icon: 'file-json'
+      }, {
+        t: 'Export CSV',
+        s: 'One row per test · summary only',
+        icon: 'file-text'
+      }],
+      rows: m ? rows.slice(0, 6) : rows,
+      cols,
+      chipGroups,
+      trends,
+      trendMeta: single || !list.length ? single ? '1 result · today' : '' : /*#__PURE__*/React.createElement(React.Fragment, null, shownN + ' results · ', BG ? BG.timeRange(list[list.length - 1].r[0], list[0].r[0], 'day') : null),
+      hasSel: selN > 0,
+      selN,
+      cmpDisabled: selN !== 2,
+      cmpHint: selN > 0 && selN !== 2,
+      selSummary,
+      toast: deleted && this.state.delN > 0,
+      delN: this.state.delN,
+      dismissDel: () => {
+        clearInterval(this._di);
+        this.setState({
+          delN: 0
+        });
+      },
+      cmpGroups,
+      cmpCards,
+      cmpWarn,
+      showCompareD: is('compare') && !m,
+      showCompareM: is('compare') && m,
+      showConfirm: is('confirm'),
+      showExport: is('export'),
+      exportAria: is('export') ? 'true' : 'false',
+      showDate: is('daterange'),
+      dateAria: is('daterange') ? 'true' : 'false',
+      dateLabel: custom ? /*#__PURE__*/React.createElement("span", null, rangeEl) : single ? 'All time' : 'Last 30 days',
+      fromDate: fromDay,
+      toDate: toDay,
+      searchVal: nomatch ? 'airport' : '',
+      noMatchText: nomatch ? /*#__PURE__*/React.createElement(React.Fragment, null, 'Nothing with context VPN dated ', rangeEl, ` matches “airport”. All ${total} results are still in history.`) : '',
+      noop: () => {},
+      skChips: [56, 64, 64, 72, 76].map(n => ({
+        w: n + 'px'
+      })),
+      skTrends: m ? [1] : [1, 2, 3],
+      skRows: (m ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6, 7, 8]).map(() => ({
+        cols: [sk('16px', 'none'), sk('110px', 'none'), sk('auto', '1'), sk('52px', 'none'), sk('56px', 'none'), sk('64px', 'none'), sk('80px', 'none'), sk('80px', 'none'), sk('56px', 'none'), sk('52px', 'none'), sk('26px', 'none')]
+      })),
+      trendSingle: single,
+      ranges: (single ? [['Last 7 days', 1], ['Last 30 days', 1], ['Last 90 days', 1], ['All time', 1, true]] : [['Last 7 days', 4], ['Last 30 days', 8, !nomatch], ['Last 90 days', 8], ['All time', 8]]).map(([t, n, on]) => ({
+        t,
+        n,
+        on: !!on,
+        aria: on ? 'true' : 'false',
+        bg: on ? 'var(--primary-bg)' : 'transparent',
+        c: on ? 'var(--primary-text)' : 'var(--fg)'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

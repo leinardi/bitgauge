@@ -28,9 +28,9 @@ import { formatBytes } from '@/lib/format'
 import { baseParts, changedParts, type SummaryPart } from '@/lib/settingsSummary'
 
 // The settings summary of the Test screen (ui/screens.md section 1, design_system kit
-// TestScreen.jsx): one chip per setting that differs from the server defaults, worded as Settings'
-// changed list words the value, or the preset with its stream mode and data cap, and the Edit link
-// to the Settings screen.
+// TestScreen.dc.html): one chip per setting that differs from the server defaults, worded as
+// Settings' changed list words the value, or the preset with its stream mode and data cap, and the
+// Edit link to the Settings screen.
 
 const props = defineProps<{ settings: TestSettings; defaults: TestSettings }>()
 

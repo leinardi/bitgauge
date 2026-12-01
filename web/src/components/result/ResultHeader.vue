@@ -32,13 +32,13 @@ import { Input } from '@/components/ui/input'
 import type { Result } from '@/engine/messages'
 import { MAX_LABEL } from '@/lib/urlValues'
 
-// The Result detail's header (ui/screens.md section 2, kit ResultDetail.jsx): the breadcrumb back to
-// History, the label, edited in place, the context label, the date and time with the absolute
-// instant on hover, the preset and the server; the actions Download JSON, Run again and Delete,
-// with the note that the JSON holds the client IP and notes. A result not in history carries the
-// not-saved badge and the reason, and its label and Delete are disabled with it. Its slot sits
-// between the breadcrumb and the label, where the kit puts the history-unavailable notice; its
-// actions slot leads the actions, where the page puts Keep in history.
+// The Result detail's header (ui/screens.md section 2, kit ResultDetail.dc.html): the breadcrumb
+// back to History, the label, edited in place, the context label, the date and time with the
+// absolute instant on hover, the preset and the server; the actions Download JSON, Run again and
+// Delete, with the note that the JSON holds the client IP and notes. A result not in history
+// carries the not-saved badge and the reason, and its label and Delete are disabled with it. Its
+// slot sits between the breadcrumb and the label, where the kit puts the history-unavailable
+// notice; its actions slot leads the actions, where the page puts Keep in history.
 
 const props = defineProps<{
   result: Result

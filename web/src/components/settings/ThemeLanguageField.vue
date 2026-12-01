@@ -29,10 +29,10 @@ import { useTheme } from '@/composables/useTheme'
 import { detectLocale, loadLocaleMessages, SUPPORTED_LOCALES } from '@/i18n'
 import type { ThemeChoice } from '@/lib/settingsStorage'
 
-// The theme and the language (ui/screens.md section 4, kit Settings.jsx): the theme in effect, as
-// the header shows and switches it (a `theme` URL parameter over the stored one), and the shipped locales only, each named in its own language. A language chosen
-// here applies at once and is the second step of locale detection on the next load
-// (ui/i18n-a11y.md section 1.2).
+// The theme and the language (ui/screens.md section 4, kit Settings.dc.html): the theme in effect,
+// as the header shows and switches it (a `theme` URL parameter over the stored one), and the
+// shipped locales only, each named in its own language. A language chosen here applies at once and
+// is the second step of locale detection on the next load (ui/i18n-a11y.md section 1.2).
 
 const composer = useI18n({ useScope: 'global' })
 const { t, locale } = composer

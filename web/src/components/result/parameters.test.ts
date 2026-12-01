@@ -20,8 +20,8 @@
 // @vitest-environment jsdom
 
 // The Result detail's test parameters (ui/screens.md section 2), in the rows of the kit's
-// ResultDetail.jsx: the streams on one row, each direction's duration with its configured bounds,
-// and the data cap with the data used.
+// ResultDetail.dc.html: the streams on one row, each direction's duration with its configured
+// bounds, and the data cap with the data used.
 
 import { describe, expect, it } from 'vitest'
 

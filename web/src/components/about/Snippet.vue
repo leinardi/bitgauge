@@ -24,7 +24,7 @@ import { useI18n } from 'vue-i18n'
 import { type SnippetLine, snippetText } from '@/components/about/snippets'
 import AppButton from '@/components/actions/AppButton.vue'
 
-// The kit's Snippet (design_system/components/layout Snippet.jsx, layout.css `.snip`): a block on
+// The kit's Snippet (design_system/components/src Snippet.jsx, layout.css `.snip`): a block on
 // the terminal surface whose lines never wrap; a long line scrolls inside the focusable block, so
 // the page never scrolls sideways (ui/screens.md section 5). Copy writes the block as ShareUrlField
 // does, with the copied state announced and a refused clipboard said. The block is a named,

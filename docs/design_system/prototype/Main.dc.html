@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BitGauge — desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/bitgaugedesignsystem_1ab699/tokens.css">
+<link rel="stylesheet" href="ds/bitgaugedesignsystem_1ab699/components/bundle.css">
+<script src="ds/bitgaugedesignsystem_1ab699/components/bundle.js"></script>
+<script src="/_blob/617d3ae52be676702a83651002efa788"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.BGPrefs.Provider" value="{{themeServer}}">
+	<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ThemeSync" theme="{{v.themeAttr}}"></x-import>
+	<div class="bg-app" tabIndex="-1" data-theme="{{v.themeAttr}}" onClickCapture="{{v.onClick}}" style="outline: none; min-height: 100vh; background: var(--bg-base); color: var(--fg); font-family: var(--font-sans); display: flex; justify-content: center"><div style="width: 100%; max-width: {{frameWMaxWidth}}; min-height: 100vh; display: flex; flex-direction: column; border-left: {{frameBdBorderLeft}}; border-right: {{frameBdBorderRight}}">
+			<sc-if value="{{v.isTest}}" hint-placeholder-val="{{true}}"><dc-import name="TestScreen" hint-size="100%,100%" state="{{v.ts}}" progress="{{v.p}}" mobile="{{v.mobile}}" theme="{{v.theme}}" server="{{v.server}}" dc-props="{{testExtra}}"></dc-import></sc-if>
+			<sc-if value="{{v.isHistory}}" hint-placeholder-val="{{true}}"><dc-import name="History" hint-size="100%,100%" variant="{{v.hv}}" on-dismiss="{{v.dismissHistory}}" mobile="{{v.mobile}}" srv-status="{{v.srv}}" dc-props="{{historyExtra}}"></dc-import></sc-if>
+			<sc-if value="{{v.isResult}}" hint-placeholder-val="{{true}}"><dc-import name="ResultDetail" hint-size="100%,100%" mobile="{{v.mobile}}" srv-status="{{v.srv}}" dc-props="{{resultExtra}}"></dc-import></sc-if>
+			<sc-if value="{{v.isSettings}}" hint-placeholder-val="{{true}}"><dc-import name="Settings" hint-size="100%,100%" mobile="{{v.mobile}}" preset="standard" theme="{{v.theme}}" saved="{{v.saved}}" on-settings="{{v.onSettings}}" srv-status="{{v.srv}}" streams-max="{{BGKIT}}" dc-props="{{settingsExtra}}"></dc-import></sc-if>
+			<sc-if value="{{v.isAbout}}" hint-placeholder-val="{{true}}"><dc-import name="About" hint-size="100%,100%" mobile="{{v.mobile}}" srv-status="{{v.srv}}" server="{{v.server}}" dc-props="{{aboutExtra}}"></dc-import></sc-if>
+		</div></div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scenario":{"editor":"enum","default":"normal","options":["normal","error","slow","autostart","continuous"],"section":"Run"},"speed":{"editor":"enum","default":"1","options":["1","2","4"],"section":"Run"},"mobile":{"editor":"boolean","default":false,"section":"View"},"testState":{"editor":"enum","default":"follow run","options":["follow run","idle","countdown","connecting","latency","download","upload","complete","upload-interrupted","error","error-early","cancelled","cancelled-late","cancelled-latency","cancelled-download","cancelled-slow","cancelled-slow-up","slow","slowdone","continuous","cont-upload","cont-warmup","cont-done","offline","basepath","ws-fallback","insufficient","param-ignored"],"section":"Test screen"},"cpu":{"editor":"boolean","default":false,"section":"Test screen"},"errKind":{"editor":"enum","default":"requests","options":["requests","unreachable","restarted","network"],"section":"Test screen"},"probe":{"editor":"enum","default":"auto","options":["auto","WebSocket","HTTP/2 probe","HTTP/3 probe","HTTP/1.1 reserved"],"section":"Test screen"},"wsClose":{"editor":"boolean","default":false,"section":"Test screen"},"llGap":{"editor":"enum","default":"none","options":["none","no-steady-window","insufficient-samples","reservation-broken","no-probe-path"],"section":"Test screen"},"resp":{"editor":"enum","default":"ok","options":["ok","uncertain","needs-h2","not-reported","few-samples"],"section":"Test screen"},"runLength":{"editor":"enum","default":"none","options":["none","2h"],"section":"Test screen"},"timerRes":{"editor":"enum","default":"0.1","options":["0.1","1"],"section":"Test screen"},"browser":{"editor":"enum","default":"Chrome","options":["Firefox","Chrome","Safari","Edge"],"section":"Browser"},"uploadPauses":{"editor":"boolean","default":false,"section":"Browser"},"historyVariant":{"editor":"enum","default":"follow clicks","options":["follow clicks","populated","single","select3","deleted","compare","confirm","export","daterange","loading","nomatch","empty","unavailable","importing","importresult","importerror","safari"],"section":"History"},"compareB":{"editor":"enum","default":"h1","options":["h1","h2"],"section":"History"},"resultState":{"editor":"enum","default":"result","options":["result","not-found","history-unavailable","not-saved-partial","not-saved-missing"],"section":"Result detail"},"resultKind":{"editor":"enum","default":"standard","options":["standard","continuous"],"section":"Result detail"},"resultContLen":{"editor":"enum","default":"2h","options":["2h","9d"],"section":"Result detail"},"resultResp":{"editor":"enum","default":"ok","options":["ok","uncertain","needs-h2","not-reported","few-samples"],"section":"Result detail"},"resultDemo":{"editor":"enum","default":"none","options":["none","deleted","clipboard-denied"],"section":"Result detail"},"resultOverhead":{"editor":"enum","default":"0","options":["0","6","5.13","3.69","8.1"],"section":"Result detail"},"resultConfDown":{"editor":"enum","default":"normal","options":["normal","low:ramp-unsettled","low:unstable","low:ramp-unsettled,unstable","low:insufficient-samples,unstable"],"section":"Result detail"},"resultConfUp":{"editor":"enum","default":"normal","options":["normal","low:ramp-unsettled","low:unstable","low:ramp-unsettled,unstable","low:insufficient-samples,unstable"],"section":"Result detail"},"aboutUnreachable":{"editor":"boolean","default":false,"section":"About"},"openspeedtest":{"editor":"boolean","default":true,"section":"About"},"librespeed":{"editor":"boolean","default":true,"section":"About"},"networkquality":{"editor":"boolean","default":true,"section":"About"},"aboutInsecure":{"editor":"boolean","default":false,"section":"About"},"$preview":{"width":1440,"height":900}}'>
+var DS = window.BitGaugeDesignSystem_1ab699;
+function __a(f) { try { return f(); } catch (e) { return undefined; } }
+function __x(f) { try { var x = f(); return x == null || x === false || x === true ? null : [x]; } catch (e) { return null; } }
+function __c(f) { try { return !!f(); } catch (e) { return false; } }
+function __css(f, unitless) { try { var x = f(); return x == null || x === false ? '' : typeof x === 'number' && x !== 0 && !unitless ? x + 'px' : String(x); } catch (e) { return ''; } }
+// a list item keeps its own fields and gains the values its markup needs ($ holds a plain value)
+function __I(x, h) { return x && typeof x === 'object' && !Array.isArray(x) ? Object.assign({}, x, h) : Object.assign({ $: x }, h); }
+function __L(f, g) { var l; try { l = f(); } catch (e) { l = null; } return Array.isArray(l) ? l.map(g) : []; }
+/* BitGauge web UI kit — Prototype
+ * ThemeSync (design system, components/src/Nav.jsx) mirrors the active theme onto <html> so content outside the app
+ * wrapper (Demo panel, scrollbars) follows it. */
+/*
+ * Props:
+ *   scenario: "normal" | "error" | "slow" | "autostart" | "continuous"  (default "normal")
+ *   speed: "1" | "2" | "4"  (default "1")
+ *   mobile: boolean  (default false)
+ * Theme, units and every test setting are real product state: they live here,
+ * are changed from Settings (theme also from the header) and persist in this
+ * browser, like the product does.
+ */
+const PREFS_KEY = 'bitgauge-kit-prefs';
+// Desktop breakpoint from the design-system token (--breakpoint-desktop, 1140 px), read once styles are applied.
+// Desktop breakpoint from the design-system token (--breakpoint-desktop, 1140 px), read once styles are applied.
+const DESKTOP_MIN = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-desktop'));
+// The first idle ping is a warm-up sample and is discarded, so a latency stop has the 5 usable samples it needs
+// only once 6 pings were sent; with fewer, nothing was measured and the screen returns to Idle.
+// The first idle ping is a warm-up sample and is discarded, so a latency stop has the 5 usable samples it needs
+// only once 6 pings were sent; with fewer, nothing was measured and the screen returns to Idle.
+const MIN_PINGS_SENT = 6;
+const CHIP_ICONS = {
+  'Preset': 'gauge',
+  'Parallel streams': 'layers',
+  'Download duration': 'timer',
+  'Upload duration': 'timer',
+  'Phases': 'list',
+  'Phase order': 'arrow-up-down',
+  'Data cap': 'database',
+  'Units': 'sliders',
+  'Auto-start': 'play',
+  'Warm-up': 'hourglass',
+  'Ping count': 'activity',
+  'Overhead': 'sliders'
+};
+class Component extends DCLogic {
+  renderVals() {
+    const v = this.__vals();
+    return {
+      v,
+      themeServer: __a(() => ({
+        theme: v.theme,
+        server: v.server,
+        host: BG.KIT.host
+      })),
+      frameWMaxWidth: __css(() => v.frameW, false),
+      frameBdBorderLeft: __css(() => v.frameBd, false),
+      frameBdBorderRight: __css(() => v.frameBd, false),
+      testExtra: __a(() => ({
+        ...(v.testExtra || {})
+      })),
+      historyExtra: __a(() => ({
+        ...(v.historyExtra || {})
+      })),
+      resultExtra: __a(() => ({
+        ...(v.resultExtra || {})
+      })),
+      BGKIT: __a(() => BG.KIT.server.streams.max),
+      settingsExtra: __a(() => ({
+        ...(v.settingsExtra || {})
+      })),
+      aboutExtra: __a(() => ({
+        ...(v.aboutExtra || {})
+      }))
+    };
+  }
+  __p(raw) {
+    const D = {
+      "scenario": "normal",
+      "speed": "1",
+      "mobile": false,
+      "testState": "follow run",
+      "cpu": false,
+      "errKind": "requests",
+      "probe": "auto",
+      "wsClose": false,
+      "llGap": "none",
+      "resp": "ok",
+      "runLength": "none",
+      "timerRes": "0.1",
+      "browser": "Firefox",
+      "uploadPauses": false,
+      "historyVariant": "follow clicks",
+      "compareB": "h1",
+      "resultState": "result",
+      "resultKind": "standard",
+      "resultContLen": "2h",
+      "resultResp": "ok",
+      "resultDemo": "none",
+      "resultOverhead": "0",
+      "resultConfDown": "normal",
+      "resultConfUp": "normal",
+      "aboutUnreachable": false,
+      "openspeedtest": true,
+      "librespeed": true,
+      "networkquality": true,
+      "aboutInsecure": false
+    };
+    const d = Object.assign({}, D);
+    for (const k in raw) if (raw[k] !== undefined && raw[k] !== null) d[k] = raw[k];
+    const testExtra = {
+      cpu: d.cpu,
+      errKind: d.errKind,
+      probe: d.probe,
+      resp: d.resp,
+      llGap: d.llGap,
+      wsClose: d.wsClose,
+      timerRes: d.timerRes,
+      browser: d.browser,
+      uploadPauses: d.uploadPauses,
+      runLength: d.runLength
+    };
+    if (d.testState && d.testState !== 'follow run') testExtra.state = d.testState;
+    const historyExtra = Object.assign({
+      compareB: d.compareB
+    }, d.historyVariant && d.historyVariant !== 'follow clicks' ? {
+      variant: d.historyVariant
+    } : {});
+    const resultExtra = {
+      state: d.resultState,
+      kind: d.resultKind,
+      contLen: d.resultContLen,
+      resp: d.resultResp,
+      llGap: d.llGap,
+      probe: d.probe,
+      wsClose: d.wsClose,
+      demo: d.resultDemo,
+      overhead: d.resultOverhead,
+      confDown: d.resultConfDown,
+      confUp: d.resultConfUp,
+      browser: d.browser,
+      uploadPauses: d.uploadPauses
+    };
+    const aboutExtra = {
+      openspeedtest: d.openspeedtest,
+      librespeed: d.librespeed,
+      networkquality: d.networkquality,
+      unreachable: d.aboutUnreachable,
+      insecure: d.aboutInsecure
+    };
+    return {
+      scenario: d.scenario,
+      speed: d.speed,
+      mobile: d.mobile,
+      testExtra,
+      historyExtra,
+      resultExtra,
+      aboutExtra
+    };
+  }
+  state = Object.assign({
+    screen: 'test',
+    ts: 'idle',
+    p: null,
+    hv: 'populated',
+    theme: 'dark',
+    settings: null,
+    changed: []
+  }, (() => {
+    try {
+      return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+    } catch (e) {
+      return {};
+    }
+  })());
+  savePrefs(patch) {
+    this.setState(patch, () => {
+      try {
+        const {
+          theme,
+          settings,
+          changed
+        } = this.state;
+        localStorage.setItem(PREFS_KEY, JSON.stringify({
+          theme,
+          settings,
+          changed: changed.map(c => ({
+            k: c.k,
+            v: c.v
+          }))
+        }));
+      } catch (e) {}
+    });
+  }
+  onSettings(st, changed) {
+    const patch = {
+      settings: Object.assign({}, st, {
+        copied: false,
+        confirm: false
+      }),
+      changed: (changed || []).map(c => ({
+        k: c.k,
+        v: c.v
+      }))
+    };
+    if (st.theme && st.theme !== this.state.theme) patch.theme = st.theme;
+    this.savePrefs(patch);
+  }
+  prefs() {
+    const s = this.state.settings,
+      ch = (this.state.changed || []).filter(c => c.k !== 'Theme');
+    return {
+      units: s && s.units || 'bits',
+      overhead: s && s.overhead && s.overhead !== '0' ? s.overhead : false,
+      custom: ch.some(c => c.k !== 'Units'),
+      chips: ch.length ? ch.map(c => ({
+        t: c.k === 'Preset' ? c.v : c.k + ' · ' + c.v,
+        icon: CHIP_ICONS[c.k] || 'sliders'
+      })) : null
+    };
+  }
+  SEQ = {
+    // Standard on the fast LAN (measurement §19.4): download ends at its 10 s minimum; upload sends until its 15 s
+    // minimum and the last in-flight requests confirm at ≈ 16 s.
+    normal: {
+      segs: [['connecting', 0.6, 0.6], ['latency', 2, 2], ['download', 10, 10], ['upload', 16, 16]],
+      end: 'complete'
+    },
+    error: {
+      segs: [['connecting', 0.6, 0.6], ['latency', 2, 2], ['download', 6.4, 10]],
+      end: 'error'
+    },
+    // Slow VPN: download ends at its 10 s minimum, upload at its 15 s minimum (≈ 16 s with in-flight requests); one 26 s segment.
+    slow: {
+      segs: [['connecting', 0.6, 0.6], ['slow', 26, 26]],
+      end: 'slowdone'
+    },
+    countdown: {
+      segs: [['countdown', 3, 3]],
+      end: null,
+      then: 'normal'
+    },
+    continuous: {
+      segs: [],
+      end: 'continuous'
+    }
+  };
+  scen() {
+    return this.__p(this.props).scenario || 'normal';
+  }
+  speed() {
+    return parseFloat(this.__p(this.props).speed || '1') || 1;
+  }
+  componentDidMount() {
+    this._k = e => {
+      if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+      // Enter and Escape act only on the Test screen.
+      if (this.state.screen !== 'test') return;
+      // Escape stops a run or cancels the countdown (dialogs handle their own Escape first).
+      if (e.key === 'Escape') {
+        if (this.running() || this.cur() === 'continuous') this.stop();
+        return;
+      }
+      if (e.key !== 'Enter' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (document.querySelector('dialog[open], [role="dialog"], [role="alertdialog"], [aria-modal="true"]')) return;
+      const ts = this.cur();
+      // Enter during the countdown starts the test now; otherwise nothing while a run is going or Start is disabled.
+      if (ts !== 'countdown' && (this.running() || ['offline', 'basepath', 'continuous'].includes(ts))) return;
+      // Only from the app root or a non-interactive element; focused links/buttons/fields keep native Enter.
+      const t = e.target;
+      if (t && t.closest && t.closest('a[href], button, input, select, textarea, summary, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="link"], [role="menuitem"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="option"], [role="combobox"], [role="textbox"]')) return;
+      e.preventDefault();
+      this.start();
+    };
+    // The shortcuts listen on the app itself, not the window (a canvas forbids global key handlers). The root is
+    // focusable (tabIndex -1), so a click anywhere in the app puts focus inside it.
+    this._root = document.querySelector('.bg-app');
+    if (this._root) this._root.addEventListener('keydown', this._k);
+    // Desktop layouts are fully supported from --breakpoint-desktop; narrower windows switch to the mobile layout.
+    this._rs = () => {
+      const n = window.innerWidth < DESKTOP_MIN();
+      if (n !== this.state.narrow) this.setState({
+        narrow: n
+      });
+    };
+    window.addEventListener('resize', this._rs);
+    this._rs();
+    this.reset();
+  }
+  // Server status is app state, shown by every screen's header: the Test screen's last known status (offline,
+  // early error, unreachable/restarted error) carries to History, Result detail and Settings; About's unreachable
+  // demo sets it too. No global: each screen passes it to its Nav.
+  srvOf() {
+    const S = this.state.screen,
+      te = this.__p(this.props).testExtra || {};
+    if (S === 'test') {
+      const ts = this.cur();
+      return ts === 'offline' || ts === 'error-early' || ts === 'error' && ['unreachable', 'restarted'].includes(te.errKind) ? 'unreachable' : 'connected';
+    }
+    if (S === 'about' && this.__p(this.props).aboutExtra && this.__p(this.props).aboutExtra.unreachable) return 'unreachable';
+    return this.state.srv || 'connected';
+  }
+  componentDidUpdate(pp) {
+    pp = this.__p(pp || {});
+    if (pp.scenario !== this.__p(this.props).scenario) this.reset();
+    const s = this.srvOf();
+    if (s !== this.state.srv) this.setState({
+      srv: s
+    });
+  }
+  componentWillUnmount() {
+    clearInterval(this._t);
+    if (this._root) this._root.removeEventListener('keydown', this._k);
+    window.removeEventListener('resize', this._rs);
+  }
+  running() {
+    return !!this._t;
+  }
+  // The state the Test screen shows: a Demo-forced state wins over the run timeline.
+  cur() {
+    return this.__p(this.props).testExtra && this.__p(this.props).testExtra.state || this.state.ts;
+  }
+  halt() {
+    clearInterval(this._t);
+    this._t = null;
+  }
+  reset() {
+    this.halt();
+    if (this.scen() === 'autostart') this.run('countdown');else this.setState({
+      ts: 'idle',
+      p: null
+    });
+  }
+  start(forceNormal) {
+    const s = this.scen();
+    this.run(forceNormal || s === 'autostart' ? 'normal' : s);
+  }
+  run(name) {
+    this.halt();
+    const q = this.SEQ[name];
+    if (!q.segs.length) {
+      this.setState({
+        screen: 'test',
+        ts: q.end,
+        p: null
+      });
+      return;
+    }
+    let i = 0,
+      el = 0;
+    this.setState({
+      screen: 'test',
+      ts: q.segs[0][0],
+      p: 0
+    });
+    this._t = setInterval(() => {
+      el += 0.1 * this.speed();
+      const seg = q.segs[i];
+      if (el >= seg[1]) {
+        i++;
+        el = 0;
+        if (i >= q.segs.length) {
+          this.halt();
+          if (q.then) return this.run(q.then);
+          return this.setState({
+            ts: q.end,
+            p: null
+          });
+        }
+      }
+      const cur = q.segs[i];
+      this.setState({
+        ts: cur[0],
+        p: Math.min(1, el / cur[2])
+      });
+    }, 100);
+  }
+  stop() {
+    if (!this.running() && this.state.ts !== 'continuous') return;
+    const ts = this.state.ts,
+      p = this.state.p || 0;
+    this.halt();
+    // Stop in any phase ends Cancelled with the partial-result rules. Idle only when nothing was measured:
+    // the countdown, the info phase, or idle latency with too few samples.
+    let next = 'idle',
+      np = null;
+    if (ts === 'latency' && Math.round(20 * p) >= MIN_PINGS_SENT) {
+      next = 'cancelled-latency';
+      np = p;
+    } else if (ts === 'download') {
+      next = 'cancelled-download';
+      np = p;
+    }
+    // Slow VPN timeline: 0–10 s download, 10–26 s upload.
+    else if (ts === 'slow') {
+      const tt = 26 * p;
+      if (tt <= 10) {
+        next = 'cancelled-slow';
+        np = tt / 10;
+      } else {
+        next = 'cancelled-slow-up';
+        np = (tt - 10) / 16;
+      }
+    }
+    // Upload: the Test screen computes the cancelled state from the stop time (np): before ≈ 13.5 s insufficient data,
+    // after it a partial number from the confirmed window.
+    else if (ts === 'upload') {
+      next = 'cancelled';
+      np = p;
+    } else if (ts === 'continuous') next = 'cont-done';
+    this.setState({
+      ts: next,
+      p: np
+    });
+  }
+  setTheme(theme) {
+    this.savePrefs({
+      theme,
+      settings: this.state.settings ? Object.assign({}, this.state.settings, {
+        theme
+      }) : this.state.settings
+    });
+  }
+  go(screen, extra) {
+    this.setState(Object.assign({
+      screen
+    }, extra || {}));
+    window.scrollTo(0, 0);
+  }
+  route(t, el) {
+    const S = this.state.screen,
+      has = (...a) => a.some(x => t === x),
+      sw = (...a) => a.some(x => t.startsWith(x));
+    if (t === 'BitGauge home' || t === 'Test') return this.go('test');
+    if (t === 'History') return this.go('history', {
+      hv: 'populated'
+    });
+    if (t === 'Settings') return this.go('settings');
+    if (t === 'About') return this.go('about');
+    if (has('Light', 'Dark', 'Follow system')) return this.setTheme(t === 'Light' ? 'light' : t === 'Dark' ? 'dark' : 'system');
+    if (sw('Theme:')) {
+      const o = ['light', 'dark', 'system'],
+        c = this.theme();
+      return this.setTheme(o[(o.indexOf(c) + 1) % 3]);
+    }
+    if (sw('Retry test')) return this.start(true);
+    if (sw('Start test', 'Start now', 'Run again', 'Start a test')) return this.start();
+    if (sw('Stop test')) return this.stop();
+    if (sw('Details', 'Last test')) return this.go('result');
+    if (sw('Keep as incomplete')) return this.go('history', {
+      hv: 'populated'
+    });
+    if (sw('Edit', 'Change cap')) return this.go('settings');
+    if (S === 'test' && t === 'Cancel') {
+      this.halt();
+      return this.setState({
+        ts: 'idle',
+        p: null
+      });
+    }
+    if (S === 'history') {
+      const hv = this.state.hv,
+        set = v => this.setState({
+          hv: v
+        });
+      if (t === 'Compare') return set('compare');
+      if (t === 'Open') return this.go('result');
+      if (t === 'Delete') return set('deleted');
+      if (has('Done', 'Close', 'Cancel', 'Apply', 'Dismiss', 'Choose another file', 'Export JSON first', 'Clear selection')) return set('populated');
+      if (t === 'Clear all') return set('confirm');
+      if (sw('Clear 48')) return set('empty');
+      if (sw('Export JSON', 'Export CSV')) return set('populated');
+      if (sw('Export')) return set(hv === 'export' ? 'populated' : 'export');
+      if (sw('Last 30 days')) return set(hv === 'daterange' ? 'populated' : 'daterange');
+      if (sw('Import JSON')) return set('importerror');
+      if (el.tagName === 'A' && el.closest('main')) return this.go('result');
+    }
+  }
+  theme() {
+    return this.state.theme || 'dark';
+  }
+  // The server's display name is known once GET /info has answered; it is unknown while /info fails.
+  serverName() {
+    const S = this.state.screen;
+    if (S === 'test' && this.cur() === 'offline') return null;
+    if (S === 'about' && this.__p(this.props).aboutExtra && this.__p(this.props).aboutExtra.unreachable) return null;
+    return BG.KIT.server.displayName;
+  }
+  __vals() {
+    const m = !!this.__p(this.props).mobile && this.__p(this.props).mobile !== 'false' || !!this.state.narrow;
+    const th = this.theme();
+    const sysDark = typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches;
+    const S = this.state.screen;
+    return {
+      ts: this.state.ts,
+      p: this.state.p,
+      hv: this.state.hv,
+      mobile: m,
+      theme: th,
+      srv: this.srvOf(),
+      server: this.serverName(),
+      themeAttr: th === 'system' ? sysDark ? 'dark' : 'light' : th,
+      frameW: m && !this.state.narrow ? '390px' : 'none',
+      frameBd: m && !this.state.narrow ? '1px solid var(--border-subtle)' : 'none',
+      testExtra: Object.assign(this.prefs(), this.__p(this.props).testExtra),
+      saved: this.state.settings,
+      onSettings: (st, ch) => this.onSettings(st, ch),
+      historyExtra: this.__p(this.props).historyExtra,
+      resultExtra: this.__p(this.props).resultExtra,
+      settingsExtra: this.__p(this.props).settingsExtra,
+      aboutExtra: this.__p(this.props).aboutExtra,
+      dismissHistory: () => this.setState({
+        hv: 'populated'
+      }),
+      isTest: S === 'test',
+      isHistory: S === 'history',
+      isResult: S === 'result',
+      isSettings: S === 'settings',
+      isAbout: S === 'about',
+      onClick: e => {
+        const el = e.target.closest && e.target.closest('a,button');
+        if (!el || el.getAttribute('aria-disabled') === 'true') return;
+        if (el.tagName === 'A' && el.getAttribute('href') === '#') e.preventDefault();
+        const t = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim();
+        this.route(t, el);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

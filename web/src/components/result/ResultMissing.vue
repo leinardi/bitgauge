@@ -23,9 +23,9 @@ import { RouterLink } from 'vue-router'
 
 import AppButton from '@/components/actions/AppButton.vue'
 
-// A Result detail with no result to show (ui/screens.md section 2, kit ResultDetail.jsx): not found,
-// for an id that is in neither history nor memory, or deleted, just after Delete; both link to
-// History. It fills the page below its margins, as the kit's stretched status box does.
+// A Result detail with no result to show (ui/screens.md section 2, kit ResultDetail.dc.html): not
+// found, for an id that is in neither history nor memory, or deleted, just after Delete; both link
+// to History. It fills the page below its margins, as the kit's stretched status box does.
 
 defineProps<{ deleted: boolean }>()
 

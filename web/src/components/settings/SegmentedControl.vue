@@ -20,7 +20,7 @@
 import { RadioGroupItem, RadioGroupRoot } from 'reka-ui'
 import type { Component } from 'vue'
 
-// The kit's Segmented (design_system/components/forms Segmented.jsx, forms.css `.seg`): two to
+// The kit's Segmented (design_system/components/src Segmented.jsx, forms.css `.seg`): two to
 // four mutually exclusive choices, a radio group as the kit's is, one always checked; `sm` is the
 // kit's `.seg-sm`, on the raised surface.
 

@@ -27,8 +27,8 @@ import SettingSwitch from '@/components/settings/SettingSwitch.vue'
 import { DEFAULT_AUTO_START, MAX_COUNTDOWN_S, MIN_COUNTDOWN_S } from '@/lib/settingsStorage'
 import { wholeNumber } from '@/lib/urlValues'
 
-// Auto-start (ui/screens.md section 4, kit Settings.jsx): off or on, with the countdown's length
-// of 1–30 s. On, every load of the Test screen counts down to a run, as `run=1` does.
+// Auto-start (ui/screens.md section 4, kit Settings.dc.html): off or on, with the countdown's
+// length of 1–30 s. On, every load of the Test screen counts down to a run, as `run=1` does.
 
 const { t } = useI18n()
 const form = useSettingsForm()

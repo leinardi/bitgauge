@@ -22,7 +22,7 @@ import type { Component } from 'vue'
 import TimeText from '@/components/a11y/TimeText.vue'
 import type { TimedText } from '@/lib/timeText'
 
-// The kit's EmptyState (design_system/components/feedback: EmptyState.jsx, feedback.css
+// The kit's EmptyState (design_system/components/src: EmptyState.jsx, feedback.css
 // `.empty-state`) in its card: the glyph, the title, the explanation, its dates in <time>
 // elements, and the actions, centered.
 

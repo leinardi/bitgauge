@@ -19,7 +19,7 @@
 
 import { latencyAxisLabels } from '@/lib/format'
 
-// Where a chart's parts sit (design_system/components/charts/Chart.jsx chartGeometry): the plot
+// Where a chart's parts sit (design_system/components/src/Chart.jsx chartGeometry): the plot
 // box inside the chart's size, a value scale that ends on a round number, five gridlines at the
 // quarters of it with their labels, and the time ticks. Pure, so uPlot draws the series into the
 // same box the labels and the hooks use.

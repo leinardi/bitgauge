@@ -29,7 +29,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenu
 import { type RunLengthUnit, runLengthSeconds, runLengthShown, UNIT_S } from '@/lib/runLength'
 import { MAX_RUN_LENGTH_S, MIN_RUN_LENGTH_S } from '@/lib/urlValues'
 
-// A Continuous run's optional run length (ui/screens.md section 4, kit Settings.jsx): a switch,
+// A Continuous run's optional run length (ui/screens.md section 4, kit Settings.dc.html): a switch,
 // then a number and a minutes, hours or days select. Off means none; switched on, the number
 // starts empty, which still means none, and the select at hours. A value is a whole number of its
 // unit from 1 minute to 7 days, stored as `runLengthS`; switching off clears it. A stored value

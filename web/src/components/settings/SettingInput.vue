@@ -23,7 +23,7 @@ import { useI18n } from 'vue-i18n'
 import FieldError from '@/components/settings/FieldError.vue'
 import { useSettingsForm } from '@/components/settings/form'
 
-// The kit's Input (design_system/components/forms Input.jsx, forms.css `.input`) as a setting's
+// The kit's Input (design_system/components/src Input.jsx, forms.css `.input`) as a setting's
 // typed value (ui/screens.md section 4): the edit is checked when the field is left or on Enter. A
 // valid one is committed and saved; an invalid one stays in the field with its error beneath, is
 // not saved, and leaves the focus where the user puts it. Escape restores the saved value.

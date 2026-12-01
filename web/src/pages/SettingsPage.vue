@@ -46,8 +46,8 @@ import { settingsFromDefaults } from '@/lib/defaults'
 import { applyEdit, linkedChangedKeys, linkedDefaultOf, linkedKeys, linkedSettings, linkedValueOf, URL_PARAM_NAMES, type UrlParamName } from '@/lib/settingsEdit'
 import { type StoredKey, type StoredSettings } from '@/lib/settingsStorage'
 
-// The Settings screen (ui/screens.md section 4, design_system kit Settings.jsx): every change is
-// saved in this browser as it is made and applies to the next test; a value that is not valid
+// The Settings screen (ui/screens.md section 4, design_system kit Settings.dc.html): every change
+// is saved in this browser as it is made and applies to the next test; a value that is not valid
 // stays in its field, is not saved, and is counted in the header. The fields need the server's
 // defaults, so they show once GET /info has answered.
 

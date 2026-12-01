@@ -46,7 +46,7 @@ const router = useRouter()
 const { load, mismatch } = useInfo()
 void load(props.pagePath, (path) => router.resolve(path).matched.length > 0)
 // The kit's ToastRegion: bottom right, the page's own inset from its edges, above the tab bar where
-// the layout has one (design_system/components/feedback feedback.css .toast-region).
+// the layout has one (design_system/components/styles/feedback.css .toast-region).
 const TOAST_OFFSET = { bottom: 'var(--toast-bottom)', right: 'var(--space-4)', left: 'var(--space-4)' }
 const DemoPanel = import.meta.env.VITE_DEMO ? defineAsyncComponent(() => import('@/demo/DemoPanel.vue')) : null
 </script>

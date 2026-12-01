@@ -29,7 +29,7 @@ import SettingsCard from '@/components/settings/SettingsCard.vue'
 import { buildSettingsUrl } from '@/lib/shareUrl'
 import { readBasePath } from '@/router/base'
 
-// The shareable settings URL (ui/url-params.md section 3, kit Settings.jsx): a read-only field
+// The shareable settings URL (ui/url-params.md section 3, kit Settings.dc.html): a read-only field
 // with Copy, the "include run=1" option, and the "Not in the link" line naming the changed
 // settings no parameter carries. Active link overrides are effective settings too (D-23).
 

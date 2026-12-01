@@ -26,7 +26,7 @@ import type { DirectionLive } from '@/composables/runLive'
 import type { BrowserIdentity, ContinuousSoFar, Direction, DirectionResult } from '@/engine/messages'
 import { bytesParts, clockTime, formatBytes, formatLatency, formatPercent, formatRate, latencyNumber, rateParts } from '@/lib/format'
 
-// The Continuous live view (ui/screens.md section 1, ui/flows.md section 7, kit TestScreen.jsx
+// The Continuous live view (ui/screens.md section 1, ui/flows.md section 7, kit TestScreen.dc.html
 // states continuous, cont-upload, cont-warmup and cont-done), in place of the direction's tile:
 // the current rate, the run-wide average, the "p90, last hour" with the run-wide maximum, the
 // loaded latency of the last minute, and data used with its rate; then the session: the elapsed

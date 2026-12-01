@@ -21,7 +21,7 @@ import { Check } from '@lucide/vue'
 import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
 import type { Component } from 'vue'
 
-// A checkbox whose label is part of the control, as the kit's Checkbox (components/forms/
+// A checkbox whose label is part of the control, as the kit's Checkbox (components/src
 // Checkbox.jsx): one button holding the box, the optional icon and the label, so the label is its
 // name and is not read again beside it.
 

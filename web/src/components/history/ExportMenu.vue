@@ -28,10 +28,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuSepar
 import type { Result } from '@/engine/messages'
 import { tokenPx } from '@/lib/tokenPx'
 
-// The Export menu (ui/screens.md section 3; kit History.jsx): JSON or CSV, each for all results or
-// the current filter, with the warning that the files hold client IPs, labels and notes. JSON keeps
-// the full samples and imports again; CSV is a summary, one row per test. Arrow keys move between
-// the menu's items only, so the warning is the menu's description: announced as it opens.
+// The Export menu (ui/screens.md section 3; kit History.dc.html): JSON or CSV, each for all results
+// or the current filter, with the warning that the files hold client IPs, labels and notes. JSON
+// keeps the full samples and imports again; CSV is a summary, one row per test. Arrow keys move
+// between the menu's items only, so the warning is the menu's description: announced as it opens.
 
 const props = defineProps<{ all: readonly Result[]; filtered: readonly Result[] }>()
 const emit = defineEmits<{ invalid: [] }>()

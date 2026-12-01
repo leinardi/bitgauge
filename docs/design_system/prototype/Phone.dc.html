@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BitGauge — phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/bitgaugedesignsystem_1ab699/tokens.css">
+<link rel="stylesheet" href="ds/bitgaugedesignsystem_1ab699/components/bundle.css">
+<script src="ds/bitgaugedesignsystem_1ab699/components/bundle.js"></script>
+<script src="/_blob/617d3ae52be676702a83651002efa788"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px">
+	<dc-import name="Main" hint-size="390px,844px" dc-props="{{all}}"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scenario":{"editor":"enum","default":"normal","options":["normal","error","slow","autostart","continuous"],"section":"Run"},"speed":{"editor":"enum","default":"1","options":["1","2","4"],"section":"Run"},"mobile":{"editor":"boolean","default":true,"section":"View"},"testState":{"editor":"enum","default":"follow run","options":["follow run","idle","countdown","connecting","latency","download","upload","complete","upload-interrupted","error","error-early","cancelled","cancelled-late","cancelled-latency","cancelled-download","cancelled-slow","cancelled-slow-up","slow","slowdone","continuous","cont-upload","cont-warmup","cont-done","offline","basepath","ws-fallback","insufficient","param-ignored"],"section":"Test screen"},"cpu":{"editor":"boolean","default":false,"section":"Test screen"},"errKind":{"editor":"enum","default":"requests","options":["requests","unreachable","restarted","network"],"section":"Test screen"},"probe":{"editor":"enum","default":"auto","options":["auto","WebSocket","HTTP/2 probe","HTTP/3 probe","HTTP/1.1 reserved"],"section":"Test screen"},"wsClose":{"editor":"boolean","default":false,"section":"Test screen"},"llGap":{"editor":"enum","default":"none","options":["none","no-steady-window","insufficient-samples","reservation-broken","no-probe-path"],"section":"Test screen"},"resp":{"editor":"enum","default":"ok","options":["ok","uncertain","needs-h2","not-reported","few-samples"],"section":"Test screen"},"runLength":{"editor":"enum","default":"none","options":["none","2h"],"section":"Test screen"},"timerRes":{"editor":"enum","default":"0.1","options":["0.1","1"],"section":"Test screen"},"browser":{"editor":"enum","default":"Firefox","options":["Firefox","Chrome","Safari","Edge"],"section":"Browser"},"uploadPauses":{"editor":"boolean","default":false,"section":"Browser"},"historyVariant":{"editor":"enum","default":"follow clicks","options":["follow clicks","populated","single","select3","deleted","compare","confirm","export","daterange","loading","nomatch","empty","unavailable","importing","importresult","importerror","safari"],"section":"History"},"compareB":{"editor":"enum","default":"h1","options":["h1","h2"],"section":"History"},"resultState":{"editor":"enum","default":"result","options":["result","not-found","history-unavailable","not-saved-partial","not-saved-missing"],"section":"Result detail"},"resultKind":{"editor":"enum","default":"standard","options":["standard","continuous"],"section":"Result detail"},"resultContLen":{"editor":"enum","default":"2h","options":["2h","9d"],"section":"Result detail"},"resultResp":{"editor":"enum","default":"ok","options":["ok","uncertain","needs-h2","not-reported","few-samples"],"section":"Result detail"},"resultDemo":{"editor":"enum","default":"none","options":["none","deleted","clipboard-denied"],"section":"Result detail"},"resultOverhead":{"editor":"enum","default":"0","options":["0","6","5.13","3.69","8.1"],"section":"Result detail"},"resultConfDown":{"editor":"enum","default":"normal","options":["normal","low:ramp-unsettled","low:unstable","low:ramp-unsettled,unstable","low:insufficient-samples,unstable"],"section":"Result detail"},"resultConfUp":{"editor":"enum","default":"normal","options":["normal","low:ramp-unsettled","low:unstable","low:ramp-unsettled,unstable","low:insufficient-samples,unstable"],"section":"Result detail"},"aboutUnreachable":{"editor":"boolean","default":false,"section":"About"},"openspeedtest":{"editor":"boolean","default":true,"section":"About"},"librespeed":{"editor":"boolean","default":true,"section":"About"},"networkquality":{"editor":"boolean","default":true,"section":"About"},"aboutInsecure":{"editor":"boolean","default":false,"section":"About"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const all = Object.assign({}, this.props);
+    if (all.mobile === undefined) all.mobile = true;
+    return { all };
+  }
+}
+</script>
+</body>
+</html>

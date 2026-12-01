@@ -19,10 +19,10 @@
 
 import { type DateRange, localDay } from '@/history/filters'
 
-// The History trend's axes (ui/screens.md section 3; design_system/components/charts.md § Trend
-// chart axes): they come from the date filter and the data, never from fixed ranges, so a single
-// result or a narrow filter still draws a stable frame. Times are in seconds, as uPlot's time
-// scale reads them.
+// The History trend's axes (ui/screens.md section 3; design_system/docs/components/charts.md §
+// Trend chart axes): they come from the date filter and the data, never from fixed ranges, so a
+// single result or a narrow filter still draws a stable frame. Times are in seconds, as uPlot's
+// time scale reads them.
 
 const DAY_S = 86_400
 /** The narrowest time window the trend draws. */

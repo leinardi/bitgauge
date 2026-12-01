@@ -21,7 +21,7 @@ import type uPlot from 'uplot'
 
 import type { ChartPalette } from '@/components/chart/palette'
 
-// What a chart's canvas draws besides its series (design_system/components/charts/Chart.jsx), in
+// What a chart's canvas draws besides its series (design_system/components/src/Chart.jsx), in
 // uPlot's hooks: the gridlines, the warm-up bands, the phase separators, the marks, the "now" line,
 // the dot at the end of the last series and the loaded latency on its second scale. Positions come from uPlot's scales, in canvas pixels.
 

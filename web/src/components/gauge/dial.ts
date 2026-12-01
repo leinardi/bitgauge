@@ -22,8 +22,8 @@ import { computed } from 'vue'
 
 import { arcPath } from '@/components/gauge/scale'
 
-// The dial's geometry (design_system/components/gauge.md): 300 px, 272 in the compact layout, drawn
-// at its size so strokes and ticks keep theirs; the ring runs 10 px inside the edge.
+// The dial's geometry (design_system/docs/components/gauge.md): 300 px, 272 in the compact layout,
+// drawn at its size so strokes and ticks keep theirs; the ring runs 10 px inside the edge.
 export function useDial() {
   const compact = useMediaQuery('(max-width: 1139.98px)')
   const size = computed(() => (compact.value ? 272 : 300))

@@ -1,0 +1,25 @@
+<!-- @dsCard group="Layout" height=150 subtitle="Code block on term-bg with copy" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:var(--space-4) var(--space-5)}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}.wrap{flex-wrap:wrap}.g2{gap:var(--space-2)}.g3{gap:var(--space-3)}.g4{gap:var(--space-4)}.g5{gap:var(--space-5)}</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  var NS = window.BitGaugeDesignSystem_1ab699;
+  var Snippet = NS.Snippet;
+  function Demo() {
+  return /*#__PURE__*/React.createElement(Snippet, {
+    caption: "servers.json",
+    copyLabel: "Copy servers.json",
+    onCopy: () => {},
+    lines: [{
+      t: '# networkQuality on macOS',
+      kind: 'comment'
+    }, {
+      t: 'networkQuality -C https://speed.home.lan/.well-known/nq',
+      kind: 'command'
+    }]
+  });
+}
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Demo));
+})();
+</script></body></html>

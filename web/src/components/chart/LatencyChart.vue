@@ -35,12 +35,13 @@ import { useUplot } from '@/components/chart/useUplot'
 import { useTheme } from '@/composables/useTheme'
 import { latencyAxisLabels } from '@/lib/format'
 
-// The live chart during idle latency (ui/screens.md section 1, design_system/components/charts/
-// Chart.jsx): uPlot draws each ping's round-trip time over the phase's time, straight between pings
-// with the area under them, with gaps where a ping gave none; its hooks draw the gridlines under
-// them, and over them the "now" line while live, the mark where a stopped run ended and the end
-// dot. The labels sit over the canvas as text. The canvas is decoration for assistive technology:
-// the plot is an image whose label summarizes it from the gauge's readout.
+// The live chart during idle latency (ui/screens.md section 1,
+// design_system/components/src/Chart.jsx): uPlot draws each ping's round-trip time over the phase's
+// time, straight between pings with the area under them, with gaps where a ping gave none; its
+// hooks draw the gridlines under them, and over them the "now" line while live, the mark where a
+// stopped run ended and the end dot. The labels sit over the canvas as text. The canvas is
+// decoration for assistive technology: the plot is an image whose label summarizes it from the
+// gauge's readout.
 
 const props = defineProps<LatencyChartInput>()
 

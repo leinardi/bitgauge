@@ -23,9 +23,10 @@ import { useI18n } from 'vue-i18n'
 
 import { type CompareRow, verdictWord } from '@/components/history/compare'
 
-// One row's change in the compare view (kit History.jsx): better with a rising arrow, worse with a
-// warning sign, same or not comparable with a dash, and a parameter that differs with an info
-// sign, or a warning sign when it keeps the results apart. Words carry it, never the color alone.
+// One row's change in the compare view (kit History.dc.html): better with a rising arrow, worse
+// with a warning sign, same or not comparable with a dash, and a parameter that differs with an
+// info sign, or a warning sign when it keeps the results apart. Words carry it, never the color
+// alone.
 
 const props = withDefaults(defineProps<{ row: CompareRow; small?: boolean }>(), { small: false })
 

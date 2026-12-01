@@ -22,9 +22,9 @@ import { computed, onMounted, onUpdated, shallowRef, useTemplateRef } from 'vue'
 import type { ChartGeometry } from '@/components/chart/geometry'
 import { DEFAULT_METRICS, type LabelMetrics, type LineLabel, metricKey, placeTopLabels } from '@/components/chart/placement'
 
-// A chart's text over its plot (design_system/components/charts.css .chart-lb): the value labels
-// left of their gridlines, the time labels under their ticks, a second scale's labels (the Result
-// detail's loaded latency) right of the plot, each phase's name right of where it
+// A chart's text over its plot (design_system/components/styles/charts.css .chart-lb): the value
+// labels left of their gridlines, the time labels under their ticks, a second scale's labels (the
+// Result detail's loaded latency) right of the plot, each phase's name right of where it
 // starts and each mark's label beside its line, placed on the top rows by placeTopLabels. Text in
 // the page, not on the canvas, so it renders with the page's fonts; hidden from assistive
 // technology, which reads the chart's summary instead.

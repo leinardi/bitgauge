@@ -30,7 +30,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { MAX_PINGS, MAX_WARMUP_S, MIN_PINGS, MIN_WARMUP_S, storedOver } from '@/lib/settingsStorage'
 import { SECOND, wholeNumber } from '@/lib/urlValues'
 
-// The advanced settings (ui/screens.md section 4, kit Settings.jsx), collapsed by default: the
+// The advanced settings (ui/screens.md section 4, kit Settings.dc.html), collapsed by default: the
 // warm-up, auto or a fixed 1–60 s; the ping count, 6–200; and the overhead compensation, 0–20 %
 // with the LibreSpeed presets offered (measurement.md section 9.3). A fixed warm-up starts from the
 // kit's 2 s.

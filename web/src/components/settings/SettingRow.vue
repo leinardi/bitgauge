@@ -19,11 +19,11 @@
 <script setup lang="ts">
 import ChangedMark from '@/components/settings/ChangedMark.vue'
 
-// One row of a settings card (kit Settings.jsx): the setting's title with its changed mark, and its
-// "from the link" mark while a URL parameter of this page load sets it (ui/flows.md section 9), and a
-// caption, and its control on the right, wrapping beneath on a narrow screen. The Advanced rows set
-// their caption closer to the title (dense), as the kit's do; a row aligned to the top (the
-// durations) leaves a little more room under its caption when it wraps.
+// One row of a settings card (kit Settings.dc.html): the setting's title with its changed mark, and
+// its "from the link" mark while a URL parameter of this page load sets it (ui/flows.md section 9),
+// and a caption, and its control on the right, wrapping beneath on a narrow screen. The Advanced
+// rows set their caption closer to the title (dense), as the kit's do; a row aligned to the top
+// (the durations) leaves a little more room under its caption when it wraps.
 
 defineProps<{ title: string; caption?: string; changed?: boolean; linked?: boolean; top?: boolean; dense?: boolean }>()
 </script>

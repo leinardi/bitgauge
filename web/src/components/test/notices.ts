@@ -32,8 +32,9 @@ import { confidenceReasons } from '@/components/test/tiles'
 import type { Wording } from '@/components/test/wording'
 
 // The notices of measurement.md section 16, worded from the code and raw values the engine sends,
-// with the tones of ui/screens.md section 7 and up to two actions (design_system/components/
-// notices.md). Each code has its entry in the notices namespace, named by the code in camelCase.
+// with the tones of ui/screens.md section 7 and up to two actions
+// (design_system/docs/components/notices.md). Each code has its entry in the notices namespace,
+// named by the code in camelCase.
 
 export type Tone = 'info' | 'warn' | 'danger' | 'neutral' | 'ok'
 

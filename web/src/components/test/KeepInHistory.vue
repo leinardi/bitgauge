@@ -27,15 +27,15 @@ import { useHistory } from '@/composables/useHistory'
 import type { Result } from '@/engine/messages'
 import { firstConnected, focusHandOff } from '@/lib/focus'
 
-// Keep in history (ui/flows.md section 4, design_system/components save-bar.md): saves a partial or
-// error result, which is not saved otherwise, and confirms with an undo toast; Undo removes it from
-// history again, and the bar offers Keep once more. When the toast goes, the result stays kept. The
-// component stays mounted while the result is kept, its button hidden, so the toast's Undo still
-// reaches the bar; an Undo for a result the bar no longer shows only removes that result. Its size
-// follows the actions beside it: small in the result bar, medium in the Result detail's header.
-// While saving, the button stays focusable (aria-disabled), and once kept the focus moves to the
-// action that takes its place, the next beside it; the toast's Undo brings the focus back to Keep
-// (ui/i18n-a11y.md section 2.3).
+// Keep in history (ui/flows.md section 4, design_system/docs/components save-bar.md): saves a
+// partial or error result, which is not saved otherwise, and confirms with an undo toast; Undo
+// removes it from history again, and the bar offers Keep once more. When the toast goes, the result
+// stays kept. The component stays mounted while the result is kept, its button hidden, so the
+// toast's Undo still reaches the bar; an Undo for a result the bar no longer shows only removes
+// that result. Its size follows the actions beside it: small in the result bar, medium in the
+// Result detail's header. While saving, the button stays focusable (aria-disabled), and once kept
+// the focus moves to the action that takes its place, the next beside it; the toast's Undo brings
+// the focus back to Keep (ui/i18n-a11y.md section 2.3).
 
 const props = withDefaults(defineProps<{ result: Result; size?: 'sm' | 'md' }>(), { size: 'sm' })
 const kept = defineModel<boolean>('kept', { required: true })

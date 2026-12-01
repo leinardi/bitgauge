@@ -23,7 +23,7 @@ import type { LoadedPoint } from '@/composables/useLoadedSeries'
 import type { DirectionLive } from '@/composables/runLive'
 import type { Direction, DirectionEvent, FailureCode, NoticeCode } from '@/engine/messages'
 
-// The live chart's data (ui/screens.md section 1, design_system/components/charts.md), built
+// The live chart's data (ui/screens.md section 1, design_system/docs/components/charts.md), built
 // from the run's live state: each direction is a segment of the time axis, in run order, each
 // bucket placed at its start with unknown ones as gaps, and the last one held to the segment's
 // end, so it keeps its width (draw.ts holdLinear holds one before a gap). Download sits on its own

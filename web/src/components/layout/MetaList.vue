@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 
-// A titled card of label and value rows (design_system/components/layout MetaList with a title):
+// A titled card of label and value rows (design_system/components/src MetaList with a title):
 // the eyebrow, then a definition list whose values are mono and "—" in the subtle color when
 // there is none. The rows stack in one column, and take `columns` from the desktop breakpoint.
 

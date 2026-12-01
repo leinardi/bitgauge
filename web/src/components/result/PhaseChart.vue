@@ -35,15 +35,15 @@ import type { PhaseModel } from '@/components/result/phase'
 import { useTheme } from '@/composables/useTheme'
 import { latencyAxisLabels, rateAxisLabels } from '@/lib/format'
 
-// A Result detail chart (ui/screens.md section 2, design_system/components/charts PhaseChart.jsx):
+// A Result detail chart (ui/screens.md section 2, design_system/components/src PhaseChart.jsx):
 // uPlot draws a direction's stored cells, straight between them with the area under them and gaps
 // where a cell is unknown, or the idle round-trip times by ping; its hooks draw the gridlines, and
 // over the series the event marks and the loaded latency, dashed on a second scale in ms whose
 // labels sit right of the plot. The warm-up is a hatched, excluded interval and each gap is edged,
 // both over the canvas. The canvas is decoration for assistive technology: the plot is an image
 // labeled with its summary. The plot is at most as wide as the kit's: 320 px, 690 px across both
-// columns (the idle one, a lone direction's), and 309 px on a narrow screen (ResultDetail.jsx cw
-// and wide); a Continuous run's is 190 px tall on a wide screen.
+// columns (the idle one, a lone direction's), and 309 px on a narrow screen (ResultDetail.dc.html
+// cw and wide); a Continuous run's is 190 px tall on a wide screen.
 
 const props = defineProps<{
   model: PhaseModel

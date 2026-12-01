@@ -26,7 +26,7 @@ import { type Layer, type SnippetBlock, layerSnippets } from '@/components/about
 import SettingsCard from '@/components/settings/SettingsCard.vue'
 import StatusPill from '@/components/status/StatusPill.vue'
 
-// One layer of the About screen (ui/screens.md section 5, kit About.jsx): its snippets when the
+// One layer of the About screen (ui/screens.md section 5, kit About.dc.html): its snippets when the
 // layer is on, or when the server is unreachable and its flag unknown, which the "Not confirmed"
 // pill says; otherwise the note that the operator can enable it.
 

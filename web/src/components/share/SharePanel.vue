@@ -29,13 +29,14 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { useShare } from '@/composables/useShare'
 import type { Result } from '@/engine/messages'
 
-// The share panel (ui/screens.md section 2, ui/flows.md section 8, design_system/components
+// The share panel (ui/screens.md section 2, ui/flows.md section 8, design_system/docs/components
 // share-panel.md): the share image's preview with "include label", off by default, Download image
-// and, where the browser can share files, Share; then the text summary exactly as it is copied, with
-// Copy. Where the clipboard is refused, the summary gets focus with its whole text selected for a
-// copy by hand. The Result detail shows it beside the metrics, the Test screen in a dialog: there,
-// as the kit's share dialog (TestScreen.jsx), the actions leave the cards for the dialog's footer,
-// Share via… (only where files can be shared), Copy summary and Download image, the primary one.
+// and, where the browser can share files, Share; then the text summary exactly as it is copied,
+// with Copy. Where the clipboard is refused, the summary gets focus with its whole text selected
+// for a copy by hand. The Result detail shows it beside the metrics, the Test screen in a dialog:
+// there, as the kit's share dialog (TestScreen.dc.html), the actions leave the cards for the
+// dialog's footer, Share via… (only where files can be shared), Copy summary and Download image,
+// the primary one.
 
 const props = withDefaults(defineProps<{ result: Result; units: 'bits' | 'bytes'; inDialog?: boolean }>(), { inDialog: false })
 

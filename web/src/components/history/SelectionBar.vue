@@ -25,10 +25,10 @@ import AppButton from '@/components/actions/AppButton.vue'
 import TimeText from '@/components/a11y/TimeText.vue'
 import type { TimedText } from '@/lib/timeText'
 
-// The selection bar (ui/screens.md section 3; kit History.jsx) once rows are selected: the count,
-// what it holds (its days, after the label two results share), Clear selection, Delete selected,
-// which removes the rows at once with an undo toast, and Compare, which opens the compare view for
-// exactly two. Compare stays in the tab order with any other count, marked unavailable and
+// The selection bar (ui/screens.md section 3; kit History.dc.html) once rows are selected: the
+// count, what it holds (its days, after the label two results share), Clear selection, Delete
+// selected, which removes the rows at once with an undo toast, and Compare, which opens the compare
+// view for exactly two. Compare stays in the tab order with any other count, marked unavailable and
 // described by the hint that says why. At the foot of the table on wider screens; on narrow ones
 // it floats over the cards, with touch-sized buttons and the hint kept out of sight, as the kit's;
 // on both, the hint exists only while Compare is unavailable.

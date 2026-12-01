@@ -23,8 +23,8 @@ import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/actions/AppButton.vue'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
-// A result's action menu in the History list (ui/screens.md section 3; kit History.jsx, Menu in
-// design_system/components/actions): open its detail, or delete it at once with an undo toast.
+// A result's action menu in the History list (ui/screens.md section 3; kit History.dc.html, Menu in
+// design_system/components/src): open its detail, or delete it at once with an undo toast.
 
 defineProps<{ name: string; touch?: boolean }>()
 const emit = defineEmits<{ open: []; remove: [] }>()

@@ -26,7 +26,7 @@ import type { ConfidenceItem, ConfidenceView } from '@/components/result/confide
 import SettingsCard from '@/components/settings/SettingsCard.vue'
 import StatusPill from '@/components/status/StatusPill.vue'
 
-// The confidence and notices card (ui/screens.md section 2, kit ResultDetail.jsx): the lowest
+// The confidence and notices card (ui/screens.md section 2, kit ResultDetail.dc.html): the lowest
 // confidence as a pill, then two groups, the directions' confidence and the notices, each item with
 // its icon in its tone, its title and its text; a result without notices has no notices group.
 

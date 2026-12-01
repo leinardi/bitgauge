@@ -24,12 +24,13 @@ import { runPhases } from '@/lib/continuous'
 import { formatBytes, formatDuration, formatPercent, formatSpan, rateParts } from '@/lib/format'
 import { protocolLabel } from '@/lib/protocol'
 
-// The Result detail's test parameters (ui/screens.md section 2, kit ResultDetail.jsx): the preset,
-// the phases in their order, the stream mode with each direction's count and plateau reason on one
-// row, each direction's duration with its configured bounds, the data cap with the data used, the
-// units the page shows, the warm-up mode with where it ended, the ping count, overhead compensation
-// and protocol, then the server, the browser, the client IP, the timer resolution and whether the
-// page was cross-origin isolated. A Continuous run lists its one direction and its run length.
+// The Result detail's test parameters (ui/screens.md section 2, kit ResultDetail.dc.html): the
+// preset, the phases in their order, the stream mode with each direction's count and plateau reason
+// on one row, each direction's duration with its configured bounds, the data cap with the data
+// used, the units the page shows, the warm-up mode with where it ended, the ping count, overhead
+// compensation and protocol, then the server, the browser, the client IP, the timer resolution and
+// whether the page was cross-origin isolated. A Continuous run lists its one direction and its run
+// length.
 
 /** An overhead compensation as the parameters word it: "+5.0 %", or none. */
 export function overheadText(percent: number, { t, locale }: Wording): string {

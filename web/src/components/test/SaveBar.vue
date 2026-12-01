@@ -32,12 +32,12 @@ import type { SaveState } from '@/composables/useResultSave'
 import type { Result } from '@/engine/messages'
 import { MAX_LABEL } from '@/lib/urlValues'
 
-// The save bar of a complete run (ui/screens.md section 1, design_system/components save-bar.md):
-// "Saved to history" with the time the run ended, an inline label field saved as it is typed, with
-// the context label and the 5 most recent distinct labels of history as suggestions; Share, which
-// opens the share panel as a dialog, Download JSON and Details. While the save is under way, or
-// where it failed or history is unavailable, the bar says "Test complete" and why it is not saved,
-// with no label field, and keeps Share, Download JSON and Details.
+// The save bar of a complete run (ui/screens.md section 1, design_system/docs/components
+// save-bar.md): "Saved to history" with the time the run ended, an inline label field saved as it
+// is typed, with the context label and the 5 most recent distinct labels of history as suggestions;
+// Share, which opens the share panel as a dialog, Download JSON and Details. While the save is
+// under way, or where it failed or history is unavailable, the bar says "Test complete" and why it
+// is not saved, with no label field, and keeps Share, Download JSON and Details.
 
 const props = defineProps<{ result: Result; save: SaveState | null; units: 'bits' | 'bytes' }>()
 

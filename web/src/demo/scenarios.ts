@@ -112,8 +112,8 @@ export const DEMO_SCENARIOS = {
   // at 8.2 s, before its own 9.5 s warm-up ends; the demo fails at 12 s, after a window of at least
   // 3 s, so that upload keeps a value as the kit's does.
   'upload-interrupted': { link: 'lan-http1', start: true, fault: { ...at('upload', 12_000), kind: 'requests' } },
-  // The kit's Result detail (ResultDetail.jsx): a complete LAN run whose upload lost one request
-  // 10.4 s in and, over HTTP/2, carried on, with that request's time left out as unknown.
+  // The kit's Result detail (ResultDetail.dc.html): a complete LAN run whose upload lost one
+  // request 10.4 s in and, over HTTP/2, carried on, with that request's time left out as unknown.
   'upload-gap': { link: 'lan', start: true, gaps: [at('upload', 10_400)] },
   cancelled: { link: 'lan', start: true, stop: at('upload', 3100) },
   'cancelled-late': { link: 'lan', start: true, stop: at('upload', 14_000) },
@@ -142,10 +142,10 @@ export const DEMO_SCENARIOS = {
   // download ends at its 10 s minimum).
   'll-no-steady-window': { link: 'lan', start: true, stop: at('upload', 3100) },
   'll-no-probe-path': { link: 'lan', start: true, webSocketCloses: { ...at('download', 9700), reopen: 'unanswered' }, stop: at('upload', 800) },
-  // The kit's Continuous states (TestScreen.jsx) on its 921 Mbit/s LAN: a download and an upload
-  // running at 42:18, the upload with the two gaps of two failed requests over HTTP/2; a download
-  // stopped 6.2 s in, during its warm-up; and a download stopped by the page at 42:18. The long
-  // ones play 60 times faster, so 42:18 comes in about 42 s.
+  // The kit's Continuous states (TestScreen.dc.html) on its 921 Mbit/s LAN: a download and an
+  // upload running at 42:18, the upload with the two gaps of two failed requests over HTTP/2; a
+  // download stopped 6.2 s in, during its warm-up; and a download stopped by the page at 42:18. The
+  // long ones play 60 times faster, so 42:18 comes in about 42 s.
   continuous: { link: 'lan-921', start: true, fastForward: 60, continuous: 'download', hold: at('download', CONTINUOUS_AT_MS) },
   'cont-upload': { link: 'lan-921', start: true, fastForward: 60, continuous: 'upload', gaps: [at('upload', 1_210_000), at('upload', 2_100_000)], hold: at('upload', CONTINUOUS_AT_MS) },
   'cont-warmup': { link: 'lan-921', start: true, continuous: 'download', stop: at('download', 6200) },

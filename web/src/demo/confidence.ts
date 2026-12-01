@@ -19,10 +19,10 @@
 import type { Confidence, Direction, Notice, Result } from '@/engine/messages'
 
 // The Result detail's confidence choice (frontend.md section 9): the one place the demo sets a value
-// the engine did not find, as the kit's panel does (App.jsx CONF_OPTS), since a link cannot be made
-// to reach each confidence on demand. "normal" leaves the engine's own; any other choice replaces,
-// on the finished result, the confidence of a direction that has a number, with the matching
-// low-confidence notice in place of the engine's.
+// the engine did not find, as the kit does (Main.dc.html data-props resultConfDown and resultConfUp),
+// since a link cannot be made to reach each confidence on demand. "normal" leaves the engine's own; any other choice
+// replaces, on the finished result, the confidence of a direction that has a number, with the
+// matching low-confidence notice in place of the engine's.
 
 export type DemoConfidence = 'normal' | 'low:ramp-unsettled' | 'low:unstable' | 'low:ramp-unsettled,unstable' | 'low:insufficient-samples,unstable' | 'cpu-bound'
 

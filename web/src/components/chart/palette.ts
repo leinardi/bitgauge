@@ -18,7 +18,7 @@
  */
 
 // The design tokens a chart's canvas paints with, read from the page since a canvas knows no CSS
-// (design_system/components/charts/charts.css).
+// (design_system/components/styles/charts.css).
 
 export interface ChartPalette {
   download: string

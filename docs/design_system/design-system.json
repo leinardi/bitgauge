@@ -1,0 +1,54 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Other": {
+      "files": {},
+      "name": "Other",
+      "order": []
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-20T21:31:05.901Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/docs/components/charts.md",
+      "project/docs/components/gauge.md",
+      "project/docs/components/navigation.md",
+      "project/docs/components/notices.md",
+      "project/docs/components/phase-indicator.md",
+      "project/docs/components/save-bar.md",
+      "project/docs/components/share-panel.md",
+      "project/docs/components/tiles.md",
+      "project/tokens.md"
+    ]
+  },
+  "groups": [
+    "Other"
+  ],
+  "lastChange": {
+    "at": "2026-11-22T17:45:00Z",
+    "by": "Roberto",
+    "note": "Aligned with Runhold: bundle.css adds Design-canvas selector variants (no visual change); GPL-3.0-or-later headers on component sources, colors_and_type.css and SVG assets (bundle.js carries one); README gains Measurement vocabulary and License; new Patterns card components/States.",
+    "via": "Claude (chat)"
+  },
+  "layout": "files",
+  "libraries": [
+    {
+      "global": "React",
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "global": "ReactDOM",
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "BitGaugeDesignSystem_1ab699",
+  "sections": {},
+  "title": "BitGauge Design System"
+}

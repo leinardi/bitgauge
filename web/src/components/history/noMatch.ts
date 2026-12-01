@@ -21,8 +21,8 @@ import type { Wording } from '@/components/test/wording'
 import type { HistoryFilter } from '@/history/filters'
 import { fill, slot, type TimedText, timeRange } from '@/lib/timeText'
 
-// The no-match text of the History list (ui/screens.md section 3; kit History.jsx): what the filter
-// asks for, in words, and that every result is still in history.
+// The no-match text of the History list (ui/screens.md section 3; kit History.dc.html): what the
+// filter asks for, in words, and that every result is still in history.
 
 /** "Nothing with context VPN in the last 7 days matches “airport”. All 48 results are still in history.", a custom range's days in <time> elements. */
 export function noMatchBody(filter: HistoryFilter, total: number, { t, locale }: Wording): TimedText {

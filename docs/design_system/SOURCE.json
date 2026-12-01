@@ -1,0 +1,1488 @@
+{
+  "prototype": "https://claude.ai/code/artifact/c49fb23b-e09e-49eb-8785-5941e24198e2",
+  "designSystem": "https://claude.ai/code/artifact/e664a16f-a2e2-47c2-b705-5ffccd37e87e",
+  "retrieved": "2026-12-01",
+  "runtime": {
+    "path": "artifact-type/dc-runtime.js",
+    "sha256": "7b8f5628bd01794c11723b327302ac3fbb59b225ec44a6eb1e18b5c9c167f519"
+  },
+  "fixtures": "617d3ae52be676702a83651002efa788",
+  "files": [
+    {
+      "artifact": "design-system",
+      "path": "project/README.md",
+      "dest": "docs/design_system/README.md",
+      "sha256": "cafa55b7220593a571df9ff0bf8d481268bb7ef6dfdf07f006a9a72c03429d8f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/bitgauge-mark-mono.svg",
+      "dest": "docs/design_system/assets/bitgauge-mark-mono.svg",
+      "sha256": "977ded860e2fc14b46b9164d033d29a5ad8175792f5ff76f52be501f81df3b2c"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/bitgauge-mark.svg",
+      "dest": "docs/design_system/assets/bitgauge-mark.svg",
+      "sha256": "6b02712aed07aa4d5d9cf121bcf6a3181da6645155489b98aca5d3197805e2ef"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/AppHeader/AppHeader.d.ts",
+      "dest": "docs/design_system/components/AppHeader/AppHeader.d.ts",
+      "sha256": "92b1d1ec0597985d2028cd5d2f5b93917ae6c60697af703a00af0749a67ce9ca"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/AppHeader/README.md",
+      "dest": "docs/design_system/components/AppHeader/README.md",
+      "sha256": "b1b12882b89b047392ea60d8eb5d05e37b944922ce254e8a3f64a26596f2d251"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/AppHeader/preview.html",
+      "dest": "docs/design_system/components/AppHeader/preview.html",
+      "sha256": "9f0fb970d15279562e99bf19867d970e830b393ad1c77c63d5a399dad39791b0"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/AppIcons/preview.html",
+      "dest": "docs/design_system/components/AppIcons/preview.html",
+      "sha256": "6f799778e284e9e634e00acb949e1100bd965cf6c5ad4b162be4ffd252bd7824"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Button/Button.d.ts",
+      "dest": "docs/design_system/components/Button/Button.d.ts",
+      "sha256": "386c9b39f8125b3cc7af24a4a8657958fbfeb4e389c6dfa6feffb5eabb24f435"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Button/README.md",
+      "dest": "docs/design_system/components/Button/README.md",
+      "sha256": "a51e50f176d2a10a7cce14a9c090ef04ee44245beb236d0d4a9a6b51850c3e5d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Button/preview.html",
+      "dest": "docs/design_system/components/Button/preview.html",
+      "sha256": "724991d3533998c729235f2a1093a2500fc1b02cb291fa369c2e13e3d7098113"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Card/Card.d.ts",
+      "dest": "docs/design_system/components/Card/Card.d.ts",
+      "sha256": "0371d26a961af77ba77bb45f3a96e44bdd64b448dc049bab4619a1512f7599b3"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Card/README.md",
+      "dest": "docs/design_system/components/Card/README.md",
+      "sha256": "e4b28786ab4c4bcba226782bd223b3e1559f672eee8744e2a87cea12582ddbfa"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Card/preview.html",
+      "dest": "docs/design_system/components/Card/preview.html",
+      "sha256": "8689923f59d78db9a6acb90c016cf0196e00024b6ae7b8b540696a3011579ff2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Chart/Chart.d.ts",
+      "dest": "docs/design_system/components/Chart/Chart.d.ts",
+      "sha256": "24e1c78f5e96446e36a1f57eb4c89bf014cbe129c35d68565586940c47c0ffcc"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Chart/README.md",
+      "dest": "docs/design_system/components/Chart/README.md",
+      "sha256": "25c7a1b35b4128788b4920ca1a97146f3e022af572945ede77df31966b9e37f4"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Chart/preview.html",
+      "dest": "docs/design_system/components/Chart/preview.html",
+      "sha256": "a8ae17592b3d63f3c7ca3486626e90fc14d7edd49263bd397c59918c2d772a02"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Checkbox/Checkbox.d.ts",
+      "dest": "docs/design_system/components/Checkbox/Checkbox.d.ts",
+      "sha256": "21b1c0fe48690d0af17b2b2bb829da4ea9ad6dcfcf3bf8e562684fd45af27ff2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Checkbox/README.md",
+      "dest": "docs/design_system/components/Checkbox/README.md",
+      "sha256": "1f3199f66314dd5afa9fcbf829cf4ea75dfc6b40c092f946b7eb393caff98bce"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Checkbox/preview.html",
+      "dest": "docs/design_system/components/Checkbox/preview.html",
+      "sha256": "9c2d9ddc66a470a6829d6490c4ce5dc3510fa665deca296c6ed326c2d3fa7c47"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Chip/Chip.d.ts",
+      "dest": "docs/design_system/components/Chip/Chip.d.ts",
+      "sha256": "45c3e2b7ce1dffd8879ef24beb84a97c166dcc02dd8cfe5215127b01f85e3502"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Chip/README.md",
+      "dest": "docs/design_system/components/Chip/README.md",
+      "sha256": "b5293f898845028241c173022bf8af8c4def2951f6a732aa06b30e678a5ab821"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Chip/preview.html",
+      "dest": "docs/design_system/components/Chip/preview.html",
+      "sha256": "4fb26ef4bfd068a0689b1b6adbf4923abed1746093b14df10b1b3ad5505cf037"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Cover/preview.html",
+      "dest": "docs/design_system/components/Cover/preview.html",
+      "sha256": "d91a9b073c2f86f633ca6b49e07c26bc24c8d96b6d25d365e973a533f49e6353"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Dialog/Dialog.d.ts",
+      "dest": "docs/design_system/components/Dialog/Dialog.d.ts",
+      "sha256": "cef1bea4e7ec99739888caa44850c45d9963afdad988a60f7acb34e274810599"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Dialog/README.md",
+      "dest": "docs/design_system/components/Dialog/README.md",
+      "sha256": "68aac98e99061afd0cfb6b858e68a1a40560e79c19967ac97f59217a31513f77"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Dialog/preview.html",
+      "dest": "docs/design_system/components/Dialog/preview.html",
+      "sha256": "9e84a0b3034f1e9bb24a72a43bafb4c565b095bc5d6ca3f3a14e4e6f56d53057"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Disclosure/Disclosure.d.ts",
+      "dest": "docs/design_system/components/Disclosure/Disclosure.d.ts",
+      "sha256": "db15b2b4d0007700397cd40fb647fee078b3550f04b6e393645a3e8c7ad02fc2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Disclosure/README.md",
+      "dest": "docs/design_system/components/Disclosure/README.md",
+      "sha256": "e0b973a61b26af8accbee3410dd935efb8718ee6e04849ed442c07d575097cb9"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Disclosure/preview.html",
+      "dest": "docs/design_system/components/Disclosure/preview.html",
+      "sha256": "55af8d7c6816e0c1d84c05e09b85fe6bb3baf5b0b80ef3052d00ba9064ae2a7c"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/EmptyState/EmptyState.d.ts",
+      "dest": "docs/design_system/components/EmptyState/EmptyState.d.ts",
+      "sha256": "84e18334bf72d6df52eb09c4cee63a4a634db1d53960c1ecd9fd824a7d70c943"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/EmptyState/README.md",
+      "dest": "docs/design_system/components/EmptyState/README.md",
+      "sha256": "c272961d1d8c852841bb00aa71e8943204c528289bc6b89d3c9c1037a9eb2544"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/EmptyState/preview.html",
+      "dest": "docs/design_system/components/EmptyState/preview.html",
+      "sha256": "0db28e071a07a86394b3641f67a5962c442feb38e88f5eeca5caec3cce8d650f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Format/Format.d.ts",
+      "dest": "docs/design_system/components/Format/Format.d.ts",
+      "sha256": "e172d1153bda198238471d5bf0f205cd728e518abb261a928789b6e7f358115b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Format/README.md",
+      "dest": "docs/design_system/components/Format/README.md",
+      "sha256": "6408c22fe7b19f238aa2b788dd1a9ed5fb771b47184bc72c79c7977586ed6fa3"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Format/preview.html",
+      "dest": "docs/design_system/components/Format/preview.html",
+      "sha256": "6b31db8f6d2744ee8284c8874c2a0ac233b458c4fbbc6581f344aedd9f70cbf2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/FullScreenError/FullScreenError.d.ts",
+      "dest": "docs/design_system/components/FullScreenError/FullScreenError.d.ts",
+      "sha256": "7b7755b055d21d7b396bdf799924dc41e0abd9fc95859639330d0fdf9fb2f339"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/FullScreenError/README.md",
+      "dest": "docs/design_system/components/FullScreenError/README.md",
+      "sha256": "40730464dfe7022383ce7743033fa45f4077fc990366b421463f659ee5e18ffc"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/FullScreenError/preview.html",
+      "dest": "docs/design_system/components/FullScreenError/preview.html",
+      "sha256": "6c8f3ce2de6b21ec16f835e8a5a9c7560eb7db8ad22e8e6e37fdd47eb91a1cca"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Gauge/Gauge.d.ts",
+      "dest": "docs/design_system/components/Gauge/Gauge.d.ts",
+      "sha256": "2e0c2bd0ef87b31469bae171c1e653ab0bb42e0cd0b2344be50af521d8473030"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Gauge/README.md",
+      "dest": "docs/design_system/components/Gauge/README.md",
+      "sha256": "95e4694f166d9f577ad8f7b892460b1a3f63894e9346e332fca4f8437e1809df"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Gauge/preview.html",
+      "dest": "docs/design_system/components/Gauge/preview.html",
+      "sha256": "5820f701f1b4d9e8ed008df2e4c96494763a17a6e1e60b608b8f508e6e47d41f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/GradeLetter/GradeLetter.d.ts",
+      "dest": "docs/design_system/components/GradeLetter/GradeLetter.d.ts",
+      "sha256": "395e1d0798786b59efe468a453240880d498920876bbcf1ec9223d7837a8c474"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/GradeLetter/README.md",
+      "dest": "docs/design_system/components/GradeLetter/README.md",
+      "sha256": "32834cb635643c36e089928c07f2ba48b6c835445da30740d6d7efc82ee1d654"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/GradeLetter/preview.html",
+      "dest": "docs/design_system/components/GradeLetter/preview.html",
+      "sha256": "510434e02dc9f07cb0bf2994abb0a5cc6dd26b3d8f3cb87aa1125172b9958a8d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Icon/Icon.d.ts",
+      "dest": "docs/design_system/components/Icon/Icon.d.ts",
+      "sha256": "f8035c45cadd67bbc0f3f2115621cbd6b62e0ec0242d73aea75d2af5faf6e3c5"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Icon/README.md",
+      "dest": "docs/design_system/components/Icon/README.md",
+      "sha256": "429ee0ba728d771ec99a8029d063dec25ecab6a097477ff1a7f67ecd0e20ebc0"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Icon/preview.html",
+      "dest": "docs/design_system/components/Icon/preview.html",
+      "sha256": "83ec5def851a5a122bc6dd0469b079afe5e8ecfd17ba159d1faf42d0225ee6da"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Input/Input.d.ts",
+      "dest": "docs/design_system/components/Input/Input.d.ts",
+      "sha256": "827ddce2f4eeb58adde97db58a2b3a61f33398d8b623ae0768ca5a44ca0ddfbb"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Input/README.md",
+      "dest": "docs/design_system/components/Input/README.md",
+      "sha256": "69fd30e87e4fd71e608af46f01c96d4f6e7d4809956832b7246ffe14ccc986e1"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Input/preview.html",
+      "dest": "docs/design_system/components/Input/preview.html",
+      "sha256": "bbde52ed1c72aa21da87d8ce054626ddbc600ef38194641bc2414af2933ecd63"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Kbd/Kbd.d.ts",
+      "dest": "docs/design_system/components/Kbd/Kbd.d.ts",
+      "sha256": "b0e8f9141d6f61168b9666f657e5bc7a7687cbe78b06827b784bf6e66fcd5cbf"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Kbd/README.md",
+      "dest": "docs/design_system/components/Kbd/README.md",
+      "sha256": "cab6dcbd36d83ea9c404ffd4bc8a33f133fab4cc5f494c3facc2fc1ee29cc0e9"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Kbd/preview.html",
+      "dest": "docs/design_system/components/Kbd/preview.html",
+      "sha256": "a7a7cb9cac275850f14c40344a7b8408f0ff8393639d80fd815dcb8269860ea7"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Link/Link.d.ts",
+      "dest": "docs/design_system/components/Link/Link.d.ts",
+      "sha256": "72036fd6f5cdb5d8df24334aec92d288ffef9a96613998e625aa06e8fbbfebb3"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Link/README.md",
+      "dest": "docs/design_system/components/Link/README.md",
+      "sha256": "37cb3f9cb2daa80dd2cce9ba1abd23d42e61a92fb4072bf6171f73d740c1289f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Link/preview.html",
+      "dest": "docs/design_system/components/Link/preview.html",
+      "sha256": "527004c927c72e7e26489c04da40366f53d9e94d600a5ef4c7d36011a03c0c89"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/LiveRegion/LiveRegion.d.ts",
+      "dest": "docs/design_system/components/LiveRegion/LiveRegion.d.ts",
+      "sha256": "44f5ac1eba5da117642e86a426a534b4e309064159e16e2934ebf51f53858463"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/LiveRegion/README.md",
+      "dest": "docs/design_system/components/LiveRegion/README.md",
+      "sha256": "3ec671e5dcd3cc51459b1159d9225ed6c9512ba7d00cadeb2f122a11c0887527"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/LoadCard/LoadCard.d.ts",
+      "dest": "docs/design_system/components/LoadCard/LoadCard.d.ts",
+      "sha256": "e64591c1dbb5af246fef098bd5bc8df316214ef9c0f00f0299da2a858dc6e6f6"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/LoadCard/README.md",
+      "dest": "docs/design_system/components/LoadCard/README.md",
+      "sha256": "c522fa38aa25ff5bc58fe04409525ffa2dbaba99401c6964f9cde1b26fe50bcb"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/LoadCard/preview.html",
+      "dest": "docs/design_system/components/LoadCard/preview.html",
+      "sha256": "b2ed0c6c5339c276d4b13a58b800f634883cfdf839ccbdd99db0ad5c6e082caf"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Logo/Logo.d.ts",
+      "dest": "docs/design_system/components/Logo/Logo.d.ts",
+      "sha256": "ee4bfb52ece3850a830c7b2cedbf945b5a04f2812e8f1bde9e1843d052985bb4"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Logo/README.md",
+      "dest": "docs/design_system/components/Logo/README.md",
+      "sha256": "a83c2e238b912592fe9d5e62f9e3973ac91fa03f5603e3d51f83f7ab65c3c94c"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Logo/preview.html",
+      "dest": "docs/design_system/components/Logo/preview.html",
+      "sha256": "857421528d5674df092f3ab530fdab8c1c6c39a11340a188513f667744b8b5ee"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Menu/Menu.d.ts",
+      "dest": "docs/design_system/components/Menu/Menu.d.ts",
+      "sha256": "2135999a07355697b071952497edeb50ba4843bef6d8cb38fc22d9ff18793e8e"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Menu/README.md",
+      "dest": "docs/design_system/components/Menu/README.md",
+      "sha256": "f828aa0827fbaeee793c076157fa6ea564569c19bc1ec141a61608907a646414"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Menu/preview.html",
+      "dest": "docs/design_system/components/Menu/preview.html",
+      "sha256": "194eeea00cf2b54c1f7c7da6891b367e02e1cdda30d5550c8f29f559c99bcf8a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/MetaList/MetaList.d.ts",
+      "dest": "docs/design_system/components/MetaList/MetaList.d.ts",
+      "sha256": "930757a91e11f68538cd7fbe715dd03127ab4f3f6f41d3e96775a6e1d5ac5fbd"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/MetaList/README.md",
+      "dest": "docs/design_system/components/MetaList/README.md",
+      "sha256": "0e7b97ce79ca45a43ef19bfa0734e13b775fe0db4c8db989599c0fdcd349ea2f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/MetaList/preview.html",
+      "dest": "docs/design_system/components/MetaList/preview.html",
+      "sha256": "8133c7d2ae939c17b09850d1687bd420685954140f19d52a9b9715a182ee21d2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/MetricTile/MetricTile.d.ts",
+      "dest": "docs/design_system/components/MetricTile/MetricTile.d.ts",
+      "sha256": "a96eec08fa2892fe2a446085410e2753241f02a5c5b2dfb4c1ac6d4739b3636e"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/MetricTile/README.md",
+      "dest": "docs/design_system/components/MetricTile/README.md",
+      "sha256": "2e82b49d7432a2e7e85302a3e486f2fc3e3919e3317a14437dc145580716d234"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/MetricTile/preview.html",
+      "dest": "docs/design_system/components/MetricTile/preview.html",
+      "sha256": "5191d81b403afd5851cf9f50723a35a9870fb3fb5a1570dc93fb7af9d52e56f9"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Modal/Modal.d.ts",
+      "dest": "docs/design_system/components/Modal/Modal.d.ts",
+      "sha256": "22ccdf8aa968c11b57401a86c6399059e134f61694d650591cee516c3dd27365"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Modal/README.md",
+      "dest": "docs/design_system/components/Modal/README.md",
+      "sha256": "9f79f8065071faa073a036c72bf0753a82c42481951a41d4a903c244dd8ce4cf"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Nav/Nav.d.ts",
+      "dest": "docs/design_system/components/Nav/Nav.d.ts",
+      "sha256": "ed76c562f68a5ae5474547e6a80714190f2280a926deebd1ff29e92aabe41f28"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Nav/README.md",
+      "dest": "docs/design_system/components/Nav/README.md",
+      "sha256": "6d02ce77acc9c316851526591009b26c14d8370e5845e8abfeb7c6b919c6478f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Nav/preview.html",
+      "dest": "docs/design_system/components/Nav/preview.html",
+      "sha256": "b5c1892b6ef228b6dca9f941011c1b61aa9cd3fb9c2003edaedcbb4b5f80677f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Notice/Notice.d.ts",
+      "dest": "docs/design_system/components/Notice/Notice.d.ts",
+      "sha256": "9d22055975674cdcf68484a12ad26a62586128c3d673fcc9dc125e6bf4b19ffc"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Notice/README.md",
+      "dest": "docs/design_system/components/Notice/README.md",
+      "sha256": "10a52e1d1822c618c0bbc07fe97e0ce29ff07c1a2e889d0225efb8fcaf366a25"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Notice/preview.html",
+      "dest": "docs/design_system/components/Notice/preview.html",
+      "sha256": "503b3228413dd105c88a365e47513a2baa16bacd41c93db0c87b30edd2779115"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/PhaseChart/PhaseChart.d.ts",
+      "dest": "docs/design_system/components/PhaseChart/PhaseChart.d.ts",
+      "sha256": "5e93dbe27c6978acba31e8a7fcc306828a331535d7e0591a4eb3ebf5f0cb94c4"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/PhaseChart/README.md",
+      "dest": "docs/design_system/components/PhaseChart/README.md",
+      "sha256": "34c852c54c48887a14a3ff53ee74e6afe4e533860d6e7c86aeef6ec70b919e8f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/PhaseChart/preview.html",
+      "dest": "docs/design_system/components/PhaseChart/preview.html",
+      "sha256": "3f0ef2f34d2b194b5b8001115c9182b910672bcda3233db450cb01b787c25776"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/PhaseStep/PhaseStep.d.ts",
+      "dest": "docs/design_system/components/PhaseStep/PhaseStep.d.ts",
+      "sha256": "93f0ac9f9e0d93220f3d76a022ed6330778f98cb33949f42f90ba3dbefcc113d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/PhaseStep/README.md",
+      "dest": "docs/design_system/components/PhaseStep/README.md",
+      "sha256": "02f9ed16cf8aeb831d2e425fbd530515f8608bdcadc07567690537d423225aac"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/PhaseStep/preview.html",
+      "dest": "docs/design_system/components/PhaseStep/preview.html",
+      "sha256": "5975d6465752f0ee48248397c7b6fa9fddf71d34b616014e38a1c095b1b4c182"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Popover/Popover.d.ts",
+      "dest": "docs/design_system/components/Popover/Popover.d.ts",
+      "sha256": "98f748af1819a5465f63422beb52116aac5083f7cda4cdaa7fe20f5180c9f771"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Popover/README.md",
+      "dest": "docs/design_system/components/Popover/README.md",
+      "sha256": "a3bbce96400a7078f8a1044b536d06955a27a08426fe820fff58ba5d84e867e2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Popover/preview.html",
+      "dest": "docs/design_system/components/Popover/preview.html",
+      "sha256": "497a23c3151c1afc34c05143bb7304a7aeafaafc17783783764cdb8f687525aa"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/ProgressBar/ProgressBar.d.ts",
+      "dest": "docs/design_system/components/ProgressBar/ProgressBar.d.ts",
+      "sha256": "7edc404482d0dcbb69a0e11db1e883a68d9e5fa2bf347656cd6a5f8ee1a6f4ca"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/ProgressBar/README.md",
+      "dest": "docs/design_system/components/ProgressBar/README.md",
+      "sha256": "451f514356a3eed3a86e42d6241cb337a78ceb9591883b4474779eb832de298a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/ProgressBar/preview.html",
+      "dest": "docs/design_system/components/ProgressBar/preview.html",
+      "sha256": "f520ffb50804e06707ba0866de9ce3e78cd59ce2c2a8d412b397aba0e3cfea32"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/QualityList/QualityList.d.ts",
+      "dest": "docs/design_system/components/QualityList/QualityList.d.ts",
+      "sha256": "f7f21b4309551fa615efa0d060461d8e992ec735ed4fd8de49f9a39317045f37"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/QualityList/README.md",
+      "dest": "docs/design_system/components/QualityList/README.md",
+      "sha256": "e4cbdd178d94db907d89baa4c92bd5fd4f0023fb99199c651f20b83a86f8684c"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/QualityList/preview.html",
+      "dest": "docs/design_system/components/QualityList/preview.html",
+      "sha256": "87501c822e3f776847d9d999d2faeaae9874c7505f559482183802dd57311da2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/SaveBar/README.md",
+      "dest": "docs/design_system/components/SaveBar/README.md",
+      "sha256": "ab33e86d1040a57653867cd63835623f718f639824edfc1c0128ef5083ea616b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/SaveBar/SaveBar.d.ts",
+      "dest": "docs/design_system/components/SaveBar/SaveBar.d.ts",
+      "sha256": "db0b674b62821a6a59164661975e099682580c755070495b5fe70d296687661a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/SaveBar/preview.html",
+      "dest": "docs/design_system/components/SaveBar/preview.html",
+      "sha256": "b06397b7adf4567dff49882139cc2b7618ce06f4a3a1cc8e1c8d7b2730e829f3"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Segmented/README.md",
+      "dest": "docs/design_system/components/Segmented/README.md",
+      "sha256": "5d5672588acc81b82665c01e2f8efe654699e4828b12d75952298a2bafa628ff"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Segmented/Segmented.d.ts",
+      "dest": "docs/design_system/components/Segmented/Segmented.d.ts",
+      "sha256": "92f9503c2af4049d7173cb93cdf27fab240916d0b7789ca7a0d89b4f0b285154"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Segmented/preview.html",
+      "dest": "docs/design_system/components/Segmented/preview.html",
+      "sha256": "359fbfa63e09c4f5784bb629dd7a6c1614a3e59517df491e73057ec2672309a9"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Select/README.md",
+      "dest": "docs/design_system/components/Select/README.md",
+      "sha256": "21dc0ed98fb236488a40feaf0059bf8f242e3ef1c59a1a2f8703e9badddf8ab5"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Select/Select.d.ts",
+      "dest": "docs/design_system/components/Select/Select.d.ts",
+      "sha256": "333ad3c577ed4e4082220d36fd257488a9d2ce0837974453bfedd56354e9f919"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Select/preview.html",
+      "dest": "docs/design_system/components/Select/preview.html",
+      "sha256": "9d812d6359e720f29f090c4cf771ce24831f7c5681f549eafc23a5d5c077ebb1"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/SharePreview/README.md",
+      "dest": "docs/design_system/components/SharePreview/README.md",
+      "sha256": "bb60e584441638e4994211a4089b0709018237745ff062116001d26615b0df86"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/SharePreview/SharePreview.d.ts",
+      "dest": "docs/design_system/components/SharePreview/SharePreview.d.ts",
+      "sha256": "5938695d12d58da4ad2c42f10ec1d690345592d7b6297ddb932000aeb63d54a3"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/SharePreview/preview.html",
+      "dest": "docs/design_system/components/SharePreview/preview.html",
+      "sha256": "3d33362aec99adbf9686d37ea725af8aad53330ab1a85a04f5849d66ae1dfda5"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/ShareStates/preview.html",
+      "dest": "docs/design_system/components/ShareStates/preview.html",
+      "sha256": "7bd4235bcdf5a5789bd822400d3a05c28aaaa5282370a9c1cff065fdafbf03b8"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Skeleton/README.md",
+      "dest": "docs/design_system/components/Skeleton/README.md",
+      "sha256": "74a942a7b3d455fe09d9e53438a786a53c1ebe413b32cfd0cef983f5f74d5cb5"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Skeleton/Skeleton.d.ts",
+      "dest": "docs/design_system/components/Skeleton/Skeleton.d.ts",
+      "sha256": "7bfb656188529a1faa3baa74ba3a4cfb6aa39599a53e09a946bef098d64cb9ea"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Skeleton/preview.html",
+      "dest": "docs/design_system/components/Skeleton/preview.html",
+      "sha256": "c3d98e12b961be181c93927b4d84c3faa5dee4d341ddd3132a0950c0fd61882e"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Slot/README.md",
+      "dest": "docs/design_system/components/Slot/README.md",
+      "sha256": "2dac22e2a4bcfd87e22d34791d02555af994d299c0396df666477823e3fb0465"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Slot/Slot.d.ts",
+      "dest": "docs/design_system/components/Slot/Slot.d.ts",
+      "sha256": "871dd12f8a27381d2850dbb6c1dd77d9cdc9e8eee453d8854836f5952f96c9e6"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Snippet/README.md",
+      "dest": "docs/design_system/components/Snippet/README.md",
+      "sha256": "9f4fb3cd947cb1f33663af899d0a369cde272427564f5b5a0c8eb22194c44372"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Snippet/Snippet.d.ts",
+      "dest": "docs/design_system/components/Snippet/Snippet.d.ts",
+      "sha256": "6653aabd9891ac211798892076e65b612ec4783ee55a314b3a4c64333a3b02bc"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Snippet/preview.html",
+      "dest": "docs/design_system/components/Snippet/preview.html",
+      "sha256": "a7c112e068282082260d76672c0b5f3a7e61c27b2b7c1dd3d23ab88f8151987b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StartButton/README.md",
+      "dest": "docs/design_system/components/StartButton/README.md",
+      "sha256": "bcd34335f49218c151b69e4238ef73e9ba6b115751dde4dc7042a06198588498"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StartButton/StartButton.d.ts",
+      "dest": "docs/design_system/components/StartButton/StartButton.d.ts",
+      "sha256": "2356d13f1c3023decaabbe851915b7525125aeb28283c0c5d21a6311f9679cf4"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StartButton/preview.html",
+      "dest": "docs/design_system/components/StartButton/preview.html",
+      "sha256": "a0ccb868943a47a287a44fb86af82a7acfdff567b71b3e88c0b67e4b1ba70b41"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/States/preview.html",
+      "dest": "docs/design_system/components/States/preview.html",
+      "sha256": "57b7f5dbeb7cba5ad5580d6c3db09f1e99893fb82c89f5f72e5f64690c06524c"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StatusBadge/README.md",
+      "dest": "docs/design_system/components/StatusBadge/README.md",
+      "sha256": "46b15db70dd84c190f8fe763da5e7ddeae7e587a0e887a5daa5bf7355b1b1dc6"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StatusBadge/StatusBadge.d.ts",
+      "dest": "docs/design_system/components/StatusBadge/StatusBadge.d.ts",
+      "sha256": "5d6d0ecae9668ed22217c1d8b78c579a70d7f0df83dc34eebc407f7f311c07c5"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StatusBadge/preview.html",
+      "dest": "docs/design_system/components/StatusBadge/preview.html",
+      "sha256": "d0b4c5e2f70fd473a0fa890e722ad7e0756286b9a9ce2da31a54eb543dbed5ab"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StatusPill/README.md",
+      "dest": "docs/design_system/components/StatusPill/README.md",
+      "sha256": "dd6357d7b2a61fac53c7cf121ec133dccbbbf4c6435bafd73430445859f46a4d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StatusPill/StatusPill.d.ts",
+      "dest": "docs/design_system/components/StatusPill/StatusPill.d.ts",
+      "sha256": "02aaf295ae42d612eb24a1a76a6a6a1818fd0bca1a47fb98a564e5e2c841f528"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/StatusPill/preview.html",
+      "dest": "docs/design_system/components/StatusPill/preview.html",
+      "sha256": "4a2b52792e4aaabe3345474d74ba63f368d42bf4b41a0bdb2881ea096d529c2b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Switch/README.md",
+      "dest": "docs/design_system/components/Switch/README.md",
+      "sha256": "4cc085e612508b4d5bf3b8694d842db9c41b1416a93707c74f99243a23d58744"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Switch/Switch.d.ts",
+      "dest": "docs/design_system/components/Switch/Switch.d.ts",
+      "sha256": "479240838805d4d3883187bde6ba098cc253791dcd476a1ff778aad191dff284"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Switch/preview.html",
+      "dest": "docs/design_system/components/Switch/preview.html",
+      "sha256": "211ec029088432ce95eb14fe239aa9bc2d9c0d122408edce36d6dfa2bb128c9f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Table/README.md",
+      "dest": "docs/design_system/components/Table/README.md",
+      "sha256": "e85d91fbd5c68cc12f7c370e29c0eaea2494130b272369f7fe58dde39749f2f6"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Table/Table.d.ts",
+      "dest": "docs/design_system/components/Table/Table.d.ts",
+      "sha256": "09729c6e25463bffd3b24db609a311c6e49d7fecbc8a97063858e9f1d229b31d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Table/preview.html",
+      "dest": "docs/design_system/components/Table/preview.html",
+      "sha256": "bd6e98645e26756dfc3c64c693ba84a4110a18ebc8612cf9c596b162dada39bd"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Tabs/README.md",
+      "dest": "docs/design_system/components/Tabs/README.md",
+      "sha256": "432bf07ecd109c23601c89e2229ced518339b3eb1b516a65f771c1a4ac3803b7"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Tabs/Tabs.d.ts",
+      "dest": "docs/design_system/components/Tabs/Tabs.d.ts",
+      "sha256": "0904bef14940405e51e74eb3ac039079132142578008716b18d89910a172955a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Tabs/preview.html",
+      "dest": "docs/design_system/components/Tabs/preview.html",
+      "sha256": "a78ac52e3480f48c173891cd0e288011743989dd13dfd2131acbf95c73d4d126"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Toast/README.md",
+      "dest": "docs/design_system/components/Toast/README.md",
+      "sha256": "0adf3efc4869fd79f1c51bc37e9aa3ad62209b0edd9b1bdab70cd94acb35c14e"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Toast/Toast.d.ts",
+      "dest": "docs/design_system/components/Toast/Toast.d.ts",
+      "sha256": "a80d59314c439da148ff46dd74a3ac4b289b2e3fc6fee4c28b3f35b302ec7529"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Toast/preview.html",
+      "dest": "docs/design_system/components/Toast/preview.html",
+      "sha256": "d27dbf22e950934f63c9eb73b549c3ee6b1820e767bf8ad0497e6f1b164cfaf2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Toggle/README.md",
+      "dest": "docs/design_system/components/Toggle/README.md",
+      "sha256": "f46bfa3883755b774691a52cb30973a216a0403e104dbe87afdb90850601c2fe"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Toggle/Toggle.d.ts",
+      "dest": "docs/design_system/components/Toggle/Toggle.d.ts",
+      "sha256": "15daf9040dd91aa79c56a89660156d98fcf8cc1874660e4e43b570a4f241a79f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Toggle/preview.html",
+      "dest": "docs/design_system/components/Toggle/preview.html",
+      "sha256": "210ffb652f9bc799bf3338bc42721d1d264a1ff62811fb3a362fad2d2324943b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Tooltip/README.md",
+      "dest": "docs/design_system/components/Tooltip/README.md",
+      "sha256": "a4ff4b7f5ea9f866865107623bde98ea5ddc514eebf1122c8f2c2438dfbf3988"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Tooltip/Tooltip.d.ts",
+      "dest": "docs/design_system/components/Tooltip/Tooltip.d.ts",
+      "sha256": "be8c96a052e4cb2897ce59cd649cd5fd5a164a8edea8ab48e2a49976d1d84089"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/Tooltip/preview.html",
+      "dest": "docs/design_system/components/Tooltip/preview.html",
+      "sha256": "b7f41f9efc09822ab143f505144edc56502b37d5c4c5eae34a5239828bb0c450"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/bundle.css",
+      "dest": "docs/design_system/components/bundle.css",
+      "sha256": "77b5a184fe856e5403a905aa4c7f8f2045fc4fcb350f2dc8b84c16fdea61308b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/bundle.js",
+      "dest": "docs/design_system/components/bundle.js",
+      "sha256": "14d3a1072ff81a2bac06570527d594d5c3ba34a902d31895e85c49f61725e813"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/index.d.ts",
+      "dest": "docs/design_system/components/index.d.ts",
+      "sha256": "0b1d5b2791bea9de8f2616b66e0b698b657b6e887f5e3091db07a3e6b9ba2813"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/AppHeader.jsx",
+      "dest": "docs/design_system/components/src/AppHeader.jsx",
+      "sha256": "afb7cfe5d547688e348097c9d265b29df5ed548f478b611299149b2096590c53"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Button.jsx",
+      "dest": "docs/design_system/components/src/Button.jsx",
+      "sha256": "0a74a173b7aa46e1c8c5b2bebbc28d6851c26fa9afe1096e65857b3886675db0"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Card.jsx",
+      "dest": "docs/design_system/components/src/Card.jsx",
+      "sha256": "f1ce02bea420e348a2050ed36c61ddc633c37d14ce6f963b9d90637a37cfcc45"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Chart.jsx",
+      "dest": "docs/design_system/components/src/Chart.jsx",
+      "sha256": "c5fce88718e7828637432b36f685864b579e9efa935d342141a2b9278a1dad4c"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Checkbox.jsx",
+      "dest": "docs/design_system/components/src/Checkbox.jsx",
+      "sha256": "1950b29b4fc9a21b34d8e9965b6beb8cafe7c8a365a08922b73591187c1262cc"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Chip.jsx",
+      "dest": "docs/design_system/components/src/Chip.jsx",
+      "sha256": "44dc6a0af3437d649e6c2a909cca2e3678160237f0dd7abb6e13e145485a495b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Dialog.jsx",
+      "dest": "docs/design_system/components/src/Dialog.jsx",
+      "sha256": "d138d77fa6c4671391cccd8a7861475c0396176c129c60a02472d8cd49d9d1bb"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Dialogs.jsx",
+      "dest": "docs/design_system/components/src/Dialogs.jsx",
+      "sha256": "116230b3f54bf88f1ca48671a5bd2f6cc550aa808e7371d3f409a96462060025"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Disclosure.jsx",
+      "dest": "docs/design_system/components/src/Disclosure.jsx",
+      "sha256": "2d6aa08860164e22ea9d129e8b2cd458d4b8d762cc984d7a4d187fe5197eeff9"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/EmptyState.jsx",
+      "dest": "docs/design_system/components/src/EmptyState.jsx",
+      "sha256": "cc7c4559222fb4f4decd51269b33c3707c7a73ce6775403e7f9dc26a45475368"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Format.jsx",
+      "dest": "docs/design_system/components/src/Format.jsx",
+      "sha256": "2b7a775e82f8c065bccb8d90ce75d363a361be87f8df61e77aeb040ef9de36b5"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/FullScreenError.jsx",
+      "dest": "docs/design_system/components/src/FullScreenError.jsx",
+      "sha256": "bd2afd3cb5c614f0b2f6db96996722a89e34c690e591ccb71e1656b1e9b53976"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Gauge.jsx",
+      "dest": "docs/design_system/components/src/Gauge.jsx",
+      "sha256": "26c35ade3f16ea0711dac72b7e70d8ce64a423e8bf1152e8f1c0b4f918d97154"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/GradeLetter.jsx",
+      "dest": "docs/design_system/components/src/GradeLetter.jsx",
+      "sha256": "b1f8f6bec27eb51ddd73a26ac4f8cfc91df8735640399f65f0adc9ee9ccae4d7"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Icon.jsx",
+      "dest": "docs/design_system/components/src/Icon.jsx",
+      "sha256": "66c899aaf0f0e5e13f4ac9570df1735b3d1e3e436d87943f11f04cd9f7677a8e"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Input.jsx",
+      "dest": "docs/design_system/components/src/Input.jsx",
+      "sha256": "36cab9d7074295e8cf39b1a563115be22ce21d5db3ae56fc6d9f23750d0d7e2b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Kbd.jsx",
+      "dest": "docs/design_system/components/src/Kbd.jsx",
+      "sha256": "90602fe5f45788d281a07e69749c0f0ea4511723443265a46b28da82067f20f3"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Link.jsx",
+      "dest": "docs/design_system/components/src/Link.jsx",
+      "sha256": "9f0e4f09bca5546948de6e81c7eba06725cb5101c5b5b8b8fa1ffc9ce07939b4"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/LiveRegion.jsx",
+      "dest": "docs/design_system/components/src/LiveRegion.jsx",
+      "sha256": "4484eddc848d9b05b242b08eb996e16a13847377788da097c4f111f733be26b4"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/LoadCard.jsx",
+      "dest": "docs/design_system/components/src/LoadCard.jsx",
+      "sha256": "7b7e5cddf997a88e0ce8b2bfd99629011cc0b1ff5a78d9b601b598812dbeb35a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Logo.jsx",
+      "dest": "docs/design_system/components/src/Logo.jsx",
+      "sha256": "c11d991e0f514b6b7350369a8f622fbf0a296f8bb4d1c3721877e09c9bf36345"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Menu.jsx",
+      "dest": "docs/design_system/components/src/Menu.jsx",
+      "sha256": "3c2ebffc9ed5777c0f7e5ebed5336fc8030cb722c7628803bea667414e48527b"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/MetaList.jsx",
+      "dest": "docs/design_system/components/src/MetaList.jsx",
+      "sha256": "ebac3c48081845de04cc91d19b162c935b07b078a225fe627f09567ad7a238a3"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/MetricTile.jsx",
+      "dest": "docs/design_system/components/src/MetricTile.jsx",
+      "sha256": "aef6ae636f42471a73169708dfddc9af438d6d106a09ee1aeefa8d54cd53a490"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Modal.jsx",
+      "dest": "docs/design_system/components/src/Modal.jsx",
+      "sha256": "d48f228295a0f2b560e55d7b7fd6745ce5f5b7f705bfec5f54184fe0f0288a8e"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Nav.jsx",
+      "dest": "docs/design_system/components/src/Nav.jsx",
+      "sha256": "b9ccdcafc501a47ed33d0687d36884493daa428b30b2195f4b8798209e35624d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Notice.jsx",
+      "dest": "docs/design_system/components/src/Notice.jsx",
+      "sha256": "023226e47a19800557c1874de3d016ba41e4003bf69a20501d2606a42a690a56"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/PhaseChart.jsx",
+      "dest": "docs/design_system/components/src/PhaseChart.jsx",
+      "sha256": "8d9228ef946cceff67e1d13fb0e63d537e70c1270ceb1e4f87451bec0745a62a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/PhaseStep.jsx",
+      "dest": "docs/design_system/components/src/PhaseStep.jsx",
+      "sha256": "20520f590c136a5ea4d7eda985ca2bf9f4e0f1ffd8eb4ec87cb90817da7d6037"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Popover.jsx",
+      "dest": "docs/design_system/components/src/Popover.jsx",
+      "sha256": "6d4577b05857ee50f3fee4c71ff3817eea43dd8b546147bdea1512fcbb793442"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/ProgressBar.jsx",
+      "dest": "docs/design_system/components/src/ProgressBar.jsx",
+      "sha256": "b6c7e6a350c33f59ef01407347d84a59cffc9f94b751c6d4887a0fa4c4962d5f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/QualityList.jsx",
+      "dest": "docs/design_system/components/src/QualityList.jsx",
+      "sha256": "31d90f13b90e1d00de6bbaa378ce643d564aca5473c487deb3bb5a4831eff44a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/SaveBar.jsx",
+      "dest": "docs/design_system/components/src/SaveBar.jsx",
+      "sha256": "98f4b97ac08aae0551263ffb1ae13977a37967343fa190dce50f4994f0b391e1"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Segmented.jsx",
+      "dest": "docs/design_system/components/src/Segmented.jsx",
+      "sha256": "4448d0acb8fc8b84377de7e77c8c0478394f785facda7c08adb57cdc8021844d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Select.jsx",
+      "dest": "docs/design_system/components/src/Select.jsx",
+      "sha256": "99a393144d1434a9f11ea211a193d8177a3aa3dd60b37cf9f20d3f84868d7afb"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/SharePreview.jsx",
+      "dest": "docs/design_system/components/src/SharePreview.jsx",
+      "sha256": "c279992a171e1b01d998805e6abae798032cbde1e37e3d315ef857b44772af32"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Skeleton.jsx",
+      "dest": "docs/design_system/components/src/Skeleton.jsx",
+      "sha256": "cea9ad260b36f88f9735c3776ba3f7ee315bdb2e6d1c96f75df85d4fadfd6f0d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Slot.jsx",
+      "dest": "docs/design_system/components/src/Slot.jsx",
+      "sha256": "00c3855cc4e964b00624427d316e7004e23ce5fb15970ad5a54e5378138e4bb4"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Snippet.jsx",
+      "dest": "docs/design_system/components/src/Snippet.jsx",
+      "sha256": "b67124a95815c018fa6dcd8572ace47afb7bbe57f2c205a3c9b7f729c6fbafc0"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/StartButton.jsx",
+      "dest": "docs/design_system/components/src/StartButton.jsx",
+      "sha256": "1e727e38cfafec377f6d4292c9a636f9ed93bb7f87aa9dfbe49b558944ed28bc"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/StatusBadge.jsx",
+      "dest": "docs/design_system/components/src/StatusBadge.jsx",
+      "sha256": "a8bf4f0992c63ba1e20928c03a0605685d9d010e31bc40b23f029dafe009ac35"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/StatusPill.jsx",
+      "dest": "docs/design_system/components/src/StatusPill.jsx",
+      "sha256": "f0bb2cac8b23f82da9023d8d167cc18abd420bd4e96ecfb539cacdecaac2804d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Switch.jsx",
+      "dest": "docs/design_system/components/src/Switch.jsx",
+      "sha256": "7917bf8ef3c649687cf8e464f805b1a04bbb404ee13150afc6e06e703c6b156d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Table.jsx",
+      "dest": "docs/design_system/components/src/Table.jsx",
+      "sha256": "2c7fd1f9d2adfbca6d7dd990e057b7cf4f65612159d97f58a737d222731394c7"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Tabs.jsx",
+      "dest": "docs/design_system/components/src/Tabs.jsx",
+      "sha256": "4c85ba5e02643c83aee03ff2dc267cf60a071ac78454f7d9121b8f1bda6cc4ae"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Toast.jsx",
+      "dest": "docs/design_system/components/src/Toast.jsx",
+      "sha256": "8f041966fe0a8cc9a3ceda3ecba4cf325ec1b358ea5b729c333bccb96b11a2d6"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Toggle.jsx",
+      "dest": "docs/design_system/components/src/Toggle.jsx",
+      "sha256": "6b4eda640c4cff66b796bbe710f7118cfa38aef144990719c17f9b69fec4e5ff"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/src/Tooltip.jsx",
+      "dest": "docs/design_system/components/src/Tooltip.jsx",
+      "sha256": "abbe598f3b94b20dac2638c3ef1c152e2dfd514e2b61520ca907a933f4ea9b4d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/actions.css",
+      "dest": "docs/design_system/components/styles/actions.css",
+      "sha256": "a8113558000a2d3d956039460ee85dd727623b7e691685bb87b93d633c5938b0"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/charts.css",
+      "dest": "docs/design_system/components/styles/charts.css",
+      "sha256": "38fc7c8cc13b0071c9f3b326231d98d6c5cd9245c49abc277dd2ffe3916a4fca"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/dialog.css",
+      "dest": "docs/design_system/components/styles/dialog.css",
+      "sha256": "8fe8a9d7a6638cb020b95a278503cc0be7bb456149a13853cfad2be22b7af3e6"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/feedback.css",
+      "dest": "docs/design_system/components/styles/feedback.css",
+      "sha256": "1036a84b6c7c16b1c107eb5f18abdcea4ef260ffd30a5f4695adcbdf21529b63"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/forms.css",
+      "dest": "docs/design_system/components/styles/forms.css",
+      "sha256": "ef026de1c894f0fbc566efb0fcc106f4a5a516e93643eeabb350187554fe4a6a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/gauge.css",
+      "dest": "docs/design_system/components/styles/gauge.css",
+      "sha256": "82919b9645e1ce769ccb94d1cf35867045d518d7bcde1f34e06dac3c684138d5"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/layout.css",
+      "dest": "docs/design_system/components/styles/layout.css",
+      "sha256": "747381af48addda898bec708b8cad6ff5257984bdeaba4bae0c3a4b7e5b86c72"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/measurement.css",
+      "dest": "docs/design_system/components/styles/measurement.css",
+      "sha256": "faffe8b877d0cb96e5c6f0370d3a261c260c89769c2388b720026ea54699b682"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/navigation.css",
+      "dest": "docs/design_system/components/styles/navigation.css",
+      "sha256": "1e192947f6095c07ec8f19dfd4caa06aae7f371d619c25743b3cdc5bb7848d08"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/components/styles/status.css",
+      "dest": "docs/design_system/components/styles/status.css",
+      "sha256": "619a471a02cb67dc678e2e6b9267b0d6e2cf44ac7ab66522e0b5a769df1bd93d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/design-system.json",
+      "dest": "docs/design_system/design-system.json",
+      "sha256": "f500516cc9cbe3781b7a1ff346b57be7cd42cdbd51eb6c9bc66a5cf512e1d426"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/docs/components/charts.md",
+      "dest": "docs/design_system/docs/components/charts.md",
+      "sha256": "440edcaf9ca8d53ea0a01336c89e56f2ef084ddfd2c450e6aae5153b39c6cd72"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/docs/components/gauge.md",
+      "dest": "docs/design_system/docs/components/gauge.md",
+      "sha256": "250c8019adbf9b62ebbc0b0bb13b68ee06a3d9635e0cfcd80741efaccbc277fe"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/docs/components/navigation.md",
+      "dest": "docs/design_system/docs/components/navigation.md",
+      "sha256": "329022e11af9b7fc55249ddacdeb684803ff2d99459ff33c35ae32d287caceb2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/docs/components/notices.md",
+      "dest": "docs/design_system/docs/components/notices.md",
+      "sha256": "d4c2affda59235cb3f98fa074dc2ebff592955d1be2dabb96c4f9429c320a585"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/docs/components/phase-indicator.md",
+      "dest": "docs/design_system/docs/components/phase-indicator.md",
+      "sha256": "f1f25476ca2d86203b7e07a5601da900f5f51cdf4ced201e642c55f562ad4a01"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/docs/components/save-bar.md",
+      "dest": "docs/design_system/docs/components/save-bar.md",
+      "sha256": "15751e6c14f81ebf6d25f9be40bb597e15cc17447024968246e48258834a1a2f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/docs/components/share-panel.md",
+      "dest": "docs/design_system/docs/components/share-panel.md",
+      "sha256": "b0f5e049d95a582bcbd50d9212ebcb79371166a79050a64a7b541010afddb97e"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/docs/components/tiles.md",
+      "dest": "docs/design_system/docs/components/tiles.md",
+      "sha256": "81932248692c05575d3f3ecb5b8d42c6af5208da643b65296be3181117d36169"
+    },
+    {
+      "artifact": "prototype",
+      "path": "project/About.dc.html",
+      "dest": "docs/design_system/prototype/About.dc.html",
+      "sha256": "cad57e458928e7ee165e75c83330761156e396d5bc491179470c6c0dc6068191"
+    },
+    {
+      "artifact": "prototype",
+      "path": "project/History.dc.html",
+      "dest": "docs/design_system/prototype/History.dc.html",
+      "sha256": "96e7233a4a7c70ded08f935b35d3a09bc799766c02a191e7e2c6801692a85523"
+    },
+    {
+      "artifact": "prototype",
+      "path": "project/Main.dc.html",
+      "dest": "docs/design_system/prototype/Main.dc.html",
+      "sha256": "dfa9a7828fe812d3af4df74afa41cce4604faa8cecf7644a9710c8a69bfcf628"
+    },
+    {
+      "artifact": "prototype",
+      "path": "project/Phone.dc.html",
+      "dest": "docs/design_system/prototype/Phone.dc.html",
+      "sha256": "9bc65f75326c451ce76e53cc64fc722885cf97d206fb7bbc23ce630a028bc73b"
+    },
+    {
+      "artifact": "prototype",
+      "path": "project/ResultDetail.dc.html",
+      "dest": "docs/design_system/prototype/ResultDetail.dc.html",
+      "sha256": "4ca06047c7935cdf517914c48e1cf269190ba6900fd2fc073705ca8355a76670"
+    },
+    {
+      "artifact": "prototype",
+      "path": "project/Settings.dc.html",
+      "dest": "docs/design_system/prototype/Settings.dc.html",
+      "sha256": "e511f19436e37e7c939ff42827c41dd280c7a9ed1e786b95a59849692934bf24"
+    },
+    {
+      "artifact": "prototype",
+      "path": "project/TestScreen.dc.html",
+      "dest": "docs/design_system/prototype/TestScreen.dc.html",
+      "sha256": "bfcc46a6d72629f2ea6bab7f4b7c2df17e39828b262c42ac589c39bd488614c7"
+    },
+    {
+      "artifact": "prototype",
+      "path": "project/canvas.json",
+      "dest": "docs/design_system/prototype/canvas.json",
+      "sha256": "928eb54f533e7aadc3e9834f39c8bbf7d8b2e187a63cf04be924dc322da41f64"
+    },
+    {
+      "artifact": "prototype",
+      "path": "_blob/617d3ae52be676702a83651002efa788",
+      "dest": "docs/design_system/prototype/fixtures.js",
+      "sha256": "fc6cc14392d712712d12852a10ea2a0568481c44f390f1b9d5f21b4899fe79f8"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/tokens.json",
+      "dest": "docs/design_system/tokens.json",
+      "sha256": "ee52f781ffe7f038aaf5c3e68ff60c1174928fe7295dd2094912c013e9a0dda2"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/tokens.md",
+      "dest": "docs/design_system/tokens.md",
+      "sha256": "9feb95f335582b00cd09c2775f1fd7b0833e3deb0e70d9717b4e699a998f7051"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/apple-touch-icon.png",
+      "dest": "web/design/assets/apple-touch-icon.png",
+      "sha256": "d4ebd71c168d1dbb3cd5813e26c0dc661c1139c10af9eaf159c496c4494f6a42"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/favicon-16.png",
+      "dest": "web/design/assets/favicon-16.png",
+      "sha256": "7eebf4b2510133150d1b0a936ab0fb0a90f12ed2bbe57edc69cc110787d8b879"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/favicon-32.png",
+      "dest": "web/design/assets/favicon-32.png",
+      "sha256": "0e8b0ba2cc0de6eacfa5a4767ad441319e9fb894eb50b725ac602ccd129b688a"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/favicon.svg",
+      "dest": "web/design/assets/favicon.svg",
+      "sha256": "c1fcec0836f39e93ef4bf5d74d56821456ba6efd39e2a58b11d05c161bde3187"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/icon-192.png",
+      "dest": "web/design/assets/icon-192.png",
+      "sha256": "d6b625ff6c0caf860a3a54954b435b8729826a361a76a3e61d40efe4347da03f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/icon-512-maskable.png",
+      "dest": "web/design/assets/icon-512-maskable.png",
+      "sha256": "7c84a7ba3ff1f2d7b865a108f5c88c9741742a08ed1694ad82978f23bd0cea0d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/icon-512.png",
+      "dest": "web/design/assets/icon-512.png",
+      "sha256": "4f0aa45b7729a4ef0306da20f339c2fc351f259fc79fa10670982fa38b0d436c"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/assets/site.webmanifest",
+      "dest": "web/design/assets/site.webmanifest",
+      "sha256": "535c219f7d2038ea74784b327e2ce21aaba0da25dd147e84971388f6bf7ec512"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/base.css",
+      "dest": "web/design/base.css",
+      "sha256": "f37580614fbe92299e5b146e8e41fc744ea0703b21005da3bfd79659306b4ae1"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/colors_and_type.css",
+      "dest": "web/design/colors_and_type.css",
+      "sha256": "100075a331656aea8ceb90c677169d8beba5caa8a4abaefa86f107536e90a18d"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-mono-400.woff2",
+      "dest": "web/design/fonts/ibm-plex-mono-400.woff2",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-mono-500.woff2",
+      "dest": "web/design/fonts/ibm-plex-mono-500.woff2",
+      "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-mono-600.woff2",
+      "dest": "web/design/fonts/ibm-plex-mono-600.woff2",
+      "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-sans-400.woff2",
+      "dest": "web/design/fonts/ibm-plex-sans-400.woff2",
+      "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-sans-500.woff2",
+      "dest": "web/design/fonts/ibm-plex-sans-500.woff2",
+      "sha256": "0717336fb31fcdcde4b8deb3675bb4a0f7f6d484864afcd6751ac29975962203"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-sans-600.woff2",
+      "dest": "web/design/fonts/ibm-plex-sans-600.woff2",
+      "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-sans-700.woff2",
+      "dest": "web/design/fonts/ibm-plex-sans-700.woff2",
+      "sha256": "42e7b0c143c19df9d99fd896e76b48f846edf0902d200bc29796b34d12c33aa7"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-sans-condensed-500.woff2",
+      "dest": "web/design/fonts/ibm-plex-sans-condensed-500.woff2",
+      "sha256": "e3b4fd97fd20bc70fda66d8d5f0745d8d6958068a024cb4724bbc1ffb6cbc183"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/fonts/ibm-plex-sans-condensed-600.woff2",
+      "dest": "web/design/fonts/ibm-plex-sans-condensed-600.woff2",
+      "sha256": "3d72a0923c5830358b0a8e25b258aecadbecbf542b6ee9a25f387803e37d56b9"
+    },
+    {
+      "artifact": "design-system",
+      "path": "project/tokens.css",
+      "dest": "web/design/tokens.css",
+      "sha256": "6421dcae8473aa2fd780bb7287826b6e1cca55c58c37ba1341e11de783fd0c2f"
+    }
+  ]
+}

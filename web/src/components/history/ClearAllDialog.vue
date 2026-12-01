@@ -26,7 +26,7 @@ import AppButton from '@/components/actions/AppButton.vue'
 import { AlertDialog, AlertDialogDescription, AlertDialogTitle } from '@/components/ui/alert-dialog'
 
 // Clear all and its confirmation (ui/screens.md section 3, ui/flows.md section 6 step 8; kit
-// History.jsx, Dialog in design_system/components/dialog): the alert dialog names the count and
+// History.dc.html, Dialog in design_system/components/src): the alert dialog names the count and
 // offers Export JSON first, which leaves it open; clearing cannot be undone. Close cancels, as
 // Cancel does. On a narrow screen the footer reads Cancel, Export JSON first, Clear, as the kit's.
 

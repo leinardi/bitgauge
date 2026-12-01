@@ -25,9 +25,10 @@ import type { ContinuousLength } from '@/demo/continuousResults'
 import { inputClass, rowClass, segmentClass, segmentGroupClass, selectClass } from '@/demo/panel/classes'
 import { DEMO_RESPONSIVENESS, isDemoResponsiveness } from '@/demo/responsiveness'
 
-// The demo panel's Result detail section (frontend.md section 9, kit App.jsx): the kind, standard
-// or Continuous, with the Continuous result's length, which opens that result's Result detail; the
-// responsiveness case of the run the Result detail shows; and the confidence per direction.
+// The demo panel's Result detail section (frontend.md section 9, kit Main.dc.html): the kind,
+// standard or Continuous, with the Continuous result's length, which opens that result's Result
+// detail; the responsiveness case of the run the Result detail shows; and the confidence per
+// direction.
 
 const props = defineProps<{ choice: Choice }>()
 const emit = defineEmits<{ apply: [patch: Partial<Choice>] }>()

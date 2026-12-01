@@ -25,7 +25,7 @@ import SegmentedControl from '@/components/settings/SegmentedControl.vue'
 import SettingRow from '@/components/settings/SettingRow.vue'
 import type { TestSettings } from '@/engine/messages'
 
-// The display units (ui/screens.md section 4, kit Settings.jsx): bits or bytes.
+// The display units (ui/screens.md section 4, kit Settings.dc.html): bits or bytes.
 
 const { t } = useI18n()
 const form = useSettingsForm()

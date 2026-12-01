@@ -17,7 +17,7 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// The BitGauge mark's geometry (design_system components/brand/Logo.jsx), on a 64 × 64 box: the full
+// The BitGauge mark's geometry (design_system/components/src/Logo.jsx), on a 64 × 64 box: the full
 // one with the track, the download and upload arcs and the dashed latency arc, and the small one the
 // kit draws at 20 px and below, with thicker strokes and no latency arc. BrandLogo.vue draws it as
 // SVG and the share image on its canvas.

@@ -33,7 +33,7 @@ import { usePageHeading, usePageTitle } from '@/composables/usePageHeading'
 import { links } from '@/lib/links'
 import { readBasePath } from '@/router/base'
 
-// The About screen (ui/screens.md section 5, design_system kit About.jsx): a card per layer for
+// The About screen (ui/screens.md section 5, design_system kit About.dc.html): a card per layer for
 // other clients, with its snippets when GET /info says the layer is on and the note that the
 // operator can enable it when it is off; while the server is unreachable every layer shows its
 // snippets, built from this page's own origin, as not confirmed. Then what BitGauge is, its build,

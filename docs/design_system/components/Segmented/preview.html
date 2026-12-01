@@ -1,0 +1,27 @@
+<!-- @dsCard group="Forms" height=108 subtitle="Single choice, md and sm" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:var(--space-4) var(--space-5)}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}.wrap{flex-wrap:wrap}.g2{gap:var(--space-2)}.g3{gap:var(--space-3)}.g4{gap:var(--space-4)}.g5{gap:var(--space-5)}</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  var NS = window.BitGaugeDesignSystem_1ab699;
+  var Segmented = NS.Segmented;
+  function Demo() {
+  const [m, setM] = React.useState('Auto'),
+    [u, setU] = React.useState('Bytes');
+  return /*#__PURE__*/React.createElement("div", {
+    className: "col g3"
+  }, /*#__PURE__*/React.createElement(Segmented, {
+    options: ['Auto', 'Fixed', 'Single'],
+    value: m,
+    onChange: setM
+  }), /*#__PURE__*/React.createElement(Segmented, {
+    size: "sm",
+    options: ['Bits', 'Bytes'],
+    value: u,
+    onChange: setU
+  }));
+}
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Demo));
+})();
+</script></body></html>

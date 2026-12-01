@@ -24,7 +24,7 @@ import { useI18n } from 'vue-i18n'
 import type { GradeView, LoadRow, ResponsivenessView } from '@/components/result/load'
 import StatusPill from '@/components/status/StatusPill.vue'
 
-// The load card (design_system/components/measurement LoadCard.jsx, measurement.css .load): the
+// The load card (design_system/components/src LoadCard.jsx, measurement.css .load): the
 // bufferbloat grade as a letter in a box of its tone, the scale strip with it marked and its words,
 // never color alone, with the basis; beside it a row per direction with its loaded latency, its
 // source and qualifiers, and the median in ms or "—". The Test screen shows it too, with a live

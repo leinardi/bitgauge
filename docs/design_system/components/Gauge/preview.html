@@ -1,0 +1,58 @@
+<!-- @dsCard group="Measurement" height=380 width=1260 subtitle="Live rate, latency, countdown, offline" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:var(--space-4) var(--space-5)}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}.wrap{flex-wrap:wrap}.g2{gap:var(--space-2)}.g3{gap:var(--space-3)}.g4{gap:var(--space-4)}.g5{gap:var(--space-5)}</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  var NS = window.BitGaugeDesignSystem_1ab699;
+  var Gauge = NS.Gauge, Button = NS.Button;
+  function Demo() {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "card row g5",
+    style: {
+      justifyContent: 'center',
+      padding: 'var(--space-3)'
+    }
+  }, /*#__PURE__*/React.createElement(Gauge, {
+    value: 612e6,
+    bandLo: 560e6,
+    bandHi: 640e6,
+    peak: 640e6,
+    eyebrow: "Download",
+    eyebrowIcon: "arrow-down",
+    readout: "612",
+    unit: "Mbit/s",
+    note: "avg so far 598 \xB7 peak 612"
+  }), /*#__PURE__*/React.createElement(Gauge, {
+    compact: true,
+    mode: "ms",
+    value: 3.1,
+    color: "var(--series-latency)",
+    eyebrow: "Latency",
+    eyebrowIcon: "activity",
+    readout: "3.1",
+    unit: "ms",
+    note: "median 3.1 \xB7 ping 12 of 20"
+  }), /*#__PURE__*/React.createElement(Gauge, {
+    compact: true,
+    state: "countdown",
+    countdownLeft: 2.4,
+    eyebrow: "Auto-start in",
+    eyebrowIcon: "timer",
+    unit: ['second', 'seconds'],
+    note: "Esc cancels"
+  }), /*#__PURE__*/React.createElement(Gauge, {
+    compact: true,
+    state: "offline",
+    icon: "server-off",
+    title: "Server unreachable",
+    message: "speed.home.lan didn't respond.",
+    action: /*#__PURE__*/React.createElement(Button, {
+      size: "sm",
+      icon: "refresh-cw"
+    }, "Retry")
+  }));
+}
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Demo));
+})();
+</script></body></html>

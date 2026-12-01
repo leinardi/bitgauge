@@ -21,7 +21,7 @@ import { computed } from 'vue'
 
 import { LOGO_BOX, logoGeometry } from '@/components/brand/logo'
 
-// The BitGauge mark (design_system components/brand/Logo.jsx, brand/logo.ts): the track, the
+// The BitGauge mark (design_system/components/src/Logo.jsx, brand/logo.ts): the track, the
 // download and upload arcs and, above 20 px, the dashed latency arc, colored by the series tokens
 // through classes. Decorative: the wordmark or the link around it names it.
 const props = defineProps<{ size: number }>()

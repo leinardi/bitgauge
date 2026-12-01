@@ -20,7 +20,7 @@
 import { useI18n } from 'vue-i18n'
 
 // The History screen while the stored results load (ui/screens.md section 3, loading; kit
-// History.jsx): placeholders where the chips, the trend and the rows or cards will be.
+// History.dc.html): placeholders where the chips, the trend and the rows or cards will be.
 
 const { t } = useI18n()
 const CHIPS = ['w-14', 'w-16', 'w-16', 'w-18', 'w-19']

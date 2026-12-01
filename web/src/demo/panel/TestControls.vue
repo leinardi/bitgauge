@@ -24,7 +24,7 @@ import { inputClass, rowClass, segmentClass, segmentGroupClass, selectClass } fr
 import { DEMO_RESPONSIVENESS, isDemoResponsiveness } from '@/demo/responsiveness'
 import { isScenarioName } from '@/demo/scenarios'
 
-// The demo panel's Test screen section (frontend.md section 9, kit App.jsx): a forced state, a
+// The demo panel's Test screen section (frontend.md section 9, kit Main.dc.html): a forced state, a
 // CPU-bound Worker, the error kind, the responsiveness case, the Continuous scenarios' run length
 // and the timer resolution.
 

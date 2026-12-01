@@ -56,12 +56,12 @@ import { moveFocus } from '@/lib/focus'
 import { DEFAULT_AUTO_START, storedContinuous } from '@/lib/settingsStorage'
 import { SECOND } from '@/lib/urlValues'
 
-// The Test screen (ui/screens.md section 1, kit TestScreen.jsx): idle, the auto-start countdown,
-// running per phase, done, cancelled, error and offline, from the run's live view. A complete result
-// is saved to history as the run ends (ui/flows.md section 1 step 5), and the idle state links to the
-// latest saved result. The engine's Worker starts with the page, is configured with the settings
-// stored in this browser over the server's defaults, and the URL parameters on top, as soon as they
-// are known (ui/url-params.md), and ends when the page unmounts.
+// The Test screen (ui/screens.md section 1, kit TestScreen.dc.html): idle, the auto-start
+// countdown, running per phase, done, cancelled, error and offline, from the run's live view. A
+// complete result is saved to history as the run ends (ui/flows.md section 1 step 5), and the idle
+// state links to the latest saved result. The engine's Worker starts with the page, is configured
+// with the settings stored in this browser over the server's defaults, and the URL parameters on
+// top, as soon as they are known (ui/url-params.md), and ends when the page unmounts.
 
 const { info, reachability, refresh, nextCheckS } = useInfo()
 const url = useUrlParams()
@@ -179,7 +179,7 @@ watch(
 )
 const { state: saveState } = useResultSave(run.result)
 const history = useHistory()
-// The latest saved result, in the idle state while no countdown runs (kit TestScreen.jsx).
+// The latest saved result, in the idle state while no countdown runs (kit TestScreen.dc.html).
 const lastResult = computed(() => (state.value === 'idle' && !counting.value ? (history.results.value[0] ?? null) : null))
 
 const streams = computed(() => {

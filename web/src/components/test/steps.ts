@@ -19,7 +19,8 @@
 
 import type { MeasuringPhase } from '@/engine/messages'
 
-// The phase indicator's steps (ui/screens.md section 1, design_system/components/phase-indicator.md).
+// The phase indicator's steps (ui/screens.md section 1,
+// design_system/docs/components/phase-indicator.md).
 
 /** What a step shows; the Test screen derives it from the engine's phase events and the result. */
 export type StepState = 'pending' | 'active' | 'done' | 'failed' | 'cancelled' | 'skipped' | 'capped'

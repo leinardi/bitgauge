@@ -24,9 +24,9 @@ import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/actions/AppButton.vue'
 import NoticeBox from '@/components/test/NoticeBox.vue'
 
-// The auto-start notice of the countdown (ui/flows.md section 2, kit TestScreen.jsx): the seconds
-// left and why the test is about to start, a link's `run` or the stored Auto-start, with Cancel. It
-// is a status message, info in tone.
+// The auto-start notice of the countdown (ui/flows.md section 2, kit TestScreen.dc.html): the
+// seconds left and why the test is about to start, a link's `run` or the stored Auto-start, with
+// Cancel. It is a status message, info in tone.
 
 const props = defineProps<{ remainingMs: number; fromLink: boolean }>()
 defineEmits<{ cancel: [] }>()

@@ -30,8 +30,8 @@ import { type DateRange, filterResults, firstDay, NO_FILTER } from '@/history/fi
 import { type TimedText, timeRange } from '@/lib/timeText'
 import { tokenPx } from '@/lib/tokenPx'
 
-// The date-range filter (ui/screens.md section 3; kit History.jsx, Popover and OptionRows in
-// design_system/components/actions): the last 7, 30 or 90 days or all time, applied at once with
+// The date-range filter (ui/screens.md section 3; kit History.dc.html, Popover and OptionRows in
+// design_system/components/src): the last 7, 30 or 90 days or all time, applied at once with
 // each preset's count, or a custom range of two date fields applied with Apply. Both days are
 // inclusive local dates. The button is the popover's anchor rather than its trigger, so the dialog
 // keeps its own name, Date range, as the kit's does, instead of taking the button's.

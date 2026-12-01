@@ -17,10 +17,10 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// Where the labels on a chart's top rows sit (design_system/components/charts.md, placeTopLabels
-// in Chart.jsx): each phase's name right of its separator, each mark's label left of its line. A
-// mark label that would cross another label, or leave the plot, takes the other side of its line
-// when it fits there, else the first row below where it crosses nothing. Rows are
+// Where the labels on a chart's top rows sit (design_system/docs/components/charts.md,
+// placeTopLabels in Chart.jsx): each phase's name right of its separator, each mark's label left of
+// its line. A mark label that would cross another label, or leave the plot, takes the other side of
+// its line when it fits there, else the first row below where it crosses nothing. Rows are
 // --chart-label-row apart, or the tallest label's height when that is taller, so a second-row label
 // never reaches into the first.
 

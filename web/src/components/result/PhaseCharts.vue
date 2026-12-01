@@ -26,9 +26,9 @@ import PhaseChart from '@/components/result/PhaseChart.vue'
 import WindowTable from '@/components/result/WindowTable.vue'
 import type { Result } from '@/engine/messages'
 
-// The per-phase charts (ui/screens.md section 2, kit ResultDetail.jsx): the directions side by side
-// on wide screens and the idle latency across both, stacked on narrow ones; each toggles between its
-// chart and its table on its own.
+// The per-phase charts (ui/screens.md section 2, kit ResultDetail.dc.html): the directions side by
+// side on wide screens and the idle latency across both, stacked on narrow ones; each toggles
+// between its chart and its table on its own.
 
 const props = defineProps<{ result: Result; units: 'bits' | 'bytes' }>()
 

@@ -28,8 +28,8 @@ import RowActions from '@/components/history/RowActions.vue'
 import type { RowView } from '@/components/history/rows'
 
 // A stored result as a card on narrow screens (ui/screens.md section 3, responsive notes; kit
-// History.jsx): its selection, then the label, date, protocol and grade over download, upload and
-// latency, linking to its detail, and the action menu. Every control is 44 px for touch.
+// History.dc.html): its selection, then the label, date, protocol and grade over download, upload
+// and latency, linking to its detail, and the action menu. Every control is 44 px for touch.
 
 const props = defineProps<{ row: RowView; selected: boolean }>()
 const emit = defineEmits<{ toggle: []; open: []; remove: [] }>()

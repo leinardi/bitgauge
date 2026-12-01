@@ -1,0 +1,135 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "About.dc.html": {
+      "h": 900,
+      "page": "screens",
+      "title": "About — screen component",
+      "w": 1440,
+      "x": 1520,
+      "y": 1020
+    },
+    "History.dc.html": {
+      "h": 900,
+      "page": "screens",
+      "title": "History — screen component",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "prototype",
+      "title": "Desktop — interactive prototype",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "prototype",
+      "title": "Phone — interactive prototype",
+      "w": 390,
+      "x": 1520,
+      "y": 0
+    },
+    "ResultDetail.dc.html": {
+      "h": 900,
+      "page": "screens",
+      "title": "Result detail — screen component",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Settings.dc.html": {
+      "h": 900,
+      "page": "screens",
+      "title": "Settings — screen component",
+      "w": 1440,
+      "x": 0,
+      "y": 1020
+    },
+    "TestScreen.dc.html": {
+      "h": 900,
+      "page": "screens",
+      "title": "Test — screen component",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-21T12:47:09Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/VT6XwXafAYzsoH3ZkjthQq",
+      "copiedAt": "2026-11-22T17:42:43Z",
+      "namespace": "bitgaugedesignsystem_1ab699",
+      "title": "BitGauge Design System",
+      "version": "1795369351-3d4b"
+    }
+  ],
+  "launch": {
+    "page": "prototype",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "s1",
+    "t2"
+  ],
+  "notes": {
+    "s1": {
+      "fill": "teal",
+      "page": "prototype",
+      "text": "Both boards are the whole app: press Play, then Start test or navigate. Each board's Tweaks force any state: scenario, speed, forced Test/History/Result states, About layers. Theme switches in the header, as in the product.",
+      "w": 360,
+      "x": 1990,
+      "y": 0
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "prototype",
+      "text": "BitGauge prototype",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "screens",
+      "text": "Screens",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Phone.dc.html",
+    "TestScreen.dc.html",
+    "ResultDetail.dc.html",
+    "History.dc.html",
+    "Settings.dc.html",
+    "About.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "prototype",
+      "name": "Prototype"
+    },
+    {
+      "id": "screens",
+      "name": "Screens"
+    }
+  ],
+  "title": "BitGauge prototype"
+}

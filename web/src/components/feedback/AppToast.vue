@@ -26,7 +26,7 @@ import AppButton from '@/components/actions/AppButton.vue'
 import type { ToastTone } from '@/components/feedback/notify'
 import { cn } from '@/lib/utils'
 
-// The kit's Toast (design_system/components/feedback: Toast.jsx, feedback.css .toast; ui/screens.md
+// The kit's Toast (design_system/components/src: Toast.jsx, feedback.css .toast; ui/screens.md
 // section 8), drawn inside vue-sonner, which places, stacks and times it: the tone's border and
 // icon, the title, a message line, an action and Dismiss. An undo toast counts its time down in the
 // message, paused while the toaster is; the countdown is drawn, not announced: the live region

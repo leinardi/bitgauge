@@ -28,10 +28,10 @@ import { useUplot } from '@/components/chart/useUplot'
 import { decadeLabel, latencyTop, rateDecades, type TimeTick, type TimeWindow } from '@/components/history/trendAxes'
 import { useTheme } from '@/composables/useTheme'
 
-// One small multiple of the History trend (ui/screens.md section 3; kit History.jsx): a metric over
-// the results' start times on uPlot, a line through the results that have the number and a marker
-// on each, filled for a complete result and hollow for a partial or error one. Rates use a log
-// scale of whole decades, latency a linear one from 0, the time axis the window and ticks the
+// One small multiple of the History trend (ui/screens.md section 3; kit History.dc.html): a metric
+// over the results' start times on uPlot, a line through the results that have the number and a
+// marker on each, filled for a complete result and hollow for a partial or error one. Rates use a
+// log scale of whole decades, latency a linear one from 0, the time axis the window and ticks the
 // trend gives (trendAxes.ts); a single result's marker carries its value. The colors are the
 // theme's tokens, read again when it changes.
 
@@ -57,8 +57,8 @@ const props = withDefaults(
   { divisor: 1 },
 )
 
-// The kit's plot size: 130 px high, 120 px on a narrow screen (History.jsx th), and at most 340 px
-// wide (tw), the host's max-w-85.
+// The kit's plot size: 130 px high, 120 px on a narrow screen (History.dc.html th), and at most 340
+// px wide (tw), the host's max-w-85.
 const narrow = useMediaQuery('(max-width: 767.98px)')
 const height = computed(() => (narrow.value ? 120 : 130))
 
@@ -109,7 +109,8 @@ function tickText(at: number): string {
   return tick?.today === true ? t('history.trend.today') : (tick?.year === true ? month : day).value.format(at * 1000)
 }
 
-// The single result's value, left of its marker, where the plot drew it (History.jsx mkTrend lbl).
+// The single result's value, left of its marker, where the plot drew it (History.dc.html mkTrend
+// lbl).
 const single = shallowRef<{ left: string; top: string; text: string } | null>(null)
 function placeSingle(chart: uPlot): void {
   const drawn = props.points.flatMap((point) => (point.value === null ? [] : [{ at: point.at, value: point.value }]))
@@ -130,7 +131,7 @@ function options(size: { width: number; height: number }): uPlot.Options {
     height: size.height,
     cursor: { show: false },
     legend: { show: false },
-    // The kit's plot inset above, 6 px (History.jsx pt); the axes set the others.
+    // The kit's plot inset above, 6 px (History.dc.html pt); the axes set the others.
     padding: [6, null, 0, null],
     scales: { x: { time: true, range: () => [props.frame.from, props.frame.to] }, y: props.log ? { distr: 3, range: () => [first(), last()] } : { range: () => [first(), last()] } },
     axes: [

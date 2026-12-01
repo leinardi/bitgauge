@@ -6,8 +6,9 @@ default_stages: [pre-commit]
 # The upstream skills are vendored byte for byte: skills-lock.json records the hash of each folder
 # as upstream ships it, so no hook may rewrite them (whitespace, end of file, markdown fixes). The
 # skills this repository writes itself, beside them under .agents/skills, are linted as usual.
-# web/design is vendored from the design system artifact the same way (docs/README.md): excluded too.
-exclude: '^(\.agents/skills/(fallow|vue-best-practices|vue-router-best-practices|vue-testing-best-practices)/|web/design/)'
+# The design under docs/design_system and web/design is copied from the claude.ai artifacts unedited
+# (docs/README.md, Provenance Rule): excluded too.
+exclude: '^(\.agents/skills/(fallow|vue-best-practices|vue-router-best-practices|vue-testing-best-practices)/|docs/design_system/|web/design/)'
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -96,6 +97,16 @@ repos:
       - id: check-license-headers
         name: license headers
         entry: scripts/check-license-headers.sh
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+      # docs/design_system and web/design hold exactly what the last import wrote: every file against
+      # its hash in docs/design_system/SOURCE.json. Reads both trees whole, and pre-commit drops deleted
+      # paths, so it always runs; pinned to one stage as above.
+      - id: design-snapshot
+        name: design snapshot
+        entry: node scripts/design-import.mjs --check
         language: system
         pass_filenames: false
         always_run: true

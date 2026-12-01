@@ -20,7 +20,7 @@
 import type { Wording } from '@/components/test/wording'
 import type { Experience, Result, ScoreBand, ScoreInput, Scores } from '@/engine/messages'
 
-// The quality list's contents (ui/screens.md section 6, design_system/components/measurement
+// The quality list's contents (ui/screens.md section 6, design_system/components/src
 // QualityList.jsx): a row per experience, streaming, gaming and video calls, with its band's name,
 // or the inputs it is missing; the basis when the scores rest on one direction; always an upper
 // bound, since packet loss is not measured.
@@ -113,8 +113,8 @@ export function qualityView(result: Result, wording: Wording): QualityView | nul
 }
 
 /**
- * The Test screen's list without a result to score (the kit's TestScreen.jsx): every experience "—"
- * before a run ends, or "needs a full test" when it ended without a result.
+ * The Test screen's list without a result to score (the kit's TestScreen.dc.html): every experience
+ * "—" before a run ends, or "needs a full test" when it ended without a result.
  */
 export function pendingQualityView(wording: Wording, ended = false): QualityView {
   const text = ended ? wording.t('result.quality.needsFullTest') : '—'

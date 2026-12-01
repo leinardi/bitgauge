@@ -16,7 +16,7 @@
   You should have received a copy of the GNU General Public License
   along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
 -->
-<!-- The kit's ChangedMark (design_system/components/status Chip.jsx, status.css `.chgd`): a setting that differs from its default. -->
+<!-- The kit's ChangedMark (design_system/components/src Chip.jsx, status.css `.chgd`): a setting that differs from its default. -->
 <template>
   <span class="inline-flex items-center gap-1 text-(length:--text-micro) font-medium text-primary-text">
     <span

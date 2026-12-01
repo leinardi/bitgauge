@@ -25,7 +25,7 @@ import { continuousDirection } from '@/lib/continuous'
 import { formatLatency, latencyNumber, rpmNumber } from '@/lib/format'
 import { protocolLabel } from '@/lib/protocol'
 
-// The load card's contents (ui/screens.md section 6, design_system/components/measurement
+// The load card's contents (ui/screens.md section 6, design_system/components/src
 // LoadCard.jsx): the bufferbloat grade in letter and words with its basis, and the loaded latency
 // of each direction that ran with a latency path, labeled with its source: the median with its p90
 // and the increase over idle, "vs idle over" the idle path when idle latency ran on the other one,
@@ -241,10 +241,10 @@ export function responsivenessView(result: Result, wording: Wording, detailed = 
 }
 
 /**
- * The Test screen's block of a standard run (the kit's TestScreen.jsx): a row per direction the run
- * plans, in its order, the result's where it has one, else the one its phase carried as it ended
- * (ui/screens.md section 1), and "—" where it has none yet or did not run, under the protocol the
- * info phase recorded until a block names its own.
+ * The Test screen's block of a standard run (the kit's TestScreen.dc.html): a row per direction the
+ * run plans, in its order, the result's where it has one, else the one its phase carried as it
+ * ended (ui/screens.md section 1), and "—" where it has none yet or did not run, under the protocol
+ * the info phase recorded until a block names its own.
  */
 export function plannedResponsivenessView(
   result: Result | null,

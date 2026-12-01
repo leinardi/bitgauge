@@ -19,12 +19,12 @@
 
 import type { LinkProfile } from '@/demo/link'
 
-// The demo panel's Responsiveness (frontend.md section 9, the kit's RESP_OPTS in App.jsx): five
-// cases of path B, each made by the link rather than set on the result. `ok` leaves the link as
-// it is, which on the LAN reports h2 and probes that reuse their connection; `uncertain` makes the
-// probes open a new connection; `needs-h2` reports http/1.1; `not-reported` an empty protocol; and
-// `few-samples` leaves /small unanswered while an upload is in flight, so the upload's path B has
-// too few samples (measurement.md section 12.4).
+// The demo panel's Responsiveness (frontend.md section 9, the kit's resp in Main.dc.html's
+// data-props): five cases of path B, each made by the link rather than set on the result. `ok` leaves the link
+// as it is, which on the LAN reports h2 and probes that reuse their connection; `uncertain` makes
+// the probes open a new connection; `needs-h2` reports http/1.1; `not-reported` an empty protocol;
+// and `few-samples` leaves /small unanswered while an upload is in flight, so the upload's path B
+// has too few samples (measurement.md section 12.4).
 
 export type DemoResponsiveness = 'ok' | 'uncertain' | 'needs-h2' | 'not-reported' | 'few-samples'
 

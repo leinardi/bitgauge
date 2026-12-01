@@ -24,7 +24,7 @@ import { useI18n } from 'vue-i18n'
 
 import type { ParameterGroup } from '@/components/result/parameters'
 
-// The test parameters card (ui/screens.md section 2, kit ResultDetail.jsx): groups of label and
+// The test parameters card (ui/screens.md section 2, kit ResultDetail.dc.html): groups of label and
 // value rows; on the one-column layout below the desktop breakpoint, a disclosure, closed at first.
 
 defineProps<{ groups: ParameterGroup[] }>()

@@ -29,7 +29,7 @@ import SettingRow from '@/components/settings/SettingRow.vue'
 import type { Direction } from '@/engine/messages'
 import { MAX_DURATION_S, MIN_DURATION_S, SECOND, wholeNumber } from '@/lib/urlValues'
 
-// The duration of each direction (ui/screens.md section 4, kit Settings.jsx): a minimum and a
+// The duration of each direction (ui/screens.md section 4, kit Settings.dc.html): a minimum and a
 // maximum in whole seconds, 5–600 s, the minimum at most the maximum; "custom" once they differ
 // from the preset's. A field's error shows under its direction's row, as the kit's does. A bound
 // held back because of the other is checked again whenever the other changes, and saved once it is

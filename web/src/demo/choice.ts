@@ -92,7 +92,7 @@ export const DEFAULTS: Choice = {
   openResult: false,
 }
 
-/** The scenario whose run the Result detail shows (ResultDetail.jsx), which takes the Result detail's Responsiveness. */
+/** The scenario whose run the Result detail shows (ResultDetail.dc.html), which takes the Result detail's Responsiveness. */
 const RESULT_RUN: DemoScenarioName = 'upload-gap'
 
 type ChoiceStorage = Pick<Storage, 'getItem' | 'setItem'>

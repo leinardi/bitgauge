@@ -24,7 +24,7 @@ import type { ContinuousSeries } from '@/composables/useContinuousSeries'
 import type { Direction, TestSettings } from '@/engine/messages'
 import { clockTime, secondsNumber } from '@/lib/format'
 
-// What the live chart says in words (design_system/components/charts.md, Chart or table): its
+// What the live chart says in words (design_system/docs/components/charts.md, Chart or table): its
 // title, its legend, the meta line of where the run stands, and the summary that labels it for
 // assistive technology, built from the readout the gauge shows, never a static title.
 

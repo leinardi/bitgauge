@@ -28,8 +28,8 @@ import ResetAllDialog from '@/components/settings/ResetAllDialog.vue'
 import SettingsCard from '@/components/settings/SettingsCard.vue'
 import { moveFocus } from '@/lib/focus'
 
-// The changed settings (ui/screens.md section 4, kit Settings.jsx): each setting that differs from
-// its default, with the default, the value and a reset, and Reset all to defaults after
+// The changed settings (ui/screens.md section 4, kit Settings.dc.html): each setting that differs
+// from its default, with the default, the value and a reset, and Reset all to defaults after
 // confirmation.
 
 const { t, locale } = useI18n()
