@@ -67,12 +67,14 @@ contradicts `docs/features/` goes to the spec first.
      whose selector crosses a component boundary also needs its `.sc-host-x` variant.
 3. **Render** the changed boards offline before and after, in both themes.
 4. **Show** the diff and the screenshots, and wait for the approval.
-5. **Publish** only the changed files: first the design system's, then the prototype's `ds/` copy of
+5. **Publish** only the changed files (`publish` with the artifact's `url`, `root` the folder of
+   copies, `file_path` one changed file by its full path and `files` the others by their listed
+   paths; never `force`): first the design system's, then the prototype's `ds/` copy of
    the same files and its boards. Set `lastChange` in `design-system.json` last, read right before.
-   Record each publish that succeeded. After a `tokens.json` change, list the design system until its
-   `tokens.css` is the regenerated one (if it stays old, ask the user to open the design system's page
-   once), check that it differs only by the approved change, and send it unchanged as the prototype's
-   `ds/<folder>/tokens.css`.
+   Record each publish that succeeded. After a `tokens.json` change, list the design system until
+   its `tokens.css` is the regenerated one (if it stays old, ask the user to open the design
+   system's page once), check that it differs only by the approved change, and send it unchanged as
+   the prototype's `ds/<folder>/tokens.css`.
 6. **Confirm** by listing again: the sent files have the hashes you sent, the others their old ones.
 7. **Sync** (section 1) into a pull request that also removes the fixed notes from
    [`design-system-upstream.md`](../../../docs/engineering/design-system-upstream.md) and the
