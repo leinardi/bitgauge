@@ -2,5 +2,6 @@
 *.iml
 .idea/*
 
-# Vendored from the design export, never hand-edited (docs/README.md).
+# The design, never hand-edited (docs/README.md).
+docs/design_system/
 web/design/

@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/bitgaugedesignsystem_1ab699/tokens.css">
+<link rel="stylesheet" href="ds/bitgaugedesignsystem_1ab699/components/bundle.css">
+<script src="ds/bitgaugedesignsystem_1ab699/components/bundle.js"></script>
+<script src="/_blob/617d3ae52be676702a83651002efa788"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; background: var(--bg-base); color: var(--fg); font-family: var(--font-sans); min-height: 100%; display: flex; flex-direction: column">
+	<sc-if value="{{v.desktop}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Nav" variant="top" active="settings" status="{{srvStatus}}"></x-import></sc-if>
+	<sc-if value="{{v.mobile}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Nav" variant="mobile-top" active="settings" status="{{srvStatus2}}"></x-import></sc-if>
+	<main style="flex: 1; width: 100%; max-width: var(--layout-max); margin: 0 auto; box-sizing: border-box; padding: {{LPadPadding}}; display: grid; grid-template-columns: {{LColsGridTemplateColumns}}; gap: var(--space-6); align-items: start">
+		<div style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
+			<header style="display: flex; flex-direction: column; gap: var(--space-1-5)">
+				<h1 style="margin: 0; font-size: {{LH1FontSize}}; font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight)">Settings</h1>
+				<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1-5) var(--space-3); font-size: var(--text-sm); color: var(--fg-subtle)">
+					<sc-if value="{{v.allSaved}}" hint-placeholder-val="{{true}}"><span role="status" style="display: inline-flex; align-items: center; gap: var(--space-1-25); color: var(--ok-fg)"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="circle-check" size="{{size}}"></x-import>Saved</span></sc-if>
+					<sc-if value="{{v.hasErr}}" hint-placeholder-val="{{true}}"><span role="status" style="display: inline-flex; align-items: center; gap: var(--space-1-25); color: var(--danger-fg)">
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="circle-alert" size="{{size2}}"></x-import>
+							{{errCountLabel}}
+						</span></sc-if>
+					<span>Changes save automatically in this browser and apply to the next test.</span>
+				</div>
+			</header>
+			<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" labelled-by="s-preset" icon="gauge"><div style="display: flex; flex-direction: column; gap: var(--space-4)">
+					<div role="radiogroup" aria-labelledby="s-preset" style="display: grid; grid-template-columns: {{LPresetColsGridTemplateColumns}}; gap: var(--space-2-5)"><sc-for list="{{presetsItems}}" as="item" hint-placeholder-count="3"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChoiceCard" selected="{{item.aria2}}" icon="{{item.icon}}" title="{{item.t}}" on-select="{{item.pick}}">{{item.text}}<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="badge"><sc-if value="{{item.def}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.StatusPill" size="sm" dot="{{item.dot}}">Default</x-import></sc-if></x-import></x-import></sc-for></div>
+					<sc-if value="{{v.isCont}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface-1)">
+							<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3) var(--space-3-5); border-bottom: 1px solid var(--border-subtle)">
+								<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: var(--space-0-75)">
+									<span style="font-size: var(--text-sm); font-weight: var(--weight-semibold)">Direction</span>
+									<span style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Continuous measures one direction until you stop it.</span>
+								</div>
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Segmented" ariaLabel="Continuous direction" dc-props="{{segS}}"></x-import>
+							</div>
+							<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3) var(--space-3-5)">
+								<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: var(--space-0-75)">
+									<span style="font-size: var(--text-sm); font-weight: var(--weight-semibold)">Run length</span>
+									<span style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Optional. None by default. A whole number of minutes, hours or days, 1 minute to 7 days.</span>
+								</div>
+								<div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1-5)">
+									<div style="display: flex; align-items: center; gap: var(--space-2)">
+										<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Switch" checked="{{runSwAria}}" aria-label="Stop after a set time" on-change="{{v.runSw.on}}"></x-import>
+										<sc-if value="{{v.runLimit}}" hint-placeholder-val="{{true}}">
+												<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono}}" invalid="{{v.F.runVal.bad}}" value="{{v.F.runVal.val}}" placeholder="none" aria-label="Run length" aria-invalid="{{v.F.runVal.aria}}" aria-describedby="{{v.F.runVal.desc}}" on-change="{{v.F.runVal.onChange}}" on-blur="{{v.F.runVal.onBlur}}" on-key-down="{{v.F.runVal.onKeyDown}}" dc-props="{{props}}"></x-import>
+												<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Select" aria-label="Run length unit" value="{{v.runUnit}}" on-change="{{v.setRunUnit}}" options="{{options}}" dc-props="{{props2}}"></x-import>
+											</sc-if>
+										<sc-if value="{{v.noRunLimit}}" hint-placeholder-val="{{true}}"><span style="font-size: var(--text-sm); color: var(--fg-muted)">No limit</span></sc-if>
+									</div>
+									<sc-if value="{{v.F.runVal.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.runVal.eid}}" dc-props="{{props3}}">{{FRunVal}}</x-import></sc-if>
+								</div>
+							</div>
+						</div></sc-if>
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-4); opacity: {{phasesOpacityOpacity}}">
+						<div role="group" aria-labelledby="s-phases" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-4)">
+							<span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--fg-muted)">
+								<span id="s-phases">Phases</span>
+								<sc-if value="{{v.C.phases}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if>
+							</span>
+							<sc-for list="{{phasesItems}}" as="ph" hint-placeholder-count="3"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Checkbox" checked="{{ph.aria2}}" disabled="{{ph.dis}}" on-change="{{ph.on}}" icon="{{ph.icon}}" icon-color="{{ph.c}}">{{ph.text}}</x-import></sc-for>
+						</div>
+						<div style="display: flex; align-items: center; gap: var(--space-2); margin-left: {{LOrderMlMarginLeft}}; opacity: {{orderOpacityOpacity}}; pointer-events: {{orderPePointerEvents}}">
+							<span style="font-size: var(--text-sm); color: var(--fg-muted)">Order</span>
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Segmented" ariaLabel="Phase order" dc-props="{{segS2}}"></x-import>
+						</div>
+						<span style="flex-basis: 100%; font-size: var(--text-micro); color: var(--fg-subtle)">{{phasesHelp}}</span>
+					</div>
+				</div><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title"><span id="s-preset">Test preset</span></x-import></x-import>
+			<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" labelled-by="s-conn" icon="layers" padded="{{padded}}"><div style="display: flex; flex-direction: column">
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-bottom: 1px solid var(--border-subtle)">
+						<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-75)">
+							<span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Parallel streams<sc-if value="{{v.C.streams}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></span>
+							<span style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Auto ramps 1 → 2 → 4 → 6 streams and stops when adding streams no longer helps. {{nCap}} Single shows one connection.</span>
+						</div>
+						<div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap">
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Segmented" ariaLabel="Parallel streams" dc-props="{{segS3}}"></x-import>
+							<sc-if value="{{v.isFixed}}" hint-placeholder-val="{{true}}"><div role="group" aria-label="Stream count" style="display: flex; align-items: center; border: 1px solid var(--border-default); border-radius: var(--radius-md); height: 34px; overflow: hidden; background: var(--surface-1)">
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm" icon-only="{{iconOnly}}" icon="minus" aria-label="Fewer streams" disabled="{{v.nMin}}" on-click="{{v.nDec}}" dc-props="{{props4}}"></x-import>
+									<input type="text" inputMode="numeric" role="spinbutton" aria-label="Streams" aria-valuemin="{{ariavaluemin}}" aria-valuemax="{{v.nCap}}" aria-valuenow="{{v.n}}" value="{{v.nShown}}" onChange="{{v.nType}}" onKeyDown="{{v.nKey}}" onBlur="{{v.nCommit}}" style="width: 34px; height: 32px; padding: 0; border: none; outline: none; background: transparent; color: var(--fg); text-align: center; font-family: var(--font-mono); font-size: var(--text-sm)">
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm" icon-only="{{iconOnly2}}" icon="plus" aria-label="More streams" disabled="{{v.nMax}}" on-click="{{v.nInc}}" dc-props="{{props5}}"></x-import>
+								</div></sc-if>
+						</div>
+					</div>
+					<sc-if value="{{v.timed}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-5); padding: var(--space-3-5) var(--space-4); border-bottom: 1px solid var(--border-subtle)">
+							<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-75)">
+								<span style="font-size: var(--text-sm); font-weight: var(--weight-semibold)">Duration per direction</span>
+								<span style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">A direction ends after the minimum once results are stable, and runs up to the maximum on slow or noisy links.</span>
+							</div>
+							<div style="display: flex; flex-direction: column; gap: var(--space-2-5)">
+								<div style="display: flex; flex-direction: column; gap: var(--space-1-5)">
+									<div style="display: flex; align-items: center; gap: var(--space-2)">
+										<span style="width: 118px; display: flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-sm)"><span style="color: var(--series-download); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="arrow-down" size="{{size3}}" stroke="{{stroke}}"></x-import></span>Download<sc-if value="{{v.C.dl}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-micro); font-weight: var(--weight-medium); color: var(--primary-text)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary)"></span>custom</span></sc-if></span>
+										<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono2}}" invalid="{{v.F.dlMin.bad}}" suffix="s" value="{{v.F.dlMin.val}}" aria-label="Download minimum seconds" aria-invalid="{{v.F.dlMin.aria}}" aria-describedby="{{v.F.dlMin.desc}}" on-change="{{v.F.dlMin.onChange}}" on-blur="{{v.F.dlMin.onBlur}}" on-key-down="{{v.F.dlMin.onKeyDown}}" dc-props="{{props6}}"></x-import>
+										<span style="color: var(--fg-subtle)">–</span>
+										<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono3}}" invalid="{{v.F.dlMax.bad}}" suffix="s" value="{{v.F.dlMax.val}}" aria-label="Download maximum seconds" aria-invalid="{{v.F.dlMax.aria}}" aria-describedby="{{v.F.dlMax.desc}}" on-change="{{v.F.dlMax.onChange}}" on-blur="{{v.F.dlMax.onBlur}}" on-key-down="{{v.F.dlMax.onKeyDown}}" dc-props="{{props7}}"></x-import>
+									</div>
+									<sc-if value="{{v.F.dlMin.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.dlMin.eid}}" dc-props="{{props8}}">{{FDlMin}}</x-import></sc-if>
+									<sc-if value="{{v.F.dlMax.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.dlMax.eid}}" dc-props="{{props9}}">{{FDlMax}}</x-import></sc-if>
+								</div>
+								<div style="display: flex; flex-direction: column; gap: var(--space-1-5)">
+									<div style="display: flex; align-items: center; gap: var(--space-2)">
+										<span style="width: 118px; display: flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-sm)"><span style="color: var(--series-upload); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="arrow-up" size="{{size4}}" stroke="{{stroke2}}"></x-import></span>Upload<sc-if value="{{v.C.ul}}" hint-placeholder-val="{{true}}"><span style="display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-micro); font-weight: var(--weight-medium); color: var(--primary-text)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary)"></span>custom</span></sc-if></span>
+										<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono4}}" invalid="{{v.F.ulMin.bad}}" suffix="s" value="{{v.F.ulMin.val}}" aria-label="Upload minimum seconds" aria-invalid="{{v.F.ulMin.aria}}" aria-describedby="{{v.F.ulMin.desc}}" on-change="{{v.F.ulMin.onChange}}" on-blur="{{v.F.ulMin.onBlur}}" on-key-down="{{v.F.ulMin.onKeyDown}}" dc-props="{{props10}}"></x-import>
+										<span style="color: var(--fg-subtle)">–</span>
+										<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono5}}" invalid="{{v.F.ulMax.bad}}" suffix="s" value="{{v.F.ulMax.val}}" aria-label="Upload maximum seconds" aria-invalid="{{v.F.ulMax.aria}}" aria-describedby="{{v.F.ulMax.desc}}" on-change="{{v.F.ulMax.onChange}}" on-blur="{{v.F.ulMax.onBlur}}" on-key-down="{{v.F.ulMax.onKeyDown}}" dc-props="{{props11}}"></x-import>
+									</div>
+									<sc-if value="{{v.F.ulMin.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.ulMin.eid}}" dc-props="{{props12}}">{{FUlMin}}</x-import></sc-if>
+									<sc-if value="{{v.F.ulMax.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.ulMax.eid}}" dc-props="{{props13}}">{{FUlMax}}</x-import></sc-if>
+								</div>
+							</div>
+						</div></sc-if>
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4)">
+						<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-75)">
+							<span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Data cap per test<sc-if value="{{v.C.cap}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></span>
+							<span style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Useful on metered mobile links. A direction stops early when the cap is reached and the result is marked.</span>
+						</div>
+						<div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1-5)">
+							<div style="display: flex; align-items: center; gap: var(--space-2-5)">
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Switch" checked="{{capSwAria}}" aria-label="Data cap" on-change="{{v.capSw.on}}"></x-import>
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono6}}" invalid="{{v.F.capMB.bad}}" suffix="MB" value="{{v.F.capMB.val}}" disabled="{{v.capOff}}" aria-label="Data cap in MB" aria-invalid="{{v.F.capMB.aria}}" aria-describedby="{{v.F.capMB.desc}}" on-change="{{v.F.capMB.onChange}}" on-blur="{{v.F.capMB.onBlur}}" on-key-down="{{v.F.capMB.onKeyDown}}" dc-props="{{capOpacity}}"></x-import>
+							</div>
+							<sc-if value="{{v.F.capMB.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.capMB.eid}}" dc-props="{{props14}}">{{FCapMB}}</x-import></sc-if>
+						</div>
+					</div>
+				</div><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title"><span id="s-conn">Connections and limits</span></x-import></x-import>
+			<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" labelled-by="s-disp" icon="monitor" padded="{{padded2}}"><div style="display: flex; flex-direction: column">
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-bottom: 1px solid var(--border-subtle)">
+						<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-75)">
+							<label for="s-label" style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Result label<sc-if value="{{v.C.label}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></label>
+							<span id="s-label-d" style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Optional, up to 64 characters. Pre-fills the label of every result in this browser.</span>
+						</div>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" id="s-label" value="{{v.label}}" on-change="{{v.setLabel}}" max-length="{{maxLength}}" placeholder="None" aria-describedby="s-label-d" dc-props="{{props15}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="suffix"><span class="ds-mono-sm" aria-hidden="true">{{labelCount}}</span></x-import></x-import>
+					</div>
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-bottom: 1px solid var(--border-subtle)">
+						<div style="flex: 1 1 240px"><span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Units<sc-if value="{{v.C.units}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></span></div>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Segmented" ariaLabel="Units" dc-props="{{segS4}}"></x-import>
+					</div>
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-bottom: 1px solid var(--border-subtle)">
+						<div style="flex: 1 1 240px"><span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Theme<sc-if value="{{v.C.theme}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></span></div>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Segmented" ariaLabel="Theme" dc-props="{{segS5}}"></x-import>
+					</div>
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-bottom: 1px solid var(--border-subtle)">
+						<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-75)">
+							<span style="font-size: var(--text-sm); font-weight: var(--weight-semibold)">Language</span>
+							<span style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Only shipped languages are listed.</span>
+						</div>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Select" icon="languages" aria-label="Language" options="{{options2}}" dc-props="{{props16}}"></x-import>
+					</div>
+					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4)">
+						<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-75)">
+							<span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Auto-start on page load<sc-if value="{{v.C.auto}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></span>
+							<span style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Shows a countdown first, so you can cancel. Also available as <span style="font-family: var(--font-mono)">?run=1</span>.</span>
+						</div>
+						<div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1-5)">
+							<div style="display: flex; align-items: center; gap: var(--space-2-5)">
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Switch" checked="{{autoSwAria}}" aria-label="Auto-start" on-change="{{v.autoSw.on}}"></x-import>
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono7}}" invalid="{{v.F.countdown.bad}}" suffix="s" value="{{v.F.countdown.val}}" disabled="{{v.autoOff}}" aria-label="Countdown seconds" aria-invalid="{{v.F.countdown.aria}}" aria-describedby="{{v.F.countdown.desc}}" on-change="{{v.F.countdown.onChange}}" on-blur="{{v.F.countdown.onBlur}}" on-key-down="{{v.F.countdown.onKeyDown}}" dc-props="{{autoOpacity}}"></x-import>
+							</div>
+							<sc-if value="{{v.F.countdown.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.countdown.eid}}" dc-props="{{props17}}">{{FCountdown}}</x-import></sc-if>
+						</div>
+					</div>
+				</div><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title"><span id="s-disp">Display and behavior</span></x-import></x-import>
+			<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" labelled-by="s-adv" padded="{{padded3}}">
+				<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Disclosure" icon="sliders" title="Advanced" title-id="s-adv" summary="{{v.advSummary}}" expanded="{{v.advOpen}}" controls="adv-body" on-toggle="{{v.toggleAdv}}"></x-import>
+				<sc-if value="{{v.advOpen}}" hint-placeholder-val="{{true}}"><div id="adv-body">
+						<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-top: 1px solid var(--border-subtle)">
+							<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-5)">
+								<span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Warm-up<sc-if value="{{v.C.warm}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></span>
+								<span class="ds-caption" style="line-height: var(--lh-compact)">Auto ends warm-up once throughput settles. Samples during warm-up are discarded.</span>
+							</div>
+							<div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1-5)">
+								<div style="display: flex; align-items: center; gap: var(--space-2)">
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Segmented" ariaLabel="Warm-up" dc-props="{{segS6}}"></x-import>
+									<sc-if value="{{v.warmFixed}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono8}}" invalid="{{v.F.warmS.bad}}" suffix="s" value="{{v.F.warmS.val}}" aria-label="Warm-up seconds" aria-describedby="{{v.F.warmS.desc}}" on-change="{{v.F.warmS.onChange}}" on-blur="{{v.F.warmS.onBlur}}" on-key-down="{{v.F.warmS.onKeyDown}}" dc-props="{{props18}}"></x-import></sc-if>
+								</div>
+								<sc-if value="{{v.F.warmS.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.warmS.eid}}" dc-props="{{props19}}">{{FWarmS}}</x-import></sc-if>
+							</div>
+						</div>
+						<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-top: 1px solid var(--border-subtle)">
+							<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-5)">
+								<span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Ping count<sc-if value="{{v.C.pings}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></span>
+								<span class="ds-caption" style="line-height: var(--lh-compact)">Used for idle latency and jitter. {{pingsHelp}}</span>
+							</div>
+							<div style="display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1-5)">
+								<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono9}}" invalid="{{v.F.pings.bad}}" suffix="pings" value="{{v.F.pings.val}}" aria-label="Ping count" aria-describedby="{{v.F.pings.desc}}" on-change="{{v.F.pings.onChange}}" on-blur="{{v.F.pings.onBlur}}" on-key-down="{{v.F.pings.onKeyDown}}" dc-props="{{props20}}"></x-import>
+								<sc-if value="{{v.F.pings.bad}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.FieldError" id="{{v.F.pings.eid}}" dc-props="{{props21}}">{{FPings}}</x-import></sc-if>
+							</div>
+						</div>
+						<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-top: 1px solid var(--border-subtle)">
+							<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-5)">
+								<span style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Overhead compensation<sc-if value="{{v.C.overhead}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></span>
+								<span class="ds-caption" style="line-height: var(--lh-compact)">Adds estimated protocol overhead to measured throughput. Shown next to every number when not 0 %.</span>
+								<sc-if value="{{v.C.overhead}}" hint-placeholder-val="{{true}}"><span class="ds-caption" style="display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1)">Shown as <span class="ds-num" style="color: var(--fg)">941 Mbit/s</span><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Chip" size="sm">{{overhead}}</x-import></span></sc-if>
+							</div>
+							<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Select" aria-label="Overhead compensation" value="{{v.overhead}}" on-change="{{v.setOverhead}}" options="{{overheadOpts}}" dc-props="{{props22}}"></x-import>
+						</div>
+					</div></sc-if>
+			</x-import>
+		</div>
+		<aside style="display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
+			<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" labelled-by="s-share" icon="link"><div style="display: flex; flex-direction: column; gap: var(--space-2-5)">
+					<span style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Opens BitGauge with the settings that differ from the defaults.</span>
+					<div style="display: flex; gap: var(--space-1-5)">
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" mono="{{mono10}}" read-only="{{readOnly}}" value="{{v.url}}" aria-label="Shareable URL" dc-props="{{props23}}"></x-import>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" icon-only="{{iconOnly3}}" icon="{{v.copyIcon}}" aria-label="Copy link" on-click="{{v.copyUrl}}"></x-import>
+					</div>
+					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Checkbox" size="sm" checked="{{incRunAria}}" on-change="{{v.toggleIncRun}}">Include <code class="ds-num" style="font-size: inherit">run=1</code> (start automatically)</x-import>
+					<sc-if value="{{v.hasNotInUrl}}" hint-placeholder-val="{{true}}"><span style="display: flex; align-items: flex-start; gap: var(--space-1-5); font-size: var(--text-micro); color: var(--fg-subtle); line-height: var(--lh-compact)"><span style="display: flex; margin-top: var(--space-0-25)"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="info" size="{{size5}}"></x-import></span>Not in the link: {{notInUrl}}</span></sc-if>
+				</div><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title"><span id="s-share">Shareable link</span></x-import></x-import>
+			<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" labelled-by="s-changed" icon="sliders" padded="{{padded4}}">
+				<sc-if value="{{v.hasChanges}}" hint-placeholder-val="{{true}}"><ul style="margin: 0; list-style: none; padding: var(--space-1) var(--space-4) var(--space-1)"><sc-for list="{{changedItems}}" as="item" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: var(--space-2-5); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle)">
+									<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+										<span style="font-size: var(--text-sm)">{{item.text}}</span>
+										<span style="font-family: var(--font-mono); font-size: var(--text-micro); color: var(--fg-subtle)">default {{item.text2}}</span>
+									</span>
+									<span style="font-family: var(--font-mono); font-size: var(--text-caption); color: var(--primary-text); text-align: right">{{item.text3}}</span>
+									<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="ghost" size="sm" icon-only="{{item.iconOnly}}" icon="rotate-ccw" aria-label="{{item.label}}" title="{{item.label}}" on-click="{{item.reset}}" dc-props="{{item.props}}"></x-import>
+								</li></sc-for></ul></sc-if>
+				<sc-if value="{{v.noChanges}}" hint-placeholder-val="{{true}}"><div style="padding: var(--space-3-5) var(--space-4) var(--space-0-5); font-size: var(--text-sm); color: var(--fg-muted)">Everything is at its default.</div></sc-if>
+				<div style="padding: var(--space-3) var(--space-4)"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="danger" size="sm" icon="rotate-ccw" disabled="{{v.noChanges}}" on-click="{{v.openReset}}" dc-props="{{props24}}">Reset all to defaults</x-import></div>
+			<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="title"><span id="s-changed">Changed from defaults</span></x-import><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="actions"><span class="ds-mono-sm">{{changedCount}}</span></x-import></x-import>
+		</aside>
+	</main>
+	<sc-if value="{{v.mobile}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Nav" variant="mobile-dock" active="settings" status="{{srvStatus3}}"></x-import></sc-if>
+	<sc-if value="{{v.confirm}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Dialog" on-close="{{v.closeReset}}" align="{{mobile}}" footer-stack="{{v.mobile}}" dc-props="{{resetSettingsDialogResetChanged}}"></x-import></sc-if>
+	<sc-if value="{{v.keepAsk}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Dialog" on-close="{{v.keepCancel}}" align="{{mobile2}}" footer-stack="{{v.mobile}}" dc-props="{{keepDurationsDialogKeepCancel}}"></x-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+var DS = window.BitGaugeDesignSystem_1ab699;
+function __a(f) { try { return f(); } catch (e) { return undefined; } }
+function __x(f) { try { var x = f(); return x == null || x === false || x === true ? null : [x]; } catch (e) { return null; } }
+function __c(f) { try { return !!f(); } catch (e) { return false; } }
+function __css(f, unitless) { try { var x = f(); return x == null || x === false ? '' : typeof x === 'number' && x !== 0 && !unitless ? x + 'px' : String(x); } catch (e) { return ''; } }
+// a list item keeps its own fields and gains the values its markup needs ($ holds a plain value)
+function __I(x, h) { return x && typeof x === 'object' && !Array.isArray(x) ? Object.assign({}, x, h) : Object.assign({ $: x }, h); }
+function __L(f, g) { var l; try { l = f(); } catch (e) { l = null; } return Array.isArray(l) ? l.map(g) : []; }
+/* BitGauge web UI kit — Settings
+ * Props:
+ *   mobile: boolean  (default false)
+ *   preset: "quick" | "standard" | "extended" | "continuous"  (default "extended")
+ *   advanced: boolean  (default false)
+ *   invalid: boolean  (default false)
+ *   confirmReset: boolean  (default false)
+ *   streamsMax: number  (server's streams.max; default 6)
+ */
+class Component extends DCLogic {
+  renderVals() {
+    this.__prev = this.__rs;
+    this.__rs = this.state;
+    const v = this.__vals();
+    // Segmented props from the option rows renderVals builds ({ t, icon, c, aria, on }).
+    // Segmented props from the option rows renderVals builds ({ t, icon, c, aria, on }).
+    const seg = (opts = []) => {
+      const cur = opts.find(o => o.aria === true || o.aria === 'true') || {};
+      return {
+        options: opts.map(o => ({
+          value: o.t,
+          label: o.t,
+          icon: o.icon,
+          color: o.c
+        })),
+        value: cur.t,
+        onChange: val => {
+          const o = opts.find(x => x.t === val);
+          o && o.on && o.on();
+        }
+      };
+    };
+    return {
+      v,
+      srvStatus: __a(() => this.props.srvStatus || "connected"),
+      srvStatus2: __a(() => this.props.srvStatus || "connected"),
+      LPadPadding: __css(() => v.L?.pad, false),
+      LColsGridTemplateColumns: __css(() => v.L?.cols, false),
+      LH1FontSize: __css(() => v.L?.h1, false),
+      size: __a(() => 14),
+      size2: __a(() => 14),
+      errCountLabel: __x(() => v.errCountLabel),
+      LPresetColsGridTemplateColumns: __css(() => v.L?.presetCols, false),
+      presetsItems: __L(() => v.presets || [], (p, $index) => {
+        return __I(p, {
+          aria2: __a(() => p?.aria === 'true' || p?.aria === true),
+          dot: __a(() => false),
+          text: __x(() => p?.d)
+        });
+      }),
+      segS: __a(() => ({
+        ...seg(v.S?.dir)
+      })),
+      runSwAria: __a(() => v.runSw?.aria === 'true'),
+      mono: __a(() => true),
+      props: __a(() => ({
+        style: {
+          width: "72px"
+        }
+      })),
+      options: __a(() => [{
+        value: 'm',
+        label: 'minutes'
+      }, {
+        value: 'h',
+        label: 'hours'
+      }, {
+        value: 'd',
+        label: 'days'
+      }]),
+      props2: __a(() => ({
+        style: {
+          width: "112px"
+        }
+      })),
+      props3: __a(() => ({
+        style: {
+          maxWidth: "280px"
+        }
+      })),
+      FRunVal: __x(() => v.F?.runVal?.err),
+      phasesOpacityOpacity: __css(() => v.phasesOpacity, true),
+      phasesItems: __L(() => v.phases || [], (ph, $index) => {
+        return __I(ph, {
+          aria2: __a(() => ph?.aria === 'true' || ph?.aria === true),
+          text: __x(() => ph?.t)
+        });
+      }),
+      LOrderMlMarginLeft: __css(() => v.L?.orderMl, false),
+      orderOpacityOpacity: __css(() => v.orderOpacity, true),
+      orderPePointerEvents: __css(() => v.orderPe, false),
+      segS2: __a(() => ({
+        ...seg(v.S?.order)
+      })),
+      phasesHelp: __x(() => v.phasesHelp),
+      padded: __a(() => false),
+      nCap: __x(() => 'Fixed runs 1–' + v.nCap + '.'),
+      segS3: __a(() => ({
+        ...seg(v.S?.streams)
+      })),
+      iconOnly: __a(() => true),
+      props4: __a(() => ({
+        style: {
+          height: "32px",
+          width: "32px",
+          borderRadius: "0"
+        }
+      })),
+      ariavaluemin: __a(() => 1),
+      iconOnly2: __a(() => true),
+      props5: __a(() => ({
+        style: {
+          height: "32px",
+          width: "32px",
+          borderRadius: "0"
+        }
+      })),
+      size3: __a(() => 14),
+      stroke: __a(() => 2),
+      mono2: __a(() => true),
+      props6: __a(() => ({
+        style: {
+          width: "76px"
+        }
+      })),
+      mono3: __a(() => true),
+      props7: __a(() => ({
+        style: {
+          width: "76px"
+        }
+      })),
+      props8: __a(() => ({
+        style: {
+          maxWidth: "320px"
+        }
+      })),
+      FDlMin: __x(() => v.F?.dlMin?.err),
+      props9: __a(() => ({
+        style: {
+          maxWidth: "320px"
+        }
+      })),
+      FDlMax: __x(() => v.F?.dlMax?.err),
+      size4: __a(() => 14),
+      stroke2: __a(() => 2),
+      mono4: __a(() => true),
+      props10: __a(() => ({
+        style: {
+          width: "76px"
+        }
+      })),
+      mono5: __a(() => true),
+      props11: __a(() => ({
+        style: {
+          width: "76px"
+        }
+      })),
+      props12: __a(() => ({
+        style: {
+          maxWidth: "320px"
+        }
+      })),
+      FUlMin: __x(() => v.F?.ulMin?.err),
+      props13: __a(() => ({
+        style: {
+          maxWidth: "320px"
+        }
+      })),
+      FUlMax: __x(() => v.F?.ulMax?.err),
+      capSwAria: __a(() => v.capSw?.aria === 'true'),
+      mono6: __a(() => true),
+      capOpacity: __a(() => ({
+        style: {
+          width: "110px",
+          opacity: v.capOpacity
+        }
+      })),
+      props14: __a(() => ({
+        style: {
+          maxWidth: "280px"
+        }
+      })),
+      FCapMB: __x(() => v.F?.capMB?.err),
+      padded2: __a(() => false),
+      maxLength: __a(() => 64),
+      labelCount: __x(() => v.labelCount),
+      props15: __a(() => ({
+        style: {
+          width: "200px"
+        }
+      })),
+      segS4: __a(() => ({
+        ...seg(v.S?.units)
+      })),
+      segS5: __a(() => ({
+        ...seg(v.S?.theme)
+      })),
+      options2: __a(() => ['English']),
+      props16: __a(() => ({
+        style: {
+          width: "200px"
+        }
+      })),
+      autoSwAria: __a(() => v.autoSw?.aria === 'true'),
+      mono7: __a(() => true),
+      autoOpacity: __a(() => ({
+        style: {
+          width: "96px",
+          opacity: v.autoOpacity
+        }
+      })),
+      props17: __a(() => ({
+        style: {
+          maxWidth: "280px"
+        }
+      })),
+      FCountdown: __x(() => v.F?.countdown?.err),
+      padded3: __a(() => false),
+      segS6: __a(() => ({
+        ...seg(v.S?.warm)
+      })),
+      mono8: __a(() => true),
+      props18: __a(() => ({
+        style: {
+          width: "84px"
+        }
+      })),
+      props19: __a(() => ({
+        style: {
+          maxWidth: "280px"
+        }
+      })),
+      FWarmS: __x(() => v.F?.warmS?.err),
+      pingsHelp: __x(() => v.pingsHelp),
+      mono9: __a(() => true),
+      props20: __a(() => ({
+        style: {
+          width: "110px"
+        }
+      })),
+      props21: __a(() => ({
+        style: {
+          maxWidth: "280px"
+        }
+      })),
+      FPings: __x(() => v.F?.pings?.err),
+      overhead: __x(() => '+' + v.overhead + ' % overhead compensation'),
+      overheadOpts: __a(() => (v.overheadOpts || []).map(o => ({
+        value: o.v,
+        label: o.t
+      }))),
+      props22: __a(() => ({
+        style: {
+          width: "240px"
+        }
+      })),
+      mono10: __a(() => true),
+      readOnly: __a(() => true),
+      props23: __a(() => ({
+        style: {
+          flex: "1",
+          minWidth: "0"
+        }
+      })),
+      iconOnly3: __a(() => true),
+      incRunAria: __a(() => v.incRunAria === 'true' || v.incRunAria === true),
+      size5: __a(() => 12),
+      notInUrl: __x(() => v.notInUrl),
+      changedCount: __x(() => v.changedCount),
+      padded4: __a(() => false),
+      changedItems: __L(() => v.changed || [], (c, $index) => {
+        return __I(c, {
+          text: __x(() => c?.k),
+          text2: __x(() => c?.d),
+          text3: __x(() => c?.v),
+          iconOnly: __a(() => true),
+          props: __a(() => ({
+            style: {
+              width: "28px"
+            }
+          }))
+        });
+      }),
+      props24: __a(() => ({
+        style: {
+          width: "100%",
+          justifyContent: "center"
+        }
+      })),
+      srvStatus3: __a(() => this.props.srvStatus || "connected"),
+      mobile: __a(() => v.mobile ? 'top' : 'center'),
+      resetSettingsDialogResetChanged: __a(() => ({
+        ...DS.resetSettingsDialog({
+          changed: v.resetChanged,
+          onCancel: v.closeReset,
+          onConfirm: v.doReset
+        })
+      })),
+      mobile2: __a(() => v.mobile ? 'top' : 'center'),
+      keepDurationsDialogKeepCancel: __a(() => ({
+        ...DS.keepDurationsDialog(Object.assign({
+          onCancel: v.keepCancel,
+          onUsePreset: v.keepPreset,
+          onKeep: v.keepCustom
+        }, v.keepArgs))
+      }))
+    };
+  }
+  state = this.initState();
+  P() {
+    return {
+      quick: {
+        t: 'Quick',
+        icon: 'zap',
+        d: 'Fixed 3 streams · 5–10 s per direction · 10 pings',
+        streams: 'fixed',
+        n: 3,
+        dl: [5, 10],
+        ul: [5, 10],
+        pings: 10
+      },
+      standard: {
+        t: 'Standard',
+        icon: 'gauge',
+        d: 'Auto streams · 10–20 s down, 15–25 s up · 20 pings',
+        streams: 'auto',
+        dl: [10, 20],
+        ul: [15, 25],
+        pings: 20,
+        def: true
+      },
+      extended: {
+        t: 'Extended',
+        icon: 'timer',
+        d: 'Auto streams · 20–40 s per direction · 50 pings',
+        streams: 'auto',
+        dl: [20, 40],
+        ul: [20, 40],
+        pings: 50
+      },
+      continuous: {
+        t: 'Continuous',
+        icon: 'infinity',
+        d: 'Auto streams, Standard ramp · one direction until stopped · 20 pings',
+        streams: 'auto',
+        pings: 20
+      }
+    };
+  }
+  on(v) {
+    return !!v && v !== 'false' && v !== '0';
+  }
+  defaults() {
+    return {
+      preset: 'standard',
+      dir: 'download',
+      runLimit: false,
+      runUnit: 'h',
+      phases: {
+        latency: true,
+        download: true,
+        upload: true
+      },
+      order: 'down',
+      ov: {},
+      v: {
+        capMB: 500,
+        countdown: 3,
+        warmS: 2,
+        runVal: null
+      },
+      cap: false,
+      label: '',
+      nDraft: null,
+      units: 'bits',
+      theme: 'system',
+      autostart: false,
+      warm: 'auto',
+      overhead: '0',
+      drafts: {},
+      err: {},
+      keepAsk: null
+    };
+  }
+  initState() {
+    const p = this.props || {};
+    // Real product state: the prototype keeps the saved settings and passes them back in.
+    if (p.saved) return Object.assign(this.defaults(), p.saved, {
+      theme: p.theme || p.saved.theme,
+      advOpen: !!p.saved.advOpen,
+      confirm: false,
+      copied: false,
+      drafts: {},
+      err: {},
+      keepAsk: null
+    });
+    const preset = p.preset || 'extended';
+    if (p.onSettings) return Object.assign(this.defaults(), {
+      preset,
+      theme: p.theme || 'system',
+      advOpen: this.on(p.advanced),
+      confirm: false,
+      incRun: false,
+      copied: false
+    });
+    const st = Object.assign(this.defaults(), {
+      preset,
+      ov: {
+        streams: 'fixed',
+        n: 4
+      },
+      cap: true,
+      advOpen: this.on(p.advanced),
+      confirm: this.on(p.confirmReset),
+      incRun: false,
+      copied: false
+    });
+    if (preset === 'continuous') {
+      st.runLimit = true;
+      st.v.runVal = 2;
+    }
+    const P = this.P()[preset];
+    if (this.on(p.invalid) && P.dl) {
+      st.drafts = {
+        dlMin: String(P.dl[1] + 10)
+      };
+      st.err = {
+        dlMin: 'Must be at most the maximum (' + P.dl[1] + ' s). Not saved · Esc restores ' + P.dl[0] + ' s.'
+      };
+    }
+    return st;
+  }
+  componentDidUpdate(pp, ps) {
+    ps = this.__prev;
+    const p = this.props;
+    if (p.onSettings) {
+      if (pp.theme !== p.theme && p.theme && p.theme !== this.state.theme) this.setState({
+        theme: p.theme
+      });else if (ps !== this.state) p.onSettings(this.state, this._changed);
+      return;
+    }
+    if (pp.preset !== p.preset || pp.invalid !== p.invalid) this.setState(this.initState());else {
+      if (pp.advanced !== p.advanced) this.setState({
+        advOpen: this.on(p.advanced)
+      });
+      if (pp.confirmReset !== p.confirmReset) this.setState({
+        confirm: this.on(p.confirmReset)
+      });
+    }
+  }
+  pv(st) {
+    const P = this.P()[st.preset];
+    return {
+      dlMin: P.dl && P.dl[0],
+      dlMax: P.dl && P.dl[1],
+      ulMin: P.ul && P.ul[0],
+      ulMax: P.ul && P.ul[1],
+      pings: P.pings
+    };
+  }
+  eff(k, st) {
+    if (k in st.ov) return st.ov[k];
+    const pv = this.pv(st);
+    if (k in pv) return pv[k];
+    return st.v[k];
+  }
+  unitOf(k, st) {
+    return k === 'capMB' ? 'MB' : k === 'pings' ? 'pings' : k === 'runVal' ? {
+      m: 'min',
+      h: 'h',
+      d: 'days'
+    }[st.runUnit] : 's';
+  }
+  validate(k, str, st) {
+    const R = {
+      dlMin: [5, 600],
+      dlMax: [5, 600],
+      ulMin: [5, 600],
+      ulMax: [5, 600],
+      capMB: [1, 100000],
+      countdown: [1, 30],
+      pings: [6, 200],
+      warmS: [1, 60],
+      runVal: {
+        m: [1, 10080],
+        h: [1, 168],
+        d: [1, 7]
+      }[st.runUnit]
+    }[k];
+    const s = String(str).trim(),
+      n = Number(s),
+      u = this.unitOf(k, st);
+    // Run length: empty is valid and means none (screens.md §4); a value is a whole number of the unit, 60 s to 7 days.
+    if (k === 'runVal' && s === '') return null;
+    const cur = this.eff(k, st),
+      restore = cur == null ? 'no run length' : cur + ' ' + u;
+    let msg = null;
+    if (s === '' || !isFinite(n) || !R[2] && !Number.isInteger(n) || n < R[0] || n > R[1]) msg = k === 'runVal' ? 'Run length must be 1 minute to 7 days.' : /^(dl|ul)/.test(k) ? 'Enter whole seconds from 5 s to 10 min (600 s).' : 'Enter a ' + (R[2] ? '' : 'whole ') + 'number from ' + R[0] + ' to ' + R[1] + '.';else if (/Min$/.test(k) && n > this.eff(k.replace('Min', 'Max'), st)) msg = 'Must be at most the maximum (' + this.eff(k.replace('Min', 'Max'), st) + ' s).';else if (/Max$/.test(k) && n < this.eff(k.replace('Max', 'Min'), st)) msg = 'Must be at least the minimum (' + this.eff(k.replace('Max', 'Min'), st) + ' s).';
+    return msg ? msg + ' Not saved · Esc restores ' + restore + '.' : null;
+  }
+  drop(o, k) {
+    const c = Object.assign({}, o);
+    delete c[k];
+    return c;
+  }
+  check(k, el) {
+    const st = this.state,
+      str = st.drafts[k];
+    if (str === undefined) return;
+    const e = this.validate(k, str, st);
+    if (e) {
+      this.setState({
+        err: Object.assign({}, st.err, {
+          [k]: e
+        })
+      });
+      return;
+    } // error shown, focus stays free: Tab moves on
+    const n = String(str).trim() === '' ? null : Number(String(str).trim());
+    this.setState(s => {
+      const pv = this.pv(s),
+        out = {
+          drafts: this.drop(s.drafts, k),
+          err: this.drop(s.err, k)
+        };
+      if (k in pv) {
+        const ov = Object.assign({}, s.ov);
+        if (n === pv[k]) delete ov[k];else ov[k] = n;
+        out.ov = ov;
+      } else out.v = Object.assign({}, s.v, {
+        [k]: n
+      });
+      return out;
+    });
+  }
+  field(k) {
+    const st = this.state,
+      e = st.err[k],
+      d = st.drafts[k],
+      cur = this.eff(k, st);
+    return {
+      val: d !== undefined ? d : cur == null ? '' : String(cur),
+      bad: !!e,
+      err: e || '',
+      eid: 'err-' + k,
+      desc: e ? 'err-' + k : undefined,
+      // Invalid keeps its error styling; the focus ring comes from :focus-within only, so Tab moves it on.
+      cls: 'input mono' + (e ? ' invalid' : ''),
+      aria: e ? 'true' : 'false',
+      onChange: ev => {
+        const val = ev.target.value;
+        this.setState(s => {
+          const out = {
+            drafts: Object.assign({}, s.drafts, {
+              [k]: val
+            })
+          };
+          if (s.err[k]) {
+            const ne = this.validate(k, val, s);
+            out.err = ne ? Object.assign({}, s.err, {
+              [k]: ne
+            }) : this.drop(s.err, k);
+          }
+          return out;
+        });
+      },
+      onBlur: ev => this.check(k, ev.target),
+      onKeyDown: ev => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          this.check(k, ev.target);
+        } else if (ev.key === 'Escape') this.setState(s => ({
+          drafts: this.drop(s.drafts, k),
+          err: this.drop(s.err, k)
+        }));
+      }
+    };
+  }
+  seg(opts, cur, set) {
+    return opts.map(o => ({
+      t: o[1],
+      icon: o[2],
+      c: o[3],
+      aria: o[0] === cur ? 'true' : 'false',
+      on: () => set(o[0])
+    }));
+  }
+  sw(isOn, toggle) {
+    return {
+      aria: isOn ? 'true' : 'false',
+      on: toggle
+    };
+  }
+  resetOv(keys, extra) {
+    this.setState(s => {
+      const ov = Object.assign({}, s.ov),
+        drafts = Object.assign({}, s.drafts),
+        err = Object.assign({}, s.err);
+      keys.forEach(k => {
+        delete ov[k];
+        delete drafts[k];
+        delete err[k];
+      });
+      return Object.assign({
+        ov,
+        drafts,
+        err
+      }, extra || {});
+    });
+  }
+  __vals() {
+    const s = this.state,
+      m = this.on(this.props.mobile),
+      PR = this.P(),
+      D = this.defaults();
+    const P = PR[s.preset];
+    const isCont = s.preset === 'continuous',
+      timed = !isCont;
+    const set = o => this.setState(o);
+    // Fixed count runs 1 to the server's streams.max (GET /info); the fixture's server gives 6.
+    const nCap = Math.max(1, Number(this.props.streamsMax) || 6);
+    const setN = nv => this.setState(st => {
+      const ov = Object.assign({}, st.ov),
+        pn2 = this.P()[st.preset].n || 3;
+      nv = Math.min(nCap, Math.max(1, nv));
+      if (nv === pn2) delete ov.n;else ov.n = nv;
+      return {
+        ov,
+        nDraft: null
+      };
+    });
+    const sm = s.ov.streams || P.streams,
+      pn = P.n || 3,
+      n = s.ov.n != null ? s.ov.n : pn;
+    const streamsLbl = (mode, k) => mode === 'auto' ? 'Auto' : mode === 'single' ? 'Single' : 'Fixed · ' + k;
+    const dur = (a, b) => a + '–' + b + ' s';
+    const e = k => this.eff(k, s);
+    const dirName = s.dir === 'download' ? 'download' : 'upload';
+    const runSet = s.runLimit && s.v.runVal != null;
+    const runStr = runSet ? s.v.runVal + {
+      m: ' min',
+      h: ' h',
+      d: ' d'
+    }[s.runUnit] : '';
+    // Continuous: the directions give way to its one direction; only idle latency stays a choice.
+    const phOn = isCont ? {
+      latency: s.phases.latency,
+      download: s.dir === 'download',
+      upload: s.dir === 'upload'
+    } : s.phases;
+    const phAll = isCont ? phOn.latency : phOn.latency && phOn.download && phOn.upload;
+    const C = {
+      streams: sm !== P.streams || sm === 'fixed' && n !== pn,
+      dl: timed && ('dlMin' in s.ov || 'dlMax' in s.ov),
+      ul: timed && ('ulMin' in s.ov || 'ulMax' in s.ov),
+      phases: !phAll,
+      cap: s.cap,
+      units: s.units !== 'bits',
+      theme: s.theme !== 'system',
+      label: s.label.trim() !== '',
+      auto: s.autostart || s.v.countdown !== 3,
+      warm: s.warm !== 'auto',
+      pings: 'pings' in s.ov,
+      overhead: s.overhead !== '0'
+    };
+    const changed = [];
+    const add = (k, d, v, reset) => changed.push({
+      k,
+      d,
+      v,
+      reset,
+      label: 'Reset ' + k.toLowerCase()
+    });
+    if (s.preset !== 'standard') add('Preset', 'Standard', P.t + (isCont ? ' · ' + dirName + (runSet ? ' · ' + runStr : '') : ''), () => set({
+      preset: 'standard',
+      dir: 'download',
+      runLimit: false,
+      runUnit: 'h',
+      v: Object.assign({}, s.v, {
+        runVal: null
+      }),
+      drafts: {},
+      err: {}
+    }));
+    if (C.streams) add('Parallel streams', streamsLbl(P.streams, pn), streamsLbl(sm, n), () => this.resetOv(['streams', 'n']));
+    if (C.dl) add('Download duration', dur(P.dl[0], P.dl[1]), dur(e('dlMin'), e('dlMax')), () => this.resetOv(['dlMin', 'dlMax']));
+    if (C.ul) add('Upload duration', dur(P.ul[0], P.ul[1]), dur(e('ulMin'), e('ulMax')), () => this.resetOv(['ulMin', 'ulMax']));
+    if (C.phases) add('Phases', 'All three', ['latency', 'download', 'upload'].filter(k => phOn[k]).map(k => k[0].toUpperCase() + k.slice(1)).join(', '), () => set({
+      phases: isCont ? Object.assign({}, s.phases, {
+        latency: true
+      }) : D.phases
+    }));
+    if (s.order === 'up') add('Phase order', 'Download first', 'Upload first', () => set({
+      order: 'down'
+    }));
+    if (C.cap) add('Data cap', 'Off', s.v.capMB + ' MB', () => set({
+      cap: false,
+      v: Object.assign({}, s.v, {
+        capMB: 500
+      })
+    }));
+    if (C.label) add('Result label', 'None', s.label.trim(), () => set({
+      label: ''
+    }));
+    if (C.units) add('Units', 'Bits', 'Bytes', () => set({
+      units: 'bits'
+    }));
+    if (C.theme) add('Theme', 'System', s.theme === 'light' ? 'Light' : 'Dark', () => set({
+      theme: 'system'
+    }));
+    if (C.auto) add('Auto-start', 'Off · 3 s', (s.autostart ? 'On' : 'Off') + ' · ' + s.v.countdown + ' s', () => set({
+      autostart: false,
+      v: Object.assign({}, s.v, {
+        countdown: 3
+      })
+    }));
+    if (C.warm) add('Warm-up', 'Auto', 'Fixed · ' + s.v.warmS + ' s', () => set({
+      warm: 'auto'
+    }));
+    if (C.pings) add('Ping count', String(P.pings), String(e('pings')), () => this.resetOv(['pings']));
+    if (C.overhead) add('Overhead compensation', 'None', '+' + s.overhead + ' %', () => set({
+      overhead: '0'
+    }));
+    this._changed = changed;
+
+    // url-params.md §2, in table order: run, test, preset, duration, streams, cap, units, lang, theme, label.
+    const q = [];
+    if (s.incRun) q.push('run=1');
+    // `test` always includes idle latency; a set without it is named in "Not in the link".
+    const test = isCont ? s.dir === 'upload' ? 'upload' : null : phOn.download && phOn.upload ? null : phOn.download ? 'download' : phOn.upload ? 'upload' : 'latency';
+    const phLinked = phOn.latency;
+    if (test) q.push('test=' + test);
+    if (s.preset !== 'standard') q.push('preset=' + s.preset);
+    if (isCont && runSet) q.push('duration=' + s.v.runVal * {
+      m: 60,
+      h: 3600,
+      d: 86400
+    }[s.runUnit]);
+    if (C.streams) q.push('streams=' + (sm === 'fixed' ? n : sm));
+    if (C.cap) q.push('cap=' + s.v.capMB + 'MB');
+    if (C.units) q.push('units=' + s.units);
+    if (C.theme) q.push('theme=' + s.theme);
+    if (C.label) q.push('label=' + encodeURIComponent(s.label.trim()));
+    const LINKED = ['Preset', 'Parallel streams', 'Data cap', 'Result label', 'Units', 'Theme'].concat(phLinked ? ['Phases'] : []);
+    const notInUrl = changed.filter(c => !LINKED.includes(c.k)).map(c => c.k);
+    const url = 'https://speed.home.lan/' + (q.length ? '?' + q.join('&') : '');
+    const presets = Object.keys(PR).map(k => {
+      const p = PR[k],
+        sel = k === s.preset,
+        pick = () => {
+          if (sel) return;
+          if (k !== 'continuous' && (C.dl || C.ul)) set({
+            keepAsk: k
+          });else set({
+            preset: k,
+            drafts: {},
+            err: {}
+          });
+        };
+      return {
+        t: p.t,
+        icon: p.icon,
+        d: p.d,
+        def: !!p.def,
+        pick,
+        key: ev => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            pick();
+          }
+        },
+        aria: sel ? 'true' : 'false',
+        bd: sel ? 'var(--primary-border)' : 'var(--border-default)',
+        bg: sel ? 'var(--primary-bg)' : 'var(--surface-1)',
+        ic: sel ? 'var(--primary-text)' : 'var(--fg-subtle)',
+        ring: sel ? '5px solid var(--primary)' : '1.5px solid var(--border-strong)',
+        dot: sel ? 'var(--surface-2)' : 'transparent'
+      };
+    });
+    const onCount = Object.values(phOn).filter(Boolean).length;
+    const phases = [['latency', 'Latency', 'activity', 'var(--series-latency)'], ['download', 'Download', 'arrow-down', 'var(--series-download)'], ['upload', 'Upload', 'arrow-up', 'var(--series-upload)']].map(([k, t, icon, c]) => {
+      const v = phOn[k],
+        dis = isCont ? k !== 'latency' : v && onCount === 1;
+      return {
+        t,
+        icon,
+        c,
+        on2: v,
+        aria: v ? 'true' : 'false',
+        dis,
+        bg: v ? 'var(--primary)' : 'transparent',
+        bd: v ? 'none' : '1.5px solid var(--border-strong)',
+        on: () => {
+          if (!dis) set({
+            phases: Object.assign({}, s.phases, {
+              [k]: !v
+            })
+          });
+        }
+      };
+    });
+    const orderOk = timed && phOn.download && phOn.upload;
+    const errKeys = Object.keys(s.err);
+    const F = {};
+    ['dlMin', 'dlMax', 'ulMin', 'ulMax', 'capMB', 'countdown', 'pings', 'warmS', 'runVal'].forEach(k => {
+      F[k] = this.field(k);
+    });
+    return {
+      mobile: m,
+      desktop: !m,
+      stop: ev => ev.stopPropagation(),
+      L: m ? {
+        pad: 'var(--space-4) var(--space-4) var(--space-6)',
+        cols: 'minmax(0,1fr)',
+        h1: 'var(--text-3xl)',
+        presetCols: 'minmax(0,1fr)',
+        orderMl: '0',
+        cfAlign: 'flex-end',
+        cfTop: '0',
+        cfW: '100%',
+        cfRad: 'var(--radius-xl) var(--radius-xl) 0 0'
+      } : {
+        pad: 'var(--space-6) var(--space-10) var(--space-12)',
+        cols: 'minmax(0,1fr) 340px',
+        h1: 'var(--text-4xl)',
+        presetCols: 'repeat(2, minmax(0,1fr))',
+        orderMl: 'auto',
+        cfAlign: 'flex-start',
+        cfTop: '160px',
+        cfW: '460px',
+        cfRad: 'var(--radius-xl)'
+      },
+      allSaved: !errKeys.length,
+      hasErr: !!errKeys.length,
+      errCountLabel: errKeys.length === 1 ? '1 value not saved' : errKeys.length + ' values not saved',
+      presets,
+      isCont,
+      timed,
+      C,
+      F,
+      phases,
+      S: {
+        dir: this.seg([['download', 'Download', 'arrow-down', 'var(--series-download)'], ['upload', 'Upload', 'arrow-up', 'var(--series-upload)']], s.dir, v => set({
+          dir: v
+        })),
+        order: this.seg([['down', 'Download first'], ['up', 'Upload first']], s.order, v => set({
+          order: v
+        })),
+        streams: this.seg([['auto', 'Auto'], ['fixed', 'Fixed'], ['single', 'Single']], sm, v => this.setState(st => {
+          const ov = Object.assign({}, st.ov);
+          if (v === this.P()[st.preset].streams) delete ov.streams;else ov.streams = v;
+          return {
+            ov
+          };
+        })),
+        units: this.seg([['bits', 'Bits · Mbit/s'], ['bytes', 'Bytes · MB/s']], s.units, v => set({
+          units: v
+        })),
+        theme: this.seg([['light', 'Light', 'sun'], ['dark', 'Dark', 'moon'], ['system', 'System', 'monitor']], s.theme, v => set({
+          theme: v
+        })),
+        warm: this.seg([['auto', 'Auto'], ['fixed', 'Fixed']], s.warm, v => set({
+          warm: v
+        }))
+      },
+      phasesOpacity: '1',
+      orderOpacity: orderOk ? '1' : '0.45',
+      orderPe: orderOk ? 'auto' : 'none',
+      phasesHelp: isCont ? 'Continuous runs the one direction chosen above. Idle latency runs first when it is on.' : 'Idle latency runs first. Turn off a phase to test the others; at least one stays on.',
+      // Switched on, the field starts empty (no run length until a valid value is entered); switched off, it clears.
+      runSw: this.sw(s.runLimit, () => set({
+        runLimit: !s.runLimit,
+        v: Object.assign({}, s.v, {
+          runVal: null
+        }),
+        drafts: this.drop(s.drafts, 'runVal'),
+        err: this.drop(s.err, 'runVal')
+      })),
+      runLimit: s.runLimit,
+      noRunLimit: !s.runLimit,
+      runUnit: s.runUnit,
+      setRunUnit: ev => {
+        const u = ev.target.value,
+          max = {
+            m: 10080,
+            h: 168,
+            d: 7
+          }[u];
+        set({
+          runUnit: u,
+          v: Object.assign({}, s.v, {
+            runVal: s.v.runVal == null ? null : Math.min(s.v.runVal, max)
+          }),
+          drafts: this.drop(s.drafts, 'runVal'),
+          err: this.drop(s.err, 'runVal')
+        });
+      },
+      isFixed: sm === 'fixed',
+      n,
+      nCap,
+      nMin: n <= 1,
+      nMax: n >= nCap,
+      nShown: s.nDraft != null ? s.nDraft : String(n),
+      nDec: () => setN(n - 1),
+      nInc: () => setN(n + 1),
+      // Spinbutton (NumberField): ↑/↓ step, Home/End jump to 1/6, typed digits commit on Enter or blur; out of range reverts.
+      nType: ev => set({
+        nDraft: ev.target.value.replace(/[^0-9]/g, '').slice(0, 2)
+      }),
+      nCommit: () => {
+        const d = s.nDraft;
+        if (d == null) return;
+        const nv = Number(d);
+        if (d !== '' && nv >= 1 && nv <= nCap) setN(nv);else set({
+          nDraft: null
+        });
+      },
+      nKey: ev => {
+        const k = ev.key;
+        if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'Home' || k === 'End' || k === 'PageUp' || k === 'PageDown') {
+          ev.preventDefault();
+          setN(k === 'Home' ? 1 : k === 'End' ? nCap : n + (k === 'ArrowUp' || k === 'PageUp' ? 1 : -1));
+        } else if (k === 'Enter') {
+          ev.preventDefault();
+          ev.target.blur();
+        } else if (k === 'Escape') set({
+          nDraft: null
+        });
+      },
+      label: s.label,
+      setLabel: ev => set({
+        label: ev.target.value.slice(0, 64)
+      }),
+      labelCount: s.label.length + ' / 64',
+      capSw: this.sw(s.cap, () => set({
+        cap: !s.cap
+      })),
+      capOff: !s.cap,
+      capOpacity: s.cap ? '1' : '0.45',
+      autoSw: this.sw(s.autostart, () => set({
+        autostart: !s.autostart
+      })),
+      autoOff: !s.autostart,
+      autoOpacity: s.autostart ? '1' : '0.45',
+      advOpen: s.advOpen,
+      advAria: s.advOpen ? 'true' : 'false',
+      toggleAdv: () => set({
+        advOpen: !s.advOpen
+      }),
+      advSummary: 'Warm-up, ping count, overhead compensation',
+      warmFixed: s.warm === 'fixed',
+      pingsHelp: 'Preset default: ' + P.pings + '.',
+      overhead: s.overhead,
+      setOverhead: ev => set({
+        overhead: ev.target.value
+      }),
+      overheadOpts: [['0', 'None · 0 %'], ['6', 'LibreSpeed default · 6 %'], ['5.13', 'IPv6 · 5.13 %'], ['3.69', 'Alternative · 3.69 %'], ['8.1', 'Alternative 2 · 8.1 %']].map(([v, t]) => ({
+        v,
+        t
+      })),
+      url,
+      notInUrl: notInUrl.join(', '),
+      hasNotInUrl: notInUrl.length > 0,
+      copyIcon: s.copied ? 'check' : 'copy',
+      copyUrl: () => {
+        try {
+          navigator.clipboard && navigator.clipboard.writeText(url);
+        } catch (x) {}
+        set({
+          copied: true
+        });
+        clearTimeout(this._ct);
+        this._ct = setTimeout(() => this.setState({
+          copied: false
+        }), 1500);
+      },
+      incRun: s.incRun,
+      incRunAria: s.incRun ? 'true' : 'false',
+      incRunBg: s.incRun ? 'var(--primary)' : 'transparent',
+      incRunBd: s.incRun ? 'none' : '1.5px solid var(--border-strong)',
+      toggleIncRun: () => set({
+        incRun: !s.incRun
+      }),
+      changed,
+      changedCount: String(changed.length),
+      hasChanges: changed.length > 0,
+      noChanges: changed.length === 0,
+      keepAsk: !!s.keepAsk,
+      keepArgs: s.keepAsk ? {
+        custom: {
+          dl: [e('dlMin'), e('dlMax')],
+          ul: [e('ulMin'), e('ulMax')]
+        },
+        preset: {
+          name: PR[s.keepAsk].t,
+          dl: PR[s.keepAsk].dl,
+          ul: PR[s.keepAsk].ul
+        }
+      } : null,
+      keepCustom: () => set({
+        preset: s.keepAsk,
+        keepAsk: null,
+        drafts: {},
+        err: {}
+      }),
+      keepPreset: () => this.resetOv(['dlMin', 'dlMax', 'ulMin', 'ulMax'], {
+        preset: s.keepAsk,
+        keepAsk: null
+      }),
+      keepCancel: () => set({
+        keepAsk: null
+      }),
+      confirm: s.confirm,
+      openReset: () => set({
+        confirm: true
+      }),
+      closeReset: () => set({
+        confirm: false
+      }),
+      doReset: () => this.setState(Object.assign(this.defaults(), {
+        confirm: false
+      })),
+      resetChanged: changed.map(c => c.k)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!-- @dsCard group="Feedback" height=160 width=900 subtitle="Saved with label field; unsaved partial result" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:var(--space-4) var(--space-5)}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}.wrap{flex-wrap:wrap}.g2{gap:var(--space-2)}.g3{gap:var(--space-3)}.g4{gap:var(--space-4)}.g5{gap:var(--space-5)}</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  var NS = window.BitGaugeDesignSystem_1ab699;
+  var SaveBar = NS.SaveBar, Button = NS.Button;
+  function Demo() {
+  const [l, setL] = React.useState('');
+  return /*#__PURE__*/React.createElement("div", {
+    className: "col g3"
+  }, /*#__PURE__*/React.createElement(SaveBar, {
+    status: "saved",
+    title: "Saved to history",
+    time: "14:02:11",
+    label: {
+      value: l,
+      onChange: e => setL(e.target.value),
+      suggestions: ['LAN', 'Home Wi-Fi']
+    },
+    actions: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Button, {
+      variant: "ghost",
+      size: "sm",
+      icon: "share-2"
+    }, "Share"), /*#__PURE__*/React.createElement(Button, {
+      size: "sm",
+      iconAfter: "chevron-right"
+    }, "Details"))
+  }), /*#__PURE__*/React.createElement(SaveBar, {
+    status: "unsaved",
+    title: "Partial results are not saved",
+    actions: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Button, {
+      size: "sm",
+      icon: "history"
+    }, "Keep in history"), /*#__PURE__*/React.createElement(Button, {
+      variant: "ghost",
+      size: "sm",
+      icon: "file-json"
+    }, "Download JSON"))
+  }));
+}
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Demo));
+})();
+</script></body></html>

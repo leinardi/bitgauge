@@ -1,0 +1,61 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BitGauge Design System</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg-base); color: var(--fg); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .band { position: absolute; top: 0; left: 0; width: 960px; height: 120px; }
+  .band svg { display: block; width: 960px; height: 120px; }
+  .deep { fill: var(--term-bg); }
+  .teal { fill: var(--series-download); }
+  .violet { fill: var(--series-upload); }
+  .blue { fill: var(--series-latency); }
+  .tint { fill: var(--primary-border); }
+  .r-lg { rx: var(--radius-lg); }
+  .r-md { rx: var(--radius-md); }
+  .arc { fill: none; stroke-width: var(--space-2-5); stroke-linecap: round; }
+  .arc.t { stroke: var(--series-download); }
+  .arc.v { stroke: var(--series-upload); }
+  .arc.b { stroke: var(--series-latency); stroke-dasharray: var(--space-1-5) var(--space-2); stroke-width: var(--space-2); stroke-linecap: butt; }
+  .arc.k { stroke: var(--surface-4); }
+  .words { position: absolute; left: var(--space-10); right: var(--space-10); bottom: var(--space-8); }
+  .name { margin: 0; font-size: 64px; line-height: .95; font-weight: 600; letter-spacing: -.02em; color: var(--fg); white-space: nowrap; }
+  .tag { margin: var(--space-2) 0 0 2px; font-size: 14px; line-height: 20px; color: var(--fg-muted); max-width: 440px; }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="band" aria-hidden="true">
+<svg viewBox="0 0 960 120" width="960" height="120">
+<!--
+  blocks      term-bg slab 400×120 (deep ink, the gauge's ground) · series-download 240×120 · series-upload 160×80 · series-latency 80×80 · primary-border tint 248×32; corners radius-lg, satellites radius-md
+  arrangement a strip of unequal bands bleeding off the top, the dark slab first like the Test screen's instrument column
+  pattern     literal motif: the mark's three gauge arcs (teal, violet, dashed latency blue) over a surface-4 track, on the dark slab — "teal = download, violet = upload only, blue = latency, always dashed" (README Visual foundations)
+  scales      gaps space-2 (8) · arc radii space-12/space-8/space-4 (48/32/16) · stroke space-2-5 (10), latency space-2 (8) dashed space-1-5/space-2 · radius-lg 10, radius-md 7
+-->
+  <rect class="deep r-lg" x="40" y="-12" width="400" height="132"/>
+  <path class="arc k" d="M 106.1 97.9 A 48 48 0 1 1 173.9 97.9"/>
+  <path class="arc t" d="M 106.1 97.9 A 48 48 0 1 1 187.9 61.0"/>
+  <path class="arc v" d="M 117.4 86.6 A 32 32 0 0 1 157.1 37.0"/>
+  <path class="arc b" d="M 128.7 75.3 A 16 16 0 0 1 132.7 49.7"/>
+  <path class="arc k" d="M 286.1 97.9 A 48 48 0 1 1 353.9 97.9"/>
+  <path class="arc t" d="M 286.1 97.9 A 48 48 0 0 1 331.2 17.3"/>
+  <path class="arc v" d="M 297.4 86.6 A 32 32 0 1 1 345.9 45.2"/>
+  <path class="arc b" d="M 308.7 75.3 A 16 16 0 0 1 305.2 57.9"/>
+  <rect class="teal r-lg" x="448" y="-12" width="240" height="132"/>
+  <rect class="violet r-md" x="696" y="-12" width="160" height="92"/>
+  <rect class="blue r-md" x="864" y="-12" width="80" height="92"/>
+  <rect class="tint r-md" x="696" y="88" width="248" height="32"/>
+</svg>
+</div>
+<div class="words">
+  <h1 class="name">BitGauge Design System</h1>
+  <p class="tag">An honest, self-hosted speed test for LAN, homelab and VPN links.</p>
+</div>
+</div>
+</body>
+</html>

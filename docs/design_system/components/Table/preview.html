@@ -1,0 +1,138 @@
+<!-- @dsCard group="Layout" height=560 width=900 subtitle="Sortable, selectable rows with numeric columns; grouped rows with row headers (Compare)" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:var(--space-4) var(--space-5)}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}.wrap{flex-wrap:wrap}.g2{gap:var(--space-2)}.g3{gap:var(--space-3)}.g4{gap:var(--space-4)}.g5{gap:var(--space-5)}</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  var NS = window.BitGaugeDesignSystem_1ab699;
+  var Table = NS.Table, Card = NS.Card, Checkbox = NS.Checkbox, GradeLetter = NS.GradeLetter;
+  function Demo() {
+  const rows = [{
+    when: '12 Oct 14:02',
+    label: 'Kitchen Wi-Fi',
+    down: '612',
+    up: '94.1',
+    lat: '3.1',
+    g: 'B'
+  }, {
+    when: '12 Oct 09:40',
+    label: 'VPN',
+    down: '48.2',
+    up: '21.7',
+    lat: '18',
+    g: 'D'
+  }, {
+    when: '11 Oct 22:15',
+    label: 'LAN',
+    down: '941',
+    up: '938',
+    lat: '0.42'
+  }];
+  const groups = [{
+    label: 'Throughput',
+    rows: [{
+      k: 'Download',
+      a: '612 Mbit/s',
+      b: '598 Mbit/s',
+      d: '−2 %'
+    }, {
+      k: 'Upload',
+      a: '438 Mbit/s',
+      b: '431 Mbit/s',
+      d: '−2 %'
+    }]
+  }, {
+    label: 'Latency',
+    rows: [{
+      k: 'Idle',
+      a: '3.1 ms',
+      b: '3.4 ms',
+      d: '+0.3 ms'
+    }, {
+      k: 'Loaded (upload)',
+      a: '42 ms',
+      b: '44 ms',
+      d: '+2 ms'
+    }]
+  }];
+  return /*#__PURE__*/React.createElement("div", {
+    className: "col g4"
+  }, /*#__PURE__*/React.createElement(Card, {
+    padded: false
+  }, /*#__PURE__*/React.createElement(Table, {
+    selected: [1],
+    onRowClick: () => {},
+    columns: [{
+      key: 'sel',
+      head: null,
+      headProps: {
+        style: {
+          width: 36
+        }
+      },
+      render: (r, i) => /*#__PURE__*/React.createElement(Checkbox, {
+        checked: i === 1,
+        label: 'Select ' + r.label
+      })
+    }, {
+      key: 'when',
+      label: 'When',
+      sort: 'descending'
+    }, {
+      key: 'label',
+      label: 'Label'
+    }, {
+      key: 'down',
+      label: 'Down',
+      num: true,
+      sort: 'none'
+    }, {
+      key: 'up',
+      label: 'Up',
+      num: true,
+      sort: 'none'
+    }, {
+      key: 'lat',
+      label: 'ms',
+      num: true
+    }, {
+      key: 'g',
+      label: 'Grade',
+      render: r => r.g ? /*#__PURE__*/React.createElement(GradeLetter, {
+        grade: r.g
+      }) : /*#__PURE__*/React.createElement(GradeLetter, null)
+    }],
+    rows: rows
+  })), /*#__PURE__*/React.createElement(Card, {
+    padded: false
+  }, /*#__PURE__*/React.createElement(Table, {
+    fixed: true,
+    groups: groups,
+    columns: [{
+      key: 'k',
+      head: 'Metric',
+      headProps: {
+        scope: 'col',
+        style: {
+          width: '30%'
+        }
+      },
+      rowHeader: true
+    }, {
+      key: 'a',
+      label: 'A · Home Wi-Fi',
+      num: true
+    }, {
+      key: 'b',
+      label: 'B · VPN office',
+      num: true
+    }, {
+      key: 'd',
+      label: 'Change',
+      num: true
+    }]
+  })));
+}
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Demo));
+})();
+</script></body></html>

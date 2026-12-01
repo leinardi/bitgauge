@@ -1,0 +1,99 @@
+<!-- @dsCard group="Patterns" height=2620 width=1040 subtitle="Loading, empty, unavailable and error states, as History and Result detail show them" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{height:auto}body{margin:0;padding:var(--space-6) var(--space-8, 32px);background:var(--bg-base)}
+.st-h1{font-size:var(--text-xl);font-weight:var(--weight-semibold);margin:0}
+.st-lead{color:var(--fg-muted);font-size:var(--text-sm);margin:var(--space-1) 0 0;max-width:80ch;text-wrap:pretty}
+.st-sec{display:flex;flex-direction:column;gap:var(--space-2-5);margin-top:var(--space-8, 32px)}
+.st-cap{display:flex;gap:var(--space-2);align-items:baseline;font-size:var(--text-sm);color:var(--fg)}
+.st-id{font-family:var(--font-mono);font-size:var(--text-caption);color:var(--primary-text);flex:none}
+.st-note{font-size:var(--text-caption);color:var(--fg-subtle);text-wrap:pretty;margin:0}
+</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  // Spec card: each state is built from the same components, props and copy as the BitGauge prototype canvas
+  // (History: historyVariant loading / empty / unavailable / nomatch / importerror; Result detail: resultState
+  // not-found, resultDemo deleted, history-unavailable). Desktop layout values (History L: gap --space-4-5,
+  // card padding 16px 20px, three trend columns of 130 px).
+  var NS = window.BitGaugeDesignSystem_1ab699;
+  var h = React.createElement, F = React.Fragment;
+  var Card = NS.Card, EmptyState = NS.EmptyState, Button = NS.Button, Skeleton = NS.Skeleton,
+    SkeletonRows = NS.SkeletonRows, Notice = NS.Notice, Icon = NS.Icon;
+
+  // The canvas's BG.timeRange: one Intl range ("Oct 2 – 8, 2026"), each end in its own <time>.
+  function timeRange(a, b) {
+    var d = function (iso) { var x = iso.split('-'); return new Date(+x[0], x[1] - 1, +x[2]); }, runs = [];
+    new Intl.DateTimeFormat(document.documentElement.lang || undefined, { dateStyle: 'medium' }).formatRangeToParts(d(a), d(b)).forEach(function (q) {
+      var l = runs[runs.length - 1]; if (l && l.s === q.source) l.t += q.value; else runs.push({ s: q.source, t: q.value });
+    });
+    return h.apply(null, [F, null].concat(runs.map(function (r, i) { return r.s === 'shared' ? r.t : h('time', { key: i, dateTime: r.s === 'startRange' ? a : b }, r.t); })));
+  }
+
+  function Section(p) {
+    return h('section', { className: 'st-sec', 'aria-labelledby': p.id + '-h' },
+      h('div', { className: 'st-cap', id: p.id + '-h' }, h('span', { className: 'st-id' }, p.where), p.title),
+      p.note ? h('p', { className: 'st-note' }, p.note) : null,
+      p.children);
+  }
+
+  function HistoryLoading() {
+    var row = ['16px', '110px', '1fr', '52px', '56px', '64px', '80px', '80px', '56px', '52px', '26px'];
+    var rows = [1, 2, 3, 4, 5, 6, 7, 8].map(function () { return row; });
+    return h('div', { 'aria-busy': 'true', style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-4-5)' } },
+      h('span', { role: 'status', className: 'sr-only' }, 'Loading history'),
+      h('div', { style: { display: 'flex', gap: 'var(--space-1-5)', overflow: 'hidden' } },
+        [56, 64, 64, 72, 76].map(function (n, i) { return h(Skeleton, { key: i, width: n + 'px', height: '28px', style: { flex: 'none', borderRadius: 'var(--radius-full)' } }); })),
+      h(Card, { as: 'section', padded: false, style: { padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 'var(--space-3-5)' } },
+        h(Skeleton, { width: '180px', height: '14px' }),
+        h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 'var(--space-5)' } },
+          [1, 2, 3].map(function (i) { return h(Skeleton, { key: i, height: '130px' }); }))),
+      h(Card, { as: 'section', padded: false, style: { overflow: 'hidden' } },
+        h('div', { style: { height: '38px', borderBottom: '1px solid var(--border-default)' } }),
+        h(SkeletonRows, { rows: rows })));
+  }
+
+  function Empty(p) {
+    return h(Card, { as: 'section', padded: false },
+      h(EmptyState, { icon: p.icon, title: p.title, actions: p.actions }, p.children));
+  }
+
+  function NotFound(p) {
+    return h('div', { style: { display: 'flex', justifyContent: 'center', padding: 'var(--space-6) 0' } },
+      h('div', { role: 'status', style: { maxWidth: '440px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 'var(--space-3)' } },
+        h('span', { style: { width: '48px', height: '48px', borderRadius: 'var(--radius-lg)', background: 'var(--surface-2)', border: '1px solid var(--border-default)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--fg-subtle)' } },
+          h(Icon, { name: p.icon, size: 22 })),
+        h('h1', { style: { margin: 'var(--space-1) 0 0', fontSize: 'var(--text-2xl)', fontWeight: 'var(--weight-semibold)', letterSpacing: 'var(--tracking-tight)' } }, p.title),
+        h('p', { style: { margin: 0, fontSize: 'var(--text-sm)', color: 'var(--fg-muted)', lineHeight: 'var(--lh-prose)', textWrap: 'pretty' } }, p.body),
+        h(Button, { variant: 'primary', href: '#', icon: 'history', style: { marginTop: 'var(--space-2)' } }, 'Go to History')));
+  }
+
+  function Demo() {
+    return h(F, null,
+      h('h1', { className: 'st-h1' }, 'States'),
+      h('p', { className: 'st-lead' }, 'How a screen looks when it has nothing to show yet, nothing at all, can’t store anything, or hits an error. Loading keeps the final layout as skeletons; empty and unavailable are an EmptyState in a Card with the one useful action; an error that leaves the screen usable is a Notice above the content; a missing record replaces the whole screen with a centred status and a way back. Wording follows the Measurement vocabulary in the README.'),
+      h(Section, { id: 'loading', where: 'History', title: 'Loading', note: 'Skeletons in the final layout: filter chips, the trend card, the results table. aria-busy on the region and one sr-only status.' }, h(HistoryLoading)),
+      h(Section, { id: 'empty', where: 'History', title: 'Empty — no results yet' },
+        h(Empty, { icon: 'history', title: 'No results yet', actions: h(F, null, h(Button, { variant: 'primary', icon: 'play' }, 'Start a test'), h(Button, { variant: 'secondary', icon: 'upload' }, 'Import JSON')) },
+          'Each finished test is saved here automatically, with its label and note. Run a test on this device, or import a JSON export from another browser.')),
+      h(Section, { id: 'nomatch', where: 'History', title: 'Empty — filters match nothing', note: 'Says what is filtered and that nothing was lost; the one action clears the filters.' },
+        h(Empty, { icon: 'search', title: 'No results match these filters', actions: h(Button, { variant: 'secondary', icon: 'x' }, 'Clear filters') },
+          'Nothing with context VPN dated ', timeRange('2026-10-02', '2026-10-08'), ' matches “airport”. All 48 results are still in history.')),
+      h(Section, { id: 'unavailable', where: 'History', title: 'Unavailable — storage blocked' },
+        h(Empty, { icon: 'hard-drive', title: 'History isn’t available in this window', actions: h(Button, { variant: 'primary', icon: 'play' }, 'Start a test') },
+          'History is unavailable in this browser mode — results are not saved. The browser isn’t letting this site store data, usually because this is a private window. Tests still run, and you can download each result as JSON. Open BitGauge in a normal window to keep history.')),
+      h(Section, { id: 'histoff', where: 'Result detail', title: 'Unavailable — result shown from memory', note: 'The screen still works, so the state is a warn Notice above the result, not a replacement.' },
+        h(Notice, { tone: 'warn', icon: 'database', title: 'History unavailable' }, 'This browser is blocking storage, so results can’t be saved. You’re seeing this session’s result from memory; it’s gone when you close the tab. Download JSON to keep it.')),
+      h(Section, { id: 'error', where: 'History', title: 'Error — import rejected', note: 'Danger Notice: what failed, why, that nothing changed, and the next step.' },
+        h(Notice, { tone: 'danger', icon: 'file-json',
+          title: h(F, null, 'Couldn’t import ', h('span', { className: 'ds-num' }, 'bitgauge-2026-10-01.csv')),
+          actions: h(F, null, h(Button, { size: 'sm', icon: 'upload' }, 'Choose another file'), h(Button, { variant: 'ghost', size: 'sm', iconOnly: true, icon: 'x', 'aria-label': 'Dismiss' })) },
+          'Import accepts BitGauge JSON exports only. CSV exports are summaries and can’t be restored. Nothing in your history was changed.')),
+      h(Section, { id: 'notfound', where: 'Result detail', title: 'Not found and deleted', note: 'The record is gone, so the screen is replaced; the way back is History.' },
+        h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0,1fr))', gap: 'var(--space-5)' } },
+          h(Card, { padded: false }, h(NotFound, { icon: 'search', title: 'Result not found', body: 'This result isn’t in this browser’s history. It may have been deleted, or saved in a different browser.' })),
+          h(Card, { padded: false }, h(NotFound, { icon: 'trash', title: 'Result deleted', body: 'It has been removed from history in this browser.' })))));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+})();
+</script></body></html>

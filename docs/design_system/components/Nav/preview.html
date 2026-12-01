@@ -1,0 +1,51 @@
+<!-- @dsCard group="Navigation" height=300 width=1000 subtitle="Header, compact header and TabBar from one BGPrefs provider" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:var(--space-4) var(--space-5)}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}.wrap{flex-wrap:wrap}.g2{gap:var(--space-2)}.g3{gap:var(--space-3)}.g4{gap:var(--space-4)}.g5{gap:var(--space-5)}</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  var NS = window.BitGaugeDesignSystem_1ab699;
+  var Nav = NS.Nav, BGPrefs = NS.BGPrefs;
+  function Demo() {
+  return /*#__PURE__*/React.createElement(BGPrefs.Provider, {
+    value: {
+      theme: 'dark',
+      server: 'Basement NAS',
+      host: 'speed.home.lan'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "col g3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    style: {
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/React.createElement(Nav, {
+    variant: "top",
+    active: "test"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    style: {
+      overflow: 'hidden',
+      width: 390
+    }
+  }, /*#__PURE__*/React.createElement(Nav, {
+    variant: "mobile-top",
+    active: "history"
+  }), /*#__PURE__*/React.createElement(Nav, {
+    variant: "mobile-bottom",
+    active: "history"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "card",
+    style: {
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/React.createElement(Nav, {
+    variant: "top",
+    active: "about",
+    status: "unreachable"
+  }))));
+}
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Demo));
+})();
+</script></body></html>

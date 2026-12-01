@@ -1,0 +1,56 @@
+<!-- @dsCard group="Actions" height=190 subtitle="Variants, sizes, icons, disabled reason" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;padding:var(--space-4) var(--space-5)}.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}.wrap{flex-wrap:wrap}.g2{gap:var(--space-2)}.g3{gap:var(--space-3)}.g4{gap:var(--space-4)}.g5{gap:var(--space-5)}</style></head>
+<body><div id="root"></div>
+<script>
+(function () {
+  var NS = window.BitGaugeDesignSystem_1ab699;
+  var Button = NS.Button;
+  function Demo() {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "col g3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "row wrap g2"
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    icon: "play"
+  }, "Start test"), /*#__PURE__*/React.createElement(Button, {
+    icon: "download"
+  }, "Download JSON"), /*#__PURE__*/React.createElement(Button, {
+    variant: "ghost",
+    icon: "copy"
+  }, "Copy summary"), /*#__PURE__*/React.createElement(Button, {
+    variant: "danger",
+    icon: "trash"
+  }, "Delete"), /*#__PURE__*/React.createElement(Button, {
+    variant: "danger-solid"
+  }, "Clear all")), /*#__PURE__*/React.createElement("div", {
+    className: "row wrap g2"
+  }, /*#__PURE__*/React.createElement(Button, {
+    size: "sm",
+    iconAfter: "chevron-right"
+  }, "Details"), /*#__PURE__*/React.createElement(Button, {
+    size: "sm"
+  }, "Edit"), /*#__PURE__*/React.createElement(Button, {
+    size: "sm",
+    iconOnly: true,
+    icon: "x",
+    "aria-label": "Dismiss"
+  }), /*#__PURE__*/React.createElement(Button, {
+    size: "lg",
+    variant: "primary",
+    kbd: "Enter"
+  }, "Run again")), /*#__PURE__*/React.createElement("div", {
+    className: "row wrap g2",
+    style: {
+      paddingTop: 28
+    }
+  }, /*#__PURE__*/React.createElement(Button, {
+    variant: "primary",
+    disabled: true,
+    disabledReason: "Server unreachable"
+  }, "Start test")));
+}
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Demo));
+})();
+</script></body></html>
