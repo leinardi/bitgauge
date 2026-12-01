@@ -521,31 +521,29 @@ async fn open_websockets_each_get_1001() {
     assert_eq!(super::exit_code(&outcome), std::process::ExitCode::SUCCESS);
 }
 
-/// An upgrade request in flight when `stop` comes is refused: service-kit shuts the connection
-/// down gracefully, which answers the request in flight with `Connection: close`, and that turns
-/// the `101` into a refused upgrade. The socket's task, registered before the `101`, ends with the
-/// failed upgrade, and the shutdown completes.
+/// An upgrade request in flight when `stop` comes still gets its `101`: the graceful shutdown of
+/// the connection adds no `Connection: close` to it. The socket's task, registered before the
+/// `101`, sees `stop` and closes with 1001 at once, and the shutdown completes.
 #[tokio::test]
-async fn upgrade_racing_stop_is_refused() {
+async fn upgrade_racing_stop_gets_the_101_then_1001() {
     let server = start(GRACE).await;
     let stream = server.connect().await;
     let client = tokio::spawn(async move {
-        tokio_tungstenite::client_async("ws://test/ws-slow", stream)
+        let (mut socket, response) = tokio_tungstenite::client_async("ws://test/ws-slow", stream)
             .await
-            .map(|(_, response)| response.status())
+            .unwrap();
+        assert_eq!(response.status(), http::StatusCode::SWITCHING_PROTOCOLS);
+        close_code(&mut socket).await
     });
     server.hooks.slow_reached.notified().await;
     server.lifecycle.stop();
     tokio::time::sleep(Duration::from_millis(50)).await;
     server.hooks.slow_release.notify_one();
-    let upgraded = timeout(Duration::from_secs(5), client)
+    let closed = timeout(Duration::from_secs(5), client)
         .await
         .expect("an answer in time")
         .unwrap();
-    assert!(
-        !matches!(upgraded, Ok(status) if status == http::StatusCode::SWITCHING_PROTOCOLS),
-        "{upgraded:?}"
-    );
+    assert_eq!(closed, Some(CloseCode::Away));
     let outcome = timeout(GRACE, server.served).await.unwrap().unwrap();
     assert!(matches!(outcome, Outcome::Drained), "{outcome:?}");
 }
