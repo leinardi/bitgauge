@@ -81,3 +81,15 @@
 .choice.on .choice-h .rd { border-color: var(--primary); }
 .choice.on .choice-h .rd > span { width: var(--dot-size); height: var(--dot-size); border-radius: var(--radius-full); background: var(--primary); }
 .choice-d { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--fg-muted); line-height: var(--lh-compact); }
+
+/* Forced colors: the browser replaces backgrounds, so a selected control keeps an outline in a system color. */
+@media (forced-colors: active) {
+  .seg-btn.on:not(:focus-visible), .choice.on:not(:focus-visible), .switch.on:not(:focus-visible), .toggle.on:not(:focus-visible) { outline: var(--border-width-strong) solid Highlight; outline-offset: calc(-1 * var(--border-width-strong)); }
+  .switch .knob { border: var(--border-width) solid ButtonText; }
+  .choice.on .choice-h .rd > span { forced-color-adjust: none; }
+}
+
+/* Phone targets (i18n-a11y.md §2.9): the field itself, not only its box, is at least 24 px. */
+@media (max-width: 768px) {
+  .input input { min-height: var(--space-6); }
+}

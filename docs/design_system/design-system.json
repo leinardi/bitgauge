@@ -30,9 +30,9 @@
     "Other"
   ],
   "lastChange": {
-    "at": "2026-11-22T17:45:00Z",
+    "at": "2026-12-01T16:29:17Z",
     "by": "Roberto",
-    "note": "Aligned with Runhold: bundle.css adds Design-canvas selector variants (no visual change); GPL-3.0-or-later headers on component sources, colors_and_type.css and SVG assets (bundle.js carries one); README gains Measurement vocabulary and License; new Patterns card components/States.",
+    "note": "Upstream fixes: components and phone targets, live regions behind dialogs, forced colors.",
     "via": "Claude (chat)"
   },
   "layout": "files",

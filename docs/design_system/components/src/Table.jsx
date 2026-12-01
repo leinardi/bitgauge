@@ -23,7 +23,7 @@ import { Icon } from './Icon.jsx';
 // Compare, Result-detail data tables) use the per-column hooks: `head` (custom header content), `headProps`
 // (attributes for the <th>: style, scope, aria-sort), `cellProps(row)` (attributes for the cell), `render(row)`
 // (cell content) and `rowHeader` (the cell is a <th scope="row">). `rowProps(row, i)` adds attributes to a row;
-// `groups` renders one <tbody> per group with a rowgroup header row.
+// `groups` renders the groups in one <tbody>, each under a row whose cell is a column header spanning the table.
 // Sortable columns: give a column `sort` ('none' | 'ascending' | 'descending'); its header becomes a button that calls
 // `onSort(column)`, the <th> gets aria-sort, and the sorted column shows a chevron.
 export function Table({ columns, rows = [], groups, selected = [], onRowClick, onSort, flip = false, label, fixed = false, className, style, rowProps }) {
@@ -51,7 +51,7 @@ export function Table({ columns, rows = [], groups, selected = [], onRowClick, o
     </tr>;
   };
   const bodies = groups
-    ? groups.map((g, gi) => <tbody key={g.key ?? gi}><tr><th colSpan={columns.length} scope="rowgroup" {...(g.headProps || {})}>{g.label}</th></tr>{(g.rows || []).map(row)}</tbody>)
+    ? <tbody>{groups.map((g, gi) => <React.Fragment key={g.key ?? gi}><tr><th colSpan={columns.length} scope="colgroup" {...(g.headProps || {})}>{g.label}</th></tr>{(g.rows || []).map(row)}</React.Fragment>)}</tbody>
     : <tbody>{rows.map(row)}</tbody>;
   return <table className={cls} aria-label={label} style={tStyle}>{head}{bodies}</table>;
 }

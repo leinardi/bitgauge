@@ -14,6 +14,6 @@ export interface ToastProps {
   animate?: boolean;
 }
 export declare function Toast(props: ToastProps): JSX.Element;
-/** Sticky bottom-right slot for one toast; lifts above the mobile TabBar. */
+/** Fixed bottom-right slot for one toast, over the page; lifts above the mobile TabBar. */
 export interface ToastRegionProps { aboveTabBar?: boolean; children?: React.ReactNode; }
 export declare function ToastRegion(props: ToastRegionProps): JSX.Element | null;

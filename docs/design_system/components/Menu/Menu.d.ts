@@ -6,7 +6,7 @@
  *   never by its visible value alone. It carries aria-haspopup="menu" and aria-expanded.
  * - The popup is role="menu" named by `label`. With `selected`, rows are menuitemradio with aria-checked;
  *   without it, menuitem (actions).
- * - Modal while open: the page behind is inert and focus moves into the menu. Escape, a choice (unless keepOpen) or a
+ * - Modal while open: the page behind is inert (live regions keep announcing) and focus moves into the menu. Escape, a choice (unless keepOpen) or a
  *   click outside closes it, and focus returns to the trigger.
  * - A custom `trigger` (e.g. an icon-only Button "Actions for <row>") must carry its own aria-label.
  */

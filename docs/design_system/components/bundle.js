@@ -1187,9 +1187,11 @@ const FOCUSABLE = 'a[href],area[href],button:not([disabled]),input:not([disabled
 const SKIP = /^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/;
 const HAS_INERT = typeof HTMLElement !== 'undefined' && 'inert' in HTMLElement.prototype;
 const tabbables = el => [...el.querySelectorAll(FOCUSABLE)].filter(n => !n.closest('[inert]') && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+const LIVE = '[aria-live]:not([aria-live="off"]),[role="status"],[role="alert"],[role="log"]';
 const exempt = n => !!(n && n.closest && n.closest('[data-modal-exempt]'));
 // While `active`: everything outside the element is inert (every sibling of the element and of each ancestor up to
-// <body>; aria-hidden where `inert` is unsupported), focus moves inside and Tab / Shift+Tab wrap within it. On
+// <body>; aria-hidden where `inert` is unsupported) except the live regions, which keep announcing: an ancestor of one
+// stays, and what surrounds the region inside it is inert. Focus moves inside and Tab / Shift+Tab wrap within it. On
 // deactivation both are restored and focus returns to the control that had it. Elements marked data-modal-exempt
 // (kit debug scaffolding) are left alone. `onOutside` fires on a click outside the element.
 function useModal(ref, active = true, {
@@ -1202,12 +1204,17 @@ function useModal(ref, active = true, {
     if (!active || !el) return undefined;
     const prev = document.activeElement,
       hidden = [];
-    for (let n = el; n.parentElement && n !== document.body; n = n.parentElement) {
-      for (const s of n.parentElement.children) {
-        if (s === n || SKIP.test(s.tagName) || s.hasAttribute('data-modal-exempt') || s.inert || s.getAttribute('aria-hidden') === 'true') continue;
-        if (HAS_INERT) s.inert = true;else s.setAttribute('aria-hidden', 'true');
-        hidden.push(s);
+    const hide = s => {
+      if (SKIP.test(s.tagName) || s.hasAttribute('data-modal-exempt') || s.inert || s.getAttribute('aria-hidden') === 'true' || s.matches(LIVE)) return;
+      if (s.querySelector(LIVE)) {
+        for (const c of s.children) hide(c);
+        return;
       }
+      if (HAS_INERT) s.inert = true;else s.setAttribute('aria-hidden', 'true');
+      hidden.push(s);
+    };
+    for (let n = el; n.parentElement && n !== document.body; n = n.parentElement) {
+      for (const s of n.parentElement.children) if (s !== n) hide(s);
     }
     const into = last => {
       const t = tabbables(el);
@@ -2176,9 +2183,10 @@ function LoadCard({
   }, (r.dirs || []).map((d, i) => /*#__PURE__*/React.createElement("div", {
     key: i
   }, /*#__PURE__*/React.createElement("span", {
+    className: "sr-only"
+  }, d.dir === 'upload' ? 'Upload ' : 'Download '), /*#__PURE__*/React.createElement("span", {
     className: "ic",
-    role: "img",
-    "aria-label": d.dir === 'upload' ? 'Upload' : 'Download',
+    "aria-hidden": "true",
     style: {
       color: DIR[d.dir][1]
     }
@@ -3610,8 +3618,8 @@ const SOURCE = {
   'http-h1-reserved': 'HTTP/1.1 reserved'
 };
 const DIR = {
-  download: ['↓ DOWNLOAD', 'var(--series-download)', 'Download'],
-  upload: ['↑ UPLOAD', 'var(--series-upload)', 'Upload']
+  download: ['↓ Download', 'var(--series-download)', 'Download'],
+  upload: ['↑ Upload', 'var(--series-upload)', 'Upload']
 };
 // A direction reports a number when measured, or partial with a value (measurement §17).
 const shareHasNumber = b => b.value != null && b.value !== '' && b.value !== '—' && (!b.status || b.status === 'measured' || b.status === 'partial');
@@ -3633,7 +3641,7 @@ function shareQualifiers(b, overhead) {
     tone: 'warn'
   });
   if (has && c && c.level === 'cpu-bound') q.push({
-    text: 'limited by this device’s CPU',
+    text: 'limited by this device\'s CPU',
     tone: 'warn'
   });
   if (has && overhead) q.push({
@@ -4114,7 +4122,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 // Compare, Result-detail data tables) use the per-column hooks: `head` (custom header content), `headProps`
 // (attributes for the <th>: style, scope, aria-sort), `cellProps(row)` (attributes for the cell), `render(row)`
 // (cell content) and `rowHeader` (the cell is a <th scope="row">). `rowProps(row, i)` adds attributes to a row;
-// `groups` renders one <tbody> per group with a rowgroup header row.
+// `groups` renders the groups in one <tbody>, each under a row whose cell is a column header spanning the table.
 // Sortable columns: give a column `sort` ('none' | 'ascending' | 'descending'); its header becomes a button that calls
 // `onSort(column)`, the <th> gets aria-sort, and the sorted column shows a chevron.
 function Table({
@@ -4183,12 +4191,12 @@ function Table({
       }), content);
     }));
   };
-  const bodies = groups ? groups.map((g, gi) => /*#__PURE__*/React.createElement("tbody", {
+  const bodies = groups ? /*#__PURE__*/React.createElement("tbody", null, groups.map((g, gi) => /*#__PURE__*/React.createElement(React.Fragment, {
     key: g.key ?? gi
   }, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", _extends({
     colSpan: columns.length,
-    scope: "rowgroup"
-  }, g.headProps || {}), g.label)), (g.rows || []).map(row))) : /*#__PURE__*/React.createElement("tbody", null, rows.map(row));
+    scope: "colgroup"
+  }, g.headProps || {}), g.label)), (g.rows || []).map(row)))) : /*#__PURE__*/React.createElement("tbody", null, rows.map(row));
   return /*#__PURE__*/React.createElement("table", {
     className: cls,
     "aria-label": label,

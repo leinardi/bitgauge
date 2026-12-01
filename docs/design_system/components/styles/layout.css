@@ -15,6 +15,11 @@
 }
 .tab:hover { color: var(--fg); }
 .tab.active { color: var(--fg); border-bottom-color: var(--primary); }
+/* Forced colors: every tab's border gets a system color, so only the active one keeps it. */
+@media (forced-colors: active) {
+  .tab:not(.active) { border-bottom-color: Canvas; }
+  .tab.active { border-bottom-color: Highlight; }
+}
 
 .tbl { width: 100%; border-collapse: collapse; }
 .tbl th {
@@ -24,7 +29,7 @@
 }
 .tbl td { padding: var(--density-cell-padding-y) var(--space-3-5); border-bottom: var(--border-width) solid var(--border-subtle); font-size: var(--text-sm); }
 .tbl tbody tr:last-child td { border-bottom: 0; }
-.tbl th[scope="rowgroup"] { position: static; background: transparent; padding-top: var(--space-3-5); padding-bottom: var(--space-1-5); border-bottom: var(--border-width) solid var(--border-subtle); letter-spacing: var(--tracking-caps); }
+.tbl th[scope="colgroup"] { position: static; background: transparent; padding-top: var(--space-3-5); padding-bottom: var(--space-1-5); border-bottom: var(--border-width) solid var(--border-subtle); letter-spacing: var(--tracking-caps); }
 .tbl th[scope="row"] { position: static; background: transparent; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-regular); text-transform: none; letter-spacing: normal; color: var(--fg-muted); padding: var(--density-cell-padding-y) var(--space-3-5); border-bottom: var(--border-width) solid var(--border-subtle); }
 .tbl tbody:last-child tr:last-child th[scope="row"] { border-bottom: 0; }
 .tbl th .sort { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-1); color: var(--fg-subtle); }
@@ -59,7 +64,7 @@
 .snip-box pre > span { display: block; }
 .snip-box .k-comment { color: var(--term-comment); }
 .snip-box .k-command { color: var(--term-command); }
-.snip-copy { position: absolute; top: var(--space-1-5); right: var(--space-1-5); color: var(--term-muted); }
+.snip-box .snip-copy { position: absolute; top: var(--space-1-5); right: var(--space-1-5); color: var(--term-muted); }
 
 /* MetaList — label/value rows inside a card (Test meta, About facts, base-path facts). */
 .mlist { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; column-gap: var(--space-6); margin: 0; }
@@ -72,6 +77,8 @@
 .mrow .val.empty { color: var(--fg-subtle); }
 .mrow .val.danger { color: var(--danger-fg); }
 .mlist.facts .mrow { justify-content: space-between; min-height: 0; padding: var(--space-2) 0; }
+.mlist.facts .lb { min-width: auto; }
+.mlist.facts .val { min-width: 0; text-align: right; white-space: normal; overflow-wrap: break-word; }
 
 .stat { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }
 .stat-v { font-family: var(--font-mono); font-size: var(--text-base); color: var(--fg); line-height: var(--lh-stat); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1); }

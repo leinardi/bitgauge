@@ -21,7 +21,7 @@ export interface TableColumn<R = any> {
 }
 export interface TableGroup<R = any> {
   key?: string | number;
-  /** The rowgroup header, a full-width <th scope="rowgroup">. */
+  /** The group header, a full-width <th scope="colgroup"> in the one <tbody>. */
   label: React.ReactNode;
   headProps?: React.ThHTMLAttributes<HTMLTableCellElement>;
   rows: R[];

@@ -4,11 +4,12 @@
 .scrim { position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(var(--scrim-blur)); z-index: calc(var(--z-overlay) - 2); opacity: 0; animation: fade var(--dur-base) var(--ease-out) forwards; }
 @keyframes fade { to { opacity: 1; } }
 .modal {
-  position: relative; z-index: calc(var(--z-overlay) + 1); width: var(--modal-w); max-width: var(--modal-max-w); max-height: calc(100vh - var(--space-8));
+  position: relative; z-index: calc(var(--z-overlay) + 1); width: var(--modal-w); max-width: var(--modal-max-w); max-height: calc(100dvh - var(--space-8));
   background: var(--surface-2); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-xl); box-shadow: var(--shadow-pop);
   overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
   transform: translateY(var(--enter-shift-md)) scale(var(--enter-scale)); opacity: 0; animation: pop var(--dur-base) var(--ease-out) forwards;
 }
+.dlg-layer.top .modal { max-height: calc(100dvh - var(--space-16) - var(--space-4)); }
 .modal.static { opacity: 1; transform: none; animation: none; }
 @keyframes pop { to { transform: none; opacity: 1; } }
 .modal.wide { width: var(--modal-w-wide); }
@@ -33,3 +34,9 @@
 .modal .mf { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5); justify-content: flex-end; padding: var(--space-4) var(--space-5); margin-top: var(--space-3-5); background: var(--surface-2); }
 .modal .mf.stack { flex-direction: column-reverse; align-items: stretch; }
 .modal .mf.stack .btn { justify-content: center; }
+
+/* Phone targets (i18n-a11y.md §2.9): a dialog's actions and its close button are at least 44 px. */
+@media (max-width: 768px) {
+  .modal .mh .mx { width: var(--control-h-touch); height: var(--control-h-touch); margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0 0; }
+  .modal .mf .btn { min-height: var(--control-h-touch); }
+}

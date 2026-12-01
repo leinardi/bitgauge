@@ -1,4 +1,4 @@
-Makes its element modal while `active`: the rest of the page is inert, focus moves inside and wraps, and on close focus returns to the invoking control.
+Makes its element modal while `active`: the rest of the page is inert except its live regions, which keep announcing, focus moves inside and wraps, and on close focus returns to the invoking control.
 
 ```jsx
 <Modal as="section" role="dialog" aria-modal="true" aria-label="Compare results" onOutside={close}>

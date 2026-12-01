@@ -27,7 +27,7 @@ body{margin:0}
 			</div></main></sc-if>
 	<sc-if value="{{v.found}}" hint-placeholder-val="{{true}}"><main style="max-width: var(--layout-max); width: 100%; box-sizing: border-box; margin: 0 auto; padding: {{LPadPadding2}}; display: flex; flex-direction: column; gap: var(--space-5); opacity: {{dimOpOpacity}}; transition: opacity var(--dur-base) var(--ease-out)">
 			<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-sm); color: var(--fg-subtle)">
-				<a href="#" style="color: var(--fg-muted); text-decoration: none; display: flex; align-items: center; gap: var(--space-1)"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="chevron-left" size="{{size2}}"></x-import>History</a>
+				<a href="#" style="color: var(--fg-muted); text-decoration: none; display: flex; align-items: center; gap: var(--space-1); min-height: {{crumbMinHeight}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="chevron-left" size="{{size2}}"></x-import>History</a>
 				<span aria-hidden="true">/</span>
 				<time dateTime="{{v.D.iso}}" style="font-family: var(--font-mono); font-size: var(--text-caption)">{{DCrumb}}</time>
 			</nav>
@@ -76,7 +76,7 @@ body{margin:0}
 														<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-0-5)">
 															<span style="font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: var(--lh-compact)">{{item.title2}}</span>
 															<span style="font-size: var(--text-caption); color: var(--fg-muted); line-height: var(--lh-compact); text-wrap: pretty">{{item.body2}}</span>
-															<sc-if value="{{item.link}}" hint-placeholder-val="{{true}}"><a href="{{item.link.href}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-1); margin-top: var(--space-0-5); font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--primary-text); text-decoration: none">
+															<sc-if value="{{item.link}}" hint-placeholder-val="{{true}}"><a href="{{item.link.href}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-1); margin-top: var(--space-0-5); min-height: {{crumbMinHeight}}; font-size: var(--text-caption); font-weight: var(--weight-semibold); color: var(--primary-text); text-decoration: none">
 																	{{item.linkLabel}}
 																	<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="external-link" size="{{item.size2}}"></x-import>
 																</a></sc-if>
@@ -177,6 +177,7 @@ class Component extends DCLogic {
           marginTop: "var(--space-2)"
         }
       })),
+      crumbMinHeight: __css(() => v.mobile ? 'var(--space-6)' : 'auto', false),
       LPadPadding2: __css(() => v.L?.pad, false),
       dimOpOpacity: __css(() => v.dimOp, true),
       size2: __a(() => 14),
