@@ -120,7 +120,7 @@ http = "1.5.0"
 http-body = "1.1.0"
 # The metrics endpoint's whole-body response.
 http-body-util = "0.1.5"
-hyper = { version = "1.12.0", default-features = false, features = ["http1", "server"] }
+hyper = { version = "1.13.0", default-features = false, features = ["http1", "server"] }
 hyper-util = { version = "0.1.21", default-features = false, features = ["tokio"] }
 # The built SPA, web/dist, embedded in the binary.
 include_dir = "0.7.4"
@@ -153,7 +153,7 @@ tracing = { version = "0.1.44", default-features = false, features = ["std"] }
 # The OpenAPI contract test parses YAML directly; production uses config-layer.
 serde-saphyr = { version = "2.0.0", default-features = false, features = ["deserialize"] }
 # The server tests' HTTP/1 client on a loopback connection.
-hyper = { version = "1.12.0", default-features = false, features = ["client", "http1"] }
+hyper = { version = "1.13.0", default-features = false, features = ["client", "http1"] }
 # The second-signal test sends its child the signals; the listener-failure test shuts a
 # listening socket down.
 nix = { version = "0.31.3", default-features = false, features = ["net", "process", "signal", "socket"] }

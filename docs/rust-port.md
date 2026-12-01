@@ -138,9 +138,6 @@ Behaviour that changed with the move to service-kit, and was accepted:
 
 - there is no separate 120 s keep-alive idle timeout: an idle connection closes after the 10 s
   head timeout, as hyper arms it;
-- an upgrade request in flight exactly at `stop` is refused: hyper's `graceful_shutdown` answers
-  the request in flight with `Connection: close`, which turns the `101` into a refused upgrade
-  (`upgrade_racing_stop_is_refused`);
 - a closing connection no longer reads and discards for 500 ms before it closes.
 
 ### Shutdown and Signals
@@ -309,14 +306,16 @@ not expect.
   `Connection` header (`enforce_version` in `proto/h1/conn.rs`) and closes after it: a `101` written
   after `stop` reads `Connection: Upgrade, close`, and the upgrade never happens. The fallback would
   break a `101` the same way. The driver instead waits, on `stop`, until no request is in flight
-  (the former `ConnState::wait_until_idle`: no head started, no response pending; service-kit's
-  refused upgrade replaced it, see [Connection Driver](#connection-driver)) or the response in
+  (the former `ConnState::wait_until_idle`: no head started, no response pending) or the response in
   flight at `stop` is done, then calls `graceful_shutdown()`, which closes the connection; `cut`
   still bounds the wait. The second bound keeps a pipelining client from holding the connection to
   the end of the grace: as under Go's `Shutdown`, it is closed after the current response, here
   after at most one more already-read request, answered with `Connection: close`. A response already
   in flight at `stop` no longer gains `Connection: close`; the connection still closes after it. The
   upgrade-race test (`upgrade_racing_stop_gets_the_101_then_1001`) failed before and passes after.
+  service-kit's driver calls `graceful_shutdown()` without that wait, which refused such an upgrade
+  until hyper 1.13 stopped adding `close` to a `101`; the upgrade now completes again, and its
+  socket closes with 1001.
 - **Phase 4, the drain on close.** `poll_shutdown` drains reads for up to 500 ms, and a client that
   keeps its end open after the server's FIN holds the connection task, and so the shutdown, for
   that long. Browsers and `curl` close on EOF; the loopback tests close too, as they would.
