@@ -90,11 +90,11 @@ RUST_RELEASE_PREREQS := web-build
 
 # web-build syncs only the changed files into web/dist, which build.rs watches
 # (rerun-if-changed): a rebuild of an unchanged SPA does not rebuild the binary that embeds it.
-WEB_DIST_SYNC_DIR := $(REPO_ROOT)/web/dist
+# Under WEB_DIR (web.mk, hence recursive), so another WEB_DIR never syncs over this one's dist.
+WEB_DIST_SYNC_DIR = $(WEB_DIR)/dist
 
-# The binary make build leaves (web.mk's web-build, then rust.mk's rust-dist), the one make e2e,
-# make run and the end-to-end fixtures (web/e2e/fixtures/server.ts) start: the release profile's,
-# or the dist-local profile's after make run (.mk/run.mk).
+# The binary make build leaves (web.mk's web-build, then rust.mk's rust-dist), the one make e2e and
+# the end-to-end fixtures (web/e2e/fixtures/server.ts) start. make run builds its own (.mk/run.mk).
 DIST_BIN := $(REPO_ROOT)/$(DIST_DIR)/$(BIN_NAME)
 
 # Docker image coordinates: one image, built from the shipped Dockerfile.

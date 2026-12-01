@@ -38,7 +38,7 @@ release is in [`docs/release.md`](docs/release.md#how-to-release).
 make check             # every pre-commit hook on all files
 make verify-rust       # cargo build, fmt, clippy (all targets and features), test, doc
 make verify-web        # ESLint, vue-tsc, vitest
-make run               # build, then serve on 0.0.0.0:8080 until Ctrl+C
+make run               # dist-local build into dist/run, then serve on 0.0.0.0:8080 until Ctrl+C
 make web-dev           # Vite dev server (make web-demo: against a simulated link)
 make api-types         # regenerate web/src/api/types.gen.ts from api/openapi.yaml
 make e2e               # Playwright on Chromium, Firefox, WebKit
