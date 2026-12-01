@@ -1302,13 +1302,13 @@
       "artifact": "prototype",
       "path": "project/About.dc.html",
       "dest": "docs/design_system/prototype/About.dc.html",
-      "sha256": "cad57e458928e7ee165e75c83330761156e396d5bc491179470c6c0dc6068191"
+      "sha256": "334841892fc558d87805feb29d4239768251509622b77c3de290230d311a820b"
     },
     {
       "artifact": "prototype",
       "path": "project/History.dc.html",
       "dest": "docs/design_system/prototype/History.dc.html",
-      "sha256": "96e7233a4a7c70ded08f935b35d3a09bc799766c02a191e7e2c6801692a85523"
+      "sha256": "addcdfe959e7364d51752a7dfde00ec7a6ffff24556df4272c9941c9832ce394"
     },
     {
       "artifact": "prototype",
@@ -1326,19 +1326,19 @@
       "artifact": "prototype",
       "path": "project/ResultDetail.dc.html",
       "dest": "docs/design_system/prototype/ResultDetail.dc.html",
-      "sha256": "4ca06047c7935cdf517914c48e1cf269190ba6900fd2fc073705ca8355a76670"
+      "sha256": "86a8416aecc7e70474026960ff3efa0e8221153400ebe38b3bf5b4fc98251490"
     },
     {
       "artifact": "prototype",
       "path": "project/Settings.dc.html",
       "dest": "docs/design_system/prototype/Settings.dc.html",
-      "sha256": "e511f19436e37e7c939ff42827c41dd280c7a9ed1e786b95a59849692934bf24"
+      "sha256": "644908b07dfd7b30a4e3f8c1b1be27b50f289a884e18a044cc2e2a359d33d749"
     },
     {
       "artifact": "prototype",
       "path": "project/TestScreen.dc.html",
       "dest": "docs/design_system/prototype/TestScreen.dc.html",
-      "sha256": "bfcc46a6d72629f2ea6bab7f4b7c2df17e39828b262c42ac589c39bd488614c7"
+      "sha256": "00520c6ba78b01e8d6fbd652575be2599b5dee0c0cbd7bcba6f425d945ffba7d"
     },
     {
       "artifact": "prototype",

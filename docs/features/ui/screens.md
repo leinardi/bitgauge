@@ -407,7 +407,7 @@ and the page itself never scrolls sideways.
 | HTTP loaded responsiveness | RPM, integer | always labeled "HTTP loaded responsiveness — connection sharing not verifiable" with the protocol; state `measured`, `uncertain`, `unavailable_h1` ("needs HTTP/2 or HTTP/3 at the reverse proxy", or "protocol not reported — treated as HTTP/1.1") or `unavailable_insufficient` ("not enough samples"); the Result detail adds TM95 and the samples, and states "TM95 equals the plain mean" when `trimmed` is 0; for `unavailable_h1` the Test screen's direction rows read "—" beside the note that says why, and the Result detail names the state ("unavailable") |
 | Quality scores | band per experience: streaming, gaming, video calls (bad, poor, average, good, great), each band with an icon and its name | missing input named; basis when only one direction has a loaded-latency increase ("download only"); note "upper bound: packet loss is not measured" ([../measurement.md §18](../measurement.md#18-packet-loss)) |
 | Data used | decimal kB, MB, GB, 3 significant digits | — |
-| Duration | s, one decimal | — |
+| Duration | s, one decimal | a Continuous run's steady window reads in days, hours and minutes, with seconds under an hour ("1 h 59 min", "42 min 18 s") |
 | Browser | "<name> <major>"; "—" when the family is not recognized | — |
 | OS | the operating system's name; "—" when it is not recognized | — |
 | Protocol, streams | `HTTP/1.1`, `HTTP/2`, `HTTP/3`; stream count and plateau reason | — |

@@ -48,15 +48,6 @@ chart draws none, so neither the shading nor the words are there. The chart shou
 first seconds as warm-up, as every other throughput chart does, so its label says so too. The Vue
 chart already does this.
 
-### Continuous Results list: the run's end time in the locale's format
-
-From triage cluster `v03-cont-results-terms`. Kit file `ui_kits/app/TestScreen.jsx`, the Elapsed
-row of a Continuous run with a run length (`sub: 'of ' + rlS + ' · ends 16:44'`).
-
-The kit writes the end time as "16:44" whatever the locale. Times follow the active locale
-([ui/i18n-a11y.md](../features/ui/i18n-a11y.md), as `v02-date-format` decided), so in en-US it
-should read "ends 4:44 PM". The Vue Results list already does this.
-
 ### Continuous run stopped in its warm-up: the Cancelled state
 
 From triage cluster `v03-cont-stopped-in-warmup`. Kit file `ui_kits/app/TestScreen.jsx`, the
@@ -71,6 +62,16 @@ should show the Cancelled state: "Cancelled · Partial results · not saved" on 
 list's "Download done · insufficient data", the "Test cancelled during download" notice, and the
 Duration row "stopped by you", as the Vue Test screen does.
 
+### Continuous states: the settings summary beside other changed settings
+
+From the review of the batch that added its chips. Kit file `prototype/TestScreen.dc.html`
+(`contChips`).
+
+The Continuous chips show only while no other setting differs: with the units in bytes, or with chips
+passed by the Settings board, the summary omits Continuous ("1 changed: Units · MB/s"). It should list
+them before the other changed settings, one chip per setting that differs
+([ui/screens.md](../features/ui/screens.md) section 1), as the Vue summary does.
+
 ### Continuous states: the live announcements
 
 From triage cluster `v03-test-continuous-announcement`. Kit file `ui_kits/app/TestScreen.jsx`, the
@@ -83,38 +84,7 @@ every 5 s ("Download, 921 megabits per second", "Upload sending, …"), and the 
 the run ends ([ui/i18n-a11y.md](../features/ui/i18n-a11y.md)). It should announce those, without
 the separate Continuous messages, as the Vue Test screen does.
 
-### Continuous result notices: durations in seconds and the data-used sentence
-
-From triage cluster `v03-result-continuous-data-used-notices`. Kit file
-`ui_kits/app/ResultDetail.jsx`, the Continuous result's Confidence and notices list.
-
-The kit writes the steady window as a clock time ("the steady window covered 220:11:54") and each
-data-used notice as "Passed at 0:12:34 into the run.". Durations are written in seconds with one
-decimal ([ui/screens.md](../features/ui/screens.md), the format table), and the data-used notice
-reads "This run passed 1.00 TB.", the data with 3 significant digits. The Vue Result detail
-already does this.
-
-### Continuous states: the settings summary names what changed
-
-From triage cluster `v03-test-continuous-settings-summary`. Kit file `ui_kits/app/TestScreen.jsx`,
-the settings summary beside Edit on the Continuous states.
-
-The kit reads "Standard preset · Auto streams · No data cap" on a Continuous run, every setting
-and the wrong preset. The summary shows the settings that differ from the server defaults, one
-chip each ([ui/screens.md](../features/ui/screens.md) section 1): it should read
-"1 changed: Continuous", as the Vue Test screen does.
-
-### Continuous gauge: the live line reads "avg so far"
-
-From triage cluster `v03-cont-chart-meta`. Kit file `ui_kits/app/TestScreen.jsx`, the Continuous
-states' gauge readout (`sub: 'avg ' + rn(K.av) + ' · peak ' + rn(K.p90)`).
-
-The kit's live line under a Continuous reading is "avg 921 · peak 936", where the standard run's
-reads "avg so far 597 · peak 610" (`liveSub`). The run-wide average is still moving while the run
-goes on, so it should read "avg so far 921 · peak 936", the numbers sharing the unit of the
-reading above them, as the Vue Test screen does.
-
-### History Compare dialog: its rows and its section headers
+### History Compare dialog: its section headers
 
 From triage clusters `v02-compare-rows` and `v02-compare-table-headers`, and
 `v03-history-compare-h2-compare-table`, `v03-history-compare-h2-geometry` and
@@ -122,16 +92,11 @@ From triage clusters `v02-compare-rows` and `v02-compare-table-headers`, and
 Kit file `ui_kits/app/History.jsx`, the Compare results dialog (`DS.Dialog`, `cmpGroups`), with B
 over HTTP/1.1 and over HTTP/2 alike.
 
-- The kit puts Parameters and Results in a row group each, headed by a `th scope="rowgroup"`, so
-  they read as row headers. Both should sit in one table body, each section row's cell a column
-  header spanning the table, and each metric name a row header (`th scope="row"`)
-  ([ui/i18n-a11y.md](../features/ui/i18n-a11y.md#2-accessibility)).
-- The parameters read "Off" for no data cap and "Auto" for the stream mode. They should read
-  "None" and "Auto, up to 6", and the results row "Idle probe timeouts" should read
-  "Probe timeouts", the rows of [ui/screens.md](../features/ui/screens.md#3-history--history).
-- The dialog's rows, cells and score bands then sit where those rows put them.
-
-The Vue Compare dialog already does all of this.
+The kit puts Parameters and Results in a row group each, headed by a `th scope="rowgroup"`, so they
+read as row headers. Both should sit in one table body, each section row's cell a column header
+spanning the table, and each metric name a row header (`th scope="row"`)
+([ui/i18n-a11y.md](../features/ui/i18n-a11y.md#2-accessibility)). The Vue Compare dialog already
+does this.
 
 ### HTTP loaded responsiveness rows: each direction named in text
 
@@ -145,17 +110,6 @@ The kit draws each direction as an icon labeled "Download" or "Upload" followed 
 reads "Download 1,420 RPM TM95 # ms · 13 samples" or "Download —", as on the Responsiveness and
 Continuous states. The Vue load card already does this.
 
-### Result detail: the quality scores name their basis
-
-From triage clusters `v03-result-scores` and `v03-result-continuous-scores`. Kit file
-`ui_kits/app/ResultDetail.jsx`, the Good for list of a run whose upload has no loaded-latency
-increase (`ll-insufficient-samples`, `ll-reservation-broken`) and of the 2 h and 9 d Continuous
-results, which measure the download only.
-
-The kit's heading reads "Good for" alone. When only one direction has a loaded-latency increase,
-the scores name their basis ([ui/screens.md](../features/ui/screens.md#6-result-metrics-units-and-precision)):
-it should read "Good for download only". The Vue Result detail already does this.
-
 ### Share image: the direction labels in sentence case
 
 From triage clusters `v03-result-share-image` and `v03-result-continuous-share-image`. Kit file
@@ -164,52 +118,6 @@ From triage clusters `v03-result-share-image` and `v03-result-continuous-share-i
 The kit writes "DOWNLOAD" and "UPLOAD" as literal capitals, which a screen reader can spell out
 letter by letter. They should be "Download" and "Upload", set in capitals by
 `text-transform: uppercase`, so they look the same. The Vue share image already does this.
-
-### Continuous result: the Test parameters rows
-
-From triage cluster `v03-result-continuous-test-parameters`. Kit file
-`ui_kits/app/ResultDetail.jsx`, the Test parameters card of the 2 h and 9 d Continuous results.
-
-The kit lists a Stored cells row ("1 min · runs over 1 h, up to 24 h"), names the ramp in the
-streams row ("Auto · Standard ramp · 6 · plateau: cap") and writes the ended stream count as
-"Auto · ended at # s". The card lists
-[ui/screens.md](../features/ui/screens.md#2-result-detail--resultid)'s rows: it should drop the
-Stored cells row and the ramp's name, and name the direction the ended count belongs to
-("Auto · ended at # s (download)"). The Vue Result detail already does this.
-
-### Continuous result chart: the warm-up band in seconds
-
-From triage cluster `v03-result-continuous-warmup-format`. Kit file
-`ui_kits/app/ResultDetail.jsx`, the 2 h Continuous result's chart (`wuText`).
-
-The kit writes the warm-up band as "Warm-up · not stored (0–0:07)", on the chart's m:ss axis.
-Durations are written in seconds with one decimal
-([ui/screens.md](../features/ui/screens.md#6-result-metrics-units-and-precision)): it should read
-"Warm-up · not stored (0–6.5 s)", as on a standard run. The Vue Result detail already does this.
-
-### About screen: the client snippets as the compatibility spec writes them
-
-From triage clusters `v03-about-librespeed-json` and `v03-about-networkquality-verbose`. Kit file
-`ui_kits/app/About.jsx`, the LibreSpeed and networkQuality client snippets.
-
-- The kit compresses the librespeed-cli server list to four lines. It should write the JSON one key
-  per line, as [compatibility.md](../features/compatibility.md#23-librespeed-cli-server-list)
-  does.
-
-The Vue About page already does this. The kit's verbose networkQuality block, the bare command
-captioned "Verbose", stays as it is: the copied command carries no comment, since zsh, macOS's
-default shell, passes a comment's words on as arguments (QA-67), and the Vue page captions it the
-same way.
-
-### Settings: the Result label caption names the link parameter
-
-From triage cluster `v03-settings-result-label`. Kit file `ui_kits/app/Settings.jsx`, the Result
-label row of Display and behavior.
-
-The kit's caption reads "Optional, up to 64 characters. Pre-fills the label of every result in
-this browser." The setting does for every result what the `label` link parameter does for one page
-load ([ui/screens.md](../features/ui/screens.md#4-settings--settings)), so the caption should add
-", as the label link parameter does for one page load", as the Vue Settings page does.
 
 ### Snippet copy button: the terminal's muted color
 
@@ -224,16 +132,11 @@ the 3:1 an icon needs ([ui/i18n-a11y.md](../features/ui/i18n-a11y.md#2-accessibi
 button should take `--term-muted` in both themes, for example with `.snip-box .snip-copy`, as the
 Vue About page does.
 
-### Copy: straight apostrophes in the remaining strings
+### Share image: a straight apostrophe
 
-From triage cluster `v03-about-content`, as `v02-curly-apostrophes` decided for the rest of the
-copy. Kit files `ui_kits/app/About.jsx` (the client cards' "can’t", "Apple’s", "server’s",
-"isn’t" and "won’t"), `ui_kits/app/ResultDetail.jsx` and `components/measurement/SharePreview.jsx`
-("limited by this device’s CPU"), and `ui_kits/app/TestScreen.jsx` and `ResultDetail.jsx` (the
-browser upload notice's "’s own upload path").
-
-The copy uses straight apostrophes everywhere, as the export's other strings and the About
-screen's unreachable alert already do. These strings should use them too, as the Vue app does.
+From triage cluster `v03-about-content`. Kit file `components/src/SharePreview.jsx` ("limited by this
+device’s CPU"). The copy uses straight apostrophes everywhere else; this string should too, as in the
+Vue app.
 
 ### Modal dialogs: the live regions behind them keep announcing
 
@@ -298,15 +201,6 @@ both should read "over HTTP/1.1: download unavailable, needs HTTP/2 or HTTP/3 at
 proxy; upload unavailable, needs HTTP/2 or HTTP/3 at the reverse proxy", as the Vue Test screen
 does.
 
-### Result detail: a protocol not reported reads "not reported"
-
-From triage cluster `v03-result-resp-test-parameters`. Kit file `ui_kits/app/ResultDetail.jsx`,
-the Test parameters' Protocol row of the `not-reported` Responsiveness case (`PROTO`).
-
-The kit reads "— · not reported". A protocol the browser did not report reads "not reported"
-([ui/screens.md](../features/ui/screens.md#1-test-home--) §1): the row should read "not reported"
-alone, as the Vue Result detail does.
-
 ### Toasts: float over the page
 
 From triage cluster `v03-result-deleted-toast-space`. Kit files `components/styles/feedback.css`
@@ -318,19 +212,6 @@ on a short page ("Result deleted") it sits under the content rather than at the 
 A toast floats over the page and takes no room in it
 ([ui/screens.md](../features/ui/screens.md#8-toasts) §8): the region should be fixed at the bottom
 right of the window, above the tab bar on a narrow one, as the Vue toasts are.
-
-### Test screen low confidence: the share panel's reason words
-
-From QA-44 of the first QA round (`docs/engineering/qa/2026-10-23-first-round.md`). Kit file
-`ui_kits/app/TestScreen.jsx`, the low-confidence upload of the slow state (lines 463, 465 and
-468): the tile's note, the notice and the spoken summary.
-
-The kit words the `insufficient-samples` reason "few samples" there, while
-`components/share-panel.md` (Qualifier placement) and `ui_kits/app/ResultDetail.jsx` word it
-"insufficient samples". One reason should read the same everywhere; the share panel's words win,
-since its space budget is sized on them. It should read "low confidence · insufficient samples",
-"Upload: insufficient samples." and "low confidence: insufficient samples". The Vue Test screen
-already does.
 
 ### Touch targets: a 24 px floor, 44 px for the primary actions
 

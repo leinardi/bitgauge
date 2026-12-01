@@ -185,7 +185,7 @@ class Component extends DCLogic {
       icon: 'globe',
       tag: 'Web UI',
       desc: 'Open your own self-hosted OpenSpeedTest UI and point it at this server with the Host parameter.',
-      offWhat: 'The OpenSpeedTest protocol endpoints are switched off, so an OpenSpeedTest UI can’t test against this server.',
+      offWhat: 'The OpenSpeedTest protocol endpoints are switched off, so an OpenSpeedTest UI can\'t test against this server.',
       note: 'The results link in the OpenSpeedTest UI contacts OpenSpeedTest, not this server.',
       blocks: [{
         cap: null,
@@ -198,11 +198,11 @@ class Component extends DCLogic {
       icon: 'terminal',
       tag: 'CLI',
       desc: 'Save this server to a local list, then run the CLI against it.',
-      offWhat: 'The LibreSpeed protocol endpoints are switched off, so librespeed-cli can’t test against this server.',
+      offWhat: 'The LibreSpeed protocol endpoints are switched off, so librespeed-cli can\'t test against this server.',
       blocks: [{
         cap: 'bitgauge.json',
         copy: 'Copy bitgauge.json',
-        lines: [ln('[{ "id": 1, "name": "' + srvName + '",'), ln('   "server": "' + host + '/",'), ln('   "dlURL": "garbage", "ulURL": "empty",'), ln('   "pingURL": "empty", "getIpURL": "getIP" }]')]
+        lines: [ln('['), ln('  {'), ln('    "id": 1,'), ln('    "name": "' + srvName + '",'), ln('    "server": "' + host + '/",'), ln('    "dlURL": "garbage",'), ln('    "ulURL": "empty",'), ln('    "pingURL": "empty",'), ln('    "getIpURL": "getIP"'), ln('  }'), ln(']')]
       }, {
         cap: null,
         copy: 'Copy librespeed-cli command',
@@ -217,8 +217,8 @@ class Component extends DCLogic {
       name: 'macOS networkQuality',
       icon: 'monitor',
       tag: 'macOS 12+',
-      desc: 'Apple’s built-in tool reports throughput and responsiveness (RPM). Point it at this server’s config.',
-      offWhat: 'The networkQuality config isn’t served, so networkQuality -C can’t use this server.',
+      desc: 'Apple\'s built-in tool reports throughput and responsiveness (RPM). Point it at this server\'s config.',
+      offWhat: 'The networkQuality config isn\'t served, so networkQuality -C can\'t use this server.',
       blocks: [{
         cap: null,
         copy: 'Copy networkQuality command',
@@ -229,7 +229,7 @@ class Component extends DCLogic {
         lines: [ln('networkQuality -C ' + host + '/nq/config -v', cmd)]
       }],
       warn: insecure ? 'This page is not served over HTTPS. networkQuality needs HTTPS through the reverse proxy (or server.public_url), so the URL shown may not be the one to use.' : null,
-      note: 'networkQuality needs TLS 1.3 and HTTP/2 at the reverse proxy. Over HTTP/1.1 or plain HTTP it won’t run.'
+      note: 'networkQuality needs TLS 1.3 and HTTP/2 at the reverse proxy. Over HTTP/1.1 or plain HTTP it won\'t run.'
     }].map(c => ({
       ...c,
       hid: 'cl-' + c.k,

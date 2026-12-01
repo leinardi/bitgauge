@@ -844,7 +844,7 @@ class Component extends DCLogic {
     // between upload requests; always for Firefox once the upload is at least 100 Mbit/s.
     const BRW = this.props.browser || 'Firefox',
       PAUSES = on(this.props.uploadPauses);
-    const BUL = up => PAUSES || BRW === 'Firefox' && up >= 100e6 ? [N('info', 'globe', BRW + ' may limit the upload', 'On fast links ' + BRW + '’s own upload path, not the network, can bound the upload number; the measurement is the server’s and stands. Compare with another browser on this device to tell the two apart.', [{
+    const BUL = up => PAUSES || BRW === 'Firefox' && up >= 100e6 ? [N('info', 'globe', BRW + ' may limit the upload', 'On fast links ' + BRW + '\'s own upload path, not the network, can bound the upload number; the measurement is the server\'s and stands. Compare with another browser on this device to tell the two apart.', [{
       label: 'Known browser limits',
       href: '#'
     }])] : [];
@@ -2011,7 +2011,7 @@ class Component extends DCLogic {
             }), rt('Upload', 'arrow-up', C.up, 210e3, {
               state: 'low-confidence',
               sub: 'peak ' + rn(224e3) + ' · 2 streams · plateau: floor-limited',
-              notes: OH.concat(['low confidence · few samples'])
+              notes: OH.concat(['low confidence · insufficient samples'])
             }), latT(), jitT()],
             load: load('D', [lrow('down', 162, {
               p90: 205
@@ -2020,7 +2020,7 @@ class Component extends DCLogic {
             })], respB(240, 'few')),
             fit: fit(aim(IDLE.v, IDLE.jit, 640e3, 310 - IDLE.v)),
             meta: meta(BG.bytes(used(SD) + used(SU)), '', tot + ' s', ''),
-            notices: [N('warn', 'triangle-alert', 'Low confidence', 'Upload: few samples.')],
+            notices: [N('warn', 'triangle-alert', 'Low confidence', 'Upload: insufficient samples.')],
             btn: BTN.again,
             saved: {
               iso: '2026-10-12T06:41:57.000Z',
@@ -2049,7 +2049,7 @@ class Component extends DCLogic {
             sum: {
               st: 'done',
               down: 'Download ' + sayR(640e3),
-              up: 'Upload ' + sayR(210e3) + ', low confidence: few samples'
+              up: 'Upload ' + sayR(210e3) + ', low confidence: insufficient samples'
             }
           };
         }
@@ -2526,7 +2526,7 @@ class Component extends DCLogic {
               ec: DCc,
               num: rn(K.cur),
               unit: BG.rate(K.cur, unit).u,
-              sub: 'avg ' + rn(K.av) + ' · peak ' + rn(K.p90),
+              sub: 'avg so far ' + rn(K.av) + ' · peak ' + rn(K.p90),
               oh: OH[0]
             },
             chart: Object.assign({}, chartBase, {
@@ -2543,7 +2543,7 @@ class Component extends DCLogic {
             meta: [{
               icon: 'timer',
               label: 'Elapsed',
-              sub: RL ? 'of ' + rlS + ' · ends 16:44' : 'no run length set',
+              sub: RL ? 'of ' + rlS + ' · ends 4:44 PM' : 'no run length set',
               value: elS,
               vc: 'var(--fg)'
             }, mm, idleM, ...BR],
@@ -2978,6 +2978,21 @@ class Component extends DCLogic {
       sumMsg = [SUMST[S.sum.st], S.sum.down + '.', S.sum.up + '.', 'Idle latency ' + sayMs(fms(IDLE.v)) + ', jitter ' + sayMs(fjit(IDLE.jit)) + '.'].concat(LD, RP, QS, ['Data used ' + sayB(S.sum.used || S.meta[0].value) + '.']).concat(nt.length ? [(nt.length > 1 ? 'Notices: ' : 'Notice: ') + nt.join(', ') + '.'] : []).join(' ');
     }
     const bytesOnly = unit === 'bytes' && !on(this.props.custom);
+    // A Continuous run's summary names what differs from the server defaults (screens.md §1).
+    const contChips = ['continuous', 'cont-upload', 'cont-warmup', 'cont-done'].includes(st) && !custom && !this.props.chips ? [{
+      t: 'Continuous',
+      icon: 'timer'
+    }].concat(st === 'cont-upload' ? [{
+      t: 'Direction · Upload',
+      icon: 'arrow-up-down'
+    }] : [], this.props.runLength && this.props.runLength !== 'none' ? [{
+      t: 'Run length 2 h',
+      icon: 'hourglass'
+    }] : []) : null;
+    const changedChips = contChips || (bytesOnly && !this.props.chips ? [{
+      t: 'Units · MB/s',
+      icon: 'sliders'
+    }] : customChips);
     return {
       ...base,
       ready: true,
@@ -3013,12 +3028,9 @@ class Component extends DCLogic {
         });
       },
       conn,
-      custom,
-      customChips: bytesOnly && !this.props.chips ? [{
-        t: 'Units · MB/s',
-        icon: 'sliders'
-      }] : customChips,
-      customCount: (bytesOnly && !this.props.chips ? 1 : customChips.length) + ' changed:',
+      custom: custom || !!contChips,
+      customChips: changedChips,
+      customCount: changedChips.length + ' changed:',
       phases: S.phases,
       gauge,
       chart,

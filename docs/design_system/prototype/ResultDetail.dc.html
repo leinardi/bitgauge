@@ -67,7 +67,7 @@ body{margin:0}
 					<section aria-label="Results" style="display: grid; grid-template-columns: {{LTileColsGridTemplateColumns}}; gap: {{LTileGapGap}}"><sc-for list="{{tilesItems}}" as="item" hint-placeholder-count="3"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.MetricTile" label="{{item.label}}" icon="{{item.icon}}" accent="{{item.ic}}" value="{{item.num2}}" unit="{{item.unit}}" note="{{item.sub}}" notes="{{item.notes}}" state="{{item.num3}}" compact="{{v.mobile}}"></x-import></sc-for></section>
 					<div style="display: grid; grid-template-columns: {{midColsGridTemplateColumns}}; gap: var(--space-3)">
 						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.LoadCard" grade="{{v.grade}}" grade-text="{{v.gradeWords}}" basis="{{v.gradeBasis}}" compact="{{v.mobile}}" rows="{{loadRowsIcon}}" responsiveness="{{v.respP}}"></x-import>
-						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.QualityList" compact="{{v.mobile}}" bands="{{fitRating}}"></x-import>
+						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.QualityList" compact="{{v.mobile}}" bands="{{fitRating}}" basis="{{fitBasis}}"></x-import>
 					</div>
 					<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Card" as="section" labelled-by="conf-h" padded="{{padded}}" icon="shield"><div style="display: grid; grid-template-columns: {{LConfColsGridTemplateColumns}}; gap: 0 var(--space-6); padding: var(--space-1) var(--space-4) var(--space-2)"><sc-for list="{{confGroupsItems}}" as="cg" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; min-width: 0">
 										<h3 style="margin: 0; padding: var(--space-2-5) 0 var(--space-1); font-family: var(--font-cond); font-weight: var(--weight-semibold); font-size: var(--text-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-subtle)">{{cg.h2}}</h3>
@@ -224,6 +224,7 @@ class Component extends DCLogic {
         value: r.num
       }))),
       fitRating: __a(() => (v.fit || []).map(f => f.rating || null)),
+      fitBasis: __a(() => v.fitBasis),
       padded: __a(() => false),
       confLabel: __x(() => v.conf?.label),
       LConfColsGridTemplateColumns: __css(() => v.L?.confCols, false),
@@ -715,7 +716,7 @@ class Component extends DCLogic {
     const DC = {
       down: Object.assign(pconf(this.props.confDown), {
         wu: 6.5,
-        win: cont ? hms(CEND - CWU) : '3.5 s'
+        win: cont ? dhm(CEND - CWU) : '3.5 s'
       }),
       up: cont || stop ? null : Object.assign(pconf(this.props.confUp), {
         wu: 9.5,
@@ -729,7 +730,7 @@ class Component extends DCLogic {
     };
     const confQ = k => {
       const c = DC[k];
-      return !c || c.level === 'normal' ? '' : c.level === 'cpu-bound' ? 'limited by this device’s CPU' : 'low confidence: ' + c.reasons.map(r => RSN[r][0]).join(', ');
+      return !c || c.level === 'normal' ? '' : c.level === 'cpu-bound' ? 'limited by this device\'s CPU' : 'low confidence: ' + c.reasons.map(r => RSN[r][0]).join(', ');
     };
     const withQ = (k, s) => confQ(k) ? s + ' (' + confQ(k) + ')' : s;
 
@@ -926,14 +927,14 @@ class Component extends DCLogic {
       const c = DC[k],
         dn = k === 'down' ? 'Download' : 'Upload',
         wu = 'Warm-up ended at ' + c.wu + ' s';
-      if (c.level === 'cpu-bound') return it('warn', 'cpu', dn + ' confidence: limited by this device’s CPU', 'The test worker was busy more than 90 % of the steady window, so the number is the browser’s limit, not the link’s.');
+      if (c.level === 'cpu-bound') return it('warn', 'cpu', dn + ' confidence: limited by this device\'s CPU', 'The test worker was busy more than 90 % of the steady window, so the number is the browser\'s limit, not the link\'s.');
       if (c.level === 'low') return it('warn', 'triangle-alert', dn + ' confidence: low — ' + c.reasons.map(r => RSN[r][0]).join(', '), wu + '; ' + c.reasons.map(r => RSN[r][1]).join('; ') + '.');
       return it('ok', 'circle-check', dn + ' confidence: normal', wu + ' and the steady window covered ' + c.win + '.');
     };
     // "Connection sharing not verifiable" is part of the responsiveness label (LoadCard), never a notice (screens.md §6).
     // Browser upload limit: any browser that paused between upload requests; always Firefox at ≥ 100 Mbit/s upload.
     const BUL = !cont && (PAUSES || BRW.name === 'Firefox' && D.up >= 100e6);
-    const N_BUL = BUL ? [it('info', 'globe', BRW.name + ' may limit the upload', 'On fast links ' + BRW.name + '’s own upload path, not the network, can bound the upload number; the measurement is the server’s and stands. Compare with another browser on this device to tell the two apart.', {
+    const N_BUL = BUL ? [it('info', 'globe', BRW.name + ' may limit the upload', 'On fast links ' + BRW.name + '\'s own upload path, not the network, can bound the upload number; the measurement is the server\'s and stands. Compare with another browser on this device to tell the two apart.', {
       label: 'Known browser limits',
       href: '#'
     })] : [];
@@ -947,7 +948,7 @@ class Component extends DCLogic {
       items: [confLine('down')]
     }, {
       h: 'Notices',
-      items: DU.map(v => it('info', 'database', 'Data used: ' + fmtB(v), 'Passed at ' + hms(CWU + v / (cAvg / OHF / 8)) + ' into the run.')).concat(N_FB, N_RSV, N_OH)
+      items: DU.map(v => it('info', 'database', 'Data used: ' + fmtB(v), 'This run passed ' + fmtB(v) + '.')).concat(N_FB, N_RSV, N_OH)
     }] : [{
       h: 'Confidence',
       items: [confLine('down'), stop ? it('warn', 'triangle-alert', 'Upload: insufficient data', 'Stopped at ' + USTOP.toFixed(1) + ' s, still in warm-up, before a 3 s confirmed steady window: no value and no loaded latency.') : confLine('up')]
@@ -964,8 +965,8 @@ class Component extends DCLogic {
       }))
     });
     const env = P('Environment', [['Server', 'Basement NAS · v1.4.0'], ['Browser', BRW.name + ' ' + BRW.major], ['OS', BRW.os], ['Client IP', '192.168.1.42'], ['Timer resolution', '0.02 ms'], ['Cross-origin isolated', 'Yes']]);
-    const PROTO = RS === 'needs-h2' ? 'HTTP/1.1' : RS === 'not-reported' ? '— · not reported' : resv ? 'HTTP/1.1' : 'HTTP/2';
-    const params = cont ? [P('Test', [['Preset', 'Continuous'], ['Phases and order', 'Idle latency → Download (continuous)'], ['Streams', 'Auto · Standard ramp · ' + STR.down + ' · ' + pl(STR.down)]]), P('Limits', [['Run length', LONG ? 'None · ran ' + dhm(CEND) : '2 h'], ['Stored cells', LONG ? '10 min · runs over 24 h' : '1 min · runs over 1 h, up to 24 h'], ['Data cap', 'Off · ' + cUsed + ' used']]), P('Measurement', [['Units', 'Bits · Mbit/s'], ['Warm-up', 'Auto · ended at 6.5 s'], ['Ping count', '20'], ['Overhead compensation', OHV], ['Protocol', PROTO]]), env] : [P('Test', [['Preset', 'Standard'], ['Phases and order', 'Idle latency → Download → Upload'], ['Streams', STR.down === STR.up ? 'Auto · ' + STR.down + ' · ' + pl(STR.down) : 'Auto · download ' + STR.down + ' · ' + pl(STR.down) + '; upload ' + STR.up + ' · ' + pl(STR.up)]]), P('Limits', [['Download', '10.0 s · min 10 · max 20'], ['Upload', stop ? USTOP.toFixed(1) + ' s · stopped by you · min 15 · max 25' : '16.0 s · min 15 · max 25'], ['Data cap', 'Off · ' + sUsed.toFixed(2) + ' GB used']]), P('Measurement', [['Units', 'Bits · Mbit/s'], ['Warm-up', stop ? 'Auto · ended at 6.5 s (download); upload stopped in warm-up' : 'Auto · ended at 6.5 s (download), 9.5 s (upload)'], ['Ping count', '20'], ['Overhead compensation', OHV], ['Protocol', PROTO]]), env];
+    const PROTO = RS === 'needs-h2' ? 'HTTP/1.1' : RS === 'not-reported' ? 'not reported' : resv ? 'HTTP/1.1' : 'HTTP/2';
+    const params = cont ? [P('Test', [['Preset', 'Continuous'], ['Phases and order', 'Idle latency → Download (continuous)'], ['Streams', 'Auto · ' + STR.down + ' · ' + pl(STR.down)]]), P('Limits', [['Run length', LONG ? 'None · ran ' + dhm(CEND) : '2 h'], ['Data cap', 'Off · ' + cUsed + ' used']]), P('Measurement', [['Units', 'Bits · Mbit/s'], ['Warm-up', 'Auto · ended at 6.5 s (download)'], ['Ping count', '20'], ['Overhead compensation', OHV], ['Protocol', PROTO]]), env] : [P('Test', [['Preset', 'Standard'], ['Phases and order', 'Idle latency → Download → Upload'], ['Streams', STR.down === STR.up ? 'Auto · ' + STR.down + ' · ' + pl(STR.down) : 'Auto · download ' + STR.down + ' · ' + pl(STR.down) + '; upload ' + STR.up + ' · ' + pl(STR.up)]]), P('Limits', [['Download', '10.0 s · min 10 · max 20'], ['Upload', stop ? USTOP.toFixed(1) + ' s · stopped by you · min 15 · max 25' : '16.0 s · min 15 · max 25'], ['Data cap', 'Off · ' + sUsed.toFixed(2) + ' GB used']]), P('Measurement', [['Units', 'Bits · Mbit/s'], ['Warm-up', stop ? 'Auto · ended at 6.5 s (download); upload stopped in warm-up' : 'Auto · ended at 6.5 s (download), 9.5 s (upload)'], ['Ping count', '20'], ['Overhead compensation', OHV], ['Protocol', PROTO]]), env];
     // Share shows only where the browser can share files (the PNG goes to the system sheet).
     let canShare = false;
     try {
@@ -1036,6 +1037,7 @@ class Component extends DCLogic {
       grade,
       gradeWords,
       gradeBasis,
+      fitBasis: basisK === 'download+upload' ? undefined : basisK + ' only',
       gShort: gT[1],
       gradeAria: 'Bufferbloat grade ' + grade + ', ' + gradeWords,
       gBd: 'var(--' + gT[0] + '-border)',
@@ -1676,7 +1678,7 @@ class Component extends DCLogic {
         xStep: LONG ? 86400 : 1200,
         xLabel: hl,
         wu: LONG ? null : CWU,
-        wuText: '0–0:07',
+        wuText: '0–6.5 s',
         meta: ohs(LONG ? dhm(CEND) + ' · last 7 days saved · 10 min cells · ' + STR.down + ' streams' : '2 h · 1 min cells · ' + STR.down + ' streams'),
         w: wide,
         h: m ? 150 : 190,

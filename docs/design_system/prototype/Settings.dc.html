@@ -136,7 +136,7 @@ body{margin:0}
 					<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-5); padding: var(--space-3-5) var(--space-4); border-bottom: 1px solid var(--border-subtle)">
 						<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: var(--space-0-75)">
 							<label for="s-label" style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold)">Result label<sc-if value="{{v.C.label}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.ChangedMark"></x-import></sc-if></label>
-							<span id="s-label-d" style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Optional, up to 64 characters. Pre-fills the label of every result in this browser.</span>
+							<span id="s-label-d" style="font-size: var(--text-caption); color: var(--fg-subtle); line-height: var(--lh-compact)">Optional, up to 64 characters. Pre-fills the label of every result in this browser, as the label link parameter does for one page load.</span>
 						</div>
 						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Input" id="s-label" value="{{v.label}}" on-change="{{v.setLabel}}" max-length="{{maxLength}}" placeholder="None" aria-describedby="s-label-d" dc-props="{{props15}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Slot" name="suffix"><span class="ds-mono-sm" aria-hidden="true">{{labelCount}}</span></x-import></x-import>
 					</div>
