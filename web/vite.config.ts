@@ -31,7 +31,7 @@ import { defineConfig } from 'vitest/config'
 // worker. The floor only applies below three CPUs.
 const testWorkers = Math.max(2, availableParallelism() - 1)
 
-// The design export's tokens, element defaults, fonts, icons and manifest, vendored in web/design
+// The design system's tokens, element defaults, fonts, icons and manifest, vendored in web/design
 // (frontend.md section 8): the tokens and fonts through the @design alias, the icons and manifest
 // by the plugin below.
 const designDir = fileURLToPath(new URL('design/', import.meta.url))

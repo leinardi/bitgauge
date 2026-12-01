@@ -87,8 +87,10 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-// The export's tokens, as the app loads them (vitest gives a CSS import no content).
-const tokens = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../design/colors_and_type.css'), 'utf8')
+// The export's tokens, as the app loads them: colors_and_type.css imports tokens.css (vitest gives a
+// CSS import no content).
+const designDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../design')
+const tokens = ['tokens.css', 'colors_and_type.css'].map((name) => readFileSync(resolve(designDir, name), 'utf8')).join('\n')
 
 describe('renderShareImage', () => {
   it('keeps the specified label ellipsis without changing the full source label (QA-130)', async () => {
