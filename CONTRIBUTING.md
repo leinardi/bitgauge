@@ -36,6 +36,10 @@ one needs a pull request to that file with the reason.
 The build, test and lint commands are listed by `make help`, and with what each change has to run
 in [AGENTS.md](AGENTS.md#common-commands).
 
+They need the Rust toolchain (`rustup` installs the pinned one), Node.js 24, `pre-commit` and
+`rsync`. `rsync` is for the Rust checks too: `make web-build` syncs the built SPA with it, and the
+meta-tests (`make rust-test`, `make verify-rust` and the hooks) run that sync.
+
 `make docker-build`, `make rust-test-image`, `make image-build-prebuilt` and the accuracy harness
 targets pull the `dhi.io` base images, which need a `dhi.io` account: run `docker login dhi.io`
 first, or leave those targets to CI. Everything else, `make e2e` and `make run` included (both

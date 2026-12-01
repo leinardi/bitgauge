@@ -31,12 +31,23 @@ RUN_BIND      ?= 0.0.0.0
 RUN_PORT      ?= 8080
 RUN_LOG_LEVEL ?= debug
 
-# make run builds the binary in the dist-local profile (Cargo.toml): optimized, without the
-# release's fat LTO. On the sub-make's command line, so the rust-dist that build runs in its own
-# make sees it too.
+# The profile and the directory of run's own binary. dist-local (Cargo.toml) is optimized, without
+# the release's fat LTO and single codegen unit, and incremental, so a rebuild takes seconds; a
+# directory of its own keeps it from replacing make build's release binary (DIST_BIN). A
+# RUST_DIST_PROFILE given on the command line or in the environment is the profile for run too
+# (rust.mk's own default, release, is not one: its origin is a file); RUN_DIST_PROFILE wins over it.
+RUN_DIST_PROFILE ?= $(if $(filter command environment,$(origin RUST_DIST_PROFILE)),$(RUST_DIST_PROFILE),dist-local)
+RUN_DIST_DIR     ?= $(abspath $(DIST_DIR))/run
+
+# The profile and directory go to the one rust-dist run here, never to another goal of the same
+# make. web-build is a prerequisite rather than a make of its own, so make -j build run builds the
+# SPA once.
+.PHONY: run-build
+run-build: web-build ## Build the SPA, then run's binary in RUN_DIST_PROFILE (dist-local) into RUN_DIST_DIR
+	$(MAKE) --no-print-directory rust-dist RUST_DIST_PROFILE="$(RUN_DIST_PROFILE)" DIST_DIR="$(RUN_DIST_DIR)"
+
 .PHONY: run
-run: ## Build the SPA and a dist-local binary, then serve them on the LAN until Ctrl+C (RUN_BIND, RUN_PORT, ARGS)
-	$(MAKE) build RUST_DIST_PROFILE=dist-local
+run: run-build ## Build the SPA and a dist-local binary, then serve them on the LAN until Ctrl+C (RUN_BIND, RUN_PORT, ARGS)
 	@if [ "$(RUN_BIND)" = "0.0.0.0" ]; then \
 	  echo "BitGauge: http://localhost:$(RUN_PORT)/"; \
 	  if command -v ip >/dev/null 2>&1; then \
@@ -50,6 +61,6 @@ run: ## Build the SPA and a dist-local binary, then serve them on the LAN until 
 	fi
 	BITGAUGE_SERVER__LISTEN="$(RUN_BIND):$(RUN_PORT)" \
 	  BITGAUGE_LOG__LEVEL="$(RUN_LOG_LEVEL)" \
-	  "$(DIST_BIN)" serve $(ARGS)
+	  "$(RUN_DIST_DIR)/$(BIN_NAME)" serve $(ARGS)
 
 endif  # MK_LOCAL_RUN_INCLUDED

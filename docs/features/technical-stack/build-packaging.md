@@ -71,6 +71,13 @@ Shared targets come from `leinardi/make-common` snippets and project targets fro
 nothing. `docker-run` publishes the port on `127.0.0.1` by default, so a local run is not reachable
 from the network; set `DOCKER_RUN_BIND=0.0.0.0` to expose it.
 
+`make web-build` builds into `web/.dist-staging` and syncs only the files whose content changed into
+`web/dist` (`WEB_DIST_SYNC_DIR`, with `rsync`), since cargo rebuilds the binary whenever a file there
+is newer than its last build. `make run` builds the binary in the `dist-local` profile, which is
+incremental and skips the release's fat LTO, into `dist/run`, apart from `make build`'s release
+binary, which `make e2e` starts. `make run RUST_DIST_PROFILE=release` runs the release profile
+instead; `RUN_DIST_PROFILE` sets `make run`'s profile alone, and wins over `RUST_DIST_PROFILE`.
+
 ## 4. CI Workflows
 
 All GitHub Actions are pinned to full commit SHAs, every workflow is `contents: read` at the top and
