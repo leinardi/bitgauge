@@ -42,4 +42,5 @@ web/playwright-report
 # own. The tracked .gitkeep stays, so the embed directory exists for build.rs.
 web/dist/*
 !web/dist/.gitkeep
+web/dist-demo
 web/.dist-staging
