@@ -41,9 +41,11 @@ RUN_DIST_DIR     ?= $(abspath $(DIST_DIR))/run
 
 # The profile and directory go to the one rust-dist run here, never to another goal of the same
 # make. web-build is a prerequisite rather than a make of its own, so make -j build run builds the
-# SPA once.
+# SPA once. The old binary is removed first: rust-dist copies over it, which fails ("text file busy")
+# while another make run serves it. That server keeps running the removed file.
 .PHONY: run-build
 run-build: web-build ## Build the SPA, then run's binary in RUN_DIST_PROFILE (dist-local) into RUN_DIST_DIR
+	rm -f "$(RUN_DIST_DIR)/$(BIN_NAME)"
 	$(MAKE) --no-print-directory rust-dist RUST_DIST_PROFILE="$(RUN_DIST_PROFILE)" DIST_DIR="$(RUN_DIST_DIR)"
 
 .PHONY: run

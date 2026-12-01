@@ -145,6 +145,9 @@ fn both_builds() -> Vec<String> {
 fn run_builds_dist_local_and_build_and_e2e_build_release() {
     let run = dry_run(&["run"]);
     assert_eq!(builds_in(&run), local_build());
+    // The copy would fail while another make run serves the old binary.
+    let removed = run.find("rm -f \"/scratch/dist/run/bitgauge\"");
+    assert!(removed.is_some() && removed < run.find("cp "), "{run}");
     assert!(
         run.contains("\"/scratch/dist/run/bitgauge\" serve"),
         "{run}"
