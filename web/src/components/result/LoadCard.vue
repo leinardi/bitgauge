@@ -37,6 +37,9 @@ const props = defineProps<{ grade: GradeView | null; rows: LoadRow[]; responsive
 
 const { t } = useI18n()
 const DASH = '—'
+// Between a number and its unit (ui/i18n-a11y.md section 1.3), clipped: the margin is the gap the
+// design draws.
+const NBSP = '\u00a0'
 const SCALE = ['A+', 'A', 'B', 'C', 'D', 'F'] as const
 
 type Tone = 'ok' | 'warn' | 'danger'
@@ -130,7 +133,7 @@ const name = computed(() => {
         >{{ row.value ?? DASH }}<span
           v-if="row.value !== null"
           class="ml-1 font-mono text-(length:--text-caption) font-normal text-muted-foreground"
-        >{{ t('result.load.ms') }}</span></span>
+        ><span class="sr-only">{{ NBSP }}</span>{{ t('result.load.ms') }}</span></span>
       </div>
       <div
         v-if="responsiveness"
@@ -176,7 +179,7 @@ const name = computed(() => {
               v-if="row.value !== null"
               class="font-mono text-(length:--text-lg) font-medium whitespace-nowrap"
               :class="row.uncertain ? 'text-muted-foreground' : 'text-foreground'"
-            >{{ row.value }}<span class="ml-1 font-mono text-(length:--text-caption) font-normal text-muted-foreground">{{ t('result.load.rpm.unit') }}</span></span>
+            >{{ row.value }}<span class="ml-1 font-mono text-(length:--text-caption) font-normal text-muted-foreground"><span class="sr-only">{{ NBSP }}</span>{{ t('result.load.rpm.unit') }}</span></span>
             <span
               v-else
               class="text-(length:--text-caption) text-subtle-foreground"
