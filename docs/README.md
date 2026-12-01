@@ -31,9 +31,8 @@ these pages call the design export:
   every file of the two trees. The `design snapshot` commit hook compares the trees with it
   (`node scripts/design-import.mjs --check`).
 
-The demo parity harness, which compares the app kit with the Vue demo, still drives the previous
-prototype and is disabled ([runbook](engineering/demo-parity.md)); its skills, `demo-parity` and
-`parity-triage`, are in `.agents/skills-disabled/`. Changes the design still needs are written down
+The demo parity harness compares the prototype with the Vue demo on demand
+([runbook](engineering/demo-parity.md)). Changes the design still needs are written down
 in [`engineering/design-system-upstream.md`](engineering/design-system-upstream.md).
 
 ### Provenance Rule

@@ -123,7 +123,7 @@ const appRestrictedImports = {
 
 export default defineConfig(
   {
-    ignores: ['dist/', 'node_modules/', '.cache/', 'src/api/types.gen.ts', 'src/components/ui/'],
+    ignores: ['dist/', 'node_modules/', '**/.cache/', 'src/api/types.gen.ts', 'src/components/ui/'],
   },
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/recommended'],

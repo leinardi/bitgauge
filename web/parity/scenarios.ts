@@ -21,9 +21,9 @@
 // rendered pages are compared. Steps name states and screens, never selectors: how each side reaches
 // them lives in drivers.ts, so a markup change on one side is one driver edit.
 
-import type { LookRegion, Region } from './compare/content.ts'
+import type { Region } from './compare/content.ts'
 
-// The Test screen states: the kit's TEST_STATES (ui_kits/app/App.jsx), the four Continuous ones
+// The Test screen states: the kit's testState choices (Main.dc.html), the four Continuous ones
 // (continuous, cont-upload, cont-warmup and cont-done) included. coverage.test.ts holds this list to
 // the kit's.
 export const TEST_STATES = [
@@ -58,32 +58,32 @@ export const TEST_STATES = [
 export type TestState = (typeof TEST_STATES)[number]
 
 /**
- * The kit panel's Responsiveness choices but its default, ok (App.jsx RESP_OPTS), each a case of
+ * The kit panel's Responsiveness choices but its default, ok (Main.dc.html resp), each a case of
  * path B on the Test screen's complete run and on the Result detail. coverage.test.ts holds this
  * list to the kit's.
  */
 export const RESPONSIVENESS_CASES = ['uncertain', 'needs-h2', 'not-reported', 'few-samples'] as const
 export type Responsiveness = 'ok' | (typeof RESPONSIVENESS_CASES)[number]
 
-/** The kit panel's Continuous run lengths but its default, none (App.jsx). */
+/** The kit panel's Continuous run lengths but its default, none (Main.dc.html). */
 export const RUN_LENGTH_CASES = ['2h'] as const
 export type RunLength = 'none' | (typeof RUN_LENGTH_CASES)[number]
 
-/** The kit panel's Compare B choices but its default, h1 (App.jsx). */
+/** The kit panel's Compare B choices but its default, h1 (Main.dc.html). */
 export const COMPARE_B_CASES = ['h2'] as const
 export type CompareB = 'h1' | (typeof COMPARE_B_CASES)[number]
 
-/** The kit panel's Continuous lengths of the Result detail (App.jsx resultContLen). */
+/** The kit panel's Continuous lengths of the Result detail (Main.dc.html resultContLen). */
 export const CONTINUOUS_LENGTHS = ['2h', '9d'] as const
 export type ContinuousLength = (typeof CONTINUOUS_LENGTHS)[number]
 
-/** The kit panel's compatibility layers of the About screen (App.jsx). */
+/** The kit panel's compatibility layers of the About screen (Main.dc.html). */
 export const ABOUT_LAYERS = ['openspeedtest', 'librespeed', 'networkquality'] as const
 export type AboutLayer = (typeof ABOUT_LAYERS)[number]
 
 /**
- * The kit panel's loaded-latency cases (App.jsx): its "WebSocket closes after idle latency"
- * switch and each reason of LL_GAPS for the upload's loaded latency, shown on a complete run. The
+ * The kit panel's loaded-latency cases (Main.dc.html): its "WebSocket closes after idle latency"
+ * switch and each reason of its llGap choice for the upload's loaded latency, shown on a complete run. The
  * Vue demo has a scenario of the same name for each (src/demo/scenarios.ts). coverage.test.ts holds
  * this list to the kit's.
  */
@@ -93,7 +93,7 @@ export type LoadedCase = (typeof LOADED_CASES)[number]
 /** The screens both sides have, by the label of their navigation item. */
 export type Screen = 'Test' | 'History' | 'Settings' | 'About'
 
-/** The kit's History variants (App.jsx HISTORY_VARIANTS), which coverage.test.ts holds this list to. */
+/** The kit's History variants (Main.dc.html historyVariant), which coverage.test.ts holds this list to. */
 export const HISTORY_VARIANTS = [
   'populated',
   'single',
@@ -116,7 +116,7 @@ export type HistoryVariant = (typeof HISTORY_VARIANTS)[number]
 
 /**
  * The Result detail's states: the kit panel's Result detail State choices and its Demo choices
- * other than none (App.jsx), which coverage.test.ts holds this list to.
+ * other than none (Main.dc.html), which coverage.test.ts holds this list to.
  */
 export const RESULT_STATES = ['result', 'not-found', 'history-unavailable', 'not-saved-partial', 'not-saved-missing', 'deleted', 'clipboard-denied'] as const
 export type ResultState = (typeof RESULT_STATES)[number] | LoadedCase
@@ -124,7 +124,7 @@ export type ResultState = (typeof RESULT_STATES)[number] | LoadedCase
 /**
  * The Settings screen's states, each reached through the screen's own controls from the defaults:
  * Advanced open, a preset chosen, a duration out of range, and Reset all asking first (the
- * advanced, invalid and confirmReset props of Settings.jsx, which coverage.test.ts holds this list
+ * advanced, invalid and confirmReset props of Settings.dc.html, which coverage.test.ts holds this list
  * to, and the changed list the last one needs).
  */
 export const SETTINGS_STATES = ['defaults', 'advanced', 'changed', 'invalid', 'confirm-reset'] as const
@@ -135,7 +135,6 @@ export type Step =
   | { loadedCase: LoadedCase }
   | { serverUnreachable: true }
   | { goto: Screen }
-  | { openDemo: true }
   | { history: HistoryVariant }
   | { result: ResultState }
   | { settings: SettingsState }
@@ -153,9 +152,8 @@ export interface Scenario {
   id: string
   steps: Step[]
   // The regions compared: the whole page, header and tab bar included, since the navigation is part
-  // of every screen and every state can change the header's server status. The demo panel is compared only by the
-  // demo scenarios, so a difference of the panel's is one finding and not one per page.
-  regions: LookRegion[]
+  // of every screen and every state can change the header's server status. The Vue demo's panel is not compared: the prototype has none.
+  regions: Region[]
   // Leaves the style layer out. For a scenario whose computed styles are not stable from run to run,
   // so it is excluded rather than left to flap; say why where it is set.
   style?: false
@@ -179,8 +177,7 @@ const testStates: Scenario[] = TEST_STATES.map((state) => ({
 }))
 
 // The Test screen and the Result detail of a run in each of the kit's loaded-latency cases. The
-// Test screen's are loaded/<case>, not test/<case>: the decided ledger clusters that name test/*
-// were closed on the kit's Test screen states alone.
+// Test screen's are loaded/<case>, not test/<case>, which holds the kit's Test screen states alone.
 const loaded: Scenario[] = LOADED_CASES.flatMap((loadedCase) => [
   { id: `loaded/${loadedCase}`, steps: [{ loadedCase }], regions: ALL },
   { id: `result/${loadedCase}`, steps: [{ result: loadedCase }], regions: ALL },
@@ -240,13 +237,5 @@ const about: Scenario[] = [
   ...aboutLayers,
 ]
 
-// The demo panel, collapsed on the idle page and open: only how it looks, since the content layer
-// does not read it (content.ts LookRegion).
-const demo: Scenario[] = [
-  { id: 'demo/closed', steps: [], regions: ['demo'] },
-  { id: 'demo/open', steps: [{ openDemo: true }], regions: ['demo'] },
-]
-
-
 /** Every scenario a run compares, which coverage.test.ts holds each screen and state to. */
-export const SCENARIOS: readonly Scenario[] = [...testStates, ...loaded, ...responsiveness, ...runLength, ...share, ...history, ...result, ...settings, ...about, ...demo]
+export const SCENARIOS: readonly Scenario[] = [...testStates, ...loaded, ...responsiveness, ...runLength, ...share, ...history, ...result, ...settings, ...about]

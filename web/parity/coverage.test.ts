@@ -48,7 +48,7 @@ function source(relative: string): string {
   return readFileSync(new URL(relative, import.meta.url), 'utf8')
 }
 
-const KIT = '../../docs/design_system/ui_kits/app/'
+const PROTOTYPE = '../../docs/design_system/prototype/'
 
 // Every capture of `pattern` in `text`, which must find at least one: a refactor that moves the list
 // this reads should fail here by name, not pass because it found nothing to compare.
@@ -78,42 +78,31 @@ const vueRoutes = captures(source('../src/router/index.ts'), /\{ path: '[^']*', 
   name: name ?? '',
   page: name ?? '',
 }))
-const kitScreens = captures(source(`${KIT}Prototype.jsx`), /is[A-Z]\w*: S === '([a-z]+)'/g, 'the prototype screens').map(([screen]) => screen ?? '')
-const kitApp = source(`${KIT}App.jsx`)
-const kitStates = captures(/const TEST_STATES = \[([^\]]*)\]/.exec(kitApp)?.[1] ?? '', /'([a-z-]+)'/g, 'TEST_STATES in App.jsx').map(([state]) => state ?? '')
-const kitHistoryVariants = captures(/const HISTORY_VARIANTS = \[([^\]]*)\]/.exec(kitApp)?.[1] ?? '', /'([a-z0-9-]+)'/g, 'HISTORY_VARIANTS in App.jsx').map(
-  ([variant]) => variant ?? '',
+const main = source(`${PROTOTYPE}Main.dc.html`)
+const kitScreens = captures(main, /is[A-Z]\w*: S === '([a-z]+)'/g, 'the prototype screens').map(([screen]) => screen ?? '')
+
+// The choices of the prototype's editor: the props the Main board declares in its data-props.
+interface KitProp {
+  section?: string
+  options?: string[]
+}
+const kitProps = JSON.parse(captures(main, /data-props='([^']*)'/g, 'the data-props of Main.dc.html')[0]?.[0] ?? '') as Record<string, KitProp>
+function kitChoices(prop: string): string[] {
+  const options = kitProps[prop]?.options ?? []
+  if (options.length === 0) throw new Error(`coverage.test.ts could not read the ${prop} choices of Main.dc.html`)
+  return options
+}
+const without = (choices: string[], ...left: string[]): string[] => choices.filter((choice) => !left.includes(choice))
+const kitStates = without(kitChoices('testState'), 'follow run')
+const kitHistoryVariants = without(kitChoices('historyVariant'), 'follow clicks')
+const kitResultStates = [...kitChoices('resultState'), ...without(kitChoices('resultDemo'), 'none')]
+const kitAboutKeys = Object.keys(kitProps).filter((key) => kitProps[key]?.section === 'About')
+// The Settings board's states, its boolean props (Settings.dc.html initState), in the scenarios' words.
+const kitSettingsStates = captures(source(`${PROTOTYPE}Settings.dc.html`), /this\.on\(p\.(\w+)\)/g, 'the states of Settings.dc.html').map(([prop]) =>
+  (prop ?? '').replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`),
 )
-// The Result detail section's State and Demo selects, by their value bindings.
-const kitResultChoice = (binding: string) =>
-  captures(new RegExp(`value=\\{d\\.${binding}\\} options=\\{\\[([^\\]]*)\\]`).exec(kitApp)?.[1] ?? '', /'([a-z-]+)'/g, `the ${binding} choices in App.jsx`).map(
-    ([choice]) => choice ?? '',
-  )
-const kitResultStates = [...kitResultChoice('resultState'), ...kitResultChoice('resultDemo').filter((choice) => choice !== 'none')]
-// The Settings component's documented boolean states (Settings.jsx props), in the scenarios' words:
-// every boolean prop but mobile, the frame every screen takes.
-const kitSettingsStates = captures(source(`${KIT}Settings.jsx`), /^ \* {3}(\w+): boolean/gm, 'the Settings.jsx boolean props')
-  .map(([prop]) => prop ?? '')
-  .filter((prop) => prop !== 'mobile')
-  .map((prop) => prop.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`))
-// A panel segment's choices, by its value binding: [['h1', 'HTTP/1.1'], ...].
-const kitSegment = (binding: string) =>
-  captures(new RegExp(`value=\\{d\\.${binding}\\} options=\\{\\[(.*?)\\]\\} onChange`).exec(kitApp)?.[1] ?? '', /\['([a-z0-9-]+)', '[^']*'\]/g, `the ${binding} choices in App.jsx`).map(
-    ([choice]) => choice ?? '',
-  )
-// The panel's Responsiveness choices (RESP_OPTS), shared by the Test and Result detail sections.
-const kitResponsiveness = captures(/const RESP_OPTS = \[(.*)\];/.exec(kitApp)?.[1] ?? '', /\['([a-z0-9-]+)', '[^']*'\]/g, 'RESP_OPTS in App.jsx').map(([choice]) => choice ?? '')
-// The About section's switches, by their value bindings.
-const kitAboutSection = /About · compatibility layers<\/span>([\s\S]*?)<\/div>/.exec(kitApp)?.[1] ?? ''
-const kitAboutKeys = captures(kitAboutSection, /value=\{d\.(\w+)\}/g, 'the About switches in App.jsx').map(([key]) => key ?? '')
-// The panel's loaded-latency cases: the WebSocket-close switch, and each LL_GAPS reason but none.
-const kitLoadedCases = [
-  ...(kitApp.includes('value={d.wsClose}') ? ['ws-close'] : []),
-  ...captures(/const LL_GAPS = \[(.*)\];/.exec(kitApp)?.[1] ?? '', /\['([a-z-]+)', '[^']*'\]/g, 'LL_GAPS in App.jsx')
-    .map(([reason]) => reason ?? '')
-    .filter((reason) => reason !== 'none')
-    .map((reason) => `ll-${reason}`),
-]
+// The loaded-latency cases: the WebSocket-close switch, and each reason but none.
+const kitLoadedCases = [...('wsClose' in kitProps ? ['ws-close'] : []), ...without(kitChoices('llGap'), 'none').map((reason) => `ll-${reason}`)]
 
 describe('screens', () => {
   it('gives every Vue page a row, or a reason the prototype has no screen for it', () => {
@@ -149,23 +138,24 @@ describe('the kit panel choices', () => {
   const ids = new Set(SCENARIOS.map((s) => s.id))
 
   it('drives every Responsiveness choice of the kit on the Test screen and the Result detail', () => {
-    expect(sorted(['ok', ...RESPONSIVENESS_CASES]), 'RESPONSIVENESS_CASES in scenarios.ts is out of date').toEqual(sorted(kitResponsiveness))
+    expect(sorted(['ok', ...RESPONSIVENESS_CASES]), 'RESPONSIVENESS_CASES in scenarios.ts is out of date').toEqual(sorted(kitChoices('resp')))
+    expect(sorted(kitChoices('resultResp'))).toEqual(sorted(kitChoices('resp')))
     expect(RESPONSIVENESS_CASES.filter((resp) => !ids.has(`responsiveness/${resp}`) || !ids.has(`result/resp-${resp}`))).toEqual([])
   })
 
   it('drives every Continuous run length of the kit', () => {
-    expect(sorted(['none', ...RUN_LENGTH_CASES]), 'RUN_LENGTH_CASES in scenarios.ts is out of date').toEqual(sorted(kitSegment('runLength')))
+    expect(sorted(['none', ...RUN_LENGTH_CASES]), 'RUN_LENGTH_CASES in scenarios.ts is out of date').toEqual(sorted(kitChoices('runLength')))
     expect(RUN_LENGTH_CASES.filter((length) => !ids.has(`continuous/run-length-${length}`))).toEqual([])
   })
 
   it('drives every Compare B choice of the kit', () => {
-    expect(sorted(['h1', ...COMPARE_B_CASES]), 'COMPARE_B_CASES in scenarios.ts is out of date').toEqual(sorted(kitSegment('compareB')))
+    expect(sorted(['h1', ...COMPARE_B_CASES]), 'COMPARE_B_CASES in scenarios.ts is out of date').toEqual(sorted(kitChoices('compareB')))
     expect(COMPARE_B_CASES.filter((compareB) => !ids.has(`history/compare-${compareB}`))).toEqual([])
   })
 
   it('drives every Result detail Kind and Continuous length of the kit', () => {
-    expect(sorted(kitSegment('resultKind')), 'a Result detail Kind the harness does not drive').toEqual(sorted(['standard', 'continuous']))
-    expect(sorted(CONTINUOUS_LENGTHS), 'CONTINUOUS_LENGTHS in scenarios.ts is out of date').toEqual(sorted(kitSegment('resultContLen')))
+    expect(sorted(kitChoices('resultKind')), 'a Result detail Kind the harness does not drive').toEqual(sorted(['standard', 'continuous']))
+    expect(sorted(CONTINUOUS_LENGTHS), 'CONTINUOUS_LENGTHS in scenarios.ts is out of date').toEqual(sorted(kitChoices('resultContLen')))
     expect(CONTINUOUS_LENGTHS.filter((length) => !ids.has(`result/continuous-${length}`))).toEqual([])
   })
 

@@ -23,7 +23,7 @@
 
 export type Theme = 'light' | 'dark'
 
-// The desktop window, and the kit's mobile frame, 390 px wide (ui_kits/app/Prototype.jsx).
+// The desktop window, and the kit's mobile frame, 390 px wide (Main.dc.html).
 export const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   narrow: { width: 390, height: 844 },

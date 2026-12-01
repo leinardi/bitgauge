@@ -51,8 +51,6 @@ export interface Driver extends SideDriver {
   forceLoadedCase: (page: Page, loadedCase: LoadedCase) => Promise<void>
   // Makes the server unreachable through the side's demo panel.
   serverUnreachable: (page: Page) => Promise<void>
-  // Opens the side's demo panel, left open for the demo scenarios to compare.
-  openDemo: (page: Page) => Promise<void>
   // Shows the History screen in one of the kit's variants: the prototype forces it through its demo
   // panel, the Vue demo seeds its history through its own and then uses the screen as a person would.
   showHistory: (page: Page, variant: HistoryVariant) => Promise<void>
@@ -74,9 +72,9 @@ export interface Driver extends SideDriver {
 // prototype draws a popover or a menu in place, inside the main content.
 const OVERLAYS = '[role=dialog], [role=alertdialog], [role=menu]'
 
-// The demo panel first, so nothing in it is filed as a notice; then dialogs, and main before the
-// header, so an element inside an overlay or the main content (the About page has a header of its
-// own) is filed there. Both sides label the panel's aside the same (App.jsx, DemoPanel.vue).
+// The Vue demo's panel first, so nothing in it is filed as a notice; no scenario compares it. Then
+// dialogs, and main before the header, so an element inside an overlay or the main content (the About
+// page has a header of its own) is filed there.
 const STYLE_REGIONS: SideDriver['styleRegions'] = [
   ['demo', 'aside[aria-label="Demo state"]'],
   ['dialogs', OVERLAYS],
@@ -85,12 +83,10 @@ const STYLE_REGIONS: SideDriver['styleRegions'] = [
   ['notices', '[role=alert], [role=status]'],
 ]
 
-// The prototype's Demo panel state (App.jsx DEMO_KEY) and its product preferences (Prototype.jsx
-// PREFS_KEY), both in localStorage and read once when the page loads.
-const KIT_DEMO_KEY = 'bitgauge-kit-demo'
+// The prototype's product preferences (Main.dc.html), in localStorage.
 const KIT_PREFS_KEY = 'bitgauge-kit-prefs'
 
-// The prototype panel's choice for each loaded-latency case (App.jsx wsClose and llGap).
+// The prototype panel's choice for each loaded-latency case (Main.dc.html wsClose and llGap).
 function kitLoadedChoice(loadedCase: LoadedCase): Record<string, unknown> {
   return loadedCase === 'ws-close' ? { wsClose: true } : { llGap: loadedCase.slice('ll-'.length) }
 }
@@ -99,87 +95,80 @@ function isLoadedCase(state: ResultState): state is LoadedCase {
   return (LOADED_CASES as readonly string[]).includes(state)
 }
 
-// The Test screen states whose kit page shows the last result (TestScreen.jsx lastLine): those
+// The Test screen states whose kit page shows the last result (TestScreen.dc.html lastLine): those
 // that sit idle.
 const KIT_LAST_RESULT_STATES: readonly TestState[] = ['idle', 'param-ignored']
 
-// The kit's instant: when the run of its Result detail starts (ResultDetail.jsx), in local time.
+// The kit's instant: when the run of its Result detail starts (ResultDetail.dc.html), in local time.
 const KIT_INSTANT = new Date(2026, 9, 8, 14, 2, 11)
 
-// The label and note of the kit's Result detail (ResultDetail.jsx).
+// The label and note of the kit's Result detail (ResultDetail.dc.html).
 const KIT_RESULT = { label: 'Home Wi-Fi', note: 'Office desk, 5 GHz. Router is in the hallway, one wall between.' }
 
-// Runs the page again with a new demo choice, the way the prototype applies one: it is read once,
-// on load.
-async function storeAndReload(page: Page, key: string, patch: Record<string, unknown>): Promise<void> {
-  await page.evaluate(
-    ({ key, patch }) => {
-      const stored = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<string, unknown>
-      localStorage.setItem(key, JSON.stringify({ ...stored, ...patch }))
-    },
-    { key, patch },
-  )
-  await page.reload()
+// The prototype's choices, the props of its Main board (Main.dc.html data-props), are sent through the
+// canvas runtime as its own editor sends them. A call replaces the props of the one before, so the
+// page keeps them all.
+async function setKitProps(page: Page, patch: Record<string, unknown>): Promise<void> {
+  await page.evaluate((patch) => {
+    const kit = window as unknown as { __dcSetProps: (board: string, props: Record<string, unknown>) => void; __parityProps?: Record<string, unknown> }
+    kit.__parityProps = { ...kit.__parityProps, ...patch }
+    kit.__dcSetProps('Main', kit.__parityProps)
+  }, patch)
 }
 
 export const proto: Driver = {
   side: 'proto',
-  startUrl: `${PROTO_ORIGIN}/ui_kits/app/index.html`,
-  // The kit's mocked server (ui_kits/app/fixtures.js).
+  startUrl: `${PROTO_ORIGIN}/Main.dc.html`,
+  // The kit's mocked server (prototype/fixtures.js).
   pageHost: 'speed.home.lan',
   overlaySelector: OVERLAYS,
   toastSelector: '.toast',
   styleRegions: STYLE_REGIONS,
-  // Before the first load only, so a later choice survives a reload: Chrome as the browser, since
-  // the harness drives Chromium and the panel defaults to Firefox, and the theme on System, which is
-  // the product's default and the Vue demo's, where the prototype starts on Dark. With System both
-  // sides follow the project's emulated color scheme. The Vue demo is served over http, so the kit's
-  // page is too: its "Page served over http" switch is on from the first load (frontend.md §9),
-  // which only About reads.
+  // The theme on System, which is the product's default and the Vue demo's, where the prototype starts
+  // on Dark: both sides then follow the project's emulated color scheme. Before the first load only.
   prepare: async (context: BrowserContext) => {
-    await context.addInitScript(
-      ({ demoKey, prefsKey }) => {
-        if (localStorage.getItem(demoKey) === null) localStorage.setItem(demoKey, JSON.stringify({ browser: 'Chrome', aboutInsecure: true }))
-        if (localStorage.getItem(prefsKey) === null) localStorage.setItem(prefsKey, JSON.stringify({ theme: 'system' }))
-      },
-      { demoKey: KIT_DEMO_KEY, prefsKey: KIT_PREFS_KEY },
-    )
+    await context.addInitScript((key) => {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify({ theme: 'system' }))
+    }, KIT_PREFS_KEY)
   },
-  // A forced state wins over the run timeline (Prototype.jsx cur()), so it shows without a run.
-  forceState: (page, state) => storeAndReload(page, KIT_DEMO_KEY, { testState: state }),
-  forceLoadedCase: (page, loadedCase) => storeAndReload(page, KIT_DEMO_KEY, { testState: 'complete', ...kitLoadedChoice(loadedCase) }),
-  serverUnreachable: (page) => storeAndReload(page, KIT_DEMO_KEY, { aboutUnreachable: true }),
-  // A forced variant wins over the one the screen's own buttons would pick (Prototype.jsx route()).
+  // Chrome as the browser, since the harness drives Chromium and the kit defaults to Firefox. The Vue
+  // demo is served over http, so the kit's page is too (frontend.md section 9), which only About reads.
+  ready: async (page) => {
+    await page.locator('main').first().waitFor()
+    await page.waitForFunction(() => '__dcSetProps' in window)
+    await setKitProps(page, { browser: 'Chrome', aboutInsecure: true })
+  },
+  // A forced state wins over the run timeline (Main.dc.html cur()), so it shows without a run.
+  forceState: (page, state) => setKitProps(page, { testState: state }),
+  forceLoadedCase: (page, loadedCase) => setKitProps(page, { testState: 'complete', ...kitLoadedChoice(loadedCase) }),
+  serverUnreachable: (page) => setKitProps(page, { aboutUnreachable: true }),
+  // A forced variant wins over the one the screen's own buttons would pick (Main.dc.html route()).
   showHistory: async (page, variant) => {
-    await storeAndReload(page, KIT_DEMO_KEY, { historyVariant: variant })
+    await setKitProps(page, { historyVariant: variant })
     await goto(page, 'History')
   },
   // The panel's Result detail State and Demo choices; any link in the History list's main area opens
-  // the Result detail (Prototype.jsx route()), which shows the forced state.
+  // the Result detail (Main.dc.html route()), which shows the forced state.
   showResult: async (page, state) => {
     const resultState = state === 'not-found' || state === 'history-unavailable' || state === 'not-saved-partial' || state === 'not-saved-missing' ? state : 'result'
     const resultDemo = state === 'deleted' || state === 'clipboard-denied' ? state : 'none'
-    await storeAndReload(page, KIT_DEMO_KEY, { resultState, resultDemo, ...(isLoadedCase(state) ? kitLoadedChoice(state) : {}) })
+    await setKitProps(page, { resultState, resultDemo, ...(isLoadedCase(state) ? kitLoadedChoice(state) : {}) })
     await goto(page, 'History')
     await page.locator('main a').first().click()
     await page.getByRole('navigation', { name: 'Breadcrumb' }).or(page.getByRole('heading', { name: /^Result (not found|deleted)$/ })).first().waitFor()
   },
-  openDemo: async (page) => {
-    await page.getByRole('button', { name: 'Expand demo panel', exact: true }).click()
-    await parkPointer(page)
-  },
-  setResponsiveness: (page, resp, on) => storeAndReload(page, KIT_DEMO_KEY, on === 'test' ? { resp } : { resultResp: resp }),
-  setRunLength: (page, runLength) => storeAndReload(page, KIT_DEMO_KEY, { runLength }),
-  setCompareB: (page, compareB) => storeAndReload(page, KIT_DEMO_KEY, { compareB }),
+  setResponsiveness: (page, resp, on) => setKitProps(page, on === 'test' ? { resp } : { resultResp: resp }),
+  setRunLength: (page, runLength) => setKitProps(page, { runLength }),
+  setCompareB: (page, compareB) => setKitProps(page, { compareB }),
   // The panel's Result detail Kind and Continuous length; the History list opens it, as for every
   // other state of the Result detail.
   showContinuousResult: async (page, resultContLen) => {
-    await storeAndReload(page, KIT_DEMO_KEY, { resultState: 'result', resultDemo: 'none', resultKind: 'continuous', resultContLen })
+    await setKitProps(page, { resultState: 'result', resultDemo: 'none', resultKind: 'continuous', resultContLen })
     await goto(page, 'History')
     await page.locator('main a').first().click()
     await page.getByRole('navigation', { name: 'Breadcrumb' }).waitFor()
   },
-  setAboutLayers: (page, layers) => storeAndReload(page, KIT_DEMO_KEY, layers),
+  setAboutLayers: (page, layers) => setKitProps(page, layers),
 }
 
 // A click leaves the pointer over whatever the panel puts beneath it once open (Reset, on one side),
@@ -194,7 +183,7 @@ async function applyAndWait(page: Page, action: () => Promise<unknown>): Promise
   await Promise.all([page.waitForEvent('load'), action()])
 }
 
-// The demo scenario of the run the kit's Result detail shows (ResultDetail.jsx): a LAN run whose
+// The demo scenario of the run the kit's Result detail shows (ResultDetail.dc.html): a LAN run whose
 // upload lost one request and carried on.
 export const VUE_RESULT_RUN = 'upload-gap'
 
@@ -340,7 +329,7 @@ export const vue: Driver = {
   // the day of the run.
   prepare: (context: BrowserContext) => context.clock.setFixedTime(KIT_INSTANT),
   forceLoadedCase: (page, loadedCase) => forceVue(page, loadedCase),
-  // The kit's idle Test screen shows the last result its history holds (TestScreen.jsx); the demo's
+  // The kit's idle Test screen shows the last result its history holds (TestScreen.dc.html); the demo's
   // history is empty until the panel fills it.
   forceState: async (page, state) => {
     if (KIT_LAST_RESULT_STATES.includes(state)) await seedHistory(page, 'populated')
@@ -351,10 +340,6 @@ export const vue: Driver = {
     await openPanel(page)
     await applyAndWait(page, () => page.getByTestId('demo-scenario').selectOption('offline'))
     await closePanel(page)
-  },
-  openDemo: async (page) => {
-    await openPanel(page)
-    await parkPointer(page)
   },
   setResponsiveness: async (page, resp, on) => {
     await openPanel(page)
@@ -486,18 +471,18 @@ async function seedHistory(page: Page, seed: HistorySeed): Promise<void> {
   await closePanel(page)
 }
 
-// The rows the kit's variants select (History.jsx selIdx), newest first, as both lists are sorted:
+// The rows the kit's variants select (History.dc.html selIdx), newest first, as both lists are sorted:
 // three in select3, none once deleted, and otherwise the pair it compares.
 const KIT_SELECTED = { select3: [1, 3, 5], pair: [3, 5] }
 
-// The kit's variants that show results (History.jsx hasData): each filtered to the VPN context over
+// The kit's variants that show results (History.dc.html hasData): each filtered to the VPN context over
 // the last 30 days, or in nomatch over the custom range of its last seven days, as the kit's are.
 const KIT_EMPTY_VARIANTS: readonly HistoryVariant[] = ['empty', 'unavailable', 'loading']
 
-// The file the kit's import variants name (History.jsx), and its import result: 12 added, 3 skipped
+// The file the kit's import variants name (History.dc.html), and its import result: 12 added, 3 skipped
 // as duplicates, and 1 rejected for its newer schema version, of 16 records.
 const KIT_IMPORT_FILE = 'bitgauge-2026-10-01'
-// The kit's import in progress: "Checking 9 of 16 results…" (History.jsx).
+// The kit's import in progress: "Checking 9 of 16 results…" (History.dc.html).
 const KIT_IMPORT_CHECKED = 9
 const KIT_IMPORT = { added: 12, duplicates: 3, newerSchema: 3 }
 const DAY_MS = 86_400_000
@@ -601,7 +586,7 @@ async function filterHistory(page: Page): Promise<void> {
   await page.waitForURL(/range=30d/)
 }
 
-// The custom range of the kit's nomatch variant (History.jsx `custom`): its last seven days.
+// The custom range of the kit's nomatch variant (History.dc.html `custom`): its last seven days.
 const KIT_NOMATCH_RANGE = { from: '2026-10-02', to: '2026-10-08' }
 
 async function filterCustomRange(page: Page, range: { from: string; to: string }): Promise<void> {

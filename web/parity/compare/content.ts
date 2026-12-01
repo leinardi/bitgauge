@@ -31,14 +31,9 @@ export type Region = 'header' | 'main' | 'notices' | 'dialogs'
 
 export type RegionTrees = Record<Region, AriaNode[]>
 
-// The regions the style and layout layers read: the content layer's, and the demo panel. The panel's
-// controls differ on purpose (frontend.md section 9: Vue has the kit's as far as the app goes), so
-// what it says is never compared, only how what both sides have looks and sits.
+// Where the style and layout layers file an element: a compared region, or the Vue demo's panel, which
+// no scenario compares since the prototype has none.
 export type LookRegion = Region | 'demo'
-
-export function isContentRegion(region: LookRegion): region is Region {
-  return region !== 'demo'
-}
 
 // Longest name a path segment keeps: enough to tell siblings apart, short enough that a row's whole
 // text does not become part of every finding under it.

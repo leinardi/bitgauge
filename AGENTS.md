@@ -48,7 +48,7 @@ make rust-test-image   # BITGAUGE_TEST_IMPL=rust: image under netguard and strac
 make rust-release-dist  # the SPA once, the static release binaries, then checksums.txt
 make image-build-test   # the shipped prebuilt image from dist/, then the full tier (dhi.io)
 make harness-ci        # BITGAUGE_TEST_IMPL=rust: accuracy harness, CI tier (Docker, dhi.io, netem)
-make demo-parity       # app kit vs the Vue demo: disabled until it drives the new prototype
+make demo-parity       # app kit vs the Vue demo, on demand (demo-parity-full: every project)
 make audit-deps        # npm audit and cargo-deny (network)
 ```
 
@@ -74,8 +74,8 @@ every file. Beyond that, run what the hooks cannot:
   `make harness-ci BITGAUGE_TEST_IMPL=rust`
   ([runbook](docs/engineering/accuracy-harness.md)).
 - `web/src/demo/**`: `make web-build`, then `scripts/check-dist-demo-free.sh web/dist`.
-- Demo parity is disabled until it drives the new prototype
-  ([runbook](docs/engineering/demo-parity.md)).
+- A UI, token, theme or layout change, when the user asks for it, never in CI: `make demo-parity` or
+  `make demo-parity-full` ([runbook](docs/engineering/demo-parity.md)).
 - A `Cargo.toml` or `deny.toml` change, or a rust-common pin bump, needs the network: cargo fetches
   the git dependency and cargo-deny its advisories. To work on a shared crate locally, point each
   crate at `../rust-common/crates/<name>` in an uncommitted

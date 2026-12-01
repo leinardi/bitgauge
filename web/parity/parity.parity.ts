@@ -25,7 +25,7 @@ import { test as base, type Browser, type Page } from '@playwright/test'
 
 import { judgePair, loadBaseline, type BaselineEntry } from './baseline.ts'
 import { capture } from './capture.ts'
-import { compareContent, isContentRegion } from './compare/content.ts'
+import { compareContent } from './compare/content.ts'
 import { compareLayout } from './compare/layout.ts'
 import { compareStyles } from './compare/style.ts'
 import { attachVisual } from './compare/visual.ts'
@@ -58,7 +58,6 @@ async function runStep(driver: drivers.Driver, page: Page, step: Step): Promise<
   if ('forceState' in step) await driver.forceState(page, step.forceState)
   else if ('loadedCase' in step) await driver.forceLoadedCase(page, step.loadedCase)
   else if ('serverUnreachable' in step) await driver.serverUnreachable(page)
-  else if ('openDemo' in step) await driver.openDemo(page)
   else if ('history' in step) await driver.showHistory(page, step.history)
   else if ('result' in step) await driver.showResult(page, step.result)
   else if ('settings' in step) await drivers.settingsState(page, step.settings)
@@ -144,7 +143,7 @@ for (const scenario of selection.scenarios) {
           await testInfo.attach(`${side}-${region}.yaml`, { body: yaml, contentType: 'text/yaml' })
         }
       }
-      const contentFindings = compareContent(protoCapture.trees, vueCapture.trees, scenario.regions.filter(isContentRegion))
+      const contentFindings = compareContent(protoCapture.trees, vueCapture.trees, scenario.regions)
       const styleFindings =
         scenario.style === false ? [] : compareStyles(protoCapture.styles, vueCapture.styles, scenario.regions)
       const layoutFindings =

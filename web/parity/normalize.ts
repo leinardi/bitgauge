@@ -50,7 +50,7 @@ export function normalizeText(text: string): string {
 // whether a value is right is the engine's and the demo's tests' to say (the demo session tests hold
 // the LAN within 5 % of its rate), not parity's. The number becomes "#", so what is compared is
 // everything around it: its unit, its label and its qualifiers.
-const UNIT = String.raw`(?:[GMk]?bit\/s|(?:giga|mega|kilo)?bits per second|[GMk]?B|(?:tera|giga|mega|kilo)?bytes|ms|milliseconds|s|seconds|%)(?![\w/])`
+const UNIT = String.raw`(?:[GMk]?bit\/s|(?:giga|mega|kilo)?bits per second|[GMk]?B|(?:tera|giga|mega|kilo)?bytes|ms|milliseconds|s|seconds|RPM|round trips per minute|%)(?![\w/])`
 const NUMBER = String.raw`\d+(?:[.,]\d+)*`
 // A range is never measured: it is a phase's estimated duration (~10–20 s) or a scale's bounds, so
 // it is matched first and kept whole.
@@ -79,12 +79,12 @@ const STREAMS_IN_USE = /\bStreams \d+\b/g
 const GAUGE_NOTE = new RegExp(String.raw`\b(avg so far) ${NUMBER} · (peak) ${NUMBER}|\b(median) ${NUMBER}(?= ·)`, 'g')
 
 // The result tiles word a peak and a minimum without the unit their headline or their p90 carries
-// ("peak 641 · 6 streams", "min 2.4 · p90 4.1 ms"); a live tile's peak follows the run like any
-// other measured value. A stopped upload's steady window counts the requests it confirmed ("based
-// on a 3.6 s steady window · 21 requests", and in the stop notice "the 21 requests confirmed by
-// 13.1 s"), which move with the instant of the stop. The words around them, and the stream count,
-// are still compared.
-const TILE_VALUE = new RegExp(String.raw`\b(peak|min) ${NUMBER}(?![\w.,/%])`, 'g')
+// ("peak 641 · 6 streams", "min 2.4 · p90 4.1 ms"), and the load card a loaded p90 ("p90 24 · +39 ms
+// vs idle"); a live tile's peak follows the run like any other measured value. A stopped upload's
+// steady window counts the requests it confirmed ("based on a 3.6 s steady window · 21 requests", and
+// in the stop notice "the 21 requests confirmed by 13.1 s"), which move with the instant of the stop.
+// The words around them, and the stream count, are still compared.
+const TILE_VALUE = new RegExp(String.raw`\b(peak|min|p90) ${NUMBER}(?![\w.,/%])`, 'g')
 const WINDOW_REQUESTS = new RegExp(String.raw`\b(steady window · )${NUMBER}( requests?)\b`, 'g')
 const CONFIRMED_REQUESTS = new RegExp(String.raw`\b(the )${NUMBER}( requests? confirmed by)\b`, 'g')
 

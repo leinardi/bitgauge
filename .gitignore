@@ -38,7 +38,7 @@ node_modules/
 .cache/
 .fallow/
 
-# Demo parity harness: the CDN cache, the run records and the HTML report
+# Demo parity harness: the canvas runtime, the run records and the HTML report
 web/parity/.cache/
 web/parity/.run/
 web/playwright-report/

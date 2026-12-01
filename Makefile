@@ -117,7 +117,7 @@ IMAGE_TEST_FULL_EXTRA = rust-test-image-suites BITGAUGE_TEST_IMPL=rust TEST_IMAG
 DOCKER_BUILD_CMD ?= docker buildx build --load
 
 # The design-system page make demo-parity-servers points at.
-PARITY_PROTOTYPE_PAGE := ui_kits/app/index.html
+PARITY_PROTOTYPE_PAGE := Main.dc.html
 
 # The parity servers' ports, off runhold's 5180 and 5181 so both projects can run the harness at
 # once. A single run moves them with PARITY_DEMO_PORT=... PARITY_PROTO_PORT=... on the command line.

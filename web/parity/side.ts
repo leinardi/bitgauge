@@ -20,15 +20,15 @@
 // What the shared parity code needs to know of each side, the design kit's prototype and the Vue
 // demo: where it starts and how its markup marks the parts of a page the comparison reads.
 
-import type { BrowserContext } from '@playwright/test'
+import type { BrowserContext, Page } from '@playwright/test'
 
 import type { LookRegion } from './compare/content.ts'
 import { portFromEnv } from './selection.ts'
 
 export type Side = 'proto' | 'vue'
 
-// The two local servers of playwright.parity.config.ts: the demo build on 5182 and the export's
-// directory on 5183, off runhold's 5180 and 5181 so both projects can run the harness at once.
+// The two local servers of playwright.parity.config.ts: the demo build on 5182 and the
+// prototype (prototypeServer.ts) on 5183, off runhold's 5180 and 5181 so both projects can run the harness at once.
 // PARITY_DEMO_PORT and PARITY_PROTO_PORT move them; make demo-parity passes the Makefile's pair.
 export const VUE_PORT = portFromEnv(process.env, 'PARITY_DEMO_PORT', 5182)
 export const PROTO_PORT = portFromEnv(process.env, 'PARITY_PROTO_PORT', 5183)
@@ -54,4 +54,6 @@ export interface SideDriver {
   // Readies a fresh context before its first page loads, such as the product defaults a side keeps
   // in storage.
   prepare: (context: BrowserContext) => Promise<void>
+  // Sets what a side can only be told once its first page has mounted.
+  ready?: (page: Page) => Promise<void>
 }

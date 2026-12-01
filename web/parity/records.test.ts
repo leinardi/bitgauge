@@ -24,41 +24,7 @@ import path from 'node:path'
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { type Completion, type Expected, readCompletion, readExpected, readRecords, type RunRecord, startRun, writeCompletion, writeRecord } from './records.ts'
-
-describe('completion record file', () => {
-  let dir = ''
-  beforeEach(() => {
-    dir = mkdtempSync(path.join(tmpdir(), 'parity-run-'))
-  })
-  afterEach(() => {
-    rmSync(dir, { recursive: true, force: true })
-  })
-
-  const completion: Completion = {
-    runId: 'run',
-    finishedAt: '2026-10-04T10:00:00.000Z',
-    matrix: 'full',
-    scenarioFilter: null,
-    mode: 'update',
-    runStatus: 'passed',
-    projects: ['p'],
-    scenarios: ['one'],
-    covered: [{ project: 'p', scenario: 'one' }],
-    refusals: [],
-    complete: true,
-  }
-
-  it('reads back what was written, leaving no temporary file behind', () => {
-    writeCompletion(completion, dir)
-    expect(readCompletion(dir)).toEqual(completion)
-    expect(readdirSync(dir)).toEqual(['completion.json'])
-  })
-
-  it('reads no completion from a run that never wrote one', () => {
-    expect(readCompletion(dir)).toBeNull()
-  })
-})
+import { type Expected, readExpected, readRecords, type RunRecord, startRun, writeRecord } from './records.ts'
 
 describe('the run manifest and its records', () => {
   let dir = ''

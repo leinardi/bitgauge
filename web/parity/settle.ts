@@ -22,9 +22,8 @@
 
 import type { Browser, BrowserContext, Page } from '@playwright/test'
 
-import { routeThroughCdnCache } from './cdnCache.ts'
 import { VIEWPORTS, type ParityProject } from './selection.ts'
-import type { SideDriver } from './side.ts'
+import { PROTO_ORIGIN, VUE_ORIGIN, type SideDriver } from './side.ts'
 
 // The wall clock both pages read: a fixed instant shortly after the demo server's start
 // (src/demo/fixtures.ts), so a date or a time of day on the page reads the same on every run.
@@ -51,7 +50,7 @@ export async function openSide(browser: Browser, driver: SideDriver, project: Pa
     locale: 'en-US',
     userAgent: USER_AGENT,
   })
-  await routeThroughCdnCache(context)
+  await blockOtherServers(context)
   // Fixed, not installed: Date reads the fixed instant, while timers still run, so the prototype's
   // timers and the demo's run go on by themselves. Theme is left on System, and both sides follow
   // the emulated color scheme.
@@ -59,8 +58,19 @@ export async function openSide(browser: Browser, driver: SideDriver, project: Pa
   await driver.prepare(context)
   const page = await context.newPage()
   await page.goto(driver.startUrl)
+  await driver.ready?.(page)
   await waitForSettled(page)
   return { context, page }
+}
+
+// Both pages load only from their own local server, so nothing outside the repository can change a
+// result; a request anywhere else is refused.
+async function blockOtherServers(context: BrowserContext): Promise<void> {
+  await context.route('**/*', async (route) => {
+    const url = new URL(route.request().url())
+    if (url.origin === VUE_ORIGIN || url.origin === PROTO_ORIGIN || url.protocol === 'data:' || url.protocol === 'blob:') await route.continue()
+    else await route.abort('blockedbyclient')
+  })
 }
 
 /** Waits until the page shows its main content and has not changed for `quietMs`. */

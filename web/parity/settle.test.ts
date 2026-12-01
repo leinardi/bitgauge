@@ -18,16 +18,16 @@
  */
 // @vitest-environment jsdom
 
-import type { Browser, BrowserContextOptions, Page } from '@playwright/test'
+import type { Browser, BrowserContextOptions, Page, Route } from '@playwright/test'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { ALL_PROJECTS } from './selection.ts'
 import { openSide, waitForSettled } from './settle.ts'
-import type { SideDriver } from './side.ts'
+import { PROTO_ORIGIN, type SideDriver, VUE_ORIGIN } from './side.ts'
 
 const driver: SideDriver = {
   side: 'proto',
-  startUrl: 'http://127.0.0.1:5181/ui_kits/app/index.html',
+  startUrl: 'http://127.0.0.1:5183/Main.dc.html',
   overlaySelector: '[role=dialog]',
   toastSelector: '.toast',
   styleRegions: [],
@@ -56,19 +56,21 @@ describe('settle', () => {
     document.body.replaceChildren()
   })
 
-  it('opens a side with the project media, the fixed instant and nothing off the allowlisted hosts', async () => {
+  it('opens a side with the project media, the fixed instant and nothing off the two local servers', async () => {
     const project = ALL_PROJECTS.find((p) => p.name === 'dark-narrow')
     if (project === undefined) throw new Error('no dark-narrow project')
     let options: BrowserContextOptions | undefined
     const fixed: Date[] = []
     const routes: string[] = []
+    let handle: ((route: Route) => Promise<void>) | undefined
     const visited: string[] = []
     const browser = {
       newContext: (given: BrowserContextOptions) => {
         options = given
         return Promise.resolve({
-          route: (pattern: string) => {
+          route: (pattern: string, handler: (route: Route) => Promise<void>) => {
             routes.push(pattern)
+            handle = handler
             return Promise.resolve()
           },
           clock: {
@@ -93,6 +95,19 @@ describe('settle', () => {
       userAgent: expect.stringMatching(/ Chrome\/130\./) as unknown,
     })
     expect(routes).toEqual(['**/*'])
+    for (const [url, outcome] of [
+      [`${VUE_ORIGIN}/assets/app.js`, 'continue'],
+      [`${PROTO_ORIGIN}/Main.dc.html`, 'continue'],
+      ['data:text/plain,x', 'continue'],
+      ['blob:http://127.0.0.1:5183/0b6f', 'continue'],
+      ['https://unpkg.com/react', 'abort'],
+      ['http://127.0.0.1:9/', 'abort'],
+    ] as const) {
+      const outcomes: string[] = []
+      const route = { request: () => ({ url: () => url }), continue: () => Promise.resolve(void outcomes.push('continue')), abort: () => Promise.resolve(void outcomes.push('abort')) }
+      await handle?.(route as unknown as Route)
+      expect(outcomes, url).toEqual([outcome])
+    }
     expect(fixed.map((time) => time.toISOString())).toEqual(['2026-09-30T08:20:00.000Z'])
     expect(visited).toEqual([driver.startUrl])
   })
