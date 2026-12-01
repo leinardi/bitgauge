@@ -86,7 +86,7 @@ function press(): void {
       <kbd
         aria-hidden="true"
         :class="cn(
-          'hidden items-center rounded-(--radius-xs) border px-[0.5em] py-px font-mono text-(length:--text-micro) leading-[1.4] font-normal desktop:inline-flex',
+          'hidden items-center rounded-(--radius-xs) border px-(--kbd-pad-x) py-px font-mono text-(length:--text-micro) leading-(--lh-kbd) font-normal desktop:inline-flex',
           look.primary ? 'border-primary-foreground/40' : 'border-(--border-default)',
         )"
       >{{ look.escape ? t('test.start.keyEscape') : t('test.start.keyEnter') }}</kbd>

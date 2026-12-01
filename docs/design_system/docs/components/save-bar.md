@@ -32,4 +32,4 @@ dismissed, the result stays kept.
 ## Rules
 
 - Label changes save as they are typed; no Save button.
-- Mobile: actions wrap below the field; targets ≥ 44 px.
+- Mobile: actions wrap below the field; targets ≥ 24 px.
