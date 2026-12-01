@@ -36,7 +36,7 @@
 .toast .t { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .toast .m { font-size: var(--text-caption); color: var(--fg-muted); margin-top: var(--space-0-5); line-height: var(--lh-compact); }
 .toast .m .mono { color: var(--fg); }
-.toast-region { position: sticky; bottom: var(--space-4); z-index: var(--z-toast); display: flex; justify-content: flex-end; padding: 0 var(--space-4); margin-top: calc(-1 * var(--space-12) - var(--space-2)); pointer-events: none; }
+.toast-region { position: fixed; left: 0; right: 0; bottom: var(--space-4); z-index: var(--z-toast); display: flex; justify-content: flex-end; padding: 0 var(--space-4); pointer-events: none; }
 .toast-region.above-tabbar { bottom: calc(var(--tabbar-h) + var(--space-3)); }
 .toast-region > * { pointer-events: auto; }
 

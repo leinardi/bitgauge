@@ -9,7 +9,7 @@
  */
 export interface ShareConfidence { level: 'normal' | 'low' | 'cpu-bound'; reasons?: Array<'ramp-unsettled' | 'insufficient-samples' | 'unstable'>; }
 export interface ShareBlock {
-  /** Sets label ("↓ DOWNLOAD") and series colour. */
+  /** Sets label ("↓ Download", shown in capitals) and series colour. */
   dir?: 'download' | 'upload';
   label?: string;
   color?: string;

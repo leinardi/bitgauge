@@ -250,7 +250,11 @@ class Component extends DCLogic {
       } : {
         cols: 'minmax(0,1fr) var(--layout-rail)'
       },
-      facts: (un ? [['Version', '— · server unreachable'], ['License', 'GPL-3.0-or-later'], ['Server name', '—']] : [['Version', /*#__PURE__*/React.createElement(React.Fragment, null, S.version + ' · ' + S.commit + ' · ', built)], ['License', 'GPL-3.0-or-later'], ['Server name', srvName]]).map(([k, v]) => ({
+      facts: (un ? [['Version', '— · server unreachable'], ['License', 'GPL-3.0-or-later'], ['Server name', '—']] : [['Version', /*#__PURE__*/React.createElement(React.Fragment, null, S.version + ' · ' + S.commit + ' · ', /*#__PURE__*/React.createElement("span", {
+        style: {
+          whiteSpace: 'nowrap'
+        }
+      }, built))], ['License', 'GPL-3.0-or-later'], ['Server name', srvName]]).map(([k, v]) => ({
         label: k,
         value: v
       })),

@@ -58,7 +58,7 @@ of the 448 → 1120 content width. Rates have 3 significant digits, so no value 
 
 | Element | Card → image | Font |
 | --- | --- | --- |
-| Block label ("↓ DOWNLOAD") | `--type-share-label` 12 → 30, line `--share-label-h` | `--font-cond`, semibold, caps tracking, series colour |
+| Block label ("↓ Download", shown in capitals) | `--type-share-label` 12 → 30, line `--share-label-h` | `--font-cond`, semibold, caps tracking, series colour |
 | Number | `--type-share-value` 42 → 105, line-height 1 | `--font-mono`, medium, `--fg`; "—" in `--fg-subtle` |
 | Unit | `--type-share-unit` 15 → 37.5, `--space-1` 4 → 10 after the number, on its baseline | `--font-sans`, `--fg-muted` |
 | Qualifier line | `--type-share-qual` 10 → 25, `--lh-snug` (13 → 32.5 per line) | `--font-mono`; tone: insufficient data, low confidence, CPU-bound `--warn-fg`; error `--danger-fg`; partial, skipped, overhead `--fg-muted` |
@@ -84,7 +84,7 @@ of the 448 → 1120 content width. Rates have 3 significant digits, so no value 
   the block's qualifier stack, one entry per qualifier, in this order:
   1. **Direction status** other than measured: `partial`, `insufficient data`, `skipped`, `error`.
   2. **Confidence** other than normal: `low confidence: <reasons>` (`ramp unsettled`, `insufficient samples`,
-     `unstable`, comma-separated) or `limited by this device’s CPU` (CPU-bound).
+     `unstable`, comma-separated) or `limited by this device's CPU` (CPU-bound).
   3. **Overhead compensation** when non-zero: `+p % overhead compensation`, under every compensated number.
 
   Confidence and overhead qualify a number, so they appear only on a block that has one. An entry wraps inside its
@@ -95,7 +95,7 @@ of the 448 → 1120 content width. Rates have 3 significant digits, so no value 
   The grade's basis follows the grade words: `download only`, `upload only`.
 - **Space budget (bounds the worst case; nothing is reserved).** A column holds 24 qualifier characters per line
   (148 ÷ 6 at `--type-share-qual`), so the longest entries take: status 1 line, `low confidence: insufficient samples,
-  unstable` 2, `limited by this device’s CPU` 2, `+5.13 % overhead compensation` 2. A qualifier stack holds at most **5 lines**; the foot at most
+  unstable` 2, `limited by this device's CPU` 2, `+5.13 % overhead compensation` 2. A qualifier stack holds at most **5 lines**; the foot at most
   **3 lines** (3 × 13 + 2 × 3 = 45 → 112.5). Worst case: middle band = 252 − 28 padding − 20 header − 45 foot = 159
   (→ 397.5); minus 2 × 10 gap = 139 (→ 347.5) for the group; worst group = 14 + 3 + 42 + 5 + 5 × 13 = 129 (→ 322.5).
   It fits with 10 → 25 to spare, so the gaps to header and foot are always at least **10 → 25**.

@@ -27,7 +27,7 @@ const SHARE_W = 480, SHARE_SCALE = 2.5;
 const STATUS = { partial: ['partial', ''], 'insufficient-data': ['insufficient data', 'warn'], skipped: ['skipped', ''], error: ['error', 'danger'] };
 const REASON = { 'ramp-unsettled': 'ramp unsettled', 'insufficient-samples': 'insufficient samples', unstable: 'unstable' };
 const SOURCE = { 'http-h2': 'HTTP/2 probe', 'http-h3': 'HTTP/3 probe', 'http-h1-reserved': 'HTTP/1.1 reserved' };
-const DIR = { download: ['↓ DOWNLOAD', 'var(--series-download)', 'Download'], upload: ['↑ UPLOAD', 'var(--series-upload)', 'Upload'] };
+const DIR = { download: ['↓ Download', 'var(--series-download)', 'Download'], upload: ['↑ Upload', 'var(--series-upload)', 'Upload'] };
 // A direction reports a number when measured, or partial with a value (measurement §17).
 export const shareHasNumber = b => b.value != null && b.value !== '' && b.value !== '—' && (!b.status || b.status === 'measured' || b.status === 'partial');
 // The block's qualifier lines, in fixed order: status, confidence, overhead compensation. Confidence and overhead
@@ -36,7 +36,7 @@ export function shareQualifiers(b, overhead) {
   const q = [], has = shareHasNumber(b), c = b.confidence;
   if (b.status && b.status !== 'measured') { const s = STATUS[b.status] || [b.status, '']; q.push({ text: s[0], tone: s[1] }); }
   if (has && c && c.level === 'low') q.push({ text: 'low confidence' + (c.reasons && c.reasons.length ? ': ' + c.reasons.map(r => REASON[r] || r).join(', ') : ''), tone: 'warn' });
-  if (has && c && c.level === 'cpu-bound') q.push({ text: 'limited by this device’s CPU', tone: 'warn' });
+  if (has && c && c.level === 'cpu-bound') q.push({ text: 'limited by this device\'s CPU', tone: 'warn' });
   if (has && overhead) q.push({ text: '+' + overhead + ' % overhead compensation', tone: '' });
   return q;
 }

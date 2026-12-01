@@ -44,3 +44,8 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .chip.sort:hover > svg:first-child { color: var(--fg-muted); }
 .chgd { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-micro); font-weight: var(--weight-medium); color: var(--primary-text); }
 .chgd .d { width: var(--dot-size); height: var(--dot-size); border-radius: var(--radius-full); background: var(--primary); }
+
+/* Forced colors: a pressed chip's tint is gone, so it keeps an outline in a system color. */
+@media (forced-colors: active) {
+  button.chip.on:not(:focus-visible) { outline: var(--border-width-strong) solid Highlight; outline-offset: calc(-1 * var(--border-width-strong)); }
+}

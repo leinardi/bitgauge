@@ -59,7 +59,7 @@
 .lrow .lb { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .lrow .lb > span:first-child { font-size: var(--text-sm); color: var(--fg); }
 .lrow .sub, .rpm .sub { font-size: var(--text-micro); color: var(--fg-subtle); line-height: var(--lh-compact); }
-.num-u { font-family: var(--font-mono); font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--fg); white-space: nowrap; }
+.num-u { display: inline-flex; align-items: baseline; font-family: var(--font-mono); font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--fg); white-space: nowrap; }
 .num-u.none { color: var(--fg-subtle); }
 .num-u.live { color: var(--primary-text); }
 .num-u.uncertain { color: var(--fg-muted); }
@@ -94,7 +94,7 @@
 .sharep-h .hd { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: var(--type-share-head); color: var(--fg-subtle); }
 .sharep-m { flex: 1; min-height: 0; display: flex; align-items: center; padding: var(--share-gap-min) 0; }
 .sharep-b { width: 100%; display: grid; grid-template-columns: repeat(2, var(--share-block-w)) minmax(0, 1fr); grid-template-rows: var(--share-label-h) var(--type-share-value) auto; column-gap: var(--space-3-5); row-gap: var(--space-0-75); }
-.sharep-b .k { grid-row: 1; align-self: end; line-height: var(--share-label-h); white-space: nowrap; font-family: var(--font-cond); font-size: var(--type-share-label); letter-spacing: var(--tracking-caps); font-weight: var(--weight-semibold); }
+.sharep-b .k { text-transform: uppercase; grid-row: 1; align-self: end; line-height: var(--share-label-h); white-space: nowrap; font-family: var(--font-cond); font-size: var(--type-share-label); letter-spacing: var(--tracking-caps); font-weight: var(--weight-semibold); }
 .sharep-b .n { grid-row: 2; display: flex; align-items: baseline; white-space: nowrap; font-family: var(--font-mono); font-size: var(--type-share-value); font-weight: var(--weight-medium); line-height: var(--lh-none); letter-spacing: 0; }
 .sharep-b .n.none { color: var(--fg-subtle); }
 .sharep-b .u { font-family: var(--font-sans); font-size: var(--type-share-unit); font-weight: var(--weight-regular); color: var(--fg-muted); margin-left: var(--space-1); }
@@ -114,3 +114,7 @@
 .lastres:hover { color: var(--fg-muted); }
 .lastres .v { font-family: var(--font-mono); color: var(--fg-muted); }
 .lastres .go { color: var(--primary-text); font-weight: var(--weight-semibold); }
+/* Phone targets (i18n-a11y.md §2.9). */
+@media (max-width: 768px) {
+  .lastres { min-height: var(--space-6); }
+}

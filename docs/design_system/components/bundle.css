@@ -287,6 +287,11 @@ html { scrollbar-color: var(--surface-4) transparent; }
 .optrows .mt { font-family: var(--font-mono); font-size: var(--text-micro); color: var(--fg-subtle); }
 .optrows .ck { width: var(--space-3-5); display: flex; color: var(--primary-text); }
 
+/* Phone targets (i18n-a11y.md §2.9): at least 24 px; the literal repeats --breakpoint-tablet. */
+@media (max-width: 768px) {
+  .link { min-height: var(--space-6); }
+}
+
 /* ---- components/styles/status.css ---- */
 /* Status vocabulary — StatusPill (.pill), StatusBadge (.sbadge), Chip (.chip). */
 .pill, .sbadge {
@@ -337,6 +342,11 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .chip.sort:hover > :where(.sc-host-x):first-child > svg { color: var(--fg-muted); }
 .chgd { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-micro); font-weight: var(--weight-medium); color: var(--primary-text); }
 .chgd .d { width: var(--dot-size); height: var(--dot-size); border-radius: var(--radius-full); background: var(--primary); }
+
+/* Forced colors: a pressed chip's tint is gone, so it keeps an outline in a system color. */
+@media (forced-colors: active) {
+  button.chip.on:not(:focus-visible) { outline: var(--border-width-strong) solid Highlight; outline-offset: calc(-1 * var(--border-width-strong)); }
+}
 
 /* ---- components/styles/forms.css ---- */
 /* Forms — Input (.field/.input/.fmsg), Segmented (.seg), Switch (.switch), Toggle (.toggle). */
@@ -431,6 +441,19 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .choice.on .choice-h .rd > :where(.sc-host-x) > span { width: var(--dot-size); height: var(--dot-size); border-radius: var(--radius-full); background: var(--primary); }
 .choice-d { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--fg-muted); line-height: var(--lh-compact); }
 
+/* Forced colors: the browser replaces backgrounds, so a selected control keeps an outline in a system color. */
+@media (forced-colors: active) {
+  .seg-btn.on:not(:focus-visible), .choice.on:not(:focus-visible), .switch.on:not(:focus-visible), .toggle.on:not(:focus-visible) { outline: var(--border-width-strong) solid Highlight; outline-offset: calc(-1 * var(--border-width-strong)); }
+  .switch .knob { border: var(--border-width) solid ButtonText; }
+  .choice.on .choice-h .rd > span,
+  .choice.on .choice-h .rd > :where(.sc-host-x) > span { forced-color-adjust: none; }
+}
+
+/* Phone targets (i18n-a11y.md §2.9): the field itself, not only its box, is at least 24 px. */
+@media (max-width: 768px) {
+  .input input { min-height: var(--space-6); }
+}
+
 /* ---- components/styles/layout.css ---- */
 /* Layout — Card (.card), Tabs (.tabs/.tab), Table (.tbl, .flip card list), MetaList (.mlist). */
 .card { background: var(--surface-2); border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
@@ -449,6 +472,11 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 }
 .tab:hover { color: var(--fg); }
 .tab.active { color: var(--fg); border-bottom-color: var(--primary); }
+/* Forced colors: every tab's border gets a system color, so only the active one keeps it. */
+@media (forced-colors: active) {
+  .tab:not(.active) { border-bottom-color: Canvas; }
+  .tab.active { border-bottom-color: Highlight; }
+}
 
 .tbl { width: 100%; border-collapse: collapse; }
 .tbl th {
@@ -459,7 +487,7 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .tbl td { padding: var(--density-cell-padding-y) var(--space-3-5); border-bottom: var(--border-width) solid var(--border-subtle); font-size: var(--text-sm); }
 .tbl tbody tr:last-child:where(:not(.sc-host-x) > *) td,
 .tbl tbody :where(.sc-host-x):last-child > tr td { border-bottom: 0; }
-.tbl th[scope="rowgroup"] { position: static; background: transparent; padding-top: var(--space-3-5); padding-bottom: var(--space-1-5); border-bottom: var(--border-width) solid var(--border-subtle); letter-spacing: var(--tracking-caps); }
+.tbl th[scope="colgroup"] { position: static; background: transparent; padding-top: var(--space-3-5); padding-bottom: var(--space-1-5); border-bottom: var(--border-width) solid var(--border-subtle); letter-spacing: var(--tracking-caps); }
 .tbl th[scope="row"] { position: static; background: transparent; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-regular); text-transform: none; letter-spacing: normal; color: var(--fg-muted); padding: var(--density-cell-padding-y) var(--space-3-5); border-bottom: var(--border-width) solid var(--border-subtle); }
 .tbl tbody:last-child:where(:not(.sc-host-x) > *) tr:last-child:where(:not(.sc-host-x) > *) th[scope="row"],
 .tbl tbody:last-child:where(:not(.sc-host-x) > *) :where(.sc-host-x):last-child > tr th[scope="row"],
@@ -498,7 +526,7 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .snip-box pre > :where(.sc-host-x) > span { display: block; }
 .snip-box .k-comment { color: var(--term-comment); }
 .snip-box .k-command { color: var(--term-command); }
-.snip-copy { position: absolute; top: var(--space-1-5); right: var(--space-1-5); color: var(--term-muted); }
+.snip-box .snip-copy { position: absolute; top: var(--space-1-5); right: var(--space-1-5); color: var(--term-muted); }
 
 /* MetaList — label/value rows inside a card (Test meta, About facts, base-path facts). */
 .mlist { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; column-gap: var(--space-6); margin: 0; }
@@ -512,6 +540,8 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .mrow .val.empty { color: var(--fg-subtle); }
 .mrow .val.danger { color: var(--danger-fg); }
 .mlist.facts .mrow { justify-content: space-between; min-height: 0; padding: var(--space-2) 0; }
+.mlist.facts .lb { min-width: auto; }
+.mlist.facts .val { min-width: 0; text-align: right; white-space: normal; overflow-wrap: break-word; }
 
 .stat { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }
 .stat-v { font-family: var(--font-mono); font-size: var(--text-base); color: var(--fg); line-height: var(--lh-stat); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1); }
@@ -564,7 +594,7 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .toast .t { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .toast .m { font-size: var(--text-caption); color: var(--fg-muted); margin-top: var(--space-0-5); line-height: var(--lh-compact); }
 .toast .m .mono { color: var(--fg); }
-.toast-region { position: sticky; bottom: var(--space-4); z-index: var(--z-toast); display: flex; justify-content: flex-end; padding: 0 var(--space-4); margin-top: calc(-1 * var(--space-12) - var(--space-2)); pointer-events: none; }
+.toast-region { position: fixed; left: 0; right: 0; bottom: var(--space-4); z-index: var(--z-toast); display: flex; justify-content: flex-end; padding: 0 var(--space-4); pointer-events: none; }
 .toast-region.above-tabbar { bottom: calc(var(--tabbar-h) + var(--space-3)); }
 .toast-region > *,
 .toast-region > :where(.sc-host-x) > * { pointer-events: auto; }
@@ -615,11 +645,12 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .scrim { position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(var(--scrim-blur)); z-index: calc(var(--z-overlay) - 2); opacity: 0; animation: fade var(--dur-base) var(--ease-out) forwards; }
 @keyframes fade { to { opacity: 1; } }
 .modal {
-  position: relative; z-index: calc(var(--z-overlay) + 1); width: var(--modal-w); max-width: var(--modal-max-w); max-height: calc(100vh - var(--space-8));
+  position: relative; z-index: calc(var(--z-overlay) + 1); width: var(--modal-w); max-width: var(--modal-max-w); max-height: calc(100dvh - var(--space-8));
   background: var(--surface-2); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-xl); box-shadow: var(--shadow-pop);
   overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
   transform: translateY(var(--enter-shift-md)) scale(var(--enter-scale)); opacity: 0; animation: pop var(--dur-base) var(--ease-out) forwards;
 }
+.dlg-layer.top .modal { max-height: calc(100dvh - var(--space-16) - var(--space-4)); }
 .modal.static { opacity: 1; transform: none; animation: none; }
 @keyframes pop { to { transform: none; opacity: 1; } }
 .modal.wide { width: var(--modal-w-wide); }
@@ -644,6 +675,12 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .modal .mf { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5); justify-content: flex-end; padding: var(--space-4) var(--space-5); margin-top: var(--space-3-5); background: var(--surface-2); }
 .modal .mf.stack { flex-direction: column-reverse; align-items: stretch; }
 .modal .mf.stack .btn { justify-content: center; }
+
+/* Phone targets (i18n-a11y.md §2.9): a dialog's actions and its close button are at least 44 px. */
+@media (max-width: 768px) {
+  .modal .mh .mx { width: var(--control-h-touch); height: var(--control-h-touch); margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0 0; }
+  .modal .mf .btn { min-height: var(--control-h-touch); }
+}
 
 /* ---- components/styles/measurement.css ---- */
 /* Measurement — MetricTile (.tile), PhaseStep/PhaseIndicator (.phases/.ph), GradeBadge (.grade),
@@ -714,7 +751,7 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .lrow .lb > span:first-child:where(:not(.sc-host-x) > *),
 .lrow .lb > :where(.sc-host-x):first-child > span { font-size: var(--text-sm); color: var(--fg); }
 .lrow .sub, .rpm .sub { font-size: var(--text-micro); color: var(--fg-subtle); line-height: var(--lh-compact); }
-.num-u { font-family: var(--font-mono); font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--fg); white-space: nowrap; }
+.num-u { display: inline-flex; align-items: baseline; font-family: var(--font-mono); font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--fg); white-space: nowrap; }
 .num-u.none { color: var(--fg-subtle); }
 .num-u.live { color: var(--primary-text); }
 .num-u.uncertain { color: var(--fg-muted); }
@@ -751,7 +788,7 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .sharep-h .hd { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: var(--type-share-head); color: var(--fg-subtle); }
 .sharep-m { flex: 1; min-height: 0; display: flex; align-items: center; padding: var(--share-gap-min) 0; }
 .sharep-b { width: 100%; display: grid; grid-template-columns: repeat(2, var(--share-block-w)) minmax(0, 1fr); grid-template-rows: var(--share-label-h) var(--type-share-value) auto; column-gap: var(--space-3-5); row-gap: var(--space-0-75); }
-.sharep-b .k { grid-row: 1; align-self: end; line-height: var(--share-label-h); white-space: nowrap; font-family: var(--font-cond); font-size: var(--type-share-label); letter-spacing: var(--tracking-caps); font-weight: var(--weight-semibold); }
+.sharep-b .k { text-transform: uppercase; grid-row: 1; align-self: end; line-height: var(--share-label-h); white-space: nowrap; font-family: var(--font-cond); font-size: var(--type-share-label); letter-spacing: var(--tracking-caps); font-weight: var(--weight-semibold); }
 .sharep-b .n { grid-row: 2; display: flex; align-items: baseline; white-space: nowrap; font-family: var(--font-mono); font-size: var(--type-share-value); font-weight: var(--weight-medium); line-height: var(--lh-none); letter-spacing: 0; }
 .sharep-b .n.none { color: var(--fg-subtle); }
 .sharep-b .u { font-family: var(--font-sans); font-size: var(--type-share-unit); font-weight: var(--weight-regular); color: var(--fg-muted); margin-left: var(--space-1); }
@@ -773,6 +810,10 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .lastres:hover { color: var(--fg-muted); }
 .lastres .v { font-family: var(--font-mono); color: var(--fg-muted); }
 .lastres .go { color: var(--primary-text); font-weight: var(--weight-semibold); }
+/* Phone targets (i18n-a11y.md §2.9). */
+@media (max-width: 768px) {
+  .lastres { min-height: var(--space-6); }
+}
 
 /* ---- components/styles/gauge.css ---- */
 /* Gauge — see gauge.md. Geometry is SVG in Gauge.jsx; every text style is here. */
@@ -861,6 +902,12 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .pchart-k > span,
 .pchart-k > :where(.sc-host-x) > span { display: flex; align-items: center; gap: var(--space-1-5); }
 .pchart-k .sw { position: static; width: var(--legend-swatch-w); height: var(--legend-swatch-h); }
+
+/* Phone targets (i18n-a11y.md §2.9). */
+@media (max-width: 768px) {
+  .chart-h .lg > .tg,
+  .chart-h .lg > :where(.sc-host-x) > .tg { min-height: var(--space-6); }
+}
 
 /* ---- components/styles/navigation.css ---- */
 /* Navigation — AppHeader (.hdr), TabBar (.tabbar), server status (.srv), Wordmark (.wm). */

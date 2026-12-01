@@ -10,6 +10,6 @@ Floating panel under its trigger, for History's Export menu and date-range picke
 
 - The consumer provides the trigger, and the trigger carries `aria-haspopup` ("menu" | "dialog") and `aria-expanded`; the panel takes `role` and `label`.
 - Escape and a click outside call `onClose`; the consumer owns `open`.
-- Non-modal by default (date range: the page stays readable, Tab can leave). Set `modal` for `role="menu"` (History's Export): the page goes inert, focus moves in, is trapped, and returns to the trigger on close.
+- Non-modal by default (date range: the page stays readable, Tab can leave). Set `modal` for `role="menu"` (History's Export): the page goes inert (live regions keep announcing), focus moves in, is trapped, and returns to the trigger on close.
 - `width` defaults to 300 px, `align` to "end". Looks come from `.pop` in the actions stylesheet; don't restyle it.
 - Parts: `PopoverSeparator` between sections, `PopoverFooter` for the Cancel / Apply row of a dialog popover (History date range).

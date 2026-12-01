@@ -69,7 +69,8 @@ contradicts `docs/features/` goes to the spec first.
 4. **Show** the diff and the screenshots, and wait for the approval.
 5. **Publish** only the changed files (`publish` with the artifact's `url`, `root` the folder of
    copies, `file_path` one changed file by its full path and `files` the others by their listed
-   paths; never `force`): first the design system's, then the prototype's `ds/` copy of
+   paths, a `.d.ts` or `.jsx` one with the `contentType` the listing gives it; never `force`): first
+   the design system's, then the prototype's `ds/` copy of
    the same files and its boards. Set `lastChange` in `design-system.json` last, read right before.
    Record each publish that succeeded. After a `tokens.json` change, list the design system until
    its `tokens.css` is the regenerated one (if it stays old, ask the user to open the design

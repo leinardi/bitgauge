@@ -212,7 +212,7 @@ export declare function ChangedMark(props: ChangedMarkProps): JSX.Element;
  * Modal dialog: --modal-w 452 px (wide 540), 14 px radius, icon tile, title, description, optional body,
  * scope note and sticky footer. Visual definition: dialog.css. Accessibility: role="dialog" (danger:
  * "alertdialog"), aria-modal, labelled by its title (an h2; cards inside take headingLevel 3); Escape and the
- * scrim call onClose. While open the page behind is inert, focus is trapped in the box and returned to the invoking
+ * scrim call onClose. While open the page behind is inert (live regions keep announcing), focus is trapped in the box and returned to the invoking
  * control on close (useModal, Modal.jsx; production: Reka UI Dialog). `inline` previews are not modal.
  */
 export interface DialogProps {
@@ -580,7 +580,7 @@ export declare function Logo(props: LogoProps): JSX.Element;
  *   never by its visible value alone. It carries aria-haspopup="menu" and aria-expanded.
  * - The popup is role="menu" named by `label`. With `selected`, rows are menuitemradio with aria-checked;
  *   without it, menuitem (actions).
- * - Modal while open: the page behind is inert and focus moves into the menu. Escape, a choice (unless keepOpen) or a
+ * - Modal while open: the page behind is inert (live regions keep announcing) and focus moves into the menu. Escape, a choice (unless keepOpen) or a
  *   click outside closes it, and focus returns to the trigger.
  * - A custom `trigger` (e.g. an icon-only Button "Actions for <row>") must carry its own aria-label.
  */
@@ -691,8 +691,8 @@ export declare function MetricTile(props: MetricTileProps): JSX.Element;
 // ---- Modal/Modal.d.ts
 /**
  * Modal — makes its element modal while `active`: the rest of the page is inert (siblings of the element and of each
- * ancestor; aria-hidden where `inert` is unsupported), focus moves inside, Tab / Shift+Tab wrap within it; on close both
- * are restored and focus returns to the invoking control. Dialog and Popover use the same behaviour (useModal).
+ * ancestor; aria-hidden where `inert` is unsupported) except its live regions, which keep announcing; focus moves inside, Tab / Shift+Tab
+ * wrap within it; on close both are restored and focus returns to the invoking control. Dialog and Popover use the same behaviour (useModal).
  * Use it for custom dialogs only (e.g. History's full-screen mobile Compare); give it role, aria-modal and a label.
  * No visual of its own. Elements marked `data-modal-exempt` stay interactive (kit debug scaffolding only).
  */
@@ -815,7 +815,7 @@ export declare function PhaseIndicator(props: PhaseIndicatorProps): JSX.Element;
  * Popover — floating panel under its trigger (History export menu, date-range picker). Visual: actions.css `.pop`.
  * The trigger must carry aria-haspopup ("menu" | "dialog") and aria-expanded; the panel takes `role` and `label`.
  * Escape and a click outside call `onClose`. Non-modal by default: the page stays readable and Tab can leave it
- * (date range). `modal` (menus, e.g. History's Export) makes the page inert, moves focus into the panel, traps it
+ * (date range). `modal` (menus, e.g. History's Export) makes the page inert (live regions keep announcing), moves focus into the panel, traps it
  * there and returns it to the trigger on close.
  * OptionRows — single-choice rows (radio) with a mono count and a check, for use inside a Popover.
  */
@@ -970,7 +970,7 @@ export declare function Select(props: SelectProps): JSX.Element;
  */
 export interface ShareConfidence { level: 'normal' | 'low' | 'cpu-bound'; reasons?: Array<'ramp-unsettled' | 'insufficient-samples' | 'unstable'>; }
 export interface ShareBlock {
-  /** Sets label ("↓ DOWNLOAD") and series colour. */
+  /** Sets label ("↓ Download", shown in capitals) and series colour. */
   dir?: 'download' | 'upload';
   label?: string;
   color?: string;
@@ -1172,7 +1172,7 @@ export interface TableColumn<R = any> {
 }
 export interface TableGroup<R = any> {
   key?: string | number;
-  /** The rowgroup header, a full-width <th scope="rowgroup">. */
+  /** The group header, a full-width <th scope="colgroup"> in the one <tbody>. */
   label: React.ReactNode;
   headProps?: React.ThHTMLAttributes<HTMLTableCellElement>;
   rows: R[];
@@ -1227,7 +1227,7 @@ export interface ToastProps {
   animate?: boolean;
 }
 export declare function Toast(props: ToastProps): JSX.Element;
-/** Sticky bottom-right slot for one toast; lifts above the mobile TabBar. */
+/** Fixed bottom-right slot for one toast, over the page; lifts above the mobile TabBar. */
 export interface ToastRegionProps { aboveTabBar?: boolean; children?: React.ReactNode; }
 export declare function ToastRegion(props: ToastRegionProps): JSX.Element | null;
 
