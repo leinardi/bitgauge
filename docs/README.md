@@ -20,7 +20,7 @@ the `ui_kits/app/` prototype. The export is not in the repository for now: Claud
 to artifacts, and the next export is imported when it is available. Until then:
 
 - The files the web app ships from the last export are vendored unchanged in `web/design/`:
-  `colors_and_type.css`, `base.css` and `assets/` (fonts, icons, web manifest)
+  `tokens.css`, `colors_and_type.css`, `base.css`, `fonts/` and `assets/` (icons, web manifest)
   ([frontend.md §8](features/technical-stack/frontend.md#8-theming-hook)).
 - The tooling that read the rest of it is disabled: the demo parity harness
   ([runbook](engineering/demo-parity.md)) and the `design-system-guard`, `demo-parity` and

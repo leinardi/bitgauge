@@ -87,7 +87,7 @@ const CELL = 'border-b border-(--border-subtle) px-3.5 py-(--density-cell-paddin
     <DialogPortal>
       <DialogOverlay class="fixed inset-0 z-(--z-overlay) bg-(--scrim) backdrop-blur-(--scrim-blur)" />
       <DialogContent
-        class="fixed inset-0 z-(--z-overlay) flex flex-col overflow-hidden bg-background text-foreground tablet:inset-auto tablet:top-16 tablet:left-1/2 tablet:max-h-[calc(100vh-var(--space-20))] tablet:w-(--modal-w-xl) tablet:max-w-(--modal-max-w) tablet:-translate-x-1/2 tablet:rounded-(--radius-xl) tablet:border tablet:border-(--border-default) tablet:bg-(--surface-2) tablet:shadow-(--shadow-pop)"
+        class="fixed inset-0 z-(--z-overlay) flex flex-col overflow-hidden bg-background text-foreground tablet:inset-auto tablet:top-16 tablet:left-1/2 tablet:max-h-[calc(100vh-var(--space-16)-var(--space-4))] tablet:w-(--modal-w-xl) tablet:max-w-(--modal-max-w) tablet:-translate-x-1/2 tablet:rounded-(--radius-xl) tablet:border tablet:border-(--border-default) tablet:bg-(--surface-2) tablet:shadow-(--shadow-pop)"
         data-testid="compare-panel"
       >
         <div class="flex items-center gap-2 border-b border-(--border-subtle) py-1.5 pr-2 pl-4 tablet:items-start tablet:gap-3.5 tablet:border-b-0 tablet:px-5 tablet:pt-4.5 tablet:pb-3.5">

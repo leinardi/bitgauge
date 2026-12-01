@@ -1,0 +1,482 @@
+/* BitGauge Design System — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --slate-12: oklch(0.145 0.012 255); /* Slate-ink neutral primitive (cool, hue 255). Never used directly in UI: semantic tokens alias it. */
+  --slate-6: oklch(0.452 0.014 255); /* Slate-ink neutral primitive (cool, hue 255). Never used directly in UI: semantic tokens alias it. */
+  --slate-5: oklch(0.545 0.013 255); /* Slate-ink neutral primitive (cool, hue 255). Never used directly in UI: semantic tokens alias it. */
+  --slate-3: oklch(0.775 0.010 255); /* Slate-ink neutral primitive (cool, hue 255). Never used directly in UI: semantic tokens alias it. */
+  --slate-2: oklch(0.895 0.006 255); /* Slate-ink neutral primitive (cool, hue 255). Never used directly in UI: semantic tokens alias it. */
+  --slate-1: oklch(0.962 0.004 255); /* Slate-ink neutral primitive (cool, hue 255). Never used directly in UI: semantic tokens alias it. */
+  --slate-0: oklch(0.992 0.002 255); /* Slate-ink neutral primitive (cool, hue 255). Never used directly in UI: semantic tokens alias it. */
+  --teal-6: oklch(0.70 0.125 200); /* Teal primitive: primary and download series. Referenced only by semantic tokens. */
+  --teal-5: oklch(0.78 0.120 197); /* Teal primitive: primary and download series. Referenced only by semantic tokens. */
+  --teal-4: oklch(0.85 0.095 195); /* Teal primitive: primary and download series. Referenced only by semantic tokens. */
+  --green-5: oklch(0.76 0.155 151); /* Green primitive: ok status and good grade. Referenced only by semantic tokens. */
+  --green-4: oklch(0.86 0.110 150); /* Green primitive: ok status and good grade. Referenced only by semantic tokens. */
+  --amber-5: oklch(0.81 0.140 78); /* Amber primitive: warn status and fair grade. Referenced only by semantic tokens. */
+  --amber-4: oklch(0.90 0.090 82); /* Amber primitive: warn status and fair grade. Referenced only by semantic tokens. */
+  --red-6: oklch(0.60 0.205 24); /* Red primitive: danger status and poor grade. Referenced only by semantic tokens. */
+  --red-5: oklch(0.68 0.205 25); /* Red primitive: danger status and poor grade. Referenced only by semantic tokens. */
+  --red-4: oklch(0.80 0.120 25); /* Red primitive: danger status and poor grade. Referenced only by semantic tokens. */
+  --blue-6: oklch(0.64 0.150 250); /* Blue primitive: info status and latency series. Referenced only by semantic tokens. */
+  --blue-5: oklch(0.73 0.135 248); /* Blue primitive: info status and latency series. Referenced only by semantic tokens. */
+  --blue-4: oklch(0.85 0.080 248); /* Blue primitive: info status and latency series. Referenced only by semantic tokens. */
+  --violet-5: oklch(0.74 0.140 300); /* Violet primitive: upload series only. Referenced only by semantic tokens. */
+  --bg-base: oklch(0.165 0.013 255); /* App background; base ground for the contrast table. */
+  --surface-1: oklch(0.205 0.014 255); /* Panels and recessed areas on bg-base. */
+  --surface-2: oklch(0.235 0.014 255); /* Cards; second ground for the contrast table. */
+  --surface-3: oklch(0.278 0.015 255); /* Inputs and hover state of surface-2 controls. */
+  --surface-4: oklch(0.320 0.015 255); /* Pressed and hover of surface-3; never put fg-subtle text on it. */
+  --border-subtle: oklch(0.285 0.013 255); /* Hairlines: card borders, dividers. */
+  --border-default: oklch(0.345 0.014 255); /* Control outlines, keycaps. */
+  --border-strong: oklch(0.430 0.015 255); /* Emphasised outlines, hovered controls. */
+  --fg: var(--slate-1); /* Primary text on bg-base and surface-1…4. */
+  --fg-muted: var(--slate-3); /* Secondary text on bg-base and surface-1…4. */
+  --fg-subtle: oklch(0.66 0.013 255); /* Smallest allowed text: captions, placeholders, table heads, pending values; on bg-base, surface-1…3 (not surface-4). */
+  --fg-faint: oklch(0.56 0.013 255); /* Non-text only: ticks, dividers, decorative icons (≥ 3:1). */
+  --primary: var(--teal-5); /* Primary fill (Button primary, Start); download teal. */
+  --primary-hover: var(--teal-4); /* Primary fill on hover. */
+  --primary-active: var(--teal-6); /* Primary fill pressed. */
+  --primary-fg: var(--slate-12); /* Label on a primary fill. */
+  --primary-text: var(--teal-5); /* Teal as text: links, Edit, View, “changed”, selected chips, wordmark “Gauge”. */
+  --primary-bg: oklch(0.78 0.120 197 / 0.12); /* Selected-state tint behind primary-text. */
+  --primary-border: oklch(0.78 0.120 197 / 0.35); /* Selected-state outline with primary-bg. */
+  --focus-ring: var(--teal-5); /* Solid 2 px focus outline, 2 px offset, on every interactive element (≥ 3:1 on bg-base and surface-2). */
+  --ok: var(--green-5); /* ok status base: icons and dots (≥ 3:1). */
+  --ok-fg: var(--green-4); /* ok status text, also on ok-bg. */
+  --ok-bg: oklch(0.76 0.155 151 / 0.13); /* ok tint behind ok-fg (translucent). */
+  --ok-border: oklch(0.76 0.155 151 / 0.32); /* ok tint outline with ok-bg. */
+  --warn: var(--amber-5); /* warn status base: icons and dots (≥ 3:1). */
+  --warn-fg: var(--amber-4); /* warn status text, also on warn-bg. */
+  --warn-bg: oklch(0.81 0.140 78 / 0.13); /* warn tint behind warn-fg (translucent). */
+  --warn-border: oklch(0.81 0.140 78 / 0.34); /* warn tint outline with warn-bg. */
+  --danger: var(--red-5); /* danger status base: icons and dots (≥ 3:1). */
+  --danger-fg: var(--red-4); /* danger status text, also on danger-bg. */
+  --danger-bg: oklch(0.68 0.205 25 / 0.14); /* danger tint behind danger-fg (translucent). */
+  --danger-border: oklch(0.68 0.205 25 / 0.38); /* danger tint outline with danger-bg. */
+  --danger-solid: oklch(0.56 0.205 24); /* Destructive fill; label in fg-on-solid (5.2:1). */
+  --danger-solid-hover: oklch(0.50 0.190 25); /* Destructive fill on hover (6.6:1 with fg-on-solid). */
+  --info: var(--blue-5); /* info status base: icons and dots (≥ 3:1). */
+  --info-fg: var(--blue-4); /* info status text, also on info-bg. */
+  --info-bg: oklch(0.73 0.135 248 / 0.13); /* info tint behind info-fg (translucent). */
+  --info-border: oklch(0.73 0.135 248 / 0.34); /* info tint outline with info-bg. */
+  --term-bg: oklch(0.135 0.012 255); /* Code and snippet surface, dark in both themes. */
+  --term-fg: var(--slate-2); /* Snippet text on term-bg. */
+  --card-highlight: oklch(1 0 0 / 0.05); /* Card inset top-edge highlight (dark only; transparent in light). */
+  --series-download: var(--teal-5); /* Download line, arc and legend (teal). */
+  --series-upload: var(--violet-5); /* Upload line, arc and legend (violet; its only meaning). */
+  --series-latency: var(--blue-5); /* Latency series, always drawn dashed. */
+  --sending: oklch(0.60 0.08 300); /* Faint upload “sending” line (client-side progress), ≥ 3:1. Faint upload "sending" line, ≥ 3:1. */
+  --grade-good: var(--ok-fg); /* Bufferbloat grade text A+/A/B; the letter is the signal. */
+  --grade-fair: var(--warn-fg); /* Bufferbloat grade text C/D. */
+  --grade-poor: var(--danger-fg); /* Bufferbloat grade text F. */
+  --quality-great: oklch(0.86 0.11 150); /* AIM quality band “great” text; always with icon and label. */
+  --quality-good: oklch(0.84 0.10 175); /* AIM quality band “good” text; with icon and label. */
+  --quality-average: oklch(0.88 0.10 88); /* AIM quality band “average” text; with icon and label. */
+  --quality-poor: oklch(0.82 0.11 55); /* AIM quality band “poor” text; with icon and label. */
+  --quality-bad: oklch(0.80 0.12 25); /* AIM quality band “bad” text; with icon and label. */
+  --ring: var(--focus-ring); /* Alias of focus-ring (frontend naming). */
+  --scrim: oklch(0 0 0 / 0.55); /* Dialog scrim behind modals (with scrim-blur). */
+  --fg-on-solid: oklch(1 0 0); /* Label on danger-solid fills. */
+  --term-comment: var(--slate-5); /* Snippet comments on term-bg. */
+  --term-command: var(--teal-5); /* Snippet commands on term-bg. */
+  --term-muted: var(--slate-3); /* Snippet muted text on term-bg. */
+  --chart-grid: var(--border-subtle); /* Chart gridlines (hairline, non-text, ≈ 1.2:1; never for marks that must be seen). */
+  --chart-hatch: var(--fg-faint); /* Warm-up marks: Result-detail hatch and the live band edges (≥ 3:1 on surface-1/2). */
+  --chart-band: var(--surface-3); /* Fill of the live warm-up band. */
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.45), 0 1px 2px oklch(0 0 0 / 0.40); /* Floating layers: tooltip, toast, menu. */
+  --shadow-pop: 0 16px 48px oklch(0 0 0 / 0.60); /* Dialogs. */
+}
+[data-theme="light"] {
+  --bg-base: var(--slate-1);
+  --surface-1: var(--slate-0);
+  --surface-2: oklch(1 0 0);
+  --surface-3: var(--slate-1);
+  --surface-4: var(--slate-2);
+  --border-subtle: oklch(0.905 0.006 255);
+  --border-default: oklch(0.855 0.008 255);
+  --border-strong: oklch(0.760 0.010 255);
+  --fg: oklch(0.235 0.014 255);
+  --fg-muted: var(--slate-6);
+  --fg-subtle: oklch(0.52 0.013 255);
+  --fg-faint: oklch(0.58 0.012 255);
+  --primary: oklch(0.52 0.10 207);
+  --primary-hover: oklch(0.47 0.10 207);
+  --primary-active: oklch(0.43 0.095 208);
+  --primary-fg: var(--slate-0);
+  --primary-text: oklch(0.50 0.10 207);
+  --primary-bg: oklch(0.62 0.115 205 / 0.10);
+  --primary-border: oklch(0.62 0.115 205 / 0.30);
+  --focus-ring: oklch(0.52 0.10 207);
+  --ok: oklch(0.60 0.150 152);
+  --ok-fg: oklch(0.50 0.130 152);
+  --ok-bg: oklch(0.66 0.150 152 / 0.12);
+  --ok-border: oklch(0.66 0.150 152 / 0.30);
+  --warn: oklch(0.62 0.130 65);
+  --warn-fg: oklch(0.52 0.120 60);
+  --warn-bg: oklch(0.72 0.140 72 / 0.14);
+  --warn-border: oklch(0.72 0.140 72 / 0.32);
+  --danger: var(--red-6);
+  --danger-fg: oklch(0.52 0.190 25);
+  --danger-bg: oklch(0.60 0.205 24 / 0.10);
+  --danger-border: oklch(0.60 0.205 24 / 0.30);
+  --danger-solid: oklch(0.56 0.205 24);
+  --danger-solid-hover: oklch(0.50 0.190 25);
+  --info: var(--blue-6);
+  --info-fg: oklch(0.50 0.140 250);
+  --info-bg: oklch(0.64 0.150 250 / 0.10);
+  --info-border: oklch(0.64 0.150 250 / 0.30);
+  --term-bg: oklch(0.165 0.013 255);
+  --term-fg: var(--slate-2);
+  --card-highlight: oklch(1 0 0 / 0);
+  --series-download: oklch(0.52 0.10 207);
+  --series-upload: oklch(0.54 0.15 300);
+  --series-latency: oklch(0.53 0.15 250);
+  --sending: oklch(0.64 0.08 300);
+  --grade-good: oklch(0.50 0.13 152);
+  --grade-fair: oklch(0.52 0.12 60);
+  --grade-poor: oklch(0.52 0.19 25);
+  --quality-great: oklch(0.48 0.13 152);
+  --quality-good: oklch(0.48 0.10 180);
+  --quality-average: oklch(0.50 0.11 75);
+  --quality-poor: oklch(0.52 0.15 45);
+  --quality-bad: oklch(0.50 0.19 25);
+  --ring: var(--focus-ring);
+  --term-comment: var(--slate-5);
+  --term-command: var(--teal-5);
+  --term-muted: var(--slate-3);
+  --chart-grid: var(--border-subtle);
+  --chart-hatch: var(--fg-faint);
+  --chart-band: var(--surface-3);
+  --shadow-md: 0 4px 12px oklch(0.4 0.02 255 / 0.10), 0 1px 2px oklch(0.4 0.02 255 / 0.06);
+  --shadow-pop: 0 16px 48px oklch(0.4 0.02 255 / 0.18);
+}
+:root {
+  --space-0-5: 2px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-1: 4px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-1-5: 6px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-2: 8px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-2-5: 10px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-3: 12px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-3-5: 14px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-4: 16px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-4-5: 18px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-5: 20px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-6: 24px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-8: 32px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-10: 40px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-12: 48px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-16: 64px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-0-25: 1px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-0-75: 3px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-1-25: 5px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --space-1-75: 7px; /* Spacing step on the 4 px grid (2 px half-steps below 20). */
+  --radius-2xs: 2px; /* Progress bar, TabBar indicator. */
+  --radius-xs: 3px; /* Keycaps, inline code. */
+  --radius-sm: 5px; /* Small controls, focus outline corners. */
+  --radius-md: 7px; /* Controls: buttons, inputs. */
+  --radius-lg: 10px; /* Cards. */
+  --radius-xl: 14px; /* Dialogs. */
+  --radius-full: 9999px; /* Pills, chips, switch, dots. */
+  --text-pico: 9px; /* Grade strip letters, share-image meta. */
+  --text-nano: 10px; /* Type size 10 px: micro labels. */
+  --text-micro: 11px; /* Type size 11 px: eyebrows, pills. */
+  --text-caption: 12px; /* Type size 12 px: captions, units. */
+  --text-sm: 13px; /* Type size 13 px: small body, mono data. */
+  --text-base: 14px; /* Type size 14 px: body default. */
+  --text-md: 15px; /* Type size 15 px. */
+  --text-lg: 16px; /* Type size 16 px: section titles. */
+  --text-xl: 18px; /* Type size 18 px: h3. */
+  --text-2xl: 20px; /* Type size 20 px. */
+  --text-3xl: 24px; /* Type size 24 px: h2, compact page title. */
+  --text-4xl: 30px; /* Type size 30 px: page title (h1). */
+  --type-gauge-readout: 58px; /* Gauge readout, desktop. */
+  --type-gauge-readout-compact: 46px; /* Gauge readout, narrow layout. */
+  --type-metric-value: 30px; /* MetricTile value, desktop. */
+  --type-metric-value-compact: 24px; /* MetricTile value, narrow layout. */
+  --type-state-title: 26px; /* State title (errors, empty states), desktop. */
+  --type-state-title-compact: 22px; /* State title, narrow layout. */
+  --type-share-value: 42px; /* Share image, on its 480 × 252 box (× 2.5 in the PNG): rate number. */
+  --type-share-label: 12px; /* Block label ("↓ DOWNLOAD"). */
+  --type-share-unit: 15px; /* Rate unit. */
+  --type-share-qual: 10px; /* Qualifier lines. */
+  --type-share-meta: 10px; /* Foot, grade words. */
+  --type-share-head: 11px; /* Header label. */
+  --type-share-grade: 24px; /* Grade letter. */
+  --lh-tight: 1.15; /* @kind other. */
+  --lh-snug: 1.3; /* @kind other. */
+  --lh-compact: 1.45; /* @kind other. */
+  --lh-normal: 1.5; /* @kind other. */
+  --lh-prose: 1.55; /* @kind other. */
+  --lh-relaxed: 1.65; /* @kind other. */
+  --lh-none: 1; /* @kind other. */
+  --lh-display: 1.05; /* @kind other. */
+  --lh-stat: 22px; /* @kind other. */
+  --weight-regular: 400; /* @kind other. */
+  --weight-medium: 500; /* @kind other. */
+  --weight-semibold: 600; /* @kind other. */
+  --weight-bold: 700; /* @kind other. */
+  --tracking-readout: -0.03em; /* @kind other. */
+  --tracking-metric: -0.02em; /* @kind other. */
+  --tracking-tight: -0.01em; /* @kind other. */
+  --tracking-normal: 0; /* @kind other. */
+  --tracking-caps-tight: 0.05em; /* @kind other. */
+  --tracking-caps: 0.08em; /* @kind other. */
+  --breakpoint-desktop: 1140px; /* Desktop layout from here; below it the -compact values apply. */
+  --breakpoint-tablet: 768px; /* Table .flip turns into a card list below this. */
+  --layout-max: 1200px; /* Content column max width. */
+  --layout-rail: 340px; /* Side rail: About, Result detail share panel. */
+  --layout-instrument: 400px; /* Test screen gauge column. */
+  --layout-text-basis: 220px; /* Flex basis of a wrapping text body: Notice body, SaveBar message. */
+  --layout-input-basis: 200px; /* SaveBar label field. */
+  --layout-input-max: 340px; /* Layout input max. */
+  --layout-grade-basis: 172px; /* LoadCard grade column. */
+  --layout-grade-max: 220px; /* Layout grade max. */
+  --layout-load-basis: 260px; /* LoadCard latency rows. */
+  --layout-error-max: 600px; /* FullScreenError content column. */
+  --layout-error-min-h: 760px; /* Layout error min h. */
+  --layout-error-min-h-compact: 720px; /* Layout error min h compact. */
+  --layout-measure-xs: 180px; /* Gauge state message. */
+  --layout-measure-sm: 300px; /* Chart empty-state message. */
+  --layout-measure-md: 420px; /* EmptyState message. */
+  --modal-max-w: 92vw; /* @kind other. */
+  --demo-w: 300px; /* Kit Demo panel width (prototype scaffolding only). */
+  --demo-w-compact: 320px; /* Kit Demo panel width, narrow (prototype only). */
+  --demo-row-basis: 160px; /* Kit Demo panel row basis (prototype only). */
+  --modal-w: 452px; /* @kind other. */
+  --modal-w-wide: 540px; /* @kind other. */
+  --modal-w-xl: 760px; /* @kind other. */
+  --control-h-sm: 28px; /* Button height sm. */
+  --control-h-md: 34px; /* Button height md. */
+  --control-h-lg: 38px; /* Button height lg. */
+  --control-h-xl: 46px; /* Start / Stop. */
+  --control-h-touch: 44px; /* Minimum touch target. */
+  --control-h-touch-xl: 52px; /* Start / Stop, compact layout. */
+  --input-h: 36px; /* Input and Select height. */
+  --pill-h: 22px; /* StatusPill height. */
+  --pill-h-sm: 20px; /* Small pill height. */
+  --chip-h: 30px; /* Chip height. */
+  --chip-h-sm: 24px; /* Small chip height. */
+  --start-w: 248px; /* StartButton minimum width, desktop. */
+  --tab-h: 36px; /* Tabs height. */
+  --header-h: 56px; /* AppHeader height, desktop. */
+  --header-h-compact: 52px; /* AppHeader height, narrow. */
+  --tabbar-h: 64px; /* TabBar height. */
+  --control-h-item: 32px; /* Menu items, nav links, Segmented options, Checkbox rows. */
+  --list-row-h: 36px; /* MetaList / QualityList row minimum. */
+  --menu-w: 212px; /* Menu w. */
+  --toast-w: 380px; /* Toast w. */
+  --check-size: 16px; /* Checkbox box, ChoiceCard radio. */
+  --switch-w: 42px; /* Switch track width. */
+  --switch-h: 24px; /* Switch track height. */
+  --switch-knob: 18px; /* Switch knob size. */
+  --dot-size: 6px; /* Status dots. */
+  --dot-size-lg: 7px; /* Header server dot, offline pill dot. */
+  --progress-h: 4px; /* PhaseStep bar. */
+  --indicator-h: 2px; /* Tabs underline, TabBar active indicator. */
+  --tab-indicator-inset: 28%; /* TabBar indicator inset from each side of its tab. */
+  --tile-value-h: 34px; /* MetricTile word value ("warming up") line. */
+  --tile-qualifier-h: 15px; /* MetricTile qualifier line minimum. */
+  --grade-size: 52px; /* GradeBadge letter box. */
+  --grade-cell: 17px; /* Grade scale strip cell. */
+  --grade-mini-w: 26px; /* GradeLetter box width (History rows and cards). */
+  --grade-mini-h: 22px; /* GradeLetter box height. */
+  --empty-glyph: 46px; /* EmptyState glyph box. */
+  --modal-icon: 36px; /* Dialog icon box. */
+  --border-width: 1px; /* Hairlines. */
+  --border-width-strong: 1.5px; /* Hollow dots, Checkbox and radio boxes. */
+  --focus-width: 2px; /* Focus outline width. */
+  --focus-offset: 2px; /* Focus outline offset. */
+  --underline-offset: 2px; /* Link hover underline. */
+  --share-aspect: 1200 / 630; /* @kind other. */
+  --share-scale: 2.5; /* @kind other. */
+  --share-w: 480px; /* Share image reference box width (× share-scale in the PNG). */
+  --share-h: 252px; /* Share image reference box height. */
+  --share-header-h: 20px; /* 50 px: the logo row. */
+  --share-label-h: 14px; /* 35 px: block-label row. */
+  --share-block-w: 148px; /* 370 px: one number block column ("9.41 Gbit/s" ≈ 146). */
+  --share-grade-size: 42px; /* 105 px: grade tile = number row height; words beside it, on the number row. */
+  --share-server-max: 224px; /* 560 px: server name before its ellipsis. */
+  --chart-stroke: 1; /* @kind other. */
+  --chart-stroke-latency: 1.25; /* @kind other. */
+  --chart-stroke-mark: 1.5; /* @kind other. */
+  --chart-dash-sep: 2 3; /* @kind other. */
+  --chart-dash-latency: 4 3; /* @kind other. */
+  --chart-dash-mark: 3 3; /* @kind other. */
+  --chart-window-fill: 0.08; /* @kind other. */
+  --chart-window-stroke: 0.4; /* @kind other. */
+  --chart-latency-opacity: 0.9; /* @kind other. */
+  --chart-now-opacity: 0.5; /* @kind other. */
+  --chart-hatch-angle: 135deg; /* @kind other. */
+  --chart-hatch-pitch: 6px; /* Warm-up hatch pitch. */
+  --chart-label-anchor: -75%; /* @kind other. */
+  --chart-label-gap: 6px; /* Phase / mark label offset from its line. */
+  --chart-label-row: 12px; /* Top-row label pitch: row 1 at plot top + 12, row 2 + 24. */
+  --gauge-tick-anchor: -80%; /* @kind other. */
+  --legend-swatch-w: 14px; /* Chart legend swatch width. */
+  --legend-swatch-h: 10px; /* Chart legend swatch height. */
+  --legend-band-w: 12px; /* Legend band swatch width. */
+  --legend-stroke: 2px; /* Legend line stroke. */
+  --opacity-disabled: 0.45; /* @kind other. */
+  --opacity-hint: 0.8; /* @kind other. */
+  --scrim-blur: 2px; /* Opacity. */
+  --z-tooltip: 30; /* @kind other. */
+  --z-popover: 40; /* @kind other. */
+  --z-overlay: 50; /* @kind other. */
+  --z-toast: 60; /* @kind other. */
+  --z-nav: 80; /* @kind other. */
+  --z-skip-link: 100; /* @kind other. */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-cond: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-ds-display: 600 48px/1.15 var(--font-sans); /* Display: the largest title, in fg. */
+  --text-ds-h1: 600 30px/1.15 var(--font-sans); /* Page title (h1), in fg. */
+  --text-ds-h2: 600 24px/1.3 var(--font-sans); /* Section title, in fg. */
+  --text-ds-h3: 600 18px/1.3 var(--font-sans); /* Card title, in fg. */
+  --text-ds-h4: 600 16px/1.3 var(--font-sans); /* Small heading, in fg. */
+  --text-ds-body: 400 14px/1.5 var(--font-sans); /* Body copy, in fg. */
+  --text-ds-body-lg: 400 16px/1.65 var(--font-sans); /* Lead text, in fg-muted. */
+  --text-ds-body-sm: 400 13px/1.5 var(--font-sans); /* Secondary text, in fg-muted. */
+  --text-ds-caption: 400 12px/1.3 var(--font-sans); /* Captions, in fg-subtle. */
+  --text-ds-eyebrow: 600 11px/1.3 var(--font-cond); /* Condensed caps eyebrow (uppercase), in fg-subtle. */
+  --text-ds-mono: 400 13px/1.5 var(--font-mono); /* Numbers, IPs and data in fg; tabular, no ligatures. */
+}
+.ds-display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ds-h1 {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ds-h2 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ds-h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ds-h4 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.ds-body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ds-body-lg {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ds-body-sm {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ds-caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ds-eyebrow {
+  font-family: var(--font-cond);
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.ds-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  src: url("fonts/ibm-plex-sans-condensed-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  src: url("fonts/ibm-plex-sans-condensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}

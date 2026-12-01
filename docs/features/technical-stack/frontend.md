@@ -290,13 +290,14 @@ Details: [../ui/i18n-a11y.md](../ui/i18n-a11y.md).
 
 ## 8. Theming Hook
 
-- Visual design comes from the Claude Design export; shadcn-vue defaults cover what the export does
-  not, and nothing visual is hand-authored. The export itself is not in the repository until the
-  next one is imported ([../../README.md](../../README.md#design-export)); the files the app ships
-  from it are vendored unchanged in `web/design/`: `colors_and_type.css`, `base.css` and `assets/`
-  (fonts, icons, web manifest).
-- `styles/` imports the export's `colors_and_type.css` and maps its tokens into Tailwind 4 `@theme`
-  variables; components use only those tokens. It imports the export's `base.css`, the element
+- Visual design comes from the BitGauge Design System artifact on claude.ai, called the export here;
+  shadcn-vue defaults cover what it does not, and nothing visual is hand-authored. Its source and
+  precedence are in [../../README.md](../../README.md#design-export). The files the app ships from it
+  are vendored unchanged in `web/design/`: `tokens.css`, `colors_and_type.css`, `base.css`, `fonts/`
+  and `assets/` (icons, web manifest).
+- `styles/` imports the export's `colors_and_type.css`, which imports `tokens.css` (the generated
+  token values and the font faces), and maps its tokens into Tailwind 4 `@theme` variables;
+  components use only those tokens. It imports the export's `base.css`, the element
   defaults (body type and line height, links, focus, selection), into Tailwind's base layer after
   the preflight, so every utility still overrides them.
 - Light and dark themes switch with `data-theme="light"` or `data-theme="dark"` on `<html>`, the
