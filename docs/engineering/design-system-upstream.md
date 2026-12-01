@@ -21,8 +21,8 @@ values, until the export gives them a token.
 
 | Kit file and element | Literal | Vue |
 | --- | --- | --- |
-| `components/actions/actions.css`, `.kbd` padding | `1px 0.5em` (the inline 0.5em) | `StartButton.vue` `px-[0.5em]` |
-| `components/actions/actions.css`, `.kbd` line height | `1.4` | `StartButton.vue` `leading-[1.4]` |
+| `components/styles/actions.css`, `.kbd` padding | the inline `0.5em` | `StartButton.vue` `px-[0.5em]` |
+| `components/styles/actions.css`, `.kbd` line height | `1.4` | `StartButton.vue` `leading-[1.4]` |
 
 ### MetaList facts: a long value covers its label
 
@@ -38,15 +38,15 @@ natural width (drop `min-width: 0` from `.lb`) and let the value wrap, right-ali
 `min-width: 0; text-align: right; overflow-wrap: break-word`, without `nowrap`), with the build
 date kept on one line. The Vue About page already does this.
 
-### Continuous chart label: say when the warm-up is shaded
+### Continuous chart: shade the warm-up, so its label says so
 
 From triage cluster `v03-cont-chart-title`. Kit file `ui_kits/app/TestScreen.jsx`, the Continuous
 states' throughput chart (`chartBase`) and its accessible label.
 
-The kit's label reads "Throughput · session: Download # Mbit/s, 42:18 elapsed; latency under load
-on a second scale" while the chart still shades the run's first seconds as warm-up. It should add
-"; warm-up shaded" whenever the warm-up band is drawn, as every other throughput chart's label
-does, so a screen reader hears what the shading means. The Vue chart already does this.
+The kit's label adds "; warm-up shaded" whenever a warm-up band is drawn, but the Continuous states'
+chart draws none, so neither the shading nor the words are there. The chart should shade the run's
+first seconds as warm-up, as every other throughput chart does, so its label says so too. The Vue
+chart already does this.
 
 ### Continuous Results list: the run's end time in the locale's format
 
@@ -174,9 +174,8 @@ The kit lists a Stored cells row ("1 min · runs over 1 h, up to 24 h"), names t
 streams row ("Auto · Standard ramp · 6 · plateau: cap") and writes the ended stream count as
 "Auto · ended at # s". The card lists
 [ui/screens.md](../features/ui/screens.md#2-result-detail--resultid)'s rows: it should drop the
-Stored cells row and the ramp's name, add the data cap with the data used ("Off · 91.3 TB used"),
-and name the direction the ended count belongs to ("Auto · ended at # s (download)"). The Vue
-Result detail already does this.
+Stored cells row and the ramp's name, and name the direction the ended count belongs to
+("Auto · ended at # s (download)"). The Vue Result detail already does this.
 
 ### Continuous result chart: the warm-up band in seconds
 
@@ -308,59 +307,17 @@ The kit reads "— · not reported". A protocol the browser did not report reads
 ([ui/screens.md](../features/ui/screens.md#1-test-home--) §1): the row should read "not reported"
 alone, as the Vue Result detail does.
 
-### Insufficient run: the ended download's HTTP loaded responsiveness
+### Toasts: float over the page
 
-From triage cluster `v03-test-insufficient-ended-rpm`. Kit file `ui_kits/app/TestScreen.jsx`, the
-`insufficient` state's load card while the upload runs (`respB(null, null)`).
+From triage cluster `v03-result-deleted-toast-space`. Kit files `components/styles/feedback.css`
+(`.toast-region`) and `prototype/ResultDetail.dc.html`, the delete toast.
 
-A direction's HTTP loaded responsiveness is settled when the direction ends, and the Test screen
-shows it from then on ([ui/screens.md](../features/ui/screens.md#1-test-home--) §1), as the kit's
-upload and slow states already do (`respB(1420, null)`, `respB(240, null)`). On the insufficient
-state the download has ended, yet the kit reads "Download —". It should show the download's own
-state: "Download not enough samples" when its path B has fewer than 10 samples, as the Vue Test
-screen does.
-
-### Toasts: float over the page, and say what the undo time is for
-
-From triage cluster `v03-result-deleted-toast-space`. Kit files `ui_kits/app/ResultDetail.jsx`
-(its own toast block, `position: sticky` with `padding: var(--space-4)`) and `History.jsx`, the
-delete toasts.
-
-The Result detail draws its toast in a sticky block at the end of the page column, which takes
-about 97 px from the page: after Delete the "Result deleted" page is that much shorter than without
-the toast. A toast floats over the page and takes no room in it
-([ui/screens.md](../features/ui/screens.md#8-toasts) §8): it should use the export's own
-`ToastRegion` (`components/feedback`), or any fixed placement, at the bottom right and above the
-tab bar on a narrow window, as the Test screen does.
-
-The delete toasts' line "Removed from history in 8 s." says the removal is still to come, but
-Delete removes the result at once and the 8 s are the time Undo has
-([frontend.md](../features/technical-stack/frontend.md#5-history-module-idb) §5). The line should
-read "Undo within 8 s.", counting down each second, on the Result detail and on History, as the Vue
-toasts do.
-
-### Dialog description class: it also styles the wordmark
-
-From triage cluster `v03-share-wordmark-kit-class`. Kit file `components/dialog/dialog.css`, the
-rule `.modal .md` for the dialog's description, seen on the Test screen's Share dialog
-(`ui_kits/app/TestScreen.jsx`).
-
-`.modal .md` sets `line-height: var(--lh-prose)`, `margin-top: var(--space-1)`, `font-size:
-var(--text-sm)` and `color: var(--fg-muted)`. Inside a dialog it also matches the wordmark of the
-share image preview, whose size class is `wm md` (`Logo size={20} wordmark`): the "BitGauge" line
-there is 23.25 px tall instead of the Logo contract's 17.25 px (`.wm`, `line-height:
-var(--lh-tight)`), and sits lower. The description should take a class no other component uses
-(for example `.modal .desc`), so the wordmark in a dialog looks as it does everywhere else, as in
-the Vue share dialog.
-
-### Compare on a narrow window: the result card's link shrinks below its content
-
-From triage cluster `v03-history-compare-card-link-shrink`. Kit file `ui_kits/app/History.jsx`, the
-full-window compare's result card (`section` with the `a` that opens the result).
-
-The link has `min-height: 44px` and `padding-bottom: var(--space-2-5)` around 36 px of content, and
-sits in a column card of limited height, so flex shrinks it to 44 px, 2 px less than its content
-and padding. It should not shrink (`flex: none`), so it keeps its 46 px as the Vue card does.
+The Result detail now uses the export's `ToastRegion`, but the region is `position: sticky` with a
+negative margin of 56 px around a toast about 65 px tall: it still takes about 9 px from the page, and
+on a short page ("Result deleted") it sits under the content rather than at the bottom of the window.
+A toast floats over the page and takes no room in it
+([ui/screens.md](../features/ui/screens.md#8-toasts) §8): the region should be fixed at the bottom
+right of the window, above the tab bar on a narrow one, as the Vue toasts are.
 
 ### Test screen low confidence: the share panel's reason words
 
