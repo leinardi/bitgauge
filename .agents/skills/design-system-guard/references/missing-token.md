@@ -3,8 +3,8 @@
 Detail for the token rules in [design-system-guard](../SKILL.md). Read it only when no existing
 token, token composition, mapped theme color or Tailwind scale step can express the value.
 
-In BitGauge, tokens come only from the design export: `docs/design_system/colors_and_type.css` is
-never edited here, and nothing visual is hand-authored in `web/`
+In BitGauge, tokens come only from the design export: `web/design/tokens.css` and
+`colors_and_type.css` are never edited here, and nothing visual is hand-authored in `web/`
 ([frontend.md §8](../../../../docs/features/technical-stack/frontend.md#8-theming-hook)). So a new
 token is never invented in this repository.
 
@@ -16,15 +16,15 @@ token is never invented in this repository.
    [`design-system-upstream.md`](../../../../docs/engineering/design-system-upstream.md): the kit
    file and the element, the value, the semantic name it would need (`--gauge-value-size`, never a
    visual one such as `--size-58`), and the surfaces that use it.
-3. Until an export with the token is imported, copy the kit's literal exactly, as an arbitrary
+3. Until a sync brings the token, copy the kit's literal exactly, as an arbitrary
    value: this is the one arbitrary value the skill allows, and the note is what keeps it from
    being permanent. Never round it to the nearest token; the export wins on visuals, and parity
    would report the change.
-4. When the export brings the token, map it in `web/src/styles/index.css` (`@theme inline`) if a
+4. When a sync brings the token, map it in `web/src/styles/index.css` (`@theme inline`) if a
    Tailwind utility should reach it, replace the literal with it, and remove the note.
 
-A value the kit does not draw at all is not a missing token but a design gap: it goes to the Claude
-Design project as a note, and nothing is invented for it in `web/`.
+A value the kit does not draw at all is not a missing token but a design gap: it goes into the
+upstream notes, and nothing is invented for it in `web/`.
 
 The Tailwind mapping in `index.css` only renames the export's tokens into Tailwind theme variables;
 it never defines a value of its own.

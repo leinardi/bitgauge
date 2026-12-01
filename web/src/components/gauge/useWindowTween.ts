@@ -19,7 +19,7 @@
 
 import { getCurrentScope, onScopeDispose, type Ref, shallowRef, watch } from 'vue'
 
-// The gauge's window shift (design_system/components/gauge.md, rule 8): the window's decade k
+// The gauge's window shift (design_system/docs/components/gauge.md, rule 8): the window's decade k
 // tweens over the --dur-slow token (280 ms) on the --ease-out curve in log space, so the ticks,
 // their labels and the needle, all placed on the tweened scale, move together; under
 // prefers-reduced-motion it jumps.

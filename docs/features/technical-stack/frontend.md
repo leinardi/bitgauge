@@ -467,8 +467,8 @@ Details: [../ui/i18n-a11y.md](../ui/i18n-a11y.md).
     scripted stop or hold; and the page takes the Worker's messages, about a thousand a second,
     once per animation frame, so it renders once per batch.
   - **Link fixture.** A LAN link at 921 Mbit/s over HTTP/2, the kit's Continuous fixture
-    (`TestScreen.jsx`), with the LAN's loaded delays.
-  - **Test screen controls.** "Responsiveness" with the kit's five options (`RESP_OPTS`), each
+    (`TestScreen.dc.html`), with the LAN's loaded delays.
+  - **Test screen controls.** "Responsiveness" with the kit's five options (`resp`), each
     mapped onto the link: `ok` reports `h2`; `uncertain` makes the link's probes open a new
     connection (their timing shows `connectStart ≠ connectEnd`); `needs-h2` reports `http/1.1`;
     `not-reported` reports an empty protocol; `few-samples` starves `/small` during upload only,

@@ -27,7 +27,7 @@ import SettingSwitch from '@/components/settings/SettingSwitch.vue'
 import { MAX_CAP_MB, MB, MIN_CAP_MB } from '@/lib/settingsStorage'
 import { wholeNumber } from '@/lib/urlValues'
 
-// The data cap per test (ui/screens.md section 4, kit Settings.jsx): none, or a whole number of
+// The data cap per test (ui/screens.md section 4, kit Settings.dc.html): none, or a whole number of
 // decimal megabytes from 2 to 100000. A server default that is not a whole number of MB shows with
 // up to three decimals until the user changes it; typed back as shown, it is kept. Switched off, the field keeps the last size, the
 // kit's 500 MB at first, for when it is switched on again.

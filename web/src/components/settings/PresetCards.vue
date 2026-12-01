@@ -29,8 +29,8 @@ import { RadioGroup } from '@/components/ui/radio-group'
 import type { DurationBounds, Preset, TestSettings } from '@/engine/messages'
 import { storedOver } from '@/lib/settingsStorage'
 
-// The preset picker (ui/screens.md section 4, kit Settings.jsx and ChoiceCard in forms): one card
-// per preset with the streams, durations and ping count it runs, the server's default marked;
+// The preset picker (ui/screens.md section 4, kit Settings.dc.html and ChoiceCard in forms): one
+// card per preset with the streams, durations and ping count it runs, the server's default marked;
 // Continuous runs one direction until stopped, or for its run length. Each card reads what the
 // preset runs on this server: the server's default preset with the server's own values, the fixed
 // stream count within the server's maximum. In forced colors, where the tint is dropped, the selected

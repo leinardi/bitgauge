@@ -27,7 +27,7 @@ import SharePanel from '@/components/share/SharePanel.vue'
 import { Dialog, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import type { Result } from '@/engine/messages'
 
-// Share on the Test screen (ui/screens.md section 1, ui/flows.md section 8; kit TestScreen.jsx,
+// Share on the Test screen (ui/screens.md section 1, ui/flows.md section 8; kit TestScreen.dc.html,
 // Dialog wide): the save bar's Share opens the Result detail's share panel as a focus-trapped
 // dialog, which Escape closes with the focus back on Share. The whole dialog scrolls, under its
 // sticky footer of actions, centered on a wide screen and below the top on a narrow one, as the

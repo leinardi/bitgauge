@@ -23,7 +23,7 @@ import { useI18n } from 'vue-i18n'
 
 import SegmentedControl from '@/components/settings/SegmentedControl.vue'
 
-// A Result detail chart's card (design_system/components/charts PhaseChart.jsx, charts.css
+// A Result detail chart's card (design_system/components/src PhaseChart.jsx, charts.css
 // .pchart): the title with its icon, the meta line, the loaded latency's legend while the chart
 // shows, and the Chart or table toggle (ui/screens.md section 2), then the chart with its key, the
 // warm-up and the gaps, or the table that is its text alternative.

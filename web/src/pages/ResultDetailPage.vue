@@ -50,15 +50,15 @@ import { requestRunAgain } from '@/composables/useRunAgain'
 import { useSettings } from '@/composables/useSettings'
 import { focusHandOff } from '@/lib/focus'
 
-// The Result detail (ui/screens.md section 2, kit ResultDetail.jsx): everything about one result,
-// from history, or, when its id is not there, the result of the run just finished, which this page
-// still holds in memory, shown as not saved, with editing and Delete disabled and the reason. Any
-// other id is not found, as is a result just deleted, until its undo. The label and the note are
-// saved with the result as they change; Delete removes it with an undo toast; Run again starts its
-// settings on the Test screen. The share panel sits in the rail between the note and the parameters.
-// The run just finished, when it is partial or error and has something to keep, offers Keep in
-// history with its undo, as the Test screen does (ui/flows.md section 4): kept, it shows as saved,
-// and the toast's Undo brings the not-saved view back with Keep.
+// The Result detail (ui/screens.md section 2, kit ResultDetail.dc.html): everything about one
+// result, from history, or, when its id is not there, the result of the run just finished, which
+// this page still holds in memory, shown as not saved, with editing and Delete disabled and the
+// reason. Any other id is not found, as is a result just deleted, until its undo. The label and the
+// note are saved with the result as they change; Delete removes it with an undo toast; Run again
+// starts its settings on the Test screen. The share panel sits in the rail between the note and the
+// parameters. The run just finished, when it is partial or error and has something to keep, offers
+// Keep in history with its undo, as the Test screen does (ui/flows.md section 4): kept, it shows as
+// saved, and the toast's Undo brings the not-saved view back with Keep.
 
 
 const { t, locale } = useI18n()

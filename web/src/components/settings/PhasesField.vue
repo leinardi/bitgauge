@@ -28,7 +28,7 @@ import RunLengthField from '@/components/settings/RunLengthField.vue'
 import SegmentedControl from '@/components/settings/SegmentedControl.vue'
 import type { Direction, MeasuringPhase } from '@/engine/messages'
 
-// The phases of a run (ui/screens.md section 4, kit Settings.jsx): idle latency, download and
+// The phases of a run (ui/screens.md section 4, kit Settings.dc.html): idle latency, download and
 // upload as toggles, at least one staying on, and the order of the two directions when both run.
 // Idle latency always runs first (measurement.md section 3). Continuous runs one direction: its
 // direction and run length show above the phases, as the kit's do, and of the phases only the

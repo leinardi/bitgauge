@@ -31,8 +31,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import type { Result } from '@/engine/messages'
 import type { SortDirection, SortKey } from '@/history/filters'
 
-// The History list on wider screens (ui/screens.md section 3; kit History.jsx, Table in
-// design_system/components/layout): every column sortable, the sorted header carrying aria-sort; a
+// The History list on wider screens (ui/screens.md section 3; kit History.dc.html, Table in
+// design_system/components/src): every column sortable, the sorted header carrying aria-sort; a
 // checkbox per row; on a focused row Space toggles its selection and Enter opens it, as a click on
 // the row does; and the row's action menu. The selection bar sits at the card's foot.
 
@@ -87,7 +87,8 @@ const UNIT = 'text-(length:--text-micro) text-subtle-foreground'
 // the number sets so a long caption wraps rather than widening it.
 const CAPTION = 'block w-0 min-w-full font-mono text-(length:--text-micro) leading-(--lh-compact) whitespace-normal text-subtle-foreground text-pretty'
 const SEPARATOR = ' · '
-// The kit's context pill (History.jsx, a neutral .pill at the small pill height): its icon and name.
+// The kit's context pill (History.dc.html, a neutral .pill at the small pill height): its icon and
+// name.
 const CONTEXT =
   'inline-flex h-(--pill-h-sm) items-center gap-1 rounded-full border border-(--border-default) bg-(--surface-3) pr-2.5 pl-2 font-(family-name:--font-cond) text-(length:--text-micro) leading-none font-semibold tracking-(--tracking-caps-tight) whitespace-nowrap text-muted-foreground uppercase'
 const contextIcon = (context: string) => (context === 'LAN' ? House : context === 'VPN' ? Shield : Tag)

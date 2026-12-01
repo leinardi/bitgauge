@@ -142,7 +142,7 @@ function onScenario(event: Event): void {
   }
 }
 
-// The kit's panel (kit.css .demo): centered under the top edge; in the compact layout, open at the
+// The old kit's panel (kit.css .demo): centered under the top edge; in the compact layout, open at the
 // right edge and closed as a pill just left of the theme button.
 const OPEN_CLASS =
   'w-(--demo-w) rounded-(--radius-lg) border border-input shadow-(--shadow-pop) max-desktop:right-3 max-desktop:max-h-[calc(100vh_-_2*var(--space-2))] max-desktop:w-[min(var(--demo-w-compact),calc(100vw_-_2*var(--space-3)))]'

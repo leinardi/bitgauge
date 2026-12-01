@@ -26,9 +26,9 @@ import type { Direction, MeasuringPhase, PhaseName, Result } from '@/engine/mess
 import { runPhases } from '@/lib/continuous'
 import { formatRate, latencyNumber, rateParts } from '@/lib/format'
 
-// The Test screen's gauge (ui/screens.md section 1, design_system/components/gauge.md), derived
-// from the run's live view: its reading, its textual states and its one-line readout. Nothing here
-// is a number of its own: it only places and words what the engine sent.
+// The Test screen's gauge (ui/screens.md section 1, design_system/docs/components/gauge.md),
+// derived from the run's live view: its reading, its textual states and its one-line readout.
+// Nothing here is a number of its own: it only places and words what the engine sent.
 
 const BUCKET_MS = 100
 
@@ -163,11 +163,11 @@ function lastRan(result: Result): Direction | null {
 }
 
 /**
- * The gauge (design_system/components/gauge.md, Modes and states): Ready between runs, Connecting…
- * during the info phase, idle latency in milliseconds with the ping counter, the download rate
- * with its steady peak, the upload's sending progress; once a result is in, the download headline
- * with the upload headline inside; after a stop Cancelled over the final arc, and after an error
- * what was lost and where.
+ * The gauge (design_system/docs/components/gauge.md, Modes and states): Ready between runs,
+ * Connecting… during the info phase, idle latency in milliseconds with the ping counter, the
+ * download rate with its steady peak, the upload's sending progress; once a result is in, the
+ * download headline with the upload headline inside; after a stop Cancelled over the final arc, and
+ * after an error what was lost and where.
  */
 function baseGaugeInput(run: RunView, context: GaugeContext): GaugeInput {
   const { t, locale, units } = context

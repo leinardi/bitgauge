@@ -26,8 +26,8 @@ import AppButton from '@/components/actions/AppButton.vue'
 import { AlertDialog, AlertDialogDescription, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { moveFocus } from '@/lib/focus'
 
-// Reset all to defaults and its confirmation (ui/screens.md section 4; kit Settings.jsx, Dialog in
-// design_system/components/dialog): the shadcn-vue alert dialog in the kit's modal, danger in tone,
+// Reset all to defaults and its confirmation (ui/screens.md section 4; kit Settings.dc.html, Dialog
+// in design_system/components/src): the shadcn-vue alert dialog in the kit's modal, danger in tone,
 // naming the settings that return to their defaults. Close cancels, as Cancel does.
 
 const props = defineProps<{ names: string[]; focusAfter?: () => Element | null | undefined }>()

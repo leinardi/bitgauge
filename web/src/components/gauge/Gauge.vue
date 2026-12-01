@@ -31,11 +31,11 @@ import type { GaugeText } from '@/components/test/screen/view'
 import type { Direction } from '@/engine/messages'
 import { latencyNumber, rateParts } from '@/lib/format'
 
-// The live gauge (measurement.md section 14, design_system/components/gauge.md): a 270° log arc,
-// in rate mode over the four-decade window it picks itself from the values, in ms mode over the
-// fixed 1–1000 ms scale. The needle shows the gauge value, the band the last 10 values, the tick
-// the download's steady p90 so far, the inner arc the upload headline at completion. The arc is
-// decoration (aria-hidden); the readout under it is the accessible value, and it is not live. A
+// The live gauge (measurement.md section 14, design_system/docs/components/gauge.md): a 270° log
+// arc, in rate mode over the four-decade window it picks itself from the values, in ms mode over
+// the fixed 1–1000 ms scale. The needle shows the gauge value, the band the last 10 values, the
+// tick the download's steady p90 so far, the inner arc the upload headline at completion. The arc
+// is decoration (aria-hidden); the readout under it is the accessible value, and it is not live. A
 // textual state (Ready, Connecting…, Cancelled, Connection lost) replaces the reading with its
 // title and message, and the dial shows no needle.
 

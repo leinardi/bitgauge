@@ -24,7 +24,7 @@ import { useI18n } from 'vue-i18n'
 import BrandLogo from '@/components/brand/BrandLogo.vue'
 import type { QualifierTone, ShareView } from '@/share/summary'
 
-// The share image's preview (design_system components/measurement SharePreview.jsx, share-panel.md
+// The share image's preview (design_system/components/src SharePreview.jsx, share-panel.md
 // "Share image layout"): the image's 480 × 252 reference box, always in the dark theme, scaled to
 // the panel's width, so the preview is the PNG (share/render.ts draws the same box at 2.5×) at any
 // width. The header on top, the foot on the bottom padding, and between them the group of number

@@ -32,12 +32,12 @@ import type { DateRange } from '@/history/filters'
 import { formatLatency, formatRate } from '@/lib/format'
 import { fill, slot, timeOf, timeRange } from '@/lib/timeText'
 
-// The trend over the filtered results (ui/screens.md section 3; kit History.jsx): small multiples
-// of download and upload on a log scale and idle latency on a linear one, oldest to newest, a result
-// whose status is not complete drawn as a hollow marker, with the legend; the context labels the
-// filter selects, as chips beside the title, and the days the results span. The time axis is the
-// date filter's window, ending today (trendAxes.ts); a single result says when trends appear. On
-// narrow screens one metric shows at a time, with a selector.
+// The trend over the filtered results (ui/screens.md section 3; kit History.dc.html): small
+// multiples of download and upload on a log scale and idle latency on a linear one, oldest to
+// newest, a result whose status is not complete drawn as a hollow marker, with the legend; the
+// context labels the filter selects, as chips beside the title, and the days the results span. The
+// time axis is the date filter's window, ending today (trendAxes.ts); a single result says when
+// trends appear. On narrow screens one metric shows at a time, with a selector.
 
 const props = defineProps<{ results: readonly Result[]; units: 'bits' | 'bytes'; contexts: readonly string[]; range: DateRange; now: Date }>()
 

@@ -17,7 +17,7 @@
   along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
 -->
 <script setup lang="ts">
-// The kit's StatusPill (design_system/components/status: StatusPill.jsx, status.css `.pill`): a
+// The kit's StatusPill (design_system/components/src: StatusPill.jsx, status.css `.pill`): a
 // tone's surface, border and text, with the tone's dot unless `dot` is false; small unless `size`
 // is md, as the Result detail's confidence pill is. Inside a tinted surface (a notice, a selected
 // card: any `.tinted` ancestor) a toned pill lays its tint over opaque --surface-2 rather than over

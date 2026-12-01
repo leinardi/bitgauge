@@ -17,7 +17,7 @@
   along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
 -->
 <script setup lang="ts">
-// The repository mark (design_system components/brand/Icon.jsx `github`, Lucide's former github
+// The repository mark (design_system/components/src/Icon.jsx `github`, Lucide's former github
 // icon), which @lucide/vue no longer ships. Drawn as the export's other icons are: a 24 px stroke
 // glyph in the current color. Decorative: the link around it names it.
 withDefaults(defineProps<{ size?: number }>(), { size: 16 })

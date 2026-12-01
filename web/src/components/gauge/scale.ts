@@ -17,7 +17,7 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// The gauge's geometry (measurement.md section 14, design_system/components/gauge.md): a 270°
+// The gauge's geometry (measurement.md section 14, design_system/docs/components/gauge.md): a 270°
 // arc that starts at 135° (lower left) and turns clockwise, mapped logarithmically onto a window
 // of decades, with 1, 2 and 5 ticks per decade. Angles are in degrees, clockwise from 3 o'clock,
 // as SVG draws them.

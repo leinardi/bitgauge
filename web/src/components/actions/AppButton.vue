@@ -22,7 +22,7 @@ import type { HTMLAttributes } from 'vue'
 
 import { cn } from '@/lib/utils'
 
-// The kit's Button (design_system/components/actions: Button.jsx, actions.css): one anatomy in
+// The kit's Button (design_system/components/src: Button.jsx, actions.css): one anatomy in
 // sizes sm, md, lg and xl (the Start button's), and the variants the app uses. Every button and button-styled link of the
 // app is one of these; the focus ring is base.css's. `as="a"` with an href renders the link form.
 // Each size states its leading after its font size: tailwind-merge drops a leading set before one.

@@ -28,13 +28,14 @@ import NoticeBox from '@/components/test/NoticeBox.vue'
 import type { History } from '@/composables/useHistory'
 import { MAX_IMPORT_BYTES, type RejectedRecord } from '@/history/import'
 
-// Import JSON (ui/screens.md section 3, frontend.md section 5; kit History.jsx): the browser's file
-// dialog, then the import in progress (the records checked so far of the file's, with a progress
-// bar and Cancel, which ends it with nothing written), its summary (added, skipped as duplicates, rejected with each
-// record's position and reason) or the whole file refused with its reason. The summary's pills are
-// neutral: the kit's ok and warn pills lack contrast on the notice's own tinted surface. A CSV export is refused
-// by its name before it is read: it is a summary and can't be restored. The page opens the dialog
-// through `open`, from its header and its empty state.
+// Import JSON (ui/screens.md section 3, frontend.md section 5; kit History.dc.html): the browser's
+// file dialog, then the import in progress (the records checked so far of the file's, with a
+// progress bar and Cancel, which ends it with nothing written), its summary (added, skipped as
+// duplicates, rejected with each record's position and reason) or the whole file refused with its
+// reason. The summary's pills are neutral: the kit's ok and warn pills lack contrast on the
+// notice's own tinted surface. A CSV export is refused by its name before it is read: it is a
+// summary and can't be restored. The page opens the dialog through `open`, from its header and its
+// empty state.
 
 const props = defineProps<{ history: History }>()
 

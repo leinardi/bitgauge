@@ -77,7 +77,7 @@ surface is looked at in this matrix, and layout is swept at all of it:
 Compare everything against three sources, never against what the app shows elsewhere:
 
 - the spec in `docs/features/` (cite the file and line in each finding),
-- the design kit's prototype, once the next design export is in the repository
+- the app kit in `docs/design_system/prototype/`
   ([docs/README.md](../../../docs/README.md#design-export)),
 - the real state: `GET /api/v1/info` and the other routes with `curl` (contract in
   `api/openapi.yaml`), the `/metrics` counters, the server's debug log, the result's Download JSON

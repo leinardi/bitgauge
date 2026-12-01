@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import { CircleAlert } from '@lucide/vue'
 
-// The kit's FieldError (design_system/components/forms Input.jsx, forms.css `.fmsg`): an inline
+// The kit's FieldError (design_system/components/src Input.jsx, forms.css `.fmsg`): an inline
 // field error its input names with aria-describedby; the input keeps focus.
 
 defineProps<{ id: string }>()

@@ -21,7 +21,7 @@ import type { ChartModel, Span } from '@/components/chart/series'
 import { seriesCells } from '@/components/result/windowTable'
 import type { DirectionResult } from '@/engine/messages'
 
-// What a Result detail chart draws (ui/screens.md section 2, design_system/components/charts
+// What a Result detail chart draws (ui/screens.md section 2, design_system/components/src
 // PhaseChart.jsx), from the stored result: a direction's steady-window cells on its own series
 // timeline, each at its start with unknown cells as gaps and the last held to the window end, the
 // warm-up as an excluded interval from 0, its event marks, and its loaded-latency samples, already

@@ -15,24 +15,32 @@ How releases are made: [`release.md`](release.md). The record of the port from G
 
 ## Design Export
 
-The visual contract comes from the Claude Design export: brand, tokens, component contracts and
-the `ui_kits/app/` prototype. The export is not in the repository for now: Claude Design is moving
-to artifacts, and the next export is imported when it is available. Until then:
+The visual contract is the BitGauge design, edited in two private claude.ai artifacts: the
+**BitGauge Design System** (brand, tokens, component contracts and source) and the **BitGauge
+prototype** (the app's screens, in every state). Git holds a pinned, unedited snapshot of both, which
+these pages call the design export:
 
-- The files the web app ships from the last export are vendored unchanged in `web/design/`:
-  `tokens.css`, `colors_and_type.css`, `base.css`, `fonts/` and `assets/` (icons, web manifest)
+- `design_system/`: the design system's readme, token spec, component docs and source, and, in
+  `design_system/prototype/`, the prototype's boards, called the app kit. Only the design system's
+  generated `api/` and `manifest.json` and the prototype's own copy of the design system are left
+  out.
+- `web/design/`: the files the web app ships: `tokens.css`, `colors_and_type.css`, `base.css`,
+  `fonts/` and `assets/` (icons, web manifest)
   ([frontend.md §8](features/technical-stack/frontend.md#8-theming-hook)).
-- The tooling that read the rest of it is disabled: the demo parity harness
-  ([runbook](engineering/demo-parity.md)) and the `design-system-guard`, `demo-parity` and
-  `parity-triage` skills, kept in `.agents/skills-disabled/`.
-- Changes the export still needs are written down in
-  [`engineering/design-system-upstream.md`](engineering/design-system-upstream.md).
+- `design_system/SOURCE.json`: the two artifacts, the retrieval date, and the source and hash of
+  every file of the two trees. The `design snapshot` commit hook compares the trees with it
+  (`node scripts/design-import.mjs --check`).
+
+The demo parity harness, which compares the app kit with the Vue demo, still drives the previous
+prototype and is disabled ([runbook](engineering/demo-parity.md)); its skills, `demo-parity` and
+`parity-triage`, are in `.agents/skills-disabled/`. Changes the design still needs are written down
+in [`engineering/design-system-upstream.md`](engineering/design-system-upstream.md).
 
 ### Provenance Rule
 
-**Never hand-edit the export or the files vendored from it in `web/design/`.** A change goes into
-the Claude Design project first and arrives here with the next export. The export carries no spec
-pages: the product spec lives only in [`features/`](features/README.md).
+**Never hand-edit `design_system/` or `web/design/`.** A change is made in the artifact and arrives
+here with the next sync. The export carries no spec pages: the product spec lives only in
+[`features/`](features/README.md).
 
 ### Precedence
 
@@ -46,16 +54,22 @@ pages: the product spec lives only in [`features/`](features/README.md).
   [`features/technical-stack/decisions.md`](features/technical-stack/decisions.md) win over both.
 - **Accessibility:** the export must meet the contrast and focus requirements of
   [`features/ui/i18n-a11y.md`](features/ui/i18n-a11y.md); a token that fails them is fixed in
-  Claude Design, not overridden in code.
+  the design system artifact, not overridden in code.
 
-### Importing a New Export
+### Syncing the Design
 
-1. Copy the export to `design_system/` and refresh `web/design/` from it, or point the build back
-   at it.
-2. Move the three skills back to `.agents/skills/` and check the parity harness against the new
-   kit.
-3. Check that every relative link in `docs/` still resolves (`pre-commit run lychee --all-files`),
-   then commit the export.
+Only an agent session with the Artifact tool can read or edit the artifacts; the `design-sync`
+skill in `.agents/skills/` holds both procedures.
+
+1. Download both artifacts and run `node scripts/design-import.mjs <prototype-dir>
+   <design-system-dir>`. It refuses a download that does not match the artifacts' own listing, and a
+   prototype whose copy of the design system is not the design system's.
+2. Read what it printed and the diff: a removed token that `web/src` still uses does not fail the
+   build.
+3. Run the gates and open a pull request with the snapshot and what the app needs to follow it.
+
+The design is also corrected that way round: an upstream note is worked off by editing the artifact,
+each batch of edits approved before it is published, and then synced.
 
 ## Reading Order
 

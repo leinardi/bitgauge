@@ -25,10 +25,10 @@ import type { ContinuousView } from '@/components/test/continuous/continuous'
 import type { LoadView } from '@/components/test/loadView'
 import MetricTile from '@/components/test/MetricTile.vue'
 
-// The Continuous live view (ui/screens.md section 1, kit TestScreen.jsx continuous and cont-done):
-// five tiles in a row, current or minimum, average, "p90, last hour", loaded latency and data used,
-// then, once the run is done, its load card and quality list, and the session's facts in one row:
-// elapsed or duration, minimum and maximum, idle latency and the browser.
+// The Continuous live view (ui/screens.md section 1, kit TestScreen.dc.html continuous and
+// cont-done): five tiles in a row, current or minimum, average, "p90, last hour", loaded latency
+// and data used, then, once the run is done, its load card and quality list, and the session's
+// facts in one row: elapsed or duration, minimum and maximum, idle latency and the browser.
 
 defineProps<{
   view: ContinuousView

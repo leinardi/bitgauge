@@ -19,9 +19,9 @@
 <script setup lang="ts">
 import type { Choice } from '@/demo/choice'
 
-// The demo panel's About section (frontend.md section 9, kit App.jsx): the compatibility layers
-// the scenario's GET /info reports on, each on by default as in the kit. The page's scheme is never
-// faked: the demo is served over http, so its About always shows the HTTPS note.
+// The demo panel's About section (frontend.md section 9, kit Main.dc.html): the compatibility
+// layers the scenario's GET /info reports on, each on by default as in the kit. The page's scheme
+// is never faked: the demo is served over http, so its About always shows the HTTPS note.
 
 defineProps<{ choice: Choice }>()
 const emit = defineEmits<{ apply: [patch: Partial<Choice>] }>()

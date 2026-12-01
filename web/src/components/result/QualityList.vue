@@ -23,7 +23,7 @@ import { useI18n } from 'vue-i18n'
 import type { ExperienceName, QualityView } from '@/components/result/qualityList'
 import type { ScoreBand } from '@/engine/messages'
 
-// The quality list (design_system/components/measurement QualityList.jsx, measurement.css .qlist):
+// The quality list (design_system/components/src QualityList.jsx, measurement.css .qlist):
 // "Good for" with the basis chip when the scores rest on one direction, a row per experience with
 // its band as a badge of its tone, icon and name, never color alone, or the inputs it is missing
 // in the subtle color, and the upper-bound note.

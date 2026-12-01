@@ -24,8 +24,8 @@ import AppButton from '@/components/actions/AppButton.vue'
 import type { BasePathMismatch } from '@/lib/basePath'
 import { links } from '@/lib/links'
 
-// The base-path error of edge-cases.md section 20 (design_system kit TestScreen.jsx): the page is
-// not where the server's base path puts it, so no API call can reach the server and nothing else
+// The base-path error of edge-cases.md section 20 (design_system kit TestScreen.dc.html): the page
+// is not where the server's base path puts it, so no API call can reach the server and nothing else
 // loads. It names both paths and links to the sub-path instructions.
 
 defineProps<{ mismatch: BasePathMismatch }>()

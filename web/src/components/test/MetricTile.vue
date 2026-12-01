@@ -19,10 +19,10 @@
 <script setup lang="ts">
 import type { TilePill, TileView } from '@/components/test/tiles'
 
-// One metric tile (design_system/components/tiles.md): an eyebrow with its icon and the state pill,
-// the number with its unit apart, or words in its place, and the qualifier lines; "—" when there
-// is no number. The number fades in when it first arrives, not on each update, unless motion is
-// reduced.
+// One metric tile (design_system/docs/components/tiles.md): an eyebrow with its icon and the state
+// pill, the number with its unit apart, or words in its place, and the qualifier lines; "—" when
+// there is no number. The number fades in when it first arrives, not on each update, unless motion
+// is reduced.
 
 defineProps<{ tile: TileView }>()
 
@@ -30,7 +30,7 @@ defineProps<{ tile: TileView }>()
 // row line up whatever their state.
 const EMPTY_LINE: TileView['lines'][number] = { text: '' }
 
-// The pill's tone (design_system/components/status StatusPill): surface, border, text and dot.
+// The pill's tone (design_system/components/src StatusPill): surface, border, text and dot.
 const TONES: Record<TilePill['tone'], { pill: string; dot: string }> = {
   info: { pill: 'border-(--info-border) bg-(--info-bg) text-(--info-fg)', dot: 'bg-(--info)' },
   warn: { pill: 'border-(--warn-border) bg-(--warn-bg) text-(--warn-fg)', dot: 'bg-(--warn)' },

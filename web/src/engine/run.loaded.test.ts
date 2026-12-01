@@ -109,7 +109,8 @@ function withWs(ws: (transport: FakeTransport) => Promise<WsEcho>) {
 
 describe('loaded latency over the WebSocket', () => {
   it('grades a LAN on HTTP/2 as the demo fixture reads it: B, from the upload’s +39 ms', async () => {
-    // The demo's LAN (ui_kits/app/TestScreen.jsx): 3 ms idle, 18 ms loaded on download, 42 ms on upload.
+    // The demo's LAN (prototype/TestScreen.dc.html): 3 ms idle, 18 ms loaded on download, 42 ms on
+    // upload.
     const lan: Scenario = { rate: () => 20_000_000, rttMs: 3, protocol: 'h2', loadedDelayMs: (direction) => (direction === 'download' ? 15 : 39) }
     const harness = start({}, lan)
     const { result } = await finish(harness)

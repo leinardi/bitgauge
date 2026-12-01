@@ -17,7 +17,8 @@
   along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
 -->
 <script setup lang="ts">
-// A notice title that names a file or an origin, set in mono (kit History.jsx, its ds-num spans).
+// A notice title that names a file or an origin, set in mono (kit History.dc.html, its ds-num
+// spans).
 
 defineProps<{ keypath: string; name: string; value: string }>()
 </script>

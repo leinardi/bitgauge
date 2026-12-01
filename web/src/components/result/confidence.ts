@@ -26,8 +26,8 @@ import type { Wording } from '@/components/test/wording'
 import type { Confidence, Direction, Result } from '@/engine/messages'
 import { formatDuration, formatSpan } from '@/lib/format'
 
-// The confidence and notices card (ui/screens.md section 2, kit ResultDetail.jsx): each measured
-// direction's confidence with its reasons, then every notice the result
+// The confidence and notices card (ui/screens.md section 2, kit ResultDetail.dc.html): each
+// measured direction's confidence with its reasons, then every notice the result
 // carries, worded as the Test screen words it; each with an icon and text, and a notice's docs link.
 // The card's pill is the lowest confidence of the directions.
 

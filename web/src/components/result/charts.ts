@@ -114,7 +114,8 @@ function directionCard(direction: Direction, part: DirectionResult, result: Resu
   const at = secondsNumber(series.warmupEndMs, locale)
   const overhead = result.settings.overheadCompensationPercent
   const notes = overhead > 0 ? ` ${t('result.charts.overhead', { percent: formatPercent(overhead, locale) })}` : ''
-  // A cut series starts past the warm-up end: its foot names the 7 days it kept instead (ResultDetail.jsx).
+  // A cut series starts past the warm-up end: its foot names the 7 days it kept instead
+  // (ResultDetail.dc.html).
   const cut = continuous && size !== null && cutSeries(part)
   const foot = size === null ? t('result.charts.foot', { at }) : cut ? t('result.charts.cutFoot', { size, span: formatSpan(series.endMs, locale), from: clockTime(series.firstCellMs, locale) }) : t('result.charts.cellsFoot', { size, at })
   return {

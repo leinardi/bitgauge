@@ -26,8 +26,8 @@ import type { Wording } from '@/components/test/wording'
 import { bytesParts, formatBytes, formatDuration, formatLimit, formatPercent, latencyNumber, rateParts, secondsNumber } from '@/lib/format'
 import { protocolLabel } from '@/lib/protocol'
 
-// The metric tiles' contents (ui/screens.md section 6, design_system/components/tiles.md), worded
-// from what the engine sent: a live tile's numbers so far, or a finished phase's part of the
+// The metric tiles' contents (ui/screens.md section 6, design_system/docs/components/tiles.md),
+// worded from what the engine sent: a live tile's numbers so far, or a finished phase's part of the
 // result. Every state but done carries a pill; the error, insufficient-data, skipped and
 // warming-up states never show a number.
 

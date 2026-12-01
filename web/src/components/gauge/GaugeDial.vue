@@ -22,9 +22,10 @@ import { computed } from 'vue'
 import { useDial } from '@/components/gauge/dial'
 import { angle, point, type Scale, ticks } from '@/components/gauge/scale'
 
-// The dial both faces of the gauge draw (design_system/components/gauge.md, Anatomy): the track,
-// the scale's ticks and the labels of its major ticks. What sits on the track comes in the `arcs`
-// slot, inside the SVG; the readout in the default slot, over the dial. Attributes go to the SVG.
+// The dial both faces of the gauge draw (design_system/docs/components/gauge.md, Anatomy): the
+// track, the scale's ticks and the labels of its major ticks. What sits on the track comes in the
+// `arcs` slot, inside the SVG; the readout in the default slot, over the dial. Attributes go to the
+// SVG.
 
 defineOptions({ inheritAttrs: false })
 

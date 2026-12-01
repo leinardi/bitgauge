@@ -23,9 +23,9 @@ import { bufferbloat } from '@/engine/latency/grade'
 import { scores } from '@/engine/result/scores'
 
 // The demo's Continuous results (frontend.md section 9): the kit's Result detail of a Continuous
-// run (ResultDetail.jsx), which the panel's Kind and Continuous length open. They are fixtures, not
-// played runs, since 9 days cannot be played: a 2 h overnight run with a 2 h run length, saved in
-// 1 min cells, and a 9-day run without one, longer than the 7-day long ring, so only its last 7
+// run (ResultDetail.dc.html), which the panel's Kind and Continuous length open. They are fixtures,
+// not played runs, since 9 days cannot be played: a 2 h overnight run with a 2 h run length, saved
+// in 1 min cells, and a 9-day run without one, longer than the 7-day long ring, so only its last 7
 // days were saved, in 10 min cells. Each is a valid result (measurement.md sections 15 and 17),
 // graded and scored by the engine's own rules, with path B as the panel's Responsiveness chooses.
 

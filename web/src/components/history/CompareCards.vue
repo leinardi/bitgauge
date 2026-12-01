@@ -28,11 +28,11 @@ import type { Comparison, CompareRow } from '@/components/history/compare'
 import CompareChange from '@/components/history/CompareChange.vue'
 import { focusHandOff } from '@/lib/focus'
 
-// The compare view on narrow screens (ui/screens.md section 3, responsive notes; kit History.jsx):
-// one result per column, paged horizontally by swipe or by the previous and next buttons, each
-// linking to its detail; B's column carries each change. A paging button disables itself on the
-// last page it reaches, so the focus moves to the other, inside the dialog (ui/i18n-a11y.md
-// section 2.3).
+// The compare view on narrow screens (ui/screens.md section 3, responsive notes; kit
+// History.dc.html): one result per column, paged horizontally by swipe or by the previous and next
+// buttons, each linking to its detail; B's column carries each change. A paging button disables
+// itself on the last page it reaches, so the focus moves to the other, inside the dialog
+// (ui/i18n-a11y.md section 2.3).
 
 const props = defineProps<{ comparison: Comparison; sides: { side: 'A' | 'B'; id: string; label: string; date: string; startedAt: string }[] }>()
 

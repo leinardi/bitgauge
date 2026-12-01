@@ -26,11 +26,11 @@ import { useDial } from '@/components/gauge/dial'
 import GaugeDial from '@/components/gauge/GaugeDial.vue'
 import { rateScale } from '@/components/gauge/scale'
 
-// The gauge during the auto-start countdown (design_system/components/gauge.md, Countdown): the
-// dial of the window the run will start in, its ring draining linearly, a third per second for the
-// 3 s countdown, and the readout showing the whole seconds left. Under prefers-reduced-motion the
-// ring steps once per second with the number, so the number carries the count without any motion.
-// Under the dial, the caption names the window.
+// The gauge during the auto-start countdown (design_system/docs/components/gauge.md, Countdown):
+// the dial of the window the run will start in, its ring draining linearly, a third per second for
+// the 3 s countdown, and the readout showing the whole seconds left. Under prefers-reduced-motion
+// the ring steps once per second with the number, so the number carries the count without any
+// motion. Under the dial, the caption names the window.
 
 const props = defineProps<{ remainingMs: number; totalMs: number; window: number; units: 'bits' | 'bytes' }>()
 

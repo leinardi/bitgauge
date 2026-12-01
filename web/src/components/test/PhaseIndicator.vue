@@ -25,9 +25,10 @@ import type { PhaseStep, StepState } from '@/components/test/steps'
 import type { MeasuringPhase } from '@/engine/messages'
 import { clockTime, formatDuration } from '@/lib/format'
 
-// The phase indicator (ui/screens.md section 1, design_system/components/phase-indicator.md): the
-// measuring phases in the configured order, each with its state carried by an icon and text, never
-// color alone; the info phase is no step of its own and shows as "Connecting…" on the first one.
+// The phase indicator (ui/screens.md section 1, design_system/docs/components/phase-indicator.md):
+// the measuring phases in the configured order, each with its state carried by an icon and text,
+// never color alone; the info phase is no step of its own and shows as "Connecting…" on the first
+// one.
 
 const props = withDefaults(defineProps<{ steps: PhaseStep[]; connecting?: boolean }>(), { connecting: false })
 

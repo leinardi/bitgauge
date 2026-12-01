@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import { Switch } from '@/components/ui/switch'
 
-// The kit's Switch (design_system/components/forms Switch.jsx, forms.css `.switch`) on the
+// The kit's Switch (design_system/components/src Switch.jsx, forms.css `.switch`) on the
 // shadcn-vue switch: an on/off setting, its knob moving to the right and filling when on. The
 // knob's colors are stated as important, since the vendored knob's own follow the system theme. In
 // forced colors, which drop both fills, the knob keeps a border and an on switch an outline

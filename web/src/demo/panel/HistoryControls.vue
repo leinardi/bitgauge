@@ -23,8 +23,8 @@ import { type Choice, DEFAULTS } from '@/demo/choice'
 import { type DemoCompareB, DEMO_HISTORY_VARIANTS, isDemoHistory } from '@/demo/history'
 import { inputClass, rowClass, segmentClass, segmentGroupClass, selectClass } from '@/demo/panel/classes'
 
-// The demo panel's History section (frontend.md section 9, kit App.jsx): the History variant, and
-// Compare B, the protocol the second compared result ran over.
+// The demo panel's History section (frontend.md section 9, kit Main.dc.html): the History variant,
+// and Compare B, the protocol the second compared result ran over.
 
 defineProps<{ choice: Choice }>()
 const emit = defineEmits<{ apply: [patch: Partial<Choice>] }>()

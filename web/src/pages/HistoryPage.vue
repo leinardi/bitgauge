@@ -53,11 +53,11 @@ import { focusHandOff, moveFocus } from '@/lib/focus'
 import { isSafari } from '@/lib/safari'
 import { fill, slot, timeList, timeRange, type TimedText } from '@/lib/timeText'
 
-// The History screen (ui/screens.md section 3, ui/flows.md section 6; kit History.jsx): the results
-// stored in this browser, for this origin, with their count and the storage they use; the filters,
-// the trend and the list, as a table on wider screens and as cards on narrow ones; the selection;
-// Export, Import and Clear all. Its states: loading, empty, populated, filtered with no match,
-// history unavailable, and the import's. Two selected results open the compare view.
+// The History screen (ui/screens.md section 3, ui/flows.md section 6; kit History.dc.html): the
+// results stored in this browser, for this origin, with their count and the storage they use; the
+// filters, the trend and the list, as a table on wider screens and as cards on narrow ones; the
+// selection; Export, Import and Clear all. Its states: loading, empty, populated, filtered with no
+// match, history unavailable, and the import's. Two selected results open the compare view.
 
 const { t, locale } = useI18n()
 // Its title, and its heading's focus after an in-app navigation (ui/i18n-a11y.md section 2.3).
@@ -71,7 +71,7 @@ const { stored } = useSettings()
 const list = useHistoryList(history)
 const importer = useTemplateRef<InstanceType<typeof ImportDialog>>('importer')
 const origin = window.location.origin
-// What the selection holds (kit History.jsx): two results by their days, after their label when
+// What the selection holds (kit History.dc.html): two results by their days, after their label when
 // they share one; more by the days they span; each day in a <time>.
 const selectionSummary = computed((): TimedText => {
   const picked = list.sorted.value.filter((result) => list.selected.value.has(result.id)).sort((a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt))

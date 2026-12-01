@@ -22,7 +22,7 @@ import { useI18n } from 'vue-i18n'
 import StatusPill from '@/components/status/StatusPill.vue'
 import type { ResultStatus } from '@/engine/messages'
 
-// A stored result's status in the History list (kit History.jsx): Complete as a plain neutral
+// A stored result's status in the History list (kit History.dc.html): Complete as a plain neutral
 // pill, Partial and Error with their tone's dot.
 
 defineProps<{ status: ResultStatus }>()

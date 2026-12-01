@@ -26,12 +26,12 @@ import { useResultEdit } from '@/components/result/edits'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { MAX_NOTE } from '@/lib/resultLimits'
 
-// The note (ui/screens.md section 2, kit ResultDetail.jsx): a text area saved with the result in
-// history as it changes, a moment after the last keystroke, and at once when the field loses focus
-// or the page leaves or is hidden; Download JSON waits for it. Its text is the field's own while it
-// is open, so a save landing late never rewrites what is being typed. A result that is not in
-// history shows the field read-only, with the "No note" placeholder and no hint, described by the
-// header's reason, as the kit's does; an editable one has no placeholder.
+// The note (ui/screens.md section 2, kit ResultDetail.dc.html): a text area saved with the result
+// in history as it changes, a moment after the last keystroke, and at once when the field loses
+// focus or the page leaves or is hidden; Download JSON waits for it. Its text is the field's own
+// while it is open, so a save landing late never rewrites what is being typed. A result that is not
+// in history shows the field read-only, with the "No note" placeholder and no hint, described by
+// the header's reason, as the kit's does; an editable one has no placeholder.
 
 const props = defineProps<{
   /** The result the note belongs to; a new one starts the field afresh. */

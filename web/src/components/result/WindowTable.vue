@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import { TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
-// A chart's table (design_system/components/charts PhaseChart.jsx children, kit ResultDetail.jsx
+// A chart's table (design_system/components/src PhaseChart.jsx children, kit ResultDetail.dc.html
 // .tbl): the first column names the row's span, the others are numbers, right-aligned in mono; a
 // long or wide table scrolls under its sticky header in one region the keyboard can reach. The
 // footer says how the numbers are made.

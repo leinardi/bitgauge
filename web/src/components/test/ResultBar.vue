@@ -29,12 +29,12 @@ import KeepInHistory from '@/components/test/KeepInHistory.vue'
 import type { SaveState } from '@/composables/useResultSave'
 import type { Result } from '@/engine/messages'
 
-// The status bar of a partial or error result (ui/screens.md section 1, design_system/components
-// save-bar.md; a complete result has the save bar): such a result is not saved unless the user
-// keeps it. With a finished phase the bar offers Keep in history, then says it was saved as partial
-// or error; without one it says there is nothing to keep, and where history is unavailable, that
-// nothing is saved. Download JSON and Details, the result's Result detail, are always there. The
-// kit words the partial and the error variant alike.
+// The status bar of a partial or error result (ui/screens.md section 1,
+// design_system/docs/components save-bar.md; a complete result has the save bar): such a result is
+// not saved unless the user keeps it. With a finished phase the bar offers Keep in history, then
+// says it was saved as partial or error; without one it says there is nothing to keep, and where
+// history is unavailable, that nothing is saved. Download JSON and Details, the result's Result
+// detail, are always there. The kit words the partial and the error variant alike.
 
 const props = defineProps<{ result: Result; save: SaveState | null }>()
 /** Whether the user kept this result in history; the page resets it for each new result. */

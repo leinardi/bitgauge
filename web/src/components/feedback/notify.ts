@@ -27,7 +27,7 @@ import AppToast from '@/components/feedback/AppToast.vue'
 
 /** An undo toast's time (ui/screens.md section 8, frontend.md section 5). */
 const UNDO_MS = 8000
-/** The kit's toast time for a confirmation (ResultDetail.jsx). */
+/** The kit's toast time for a confirmation (ResultDetail.dc.html). */
 const DONE_MS = 4000
 
 export type ToastTone = 'ok' | 'info' | 'warn' | 'danger'

@@ -20,7 +20,7 @@
 import { ExternalLink } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
 
-// The kit's Link (design_system/components/actions Link.jsx, actions.css `.link`): a standalone
+// The kit's Link (design_system/components/src Link.jsx, actions.css `.link`): a standalone
 // text action in one weight and one color, at the size of the text around it. `external` marks a
 // link that leaves the app: it opens in a new tab and carries the external-link icon. `to` makes it
 // a link to a screen of the app, through the router. Standalone, it is a 24 px target on phones

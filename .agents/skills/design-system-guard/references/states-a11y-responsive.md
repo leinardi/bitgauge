@@ -8,7 +8,7 @@ or data-bearing surface.
 What each state contains, says and offers is in
 [`ui/screens.md`](../../../../docs/features/ui/screens.md) and
 [`ui/flows.md`](../../../../docs/features/ui/flows.md); how it looks is in the app kit's
-`TestScreen.jsx` and the component contracts (`components/notices.md`, `tiles.md`,
+`TestScreen.dc.html` and the component contracts (`docs/components/notices.md`, `tiles.md`,
 `phase-indicator.md`, `gauge.md`). Rules specific to BitGauge:
 
 | Surface | Rule |
@@ -32,7 +32,7 @@ What each state contains, says and offers is in
   the section lists.
 - **Color independence** (§2.5): a grade or status always pairs its color with text or an icon.
 - **Contrast** (§2.6): WCAG 2.2 AA in both themes, checked by axe in the Playwright tests. A token
-  that fails it is fixed in Claude Design, never overridden in code
+  that fails it is fixed in the design artifact, never overridden in code
   ([docs/README.md § Precedence](../../../../docs/README.md#precedence)): write an upstream note.
   The one rendering drawn differently in code is the one §2.6 names, the start button's key hint
   at full text color without the export's reduced opacity.
@@ -40,7 +40,7 @@ What each state contains, says and offers is in
 ## Responsive layout
 
 - **Breakpoint**: the app kit's, desktop from 1140 px wide and the narrow layout below
-  (`ui_kits/app/kit.css`), the export's `--breakpoint-desktop`. `index.css` maps it into Tailwind's
+  (`prototype/Main.dc.html`), the export's `--breakpoint-desktop`. `index.css` maps it into Tailwind's
   theme, so it is written `desktop:` and `max-desktop:`. Add no other breakpoint.
 - **Narrow screens**: the responsive notes in `ui/screens.md` (the gauge and Start above the fold,
   the tab bar in place of the header navigation).

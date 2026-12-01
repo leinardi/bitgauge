@@ -26,10 +26,10 @@ import { Input } from '@/components/ui/input'
 import type { Result } from '@/engine/messages'
 import { chips, type DateRange, type HistoryFilter } from '@/history/filters'
 
-// The History filters (ui/screens.md section 3; kit History.jsx, Chip in design_system/components
-// status): chips by context label and by label, each with its count over the stored results and
-// pressed while selected, one more chip for no filter; the date range; and a search over labels and
-// notes. The page keeps the filter in the query string.
+// The History filters (ui/screens.md section 3; kit History.dc.html, Chip in
+// design_system/components/src): chips by context label and by label, each with its count over
+// the stored results and pressed while selected, one more chip for no filter; the date range; and a
+// search over labels and notes. The page keeps the filter in the query string.
 
 const props = defineProps<{ filter: HistoryFilter; results: readonly Result[]; now: Date }>()
 const emit = defineEmits<{ 'update:filter': [HistoryFilter] }>()

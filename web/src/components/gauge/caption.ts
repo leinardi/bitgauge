@@ -21,8 +21,9 @@ import { MS_SCALE, rateScale } from '@/components/gauge/scale'
 import type { Wording } from '@/components/test/wording'
 import { formatRate } from '@/lib/format'
 
-// The caption under the dial that names the gauge's current window (design_system/components/
-// gauge.md, Anatomy): the window is presentation only, so the caption says which one is shown.
+// The caption under the dial that names the gauge's current window
+// (design_system/docs/components/gauge.md, Anatomy): the window is presentation only, so the
+// caption says which one is shown.
 
 /** The caption of window `k` in the display unit, or of the fixed ms scale when `k` is null. */
 export function windowCaption(k: number | null, units: 'bits' | 'bytes', { t, locale }: Wording): string {

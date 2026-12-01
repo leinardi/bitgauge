@@ -25,8 +25,8 @@ import AppButton from '@/components/actions/AppButton.vue'
 import MonoTitle from '@/components/history/MonoTitle.vue'
 import NoticeBox from '@/components/test/NoticeBox.vue'
 
-// The per-origin notice (ui/screens.md section 3, edge-cases.md section 8; kit History.jsx): the
-// history is stored only in this browser, for the address the page was opened at; Why? explains
+// The per-origin notice (ui/screens.md section 3, edge-cases.md section 8; kit History.dc.html):
+// the history is stored only in this browser, for the address the page was opened at; Why? explains
 // that another address shows a separate history, and that export moves it.
 
 defineProps<{ origin: string }>()

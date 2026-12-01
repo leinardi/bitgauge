@@ -20,18 +20,19 @@
 import type { Bufferbloat, Direction, DirectionResult, LoadedLatency, Notice, Responsiveness, Result, ResultStatus, UploadResult } from '@/engine/messages'
 import { scores } from '@/engine/result/scores'
 
-// The demo's history (frontend.md section 9): the design export's History variants (ui_kits/app/
-// History.jsx) the demo panel can put in the page's history, so the demo shows the populated, single,
-// empty, unavailable and loading History screens. The populated one holds the kit's eight results over a VPN, newest
-// first: label, rates, idle latency and jitter, grade, protocol and status as the kit's rows give
-// them, with a steady window of stored cells and loaded-latency samples per measured direction for
-// the Result detail, whose increases make the row's grade. The page writes them into its history
-// (composables/useHistory.ts), which this module never touches. The single one is a fresh install's
-// first result, the kit's 2 Oct office row taken today at 07:14 UTC. Each result has its quality
-// scores, as the engine scores them, and path B per direction: unavailable over HTTP/1.1, and over
-// HTTP/2 the RPM of the kit's Compare for its two office runs (History.jsx), the RPM of the loaded
-// median for the others. The panel's Compare B runs the 2 Oct office run over HTTP/1.1, as the
-// kit's rows do, or over HTTP/2 with both directions measured.
+// The demo's history (frontend.md section 9): the design export's History variants
+// (prototype/History.dc.html) the demo panel can put in the page's history, so the demo shows the
+// populated, single, empty, unavailable and loading History screens. The populated one holds the
+// kit's eight results over a VPN, newest first: label, rates, idle latency and jitter, grade,
+// protocol and status as the kit's rows give them, with a steady window of stored cells and
+// loaded-latency samples per measured direction for the Result detail, whose increases make the
+// row's grade. The page writes them into its history (composables/useHistory.ts), which this module
+// never touches. The single one is a fresh install's first result, the kit's 2 Oct office row taken
+// today at 07:14 UTC. Each result has its quality scores, as the engine scores them, and path B per
+// direction: unavailable over HTTP/1.1, and over HTTP/2 the RPM of the kit's Compare for its two
+// office runs (History.dc.html), the RPM of the loaded median for the others. The panel's Compare B
+// runs the 2 Oct office run over HTTP/1.1, as the kit's rows do, or over HTTP/2 with both
+// directions measured.
 
 /** The panel's History variant: '' leaves the browser's history as it is. */
 export type DemoHistory = '' | 'populated' | 'single' | 'empty' | 'unavailable' | 'loading'
@@ -54,7 +55,7 @@ interface KitPathB {
 }
 
 interface KitRow {
-  /** The instant the result started, as the kit's rows give it (History.jsx). */
+  /** The instant the result started, as the kit's rows give it (History.dc.html). */
   at: string
   label: string
   down: number | null
@@ -67,7 +68,7 @@ interface KitRow {
   lowConfidence: boolean
   protocol: 'HTTP/2' | 'HTTP/1.1'
   status: ResultStatus
-  /** The kit's Compare numbers over HTTP/2 (History.jsx); absent, the loaded median's RPM. */
+  /** The kit's Compare numbers over HTTP/2 (History.dc.html); absent, the loaded median's RPM. */
   pathB?: Record<Direction, KitPathB>
 }
 
@@ -192,9 +193,9 @@ function result(row: KitRow, index: number): Result {
   }
 }
 
-/** The kit's row the single variant holds (History.jsx R[3]), and when today it was taken. */
+/** The kit's row the single variant holds (History.dc.html R[3]), and when today it was taken. */
 const SINGLE_ROW = 3
-/** The single result's time of day, in UTC as the kit's instant (History.jsx: 07:14Z). */
+/** The single result's time of day, in UTC as the kit's instant (History.dc.html: 07:14Z). */
 const SINGLE_AT = [7, 14] as const
 
 /** The kit's rows with Compare B's protocol on the 2 Oct office run. */

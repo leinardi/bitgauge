@@ -95,7 +95,7 @@ export function rateAxisLabels(maxBitsPerSecond: number, units: 'bits' | 'bytes'
 /**
  * A latency axis's five labels: the top one as a latency reads (latencyNumber), with its unit, and
  * every tick with the top one's decimals, "3", "6", "9", "12 ms" or "1.0" … "4.0 ms"
- * (design_system/components/charts.md).
+ * (design_system/docs/components/charts.md).
  */
 export function latencyAxisLabels(maxMs: number, locale: string): string[] {
   const format = fixedDigits(latencyDigits(maxMs), locale)

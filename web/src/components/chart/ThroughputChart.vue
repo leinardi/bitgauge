@@ -38,8 +38,8 @@ import { useTheme } from '@/composables/useTheme'
 import type { Direction, TestSettings } from '@/engine/messages'
 import { rateAxisLabels } from '@/lib/format'
 
-// The live throughput chart (ui/screens.md section 1, design_system/components/charts.md and
-// charts/Chart.jsx): uPlot draws download, upload received and the faint sending line, straight
+// The live throughput chart (ui/screens.md section 1, design_system/docs/components/charts.md and
+// Chart.jsx): uPlot draws download, upload received and the faint sending line, straight
 // between buckets, with unknown buckets as gaps; its hooks draw the warm-up bands, the gridlines and
 // the phase separators under the series, and the result's event marks, the "now" line and the end
 // dot over them. The labels sit over the canvas as text. Over the plot sit the title, the legend and

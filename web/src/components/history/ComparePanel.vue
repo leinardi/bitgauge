@@ -32,8 +32,8 @@ import { resultDate } from '@/components/history/rows'
 import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { Result } from '@/engine/messages'
 
-// Compare two results (ui/screens.md section 3, ui/flows.md section 6; kit History.jsx, Dialog in
-// design_system/components/dialog): a focus-trapped dialog with both parameter sets and the
+// Compare two results (ui/screens.md section 3, ui/flows.md section 6; kit History.dc.html, Dialog
+// in design_system/components/src): a focus-trapped dialog with both parameter sets and the
 // results side by side, each change on B against A worded better or worse with an icon, the
 // warning naming what keeps them from being directly comparable, a link to each side's detail and
 // Copy comparison, or the text to copy by hand where the browser refuses. On narrow screens it
