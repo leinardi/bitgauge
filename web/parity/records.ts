@@ -40,22 +40,6 @@ export interface Expected {
   pairs: Pair[]
 }
 
-// What the reporter concluded about the run as a whole. A run is complete only when nothing kept it
-// from comparing every expected pair; parity failures do not make it incomplete, they are its result.
-export interface Completion {
-  runId: string
-  finishedAt: string
-  matrix: Matrix
-  scenarioFilter: string | null
-  mode: BaselineMode
-  runStatus: string
-  projects: string[]
-  scenarios: string[]
-  covered: Pair[]
-  refusals: string[]
-  complete: boolean
-}
-
 export type RecordStatus = 'compared' | 'harness-error'
 
 export interface RunRecord extends Pair {
@@ -73,7 +57,7 @@ export function writeFileAtomically(file: string, data: string): void {
 }
 
 // Everything the harness writes or reads of a run takes the run directory as a parameter, so its tests
-// and the triage helper's can point it at a scratch run.
+// can point it at a scratch run.
 export function startRun(expected: Expected, runDir = RUN_DIR): void {
   rmSync(runDir, { recursive: true, force: true })
   mkdirSync(path.join(runDir, RECORDS_DIR), { recursive: true })
@@ -106,16 +90,4 @@ export function readRecords(runDir = RUN_DIR): RunRecord[] {
     return []
   }
   return files.map((file) => JSON.parse(readFileSync(path.join(dir, file), 'utf8')) as RunRecord)
-}
-
-export function writeCompletion(completion: Completion, runDir = RUN_DIR): void {
-  writeFileAtomically(path.join(runDir, 'completion.json'), `${JSON.stringify(completion, null, 2)}\n`)
-}
-
-export function readCompletion(runDir = RUN_DIR): Completion | null {
-  try {
-    return JSON.parse(readFileSync(path.join(runDir, 'completion.json'), 'utf8')) as Completion
-  } catch {
-    return null
-  }
 }

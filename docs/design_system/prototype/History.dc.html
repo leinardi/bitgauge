@@ -169,25 +169,31 @@ body{margin:0}
 						<sc-for list="{{rowsItems}}" as="item" hint-placeholder-count="3"><div class="{{item.sel2}}" style="{{item.cardBdCardBg}}">
 									<div style="flex: none; display: flex; align-items: flex-start"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Checkbox" touch="{{item.touch}}" checked="{{item.sel3}}" label="{{item.label2}}"></x-import></div>
 									<a href="#" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2-5); padding: var(--space-3) 0; color: var(--fg); text-decoration: none; min-height: 44px">
-										<div style="display: flex; align-items: center; gap: var(--space-2)">
-											<div style="display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; flex: 1">
+										<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1-5) var(--space-2)">
+											<div style="display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; flex: 1 1 66%">
 												<span style="font-weight: var(--weight-semibold); font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{item.label3}}</span>
 												<span style="font-family: var(--font-mono); font-size: var(--text-micro); color: var(--fg-subtle)"><time dateTime="{{item.iso}}">{{item.text}}</time> · {{item.proto2}}</span>
 											</div>
-											<sc-if value="{{item.flag}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.StatusPill" tone="warn" size="sm">{{item.flag2}}</x-import></sc-if>
 											<sc-if value="{{item.stM}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.StatusPill" tone="{{item.stTone}}" size="sm">{{item.st2}}</x-import></sc-if>
-											<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.GradeLetter" grade="{{item.g}}"></x-import>
+											<sc-if value="{{item.g}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.GradeLetter" grade="{{item.g}}"></x-import></sc-if>
+											<sc-if value="{{item.ng}}" hint-placeholder-val="{{false}}"><span style="font-size: var(--text-caption); color: var(--fg-subtle)">{{item.ng2}}</span></sc-if>
 										</div>
 										<div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-sm)">
-											<span style="display: flex; align-items: center; gap: var(--space-1)">
-												<span style="color: var(--primary-text); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="arrow-down" size="{{item.size}}" stroke="{{item.stroke}}"></x-import></span>
-												{{item.down2}}
-												<span style="color: var(--fg-subtle); font-size: var(--text-nano)">{{item.du2}}</span>
+											<span style="display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0">
+												<span style="display: flex; align-items: center; gap: var(--space-1)">
+													<span style="color: var(--primary-text); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="arrow-down" size="{{item.size}}" stroke="{{item.stroke}}"></x-import></span>
+													{{item.down2}}
+													<span style="color: var(--fg-subtle); font-size: var(--text-nano)">{{item.du2}}</span>
+												</span>
+												<sc-if value="{{item.dq}}" hint-placeholder-val="{{false}}"><span style="font-size: var(--text-micro); line-height: var(--lh-compact); color: var(--fg-subtle); text-wrap: pretty">{{item.dq2}}</span></sc-if>
 											</span>
-											<span style="display: flex; align-items: center; gap: var(--space-1)">
-												<span style="color: var(--series-upload); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="arrow-up" size="{{item.size2}}" stroke="{{item.stroke2}}"></x-import></span>
-												{{item.up2}}
-												<span style="color: var(--fg-subtle); font-size: var(--text-nano)">{{item.uu2}}</span>
+											<span style="display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0">
+												<span style="display: flex; align-items: center; gap: var(--space-1)">
+													<span style="color: var(--series-upload); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="arrow-up" size="{{item.size2}}" stroke="{{item.stroke2}}"></x-import></span>
+													{{item.up2}}
+													<span style="color: var(--fg-subtle); font-size: var(--text-nano)">{{item.uu2}}</span>
+												</span>
+												<sc-if value="{{item.uq}}" hint-placeholder-val="{{false}}"><span style="font-size: var(--text-micro); line-height: var(--lh-compact); color: var(--fg-subtle); text-wrap: pretty">{{item.uq2}}</span></sc-if>
 											</span>
 											<span style="display: flex; align-items: center; gap: var(--space-1)">
 												<span style="color: var(--series-latency); display: flex"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Icon" name="activity" size="{{item.size3}}" stroke="{{item.stroke3}}"></x-import></span>
@@ -297,6 +303,25 @@ function __L(f, g) { var l; try { l = f(); } catch (e) { l = null; } return Arra
  *   whyOpen: boolean  (default false)
  *   compareB: "h1" | "h2"  (default "h1") — Compare demo: B over HTTP/1.1 (RPM not comparable) or HTTP/2 (measured)
  */
+// A speed's qualifiers, a muted caption under it (screens.md §3); without a grade, the words instead of a letter.
+const QUALIFIER = {
+  display: 'block',
+  width: 0,
+  minWidth: '100%',
+  fontFamily: 'var(--font-mono)',
+  fontSize: 'var(--text-micro)',
+  lineHeight: 'var(--lh-compact)',
+  whiteSpace: 'normal',
+  textWrap: 'pretty',
+  color: 'var(--fg-subtle)'
+};
+const UNGRADED = {
+  display: 'inline-block',
+  width: 'min-content',
+  fontSize: 'var(--text-micro)',
+  lineHeight: 'var(--lh-compact)',
+  color: 'var(--fg-subtle)'
+};
 // Row action menu (screens.md: open, delete).
 const HISTORY_ROW_ACTIONS = [{
   value: 'open',
@@ -562,10 +587,7 @@ class Component extends DCLogic {
             fontWeight: "var(--weight-medium)",
             textDecoration: "none"
           }
-        }, r?.label), r?.flag ? /*#__PURE__*/React.createElement(DS.StatusPill, {
-          tone: "warn",
-          size: "sm"
-        }, r?.flag) : null))
+        }, r?.label)))
       }, {
         key: "c3",
         head: (v.cols || [])[2]?.t,
@@ -632,7 +654,9 @@ class Component extends DCLogic {
             color: "var(--fg-subtle)",
             fontSize: "var(--text-micro)"
           }
-        }, r?.du))
+        }, r?.du), r?.dq ? /*#__PURE__*/React.createElement("span", {
+          style: QUALIFIER
+        }, r?.dq) : null)
       }, {
         key: "c7",
         head: (v.cols || [])[6]?.t,
@@ -653,7 +677,9 @@ class Component extends DCLogic {
             color: "var(--fg-subtle)",
             fontSize: "var(--text-micro)"
           }
-        }, r?.uu))
+        }, r?.uu), r?.uq ? /*#__PURE__*/React.createElement("span", {
+          style: QUALIFIER
+        }, r?.uq) : null)
       }, {
         key: "c8",
         head: (v.cols || [])[7]?.t,
@@ -710,9 +736,11 @@ class Component extends DCLogic {
             textAlign: "center"
           }
         }),
-        render: r => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(DS.GradeLetter, {
+        render: r => r?.g ? /*#__PURE__*/React.createElement(DS.GradeLetter, {
           grade: r?.g
-        }))
+        }) : /*#__PURE__*/React.createElement("span", {
+          style: UNGRADED
+        }, r?.ng)
       }, {
         key: "act",
         head: null,
@@ -757,7 +785,9 @@ class Component extends DCLogic {
           label3: __x(() => r?.label),
           text: __x(() => r?.d),
           proto2: __x(() => r?.proto),
-          flag2: __x(() => r?.flag),
+          ng2: __x(() => r?.ng),
+          dq2: __x(() => r?.dq),
+          uq2: __x(() => r?.uq),
           st2: __x(() => r?.st),
           size: __a(() => 12),
           stroke: __a(() => 2.25),
@@ -1123,8 +1153,8 @@ class Component extends DCLogic {
     const hasData = !empty && !unavail && !loading;
     const single = is('single');
     const total = single ? 1 : deleted ? 46 : is('importresult') ? 60 : 48;
-    // [startedAt (ISO instant), label, down, up, lat, jit, grade, flag, protocol, status]
-    const R = [['2026-10-08T06:41:00.000Z', 'VPN via 5G', 640e3, 210e3, 48, 9.4, 'D', 'Low confidence', 'HTTP/2', 'complete'], ['2026-10-07T17:12:00.000Z', 'VPN · hotel Wi-Fi', 38.4e6, 12.1e6, 61, 4.2, 'C', null, 'HTTP/1.1', 'complete'], ['2026-10-05T10:30:00.000Z', 'VPN via 5G', 84.2e6, 21.7e6, 39, 6.8, 'C', null, 'HTTP/2', 'complete'], ['2026-10-02T07:05:00.000Z', 'VPN · office', 241e6, 198e6, 14, 1.9, 'B', null, 'HTTP/1.1', 'complete'], ['2026-09-29T20:47:00.000Z', 'VPN via 5G', 52.9e6, null, 44, 7.1, 'D', null, 'HTTP/2', 'partial'], ['2026-09-26T16:20:00.000Z', 'VPN · office', 233e6, 187e6, 15, 2.2, 'B', null, 'HTTP/2', 'complete'], ['2026-09-21T05:58:00.000Z', 'VPN via 5G', null, null, 41, 5.9, null, null, 'HTTP/2', 'error'], ['2026-09-17T11:14:00.000Z', 'VPN · café', 19.6e6, 4.1e6, 72, 11.3, 'F', null, 'HTTP/2', 'complete']];
+    // [startedAt (ISO instant), label, down, up, lat, jit, grade, [download, upload] qualifiers, protocol, status]
+    const R = [['2026-10-08T06:41:00.000Z', 'VPN via 5G', 640e3, 210e3, 48, 9.4, 'D', ['low confidence: unstable', 'low confidence: unstable'], 'HTTP/2', 'complete'], ['2026-10-07T17:12:00.000Z', 'VPN · hotel Wi-Fi', 38.4e6, 12.1e6, 61, 4.2, 'C', null, 'HTTP/1.1', 'complete'], ['2026-10-05T10:30:00.000Z', 'VPN via 5G', 84.2e6, 21.7e6, 39, 6.8, 'C', null, 'HTTP/2', 'complete'], ['2026-10-02T07:05:00.000Z', 'VPN · office', 241e6, 198e6, 14, 1.9, 'B', null, 'HTTP/1.1', 'complete'], ['2026-09-29T20:47:00.000Z', 'VPN via 5G', 52.9e6, null, 44, 7.1, 'D', [null, 'insufficient data'], 'HTTP/2', 'partial'], ['2026-09-26T16:20:00.000Z', 'VPN · office', 233e6, 187e6, 15, 2.2, 'B', null, 'HTTP/2', 'complete'], ['2026-09-21T05:58:00.000Z', 'VPN via 5G', null, null, 41, 5.9, null, ['error', 'error'], 'HTTP/2', 'error'], ['2026-09-17T11:14:00.000Z', 'VPN · café', 19.6e6, 4.1e6, 72, 11.3, 'F', null, 'HTTP/2', 'complete']];
     const selIdx = is('select3') ? [1, 3, 5] : deleted || single ? [] : [3, 5];
     let list = R.map((r, i) => ({
       r,
@@ -1155,7 +1185,7 @@ class Component extends DCLogic {
       r,
       sel
     }) => {
-      const [d, label, down, up, lat, jit, grade, flag, proto, st] = r;
+      const [d, label, down, up, lat, jit, grade, quals, proto, st] = r;
       const dn = fr(down),
         un = fr(up),
         S = ST[st];
@@ -1170,7 +1200,9 @@ class Component extends DCLogic {
         lat: String(lat),
         jit: jit < 10 ? jit.toFixed(1) : String(Math.round(jit)),
         g: grade,
-        flag,
+        ng: grade ? null : 'Not graded · Test incomplete',
+        dq: quals && quals[0],
+        uq: quals && quals[1],
         proto,
         st: S[0],
         stTone: S[1],
@@ -1377,11 +1409,11 @@ class Component extends DCLogic {
       d,
       dw: dw || w
     });
-    const CRIT = ['Label', 'Preset', 'Protocol'];
+    const CRIT = ['Label', 'Preset', 'Protocol', 'Overhead compensation'];
     // compareB "h2" (demo): B ran over HTTP/2 too, so the download RPM is compared (both measured); default "h1" keeps B on
     // HTTP/1.1, both responsiveness rows "not comparable".
     const B2 = this.props.compareB === 'h2';
-    const params = [['Label', 'VPN · office', 'VPN · office'], ['Context', 'VPN', 'VPN'], ['Preset', 'Standard', 'Standard'], ['Protocol', 'HTTP/2', B2 ? 'HTTP/2' : 'HTTP/1.1'], ['Streams', 'Auto, up to 6', 'Auto, up to 6'], ['Data cap', 'None', 'None'], ['Browser', 'Firefox 131', 'Safari 18'], ['OS', 'Linux', 'macOS']].map(([k, a, b]) => {
+    const params = [['Label', 'VPN · office', 'VPN · office'], ['Context', 'VPN', 'VPN'], ['Preset', 'Standard', 'Standard'], ['Phases and order', 'Idle latency, Download, Upload', 'Idle latency, Download, Upload'], ['Duration · download', '10–20 s', '10–20 s'], ['Duration · upload', '15–25 s', '15–25 s'], ['Warm-up', 'Auto', 'Auto'], ['Ping count', '20', '20'], ['Protocol', 'HTTP/2', B2 ? 'HTTP/2' : 'HTTP/1.1'], ['Streams', 'Auto, up to 6', 'Auto, up to 6'], ['Data cap', 'None', 'None'], ['Overhead compensation', 'None · 0\u00a0%', 'None · 0\u00a0%'], ['Browser', 'Firefox 131', 'Safari 18'], ['OS', 'Linux', 'macOS']].map(([k, a, b]) => {
       const diff = a !== b,
         crit = diff && CRIT.includes(k);
       return Object.assign({
@@ -1400,6 +1432,12 @@ class Component extends DCLogic {
     const rate = (k, a, b) => {
       const p = (b - a) / a * 100;
       return [k, rs(a), rs(b), (p < 0 ? '−' : '+') + Math.abs(p).toFixed(1) + '\u00a0%', Math.abs(p) <= 2 ? 'same' : p > 0 ? 'better' : 'worse'];
+    };
+    // A latency, B against A: within 1 ms reads "same"; each side names the path it was measured over.
+    const lat = (k, a, b, path) => {
+      const d = Math.round((b - a) * 10) / 10,
+        v = x => x + ' ms' + (path ? ' (' + path + ')' : '');
+      return [k, v(a), v(b), (d < 0 ? '−' : d > 0 ? '+' : '±') + Math.abs(d) + ' ms', Math.abs(d) <= 1 ? 'same' : d < 0 ? 'better' : 'worse'];
     };
     // Probe timeouts, data used and duration: both values, no judgment.
     const plain = (k, a, b) => [k, a, b, '', 'none'];
@@ -1423,7 +1461,7 @@ class Component extends DCLogic {
       const d = BANDS.indexOf(b) - BANDS.indexOf(a);
       return ['Quality · ' + k, cap(a), cap(b), '', d === 0 ? 'same' : d > 0 ? 'better' : 'worse'];
     };
-    const metrics = [rate('Download', 233e6, 241e6), rate('Peak · download', 262e6, 268e6), rate('Upload', 187e6, 198e6), rate('Peak · upload', 211e6, 214e6), ['Idle latency', '15 ms', '14 ms', '−1 ms', 'better'], ['Jitter', '2.2 ms', '1.9 ms', '−0.3 ms', 'better'], plain('Probe timeouts', '0.0\u00a0%', '0.5\u00a0%'), ['Loaded latency · download', '31 ms', '29 ms', '−2 ms', 'better'], ['Loaded latency · upload', '58 ms', '71 ms', '+13 ms', 'worse'], ['Bufferbloat grade', 'B · Mild', 'B · Mild', '', 'same', 'same · +43 ms vs +57 ms']].concat([
+    const metrics = [rate('Download', 233e6, 241e6), rate('Upload', 187e6, 198e6), rate('Peak · download', 262e6, 268e6), rate('Peak · upload', 211e6, 214e6), lat('Idle latency', 15, 14, 'WebSocket'), lat('Jitter', 2.2, 1.9), lat('Loaded latency · download', 31, 29, 'WebSocket'), lat('Loaded latency · upload', 58, 71, 'WebSocket'), ['Bufferbloat grade', 'B · Mild (worse of download and upload)', 'B · Mild (worse of download and upload)', '', 'same']].concat([
     // screens.md §3: one responsiveness row per direction, the RPM compared (higher better, ±2 % same) only
     // when both sides are measured; otherwise both states and "not comparable". A runs over HTTP/2, B over HTTP/1.1.
     rpmRow('download', {
@@ -1450,7 +1488,7 @@ class Component extends DCLogic {
       proto: 'HTTP/1.1'
     }),
     // One row per quality-score experience, compared by band order (great best, bad worst).
-    bandRow('Streaming', 'good', 'good'), bandRow('Gaming', 'good', 'average'), bandRow('Video calls', 'average', 'good')]).concat([plain('Data used', '1.21 GB', '1.27 GB'), plain('Duration', '48 s', '47 s')]).map(([k, a, b, d, w, dw]) => Object.assign({
+    bandRow('Streaming', 'good', 'good'), bandRow('Gaming', 'good', 'average'), bandRow('Video calls', 'average', 'good')]).concat([plain('Probe timeouts', '0.0\u00a0%', '0.5\u00a0%'), plain('Data used', '1.21 GB', '1.27 GB'), plain('Duration', '48 s', '47 s')]).map(([k, a, b, d, w, dw]) => Object.assign({
       k,
       a,
       b,
@@ -1511,7 +1549,7 @@ class Component extends DCLogic {
     const selSummary = !BG || !selN ? '' : selN === 2 ? /*#__PURE__*/React.createElement(React.Fragment, null, selR[0][1] === selR[1][1] ? selR[0][1] + ' · ' : '', BG.timeList(selD, 'day')) : BG.timeRange(selD[0], selD[selD.length - 1], 'day');
     const rangeEl = custom && BG ? BG.timeRange(custom[0], custom[1], 'date') : null;
     const used = this.state.usage != null && BG && BG.bytes ? ' · ' + BG.bytes(this.state.usage) + ' used' : '';
-    const countText = empty ? '0 results' + used : unavail ? 'Not saved in this window' : loading ? 'Loading…' : (nomatch ? `0 of ${total} shown` : `${shownN} of ${total} shown`) + used;
+    const countText = empty ? '0 results' + used : unavail ? 'Not saved in this window' : loading ? 'Loading…' : (nomatch ? `0 of ${total} matching` : `${shownN} of ${total} matching`) + used;
     const sk = (w, f) => ({
       w,
       f

@@ -189,7 +189,7 @@ describe('history on the Test screen', () => {
     await settle()
     const live = page.findAll('[data-testid="load-row"]')[0]
     expect(live?.text()).toContain('During download')
-    expect(live?.find('[data-live]').text()).toBe('20ms')
+    expect(live?.find('[data-live]').text()).toBe('20\u00a0ms')
     const base = resultFixture()
     const loaded = { source: 'websocket' as const, samples: 40, skippedTicks: 0, lost: 0, medianMs: 18, p90Ms: 24, increaseMs: 14.9, series: [] }
     worker?.emit({ type: 'result', result: resultFixture({ id: 'a1b2c3d4-0000-4000-8000-000000000006', download: { ...base.download!, loadedLatency: loaded }, upload: { ...base.upload!, loadedLatency: { ...loaded, medianMs: 42, p90Ms: 55, increaseMs: 38.9 } }, bufferbloat: { grade: 'B', basis: 'download+upload', increaseMs: 38.9 } }) })

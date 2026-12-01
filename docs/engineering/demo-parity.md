@@ -1,22 +1,26 @@
 # Demo Parity Harness
 
-**Disabled until it drives the new prototype.** The harness reads the app kit of the last Claude
-Design export, which the prototype artifact replaced ([docs/README.md](../README.md#design-export));
-the `demo-parity` and `parity-triage` skills wait in `.agents/skills-disabled/`. The harness and its
-baseline are kept as they were until then.
+The design's prototype (`docs/design_system/prototype/`,
+[docs/README.md](../README.md#design-export)) is a clickable kit of every screen and state; the Vue
+app in demo mode (`VITE_DEMO=1`, [frontend.md §9](../features/technical-stack/frontend.md#9-demo-build))
+runs the real engine against a simulated link. The harness drives both into the same states,
+compares what they show, and holds the known differences in a committed baseline
+(`.parity-baseline`) that may only shrink. It finds two kinds of drift: the Vue app moving away from
+the design, and gaps in the demo (its links, fixtures and scenarios in `web/src/demo/`) that keep it
+from reaching the state the kit shows.
 
-The design export's app kit (`docs/design_system/ui_kits/app/`) is a clickable prototype of every
-screen and state; the Vue app in demo mode (`VITE_DEMO=1`,
-[frontend.md §9](../features/technical-stack/frontend.md#9-demo-build)) runs the real engine against
-a simulated link. The harness drives both into the same states, compares what they show, and
-holds the known differences in a committed baseline (`.parity-baseline`) that may only shrink. It
-finds two kinds of drift: the Vue app moving away from the export, and gaps in the demo (its links,
-fixtures and scenarios in `web/src/demo/`) that keep it from reaching the state the kit shows.
+It runs on demand, never in CI, and never touches the image or `web/dist`. It needs no network: both
+sides are served locally, and a request to anything but the two local servers is blocked.
 
-It runs on demand, never in CI, and never touches the image or `web/dist`: the prototype loads
-React, ReactDOM and Babel from `unpkg.com`. After the first run they come from a local cache
-(`web/parity/.cache/cdn/`), so later runs work offline; nothing else off the two local servers is
-let through.
+## The Canvas Runtime
+
+The prototype's boards run on the canvas runtime of their artifact type, which is not ours to
+commit. `web/parity/prototypeServer.ts` serves the snapshot with a local copy of it at
+`web/parity/.cache/canvas/dc-runtime.js` (gitignored), and refuses to start when the copy is missing
+or its hash is not the one `docs/design_system/SOURCE.json` pins. The `design-sync` skill fills it,
+so a fresh clone needs a session that can read the artifacts before its first run. The runtime
+changes with the artifact type's releases: when the pinned version can no longer be downloaded, a
+new sync moves the pin.
 
 ## Running It
 
@@ -29,7 +33,6 @@ make demo-parity-update                   # drop baseline entries a complete run
 make demo-parity-accept REASON="..."      # accept a complete run's new differences, with a reason
 make demo-parity-servers                  # both sides on the harness ports, to look at by hand
 make demo-parity-browsers                 # install the pinned Chromium when it is missing
-make demo-parity-triage CMD="..."         # the triage helper over the ledger and the last run (§ Triage)
 ```
 
 `MATRIX=full` works on every target. Playwright's own filters (`--grep`, `--project`, a file
@@ -43,31 +46,31 @@ time, the longest a complete Standard test of about 28 s.
 ## What It Compares
 
 Each scenario (`web/parity/scenarios.ts`) runs its steps on both sides: one per Test screen state
-(`test/<state>`, the kit's `TEST_STATES` and its four Continuous states), the share
-dialog of a complete result (`share/complete`), one per kit History variant (`history/<variant>`,
-the kit's `HISTORY_VARIANTS`), the Result detail in each of the kit's states (`result`,
-`result/<state>`), Settings at its defaults and in each state its controls reach (`settings`,
-`settings/<state>`), `about`, `about/unreachable`, and `demo/closed` and `demo/open` for the demo
-panel itself. Steps name states and screens; how each side reaches them lives in
-`web/parity/drivers.ts`:
+(`test/<state>`, its four Continuous states included), the share dialog of a complete result
+(`share/complete`), one per kit History variant (`history/<variant>`), the Result detail in each of
+the kit's states (`result`, `result/<state>`), Settings at its defaults and in each state its
+controls reach (`settings`, `settings/<state>`), `about` and `about/unreachable`. Steps name states
+and screens; how each side reaches them lives in `web/parity/drivers.ts`:
 
-- **A Test screen state** is forced through each side's demo panel. The prototype reads its panel
-  from `localStorage` (`bitgauge-kit-demo`) when the page loads, and a forced state wins over its
-  run timeline, so the driver stores the state and loads the page again. The Vue side picks the
-  state in `DemoPanel`'s Force state control, which plays that state's scenario and holds it at the
-  kit's instant. The one exception is `basepath`: the kit's state is the page-path mismatch, so the
-  Vue demo, built for `/`, is opened under `/speed/`, where the page detects it before any request.
-  The kit's idle states (`idle`, `param-ignored`) show the last result its history holds, so the
-  Vue demo's panel seeds the kit's eight results before them.
+- **The prototype's choices** are the props its Main board declares (`data-props` in
+  `Main.dc.html`), the ones its own editor offers. The driver sends them to the open page through
+  the canvas runtime (`__dcSetProps`) and keeps them all, since a call replaces the one before.
+- **A Test screen state** is forced on both sides. The prototype shows the state its props name
+  instead of its run timeline. The Vue side picks the state in `DemoPanel`'s Force state control,
+  which plays that state's scenario and holds it at the kit's instant. The one exception is
+  `basepath`: the kit's state is the page-path mismatch, so the Vue demo, built for `/`, is opened
+  under `/speed/`, where the page detects it before any request. The kit's idle states (`idle`,
+  `param-ignored`) show the last result its history holds, so the Vue demo's panel seeds the kit's
+  eight results before them.
 - **A screen** is reached by its navigation item's name in the Primary navigation the window shows;
   the item marked current is the proof it landed.
-- **A History variant** is forced through the prototype's panel. The Vue demo's panel seeds the
-  history instead (the kit's eight results, none, unavailable, or never opened for `loading`), and
-  the driver then uses the screen as a person would: selecting the kit's rows, opening Compare,
-  Clear all, the export menu or the date range, searching, deleting the selection, or importing a
-  file. Two states need a hand from the driver: `importing` reads a file that never finishes, and
-  `safari` reports Apple's `navigator.vendor`.
-- **A Result detail state** is the prototype panel's State and Demo choices. The Vue demo sets the
+- **A History variant** is a prop of the prototype. The Vue demo's panel seeds the history instead
+  (the kit's eight results, none, unavailable, or never opened for `loading`), and the driver then
+  uses the screen as a person would: selecting the kit's rows, opening Compare, Clear all, the
+  export menu or the date range, searching, deleting the selection, or importing a file. Two states
+  need a hand from the driver: `importing` reads a file that never finishes, and `safari` reports
+  Apple's `navigator.vendor`.
+- **A Result detail state** is the prototype's State and Demo choices. The Vue demo sets the
   kit's label in Settings (Result label), runs the kit's run, or the loaded-latency case the state
   names, and opens its Details; a saved result gets the kit's note. It then deletes the result or
   copies its summary with a clipboard that refuses; `not-found` sends the router to an id the
@@ -76,13 +79,14 @@ panel itself. Steps name states and screens; how each side reaches them lives in
   clicks and fields scroll it, since the kit's screens show each page from its top.
 - **A Settings state** is reached the same way on both sides, through the screen's own controls:
   Advanced opened, the Quick preset chosen, a download minimum above the maximum, and Reset all.
-- **An unreachable server** is the prototype panel's Server unreachable switch and the Vue demo's
+- **An unreachable server** is the prototype's Server unreachable switch and the Vue demo's
   `offline` scenario.
 
 Before reading anything, both pages are put in the same state: the wall clock fixed, UTC, en-US,
 reduced motion, the project's color scheme, and the prototype's theme set to the product's default,
-System, with its Demo panel's browser on Chrome, since the harness drives Chromium and the panel
-defaults to Firefox. Then the harness waits until the DOM has stopped changing.
+System, with its browser on Chrome, since the harness drives Chromium and the prototype defaults to
+Firefox, and its page served over http, as the Vue demo is. Then the harness waits until the DOM has
+stopped changing.
 
 | Layer | Reads | Produces |
 | --- | --- | --- |
@@ -101,11 +105,12 @@ defaults to Firefox. Then the harness waits until the DOM has stopped changing.
   mocked host, as the spec asks of both, so either reads as one token (never any other host), and
   the scheme before it is each server's (the demo's http, the prototype's mocked https), so either
   reads as one scheme;
-- a measured value: the number of a rate, latency, size, duration or share, also where the gauge's
-  note, a result tile or the stop notice words it without its unit (avg so far, peak, median, min,
-  a stopped upload's confirmed requests), the prefix of a data size, short or spoken (1.15 GB,
-  1.15 gigabytes), the number of streams in use, and the digits of a time of day. A range (a
-  phase's estimated duration, a scale's bounds) is never measured, so it is compared as written.
+- a measured value: the number of a rate, latency, responsiveness (RPM), size, duration or share,
+  also where the gauge's note, a result tile or the stop notice words it without its unit (avg so
+  far, peak, median, min, p90, a stopped upload's confirmed requests), the prefix of a data size,
+  short or spoken (1.15 GB, 1.15 gigabytes), the number of streams in use, and the digits of a time
+  of day. A range (a phase's estimated duration, a scale's bounds) is never measured, so it is
+  compared as written.
 
 Anything added there hides a class of difference for good, so it needs the same justification.
 `web/parity/compare/style.ts` skips a property only where it cannot render: a border color where
@@ -127,10 +132,8 @@ move against their shared ancestor, so a fix upstream clears findings further do
 shows a measured value has its `x` and `width` skipped, since they follow the number; its top and
 height are compared.
 
-The demo panel is a region of the style and layout layers only, read by the `demo/*` scenarios
-alone. Its controls differ on purpose ([frontend.md §9](../features/technical-stack/frontend.md#9-demo-build):
-Vue has the part of the kit's the app needs), so the content layer does not read it, and a control
-only the kit has is left unpaired.
+The Vue demo's panel is never compared: the prototype has no panel of its own, since its choices are
+made in the canvas editor.
 
 ### Why the Runs Repeat
 
@@ -179,12 +182,6 @@ A failed test is one of two different things:
   its target or a page never settled, so nothing was compared. Fix the driver or the scenario.
   Never accept your way past one; update and accept refuse to write while any exist.
 
-Every run, in every mode and however it ended, also leaves `web/parity/.run/completion.json`: the
-run's selection (matrix, scenario filter, mode, projects, scenarios), the pairs it really compared,
-and the refusals that would stop it writing the baseline. `complete` is true exactly when there are
-none. Parity failures leave a run complete, because comparing is what it was for; an interruption,
-a timeout, a missing record, an unfinished test or a harness error does not.
-
 The HTML report (`make demo-parity-report`) holds, per test:
 
 - both screenshots and the heatmap;
@@ -206,10 +203,8 @@ four. The harness writes the file; never edit it by hand.
 - Only the pairs a run compared are changed. A default-project or filtered run leaves every other
   entry as it is and reports it as "not checked".
 
-The baseline was adopted from a complete full-matrix run with the reason "present when the harness
-was adopted", so `make demo-parity-full` passes from the start; none of its entries has been
-triaged yet. Run it after changing tokens, theme or layout, and before accepting anything
-style-related.
+Each entry keeps the reason it was accepted with. Run the full matrix after changing tokens, theme or
+layout, and before accepting anything.
 
 ## Classifying a Difference
 
@@ -224,102 +219,17 @@ For each new difference, decide where it belongs, in this order:
    there is a docs change first, and the code follows.
 4. **The export** is wrong or out of date. It is never edited here
    ([docs/README.md](../README.md#design-export)): the export wins on visuals, so a visual
-   difference where the export is at fault becomes a note for the Claude Design project, and the
-   next export carries the fix.
+   difference where the export is at fault becomes an upstream note
+   ([design-system-upstream.md](design-system-upstream.md)), worked off by editing the artifact, and
+   the next sync carries the fix.
 5. **Intentional.** Accept it with a reason that says why.
 
 `make demo-parity-servers` serves both sides on the harness ports for looking at a difference by
-hand: the prototype on `http://127.0.0.1:5183/ui_kits/app/index.html` and the Vue demo on
+hand: the prototype on `http://127.0.0.1:5183/Main.dc.html` and the Vue demo on
 `http://127.0.0.1:5182/`. These ports are the Makefile's `PARITY_PROTO_PORT` and `PARITY_DEMO_PORT`,
 off runhold's 5180 and 5181 so both projects can run the harness at once. Any parity target takes
 other ones on the command line (`make demo-parity PARITY_DEMO_PORT=5290 PARITY_PROTO_PORT=5291`); a
 port already in use fails the run rather than comparing another project's server.
-
-## Triage
-
-Thousands of differences need different fixes, and the spec (`docs/features/`), the export and Vue
-do not always agree on which side is right. Triage works through them as clusters, recorded in the
-committed ledger `.parity-triage.json`, so a session resumes or restarts from committed state
-alone. The helper is `web/parity/triage/cli.ts`; it is the only writer of what a cluster owns, of
-how it was resolved, and of the reasons triage puts in the baseline.
-
-### The Ledger
-
-One cluster per group of differences that one decision covers:
-
-- `match`: a rule (scenarios, projects, layer, and regular expressions on path, kind and detail)
-  that finds candidates;
-- `type`: `conflict` (the spec, the kit and Vue disagree), `adapter` (the demo's link or scenario
-  does not reach the kit's state), `fixture` (the demo's fixtures say something else) or `harness`
-  (the comparison itself), and for a conflict an `aspect`;
-- `evidence`: what the spec, the kit and Vue each say, with a ref;
-- `decision`: a `verdict` (spec, kit, vue, new or keep), a `confirmation` for a non-conflict, or a
-  `deferral`, with its rationale and date;
-- `actions`, each aimed at `vue`, `spec`, `adapter`, `fixture`, `harness` or `upstream`. No action
-  edits the export: a change it needs is an `upstream` action, a note in
-  [`design-system-upstream.md`](design-system-upstream.md) to paste into the Claude Design project;
-- `status` (`open`, `decided`, `in-progress`, `accepted`, `deferred`, `done`);
-- `owned` and `resolution`, which only the helper writes.
-
-The helper validates the whole ledger on every command and reports what is wrong instead of
-failing: the invariants per status, unique ids, rules that compile and select something.
-
-### Ownership
-
-A rule only discovers. What a decision covers is the cluster's `owned` snapshot: per scenario, a
-12-character hash of each difference (layer, path, kind, detail; never the reason) with the projects
-it covers, `*` for all four. Owned entries are found again by identity alone, so narrowing or
-widening a rule never moves a decided entry. A rule's matches that no cluster owns are new
-candidates on an open cluster and scope growth on a decided one. One entry is never owned by two
-clusters; two rules may overlap only on entries one of them owns.
-
-`status` fails (exit 1) on a regression (a `done` cluster whose owned entries are back, or with new
-matches), on scope growth, and on problems: validation problems, rule overlaps on unowned entries,
-hash collisions.
-
-A new scenario under a prefix a `done` cluster's rule names (`test/*` when the kit's Continuous
-states joined) makes that cluster's closing run fall short of its required scenarios. Its rule then
-names the scenarios it was closed under, item by item, so its decision keeps the scope it was made
-on, and what the new scenarios show is clustered on its own.
-
-### One Acceptance Policy
-
-Nothing enters the baseline without a decision. A difference the baseline does not list stays
-pending, and keeps failing `make demo-parity`, until a cluster that owns it is `accepted` and the
-helper admits it with `triage <id>: <rationale>` as its reason. To work through many differences,
-or accept any during triage, use the helper rather than `make demo-parity-accept`: it admits only
-what was decided, per cluster, from a complete full-matrix run. Decisions are the maintainer's: the
-helper records them, it never makes them.
-
-Every mutation needs a valid completion record from a complete, full-matrix run whose scenarios
-cover the cluster's required scenarios: those it owns an entry in, and those its rule names. A
-refused command lists every reason and writes nothing. A `done` cluster keeps the run it was
-closed under in `resolution.run`, so it validates without `.run/`, which the next run wipes.
-
-### Commands
-
-```bash
-make demo-parity-triage                        # status: coverage, problems, clusters, flags, next work
-make demo-parity-triage CMD="drafts --limit 10" # suggested clusters for what nothing owns or matches
-make demo-parity-triage CMD="show <id>"        # owned present, owned gone, unowned matches
-cd web && node parity/triage/cli.ts try '<match JSON>'          # what a rule would match
-make demo-parity-triage CMD="pending"          # every pending entry, with its owning or matching cluster
-make demo-parity-triage CMD="snapshot <id>"    # own the rule's matches (--extend adds new ones)
-make demo-parity-triage CMD="admit <id>"       # an accepted cluster's owned entries into the baseline
-make demo-parity-triage CMD="close <id>"       # a fixed cluster done (--note "...")
-cd web && node parity/triage/cli.ts release <id> --match '<match JSON>' # give up what a rule matches
-```
-
-`pending` is read-only, like `status`: it lists every entry of the last run the baseline does not
-list, clustered or not, one sorted identity line each, so two runs can be compared entry by entry,
-where `drafts` shows only what no cluster owns or matches.
-
-Exit codes: 0 when the command did what it was asked, 1 when it refused or `status` found a
-regression, scope growth or a problem, 2 on a usage error. Make expands `$`, so a rule with an
-anchored regular expression goes to node directly, as `try` and `release` do above. `--json` works
-on every command. `PARITY_TRIAGE_LEDGER` and `PARITY_BASELINE_FILE` point the helper at scratch
-copies of the ledger and the baseline; a relative path is taken from the repository root, and a
-named baseline must exist.
 
 ## When a Feature Changes
 
@@ -327,22 +237,21 @@ The harness gates what it already visits. A change to anything a scenario compar
 `make demo-parity`:
 
 - **Stale differences** are fixes: drop them with `make demo-parity-update`.
-- **New differences** stay pending until a triage decision covers them (§ Triage). Which of the
-  spec, the export and Vue is right is the maintainer's call.
+- **New differences** fail the run until they are fixed or the maintainer accepts them. Which of the
+  spec, the design and Vue is right is the maintainer's call.
 - **A renamed heading or label** gives every difference under it a new identity, because the path
-  is part of it. The old ones go stale, the same differences come back pending, and a decided
-  cluster reports scope growth; `snapshot --extend` once the maintainer confirms it is the same
-  decision.
+  is part of it. The old ones go stale and the same differences come back as new; confirm with the
+  maintainer that it is the same decision before accepting them.
 
 What no scenario visits is invisible to it. `web/parity/coverage.test.ts`, run by
 `make demo-parity` (through `npm run test:parity`), closes the part of that gap that can be
 enumerated. It fails when:
 
 - a Vue page or a prototype screen has no row in its page table, or a row names one that is gone;
-- a state of the kit's `TEST_STATES` has no scenario, or a scenario names a state the kit dropped;
+- a Test screen state of the prototype has no scenario, or a scenario names a state the kit dropped;
 - a kit History variant, Result detail state or Settings state has no scenario, or the scenario
   lists disagree with the kit's;
-- a panel choice of the kit (`RESP_OPTS`, the Continuous run length, Compare B, the Result
+- a choice of the prototype (Responsiveness, the Continuous run length, Compare B, the Result
   detail's Kind and Continuous length, the About switches) has no scenario, or the kit has grown
   one the harness does not drive;
 - the Vue driver's list of states that start a run disagrees with the start flags of
@@ -354,14 +263,12 @@ Dialogs, menus and error states cannot be enumerated, so for every new or change
 2. **A parity scenario for every new screen, dialog or state**, with a driver method when the step
    is new.
 3. **Run `make demo-parity`**, and `make demo-parity-full` after a token, theme or layout change.
-4. **Triage what is new** (§ Triage). Never accept it in bulk.
+4. **Place what is new** (§ Classifying a Difference). Never accept it in bulk.
 
 ## Extending It
 
 - **A new scenario**: an entry in `scenarios.ts`, and a driver method when the step is new. When the
   two sides need different locators, that difference goes in the driver, never in the scenario.
-  A ledger rule with `scenarios: null` names every scenario, so a new one outgrows the run a `done`
-  cluster was closed under; give such rules the scenarios they were decided about.
 - **A new step that cannot reach its target on one side** is a harness error, by design. Keep only
   targets both sides have; the content layer still reports what one side lacks.
 - **The unit tests** (`web/parity/**/*.test.ts`, run by `make demo-parity` before the browsers

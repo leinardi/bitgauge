@@ -24,8 +24,8 @@
 import type { FullResult, Reporter, TestCase, TestResult } from '@playwright/test/reporter'
 
 import { identity, isOrphan, loadBaseline, mergeBaseline, writeBaseline, type BaselineEntry } from './baseline.ts'
-import { completionRecord, computeCoverage } from './judge.ts'
-import { readExpected, readRecords, writeCompletion } from './records.ts'
+import { computeCoverage, writeRefusals } from './judge.ts'
+import { readExpected, readRecords } from './records.ts'
 import { SCENARIOS } from './scenarios.ts'
 import { ALL_PROJECTS, pairKey, selectionFromEnv, type Pair } from './selection.ts'
 
@@ -60,10 +60,7 @@ export default class ParityReporter implements Reporter {
       return 'failed'
     }
     const coverage = computeCoverage(expected.runId, expected.pairs, readRecords(), this.outcomes)
-    // Written in every mode, before anything below can return: the triage helper refuses to mutate
-    // the ledger or the baseline without proof that this run compared everything it was asked to.
-    const completion = completionRecord(expected, coverage, result.status, new Date().toISOString())
-    writeCompletion(completion)
+    const refusals = writeRefusals(result.status, coverage)
 
     let baseline: BaselineEntry[]
     try {
@@ -83,7 +80,7 @@ export default class ParityReporter implements Reporter {
     const notCompared = unchecked.length - notSelected - filteredOut
 
     lines.push(
-      `demo parity · run ${expected.runId.slice(0, 8)} · matrix ${expected.matrix} · scenarios ${expected.scenarioFilter ?? 'all'} · ${completion.complete ? 'complete' : 'incomplete'} · mode ${expected.mode}`,
+      `demo parity · run ${expected.runId.slice(0, 8)} · matrix ${expected.matrix} · scenarios ${expected.scenarioFilter ?? 'all'} · ${refusals.length === 0 ? 'complete' : 'incomplete'} · mode ${expected.mode}`,
       `  expected  ${plural(expected.pairs.length, 'pair')} (${plural(selectedProjects.size, 'project')} × ${plural(selectedScenarios.size, 'scenario')})`,
       `  compared  ${coverage.covered.size}`,
     )
@@ -96,7 +93,6 @@ export default class ParityReporter implements Reporter {
         `${notSelected} (project not selected), ${filteredOut} (scenario filtered out), ${notCompared} (not compared)`,
     )
 
-    const refusals = completion.refusals
     if (selection.mode === 'check') {
       return refusals.length > 0 || orphans.length > 0 ? 'failed' : undefined
     }

@@ -166,9 +166,8 @@ changing an interactive surface? Read
 6. **Validate.** Run what the "Validation" section of `AGENTS.md` lists for the changed paths; for
    `web/src/**` that is `make verify-web`. Then check both themes and both the desktop and the
    narrow layout (`make web-dev`, or `make web-demo` for every state without a server).
-7. **Parity, on demand.** The harness is disabled until it drives the new prototype
-   ([runbook](../../../docs/engineering/demo-parity.md)): compare a touched state with the app kit
-   by reading it.
+7. **Parity, on demand.** `make demo-parity SCENARIO=<the touched states>` compares them with the app
+   kit (`demo-parity` skill); the full matrix after a token, theme or layout change.
 8. **Summarize the reconciliation**: which source was stale, what changed, and which upstream
    notes remain for the design artifacts.
 

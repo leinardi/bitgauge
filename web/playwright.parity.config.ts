@@ -57,10 +57,9 @@ export default defineConfig<{ project: ParityProject }>({
       timeout: 180_000,
     },
     {
-      // Rooted at docs/design_system because the kit reaches ../../colors_and_type.css.
       command: 'npm run parity:serve:prototype',
       env: { PARITY_PROTO_PORT: String(PROTO_PORT) },
-      url: `${PROTO_ORIGIN}/ui_kits/app/index.html`,
+      url: `${PROTO_ORIGIN}/Main.dc.html`,
       reuseExistingServer: false,
     },
   ],

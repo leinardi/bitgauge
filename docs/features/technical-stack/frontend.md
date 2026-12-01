@@ -377,11 +377,11 @@ Details: [../ui/i18n-a11y.md](../ui/i18n-a11y.md).
   gives the same numbers on every play. A scripted stop waits at its instant until the page has
   pressed Stop (for at most a second of real time), so the stop lands on that instant too.
 - **Scenarios** (`demo/scenarios.ts`, `demo/fixtures.ts`, played by `demo/session.ts`). The scenario
-  names are the UI kit's `TEST_STATES`, the four Continuous states (`continuous`, `cont-upload`,
+  names are the UI kit's Test screen states, the four Continuous states (`continuous`, `cont-upload`,
   `cont-warmup` and `cont-done`), and its panel's loaded-latency cases: `ws-close`
-  (the WebSocket closing after idle latency) and `ll-<reason>` for each reason of its `LL_GAPS`,
-  which a test reads from `App.jsx`, and `upload-gap`, the run its Result detail shows
-  (`ResultDetail.jsx`). Each is a link, whether the run starts at once, the URL parameters the
+  (the WebSocket closing after idle latency) and `ll-<reason>` for each reason of its `llGap`
+  choice, which a test reads from `Main.dc.html`, and `upload-gap`, the run its Result detail shows
+  (`ResultDetail.dc.html`). Each is a link, whether the run starts at once, the URL parameters the
   page applies, and a script: a user stop, a failure, a WebSocket a proxy drops or a hold, each at
   an instant after a phase starts
   as the run's own `phase` events report it, at the kit's own defaults (`cancelled` stops 3.1 s into
@@ -430,15 +430,16 @@ Details: [../ui/i18n-a11y.md](../ui/i18n-a11y.md).
   `offline`) and to the page's history, and presses Start for a scenario that starts, and Stop
   when its script stops the run, as a user would.
 - **Confidence** (`demo/confidence.ts`). The one place the demo sets a value the engine did not
-  find: the kit's Result detail chooses each direction's confidence (`CONF_OPTS` in `App.jsx`:
-  normal, low for one or two reasons, CPU-bound), which a link cannot be made to reach on demand.
+  find: the kit's Result detail chooses each direction's confidence (`resultConfDown` and
+  `resultConfUp` in `Main.dc.html`: normal, low for one or two reasons, CPU-bound), which a link
+  cannot be made to reach on demand.
   "normal" leaves the engine's own; any other choice replaces, on the run's finished result, the
   confidence of a direction that has a number, with the matching `low-confidence` notice in place
   of the engine's, so the Test screen's result, its Result detail and its share show the chosen
   state. The live events of the run keep the engine's.
 - **History variants** (`demo/history.ts`). The kit's History variants the History screen's states
   need: `populated` replaces the browser's history with the kit's eight results over a VPN (the
-  rows of `History.jsx`, each a valid result, with a stored steady window and loaded-latency
+  rows of `History.dc.html`, each a valid result, with a stored steady window and loaded-latency
   samples per measured direction for the Result detail, graded as the engine grades them),
   `single` with one of them taken today, a fresh install's first result, `empty` with none,
   `unavailable` opens no database, so history is unavailable for the page load, and `loading`
@@ -454,7 +455,7 @@ Details: [../ui/i18n-a11y.md](../ui/i18n-a11y.md).
   policy. Every demo file
   obeys the production file ceiling (ESLint `max-lines`).
 - **Continuous, responsiveness and About.** The kit's Continuous states play on the real engine,
-  and the panel takes the kit's Continuous, responsiveness and About controls (`App.jsx`):
+  and the panel takes the kit's Continuous, responsiveness and About controls (`Main.dc.html`):
   - **Continuous scenarios.** The kit's four Continuous states, `continuous` (a Continuous
     download running), `cont-upload` (a Continuous upload running, with failure gaps),
     `cont-warmup` (a Continuous run stopped during its warm-up, `partial`) and `cont-done` (a

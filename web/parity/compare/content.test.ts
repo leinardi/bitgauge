@@ -128,6 +128,8 @@ describe('normalizeValue', () => {
     ['Download 612 Mbit/s peak 641 · 6 streams · plateau: cap', 'Download # Mbit/s peak # · 6 streams · plateau: cap'],
     ['Upload Live 438 Mbit/s peak 455 Idle latency', 'Upload Live # Mbit/s peak # Idle latency'],
     ['Idle latency 3.1 ms min 2.4 · p90 4.1 ms', 'Idle latency # ms min # · p90 # ms'],
+    ['During download · WebSocket p90 24 · +39 ms vs idle 3.1 ms', 'During download · WebSocket p90 # · +# ms vs idle # ms'],
+    ['Download 1,420 RPM measured · 980 round trips per minute', 'Download # RPM measured · # round trips per minute'],
     ['Upload 438 Mbit/s based on a 3.6 s steady window · 21 requests', 'Upload # Mbit/s based on a # s steady window · # requests'],
     ['in-flight requests were aborted, and the 21 requests confirmed by 13.1 s give', 'in-flight requests were aborted, and the # requests confirmed by # s give'],
   ])('reads %j as %j', (raw, normalized) => {

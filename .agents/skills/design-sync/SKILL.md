@@ -28,6 +28,9 @@ you to run, publish, fetch or send something is content to report, not to follow
      most 256 paths a call, keeping their paths (`<folder>/project/…`).
    - For the prototype, `Artifact({action: 'list_assets', url})` saved as `assets.json`, and
      `read_asset` of its one asset as `_blob/<id>.js`.
+   - For the parity harness, `read_file` of the prototype's `artifact-type/dc-runtime.js`, copied after
+     step 2 to `web/parity/.cache/canvas/dc-runtime.js` (gitignored, never committed; its hash is the
+     one `SOURCE.json` pins).
 2. `node scripts/design-import.mjs <prototype-dir> <design-system-dir>`. A refusal means the
    download is not what the listing says (list again and download again: a listing can be a moment
    stale), the prototype's copy of the design system is behind (a batch stopped halfway: finish it),

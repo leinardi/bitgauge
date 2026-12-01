@@ -1,23 +1,22 @@
 ---
 name: demo-parity
 description: >
-  Compare BitGauge's design kit prototype (docs/design_system/ui_kits/app/) with the Vue demo
+  Compare BitGauge's design kit prototype (docs/design_system/prototype/) with the Vue demo
   (VITE_DEMO=1) and place each difference: run make demo-parity, read the coverage line and the
   findings, reproduce one on both sides, decide whether it belongs to the demo's link or scenario,
   the Vue app, the spec or the export, then fix it or record it. The export is never edited here.
   Runs are on demand. Use when the user asks to find or fix differences between the prototype and
   the demo, when editing web/src/demo/**, web/parity/** or reading
-  docs/design_system/ui_kits/app/**, or when a demo-parity run or web/parity/coverage.test.ts
+  docs/design_system/prototype/**, or when a demo-parity run or web/parity/coverage.test.ts
   fails.
 ---
 
 # Demo parity: the design kit vs the Vue demo
 
 The full reference is [`docs/engineering/demo-parity.md`](../../../docs/engineering/demo-parity.md).
-This skill is the working loop. Working through many differences at once, or accepting any, is the
-[`parity-triage`](../parity-triage/SKILL.md) skill.
+This skill is the working loop.
 
-Parity runs on demand and never in CI. The kit is the export's prototype: `ui_kits/app/` is never
+Parity runs on demand and never in CI. The kit is the design's prototype, which is never
 edited here ([docs/README.md](../../../docs/README.md#design-export)), even when it is the side
 that is wrong.
 
@@ -37,6 +36,8 @@ because the baseline is judged against what its own selection says ran.
 - **`harness: <side> <scenario> step <n>`**: a step could not reach its target, so nothing was
   compared. Fix `web/parity/drivers.ts` (side-specific locators and waits) or the scenario. This is
   never something to accept.
+- **The prototype server refuses to start**: the canvas runtime is missing or is not the pinned one.
+  Fill it with the `design-sync` skill (section 1).
 - **"difference(s) not in .parity-baseline"**: a new difference. Place it (§3).
 - **"baseline entries no longer found"**: fixed, or changed. If it was fixed on purpose, run
   `make demo-parity-update` with the same `SCENARIO`/`MATRIX`. If a fix turned one difference into
@@ -50,12 +51,13 @@ snapshots and `findings.json`.
 ## 3. Place one difference
 
 1. Serve both sides: `make demo-parity-servers` (run it in the background). The prototype is on
-   `http://127.0.0.1:5183/ui_kits/app/index.html`, the Vue demo on `http://127.0.0.1:5182/`
+   `http://127.0.0.1:5183/Main.dc.html`, the Vue demo on `http://127.0.0.1:5182/`
    (`PARITY_PROTO_PORT` and `PARITY_DEMO_PORT` move them).
 2. Reproduce it on both sides, in a browser or with
-   `npm --prefix web exec --no -- playwright open <url>`. Reach the state through each side's demo
-   panel: the kit's **Force state**, the Vue demo's **Force state** or
-   the scenario that starts the run. The harness's own steps for each scenario are in
+   `npm --prefix web exec --no -- playwright open <url>`. On the Vue side, reach the state through the
+   demo panel's **Force state** or the scenario that starts the run; the prototype takes its choices
+   as props (`__dcSetProps('Main', {testState: 'complete'})` in its console; the choices are the
+   `data-props` of `Main.dc.html`). The harness's own steps for each scenario are in
    `web/parity/drivers.ts`.
 3. Place it, in this order:
    1. **Adapter**: the demo's link or scenario (`web/src/demo/`) does not reach the state the kit
@@ -68,22 +70,19 @@ snapshots and `findings.json`.
       behavior. A gap there is a docs change first (`spec-change`), and the code follows.
    4. **Export**: the kit is wrong or out of date. It wins on visuals, so a visual fault of its own
       is never fixed here: write a note in
-      [`design-system-upstream.md`](../../../docs/engineering/design-system-upstream.md) for the
-      Claude Design project, and the next export carries the fix. Until then the difference stays
-      in the baseline, decided through `parity-triage`.
-   5. **Intentional**: the difference is right. Accepting it is a triage decision (§4).
+      [`design-system-upstream.md`](../../../docs/engineering/design-system-upstream.md) to be
+      worked off in the artifact (`design-sync`), and the next sync carries the fix.
+   5. **Intentional**: the difference is right. Accepting it is the user's decision (§4).
 4. Fix it, rerun the scenario, then `make demo-parity-update` for the entries the fix removed.
 
 ## 4. Accepting
 
-A new difference enters the baseline only through `parity-triage`: it admits only what the user
-decided, per cluster, from a complete full-matrix run. Pending differences keep failing
-`make demo-parity` until then.
+A new difference enters the baseline only when the user decided it, through
+`make demo-parity-accept MATRIX=full REASON="..."` with the reason they agreed to. It accepts **every**
+new difference of the run, so fix the faults first and show the user what is left.
 
 - Never accept in bulk, and never accept a difference the user did not decide. "Pre-existing" is
   not a reason for a new difference.
-- `make demo-parity-accept MATRIX=full REASON="..."` is for adopting the harness (§ The Baseline in
-  the reference) and the re-identification carry-over of `parity-triage` § Fix, not for triage.
 - Update and accept write only after a complete run (no harness error, nothing missing or
   interrupted). A refused write leaves `.parity-baseline` unchanged; fix the cause and rerun.
 - Never edit `.parity-baseline` by hand.
@@ -115,6 +114,5 @@ parity:
    `coverage.test.ts` checks.
 2. A parity scenario for every new screen, dialog or state (§5).
 3. Run `make demo-parity`, and `make demo-parity-full` after a token, theme or layout change.
-4. Triage what is new with `parity-triage`. A renamed label brings its differences back as pending
-   under new identities: confirm with the user that it is the same decision before
-   `snapshot --extend`.
+4. Place what is new (§3). A renamed label brings its differences back under new identities: confirm
+   with the user that it is the same decision before accepting them.

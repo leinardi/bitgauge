@@ -90,7 +90,7 @@ describe('a Continuous result', () => {
     const tiles = page.findAll('[data-testid="metric-tile"]').map((tile) => tile.text().replace(/\u00a0/gu, ' '))
     expect(tiles[0]).toMatch(/^Download · average921Mbit\/srun-wide min 702 · max 941 · peak 936 · p90, last hour, 1 s cells · 6 streams · plateau: cap/)
     expect(tiles[1]).toBe('Upload—not run · Continuous runs one direction')
-    expect(page.findAll('[data-testid="load-row"]').map((row) => row.text().replace(/\u00a0/gu, ' '))).toEqual([expect.stringMatching(/^During download · WebSocketp90 24 · \+15 ms vs idle · last hour18ms$/)])
+    expect(page.findAll('[data-testid="load-row"]').map((row) => row.text().replace(/\u00a0/gu, ' '))).toEqual([expect.stringMatching(/^During download · WebSocketp90 24 · \+15 ms vs idle · last hour18 ms$/)])
     expect(text(page, 'load-basis')).toBe('Basis: download only — +15 ms vs idle; upload not run · Continuous runs one direction')
     // No notice says the upload did not run; every data-used notice is listed.
     const notices = text(page, 'confidence-notices')
