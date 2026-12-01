@@ -169,6 +169,7 @@ need 3:1. Measured against `--bg-base` and `--surface-2`; tinted rows composite 
 | `--control-h-item` | 32 px | menu items, nav links, Segmented options, Checkbox rows |
 | `--list-row-h` | 36 px | MetaList / QualityList row minimum |
 | `--menu-w`, `--toast-w` | 212, 380 px | Menu popup; Toast |
+| `--kbd-pad-x` | 0.5 em | Kbd keycap side padding |
 | `--check-size` | 16 px | Checkbox box, ChoiceCard radio |
 | `--switch-w`, `--switch-h`, `--switch-knob` | 42, 24, 18 px | Switch (knob travel is computed from these) |
 | `--dot-size`, `--dot-size-lg` | 6, 7 px | status dots; header server dot and offline pill dot |
@@ -204,7 +205,7 @@ Role tokens: `--type-gauge-readout` 58 / `-compact` 46, `--type-metric-value` 30
 `--type-page-title` 30 / 24, `--type-state-title` 26 / 22; tracking `--tracking-readout` −0.03em,
 `--tracking-metric` −0.02em. Line heights: `--lh-tight` 1.15 · `--lh-snug` 1.3 · `--lh-compact` 1.45 ·
 `--lh-normal` 1.5 (body default, set in `base.css`) · `--lh-prose` 1.55 · `--lh-relaxed` 1.65 · `--lh-none` 1 (pills,
-badges) · `--lh-display` 1.05 (gauge readout) · `--lh-stat` 22 px (Stat value row). `--text-pico` 9 px (grade strip,
+badges) · `--lh-display` 1.05 (gauge readout) · `--lh-stat` 22 px (Stat value row) · `--lh-kbd` 1.4 (keycap). `--text-pico` 9 px (grade strip,
 share-image meta); share image (480 × 252 box, × 2.5 in the PNG) `--type-share-value` 42, `--type-share-label` 12, `--type-share-unit` 15,
 `--type-share-qual` 10, `--type-share-meta` 10, `--type-share-head` 11, `--type-share-grade` 24.
 
@@ -246,7 +247,8 @@ always a separate, smaller span. Tabular numbers everywhere.
   for 1 px alignment nudges and tight icon-to-text gaps only: `--space-0-25` 1 · `--space-0-75` 3 · `--space-1-25` 5 ·
   `--space-1-75` 7. `--tooltip-gap` (= `--space-1-75`) between a Tooltip and its control.
   Desktop: content max 1200 px, 40 px gutters, 20 px between sections, 16 px between tiles.
-  Mobile (below `--breakpoint-desktop`): 16 px gutters, 10–14 px gaps. Touch targets ≥ 44 px; Start/Stop 52 px on mobile.
+  Mobile (below `--breakpoint-desktop`): 16 px gutters, 10–14 px gaps. Phone targets: every control ≥ 24 × 24 px, the primary actions
+  (Start, a dialog's actions and close button, the tab bar's items, History's result cards) ≥ 44 px high; Start/Stop 52 px on mobile.
 - Motion: `--dur-fast` 120 · `--dur-base` 180 (gauge sample, tile fill-in) · `--dur-slow` 280
   (phase change, window shift) · `--dur-shimmer` 1.4 s (Skeleton loop); `--ease-out`, `--ease-standard`. Entrances:
   `--enter-shift-sm` 4 px (page content), `--enter-shift-md` 6 px + `--enter-scale` 0.99 (Dialog), `--enter-shift-lg`

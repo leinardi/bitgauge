@@ -30,9 +30,9 @@
     "Other"
   ],
   "lastChange": {
-    "at": "2026-12-01T16:29:17Z",
+    "at": "2026-12-01T16:49:48Z",
     "by": "Roberto",
-    "note": "Upstream fixes: components and phone targets, live regions behind dialogs, forced colors.",
+    "note": "Upstream fixes: z-nav under overlays, keycap tokens, phone target rule.",
     "via": "Claude (chat)"
   },
   "layout": "files",

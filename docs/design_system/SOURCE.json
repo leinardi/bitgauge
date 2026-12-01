@@ -12,7 +12,7 @@
       "artifact": "design-system",
       "path": "project/README.md",
       "dest": "docs/design_system/README.md",
-      "sha256": "cafa55b7220593a571df9ff0bf8d481268bb7ef6dfdf07f006a9a72c03429d8f"
+      "sha256": "fdbaf64d0a15b9facb12cc55a1b05ad90ef42bce7c4af31158fe4fca2a4fcae4"
     },
     {
       "artifact": "design-system",
@@ -882,7 +882,7 @@
       "artifact": "design-system",
       "path": "project/components/bundle.css",
       "dest": "docs/design_system/components/bundle.css",
-      "sha256": "d04ef3d2fbb954eaf54dfe662817578be0042dced81e74461f66b3b8055a95d3"
+      "sha256": "2a1aa25325414d0aadd4b6dc6716c054c461ef3db9aaef7f70098f8977677012"
     },
     {
       "artifact": "design-system",
@@ -1188,7 +1188,7 @@
       "artifact": "design-system",
       "path": "project/components/styles/actions.css",
       "dest": "docs/design_system/components/styles/actions.css",
-      "sha256": "7d76c0c03db3aeb61988f94cf812705929c966c91d244f7664e4e38318683b83"
+      "sha256": "54109267d9d61be201a86d0ccca43992e95e30b00d4ff553f74890588ab768be"
     },
     {
       "artifact": "design-system",
@@ -1248,7 +1248,7 @@
       "artifact": "design-system",
       "path": "project/design-system.json",
       "dest": "docs/design_system/design-system.json",
-      "sha256": "84e65bb8a40458640166a8e27f2abfcbeaaa9cbeb1864cc27491cc1d9ccf6daa"
+      "sha256": "1e4fe1755e38981345d5adf96c7e825ed128a9308263201c0f42b57192ff7656"
     },
     {
       "artifact": "design-system",
@@ -1284,7 +1284,7 @@
       "artifact": "design-system",
       "path": "project/docs/components/save-bar.md",
       "dest": "docs/design_system/docs/components/save-bar.md",
-      "sha256": "15751e6c14f81ebf6d25f9be40bb597e15cc17447024968246e48258834a1a2f"
+      "sha256": "4a081baf116c0bbc3c7ae64a6e12f314999494cb8361a4f396d40c5ff372aab4"
     },
     {
       "artifact": "design-system",
@@ -1356,13 +1356,13 @@
       "artifact": "design-system",
       "path": "project/tokens.json",
       "dest": "docs/design_system/tokens.json",
-      "sha256": "ee52f781ffe7f038aaf5c3e68ff60c1174928fe7295dd2094912c013e9a0dda2"
+      "sha256": "0e6804748c9ee42e439129aa8fab97dae731a465ba476c1139946d785756080b"
     },
     {
       "artifact": "design-system",
       "path": "project/tokens.md",
       "dest": "docs/design_system/tokens.md",
-      "sha256": "9feb95f335582b00cd09c2775f1fd7b0833e3deb0e70d9717b4e699a998f7051"
+      "sha256": "350b6d9039add842ce2de9cce9d2c8d1774e0ea4046e57f16009ab0c1954da3c"
     },
     {
       "artifact": "design-system",
@@ -1482,7 +1482,7 @@
       "artifact": "design-system",
       "path": "project/tokens.css",
       "dest": "web/design/tokens.css",
-      "sha256": "6421dcae8473aa2fd780bb7287826b6e1cca55c58c37ba1341e11de783fd0c2f"
+      "sha256": "630c43206060c9f5cb7bea819fb2acda15531c364b1640b6a61c0f436abcf40a"
     }
   ]
 }

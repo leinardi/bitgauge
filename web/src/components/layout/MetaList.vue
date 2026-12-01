@@ -58,7 +58,7 @@ const COLUMNS = { 1: '', 3: 'desktop:grid-cols-3', 4: 'desktop:grid-cols-4' } as
             :size="15"
           />
         </span>
-        <!-- The label keeps its words' width and a long value wraps beside it (design-system-upstream.md). -->
+        <!-- The label keeps its words' width and a long value wraps beside it. -->
         <dt class="flex flex-1 flex-col">
           <span class="text-(length:--text-sm) text-foreground">{{ row.label }}</span>
           <span

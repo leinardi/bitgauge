@@ -211,6 +211,7 @@
   --lh-none: 1; /* @kind other. */
   --lh-display: 1.05; /* @kind other. */
   --lh-stat: 22px; /* @kind other. */
+  --lh-kbd: 1.4; /* Kbd keycap. */
   --weight-regular: 400; /* @kind other. */
   --weight-medium: 500; /* @kind other. */
   --weight-semibold: 600; /* @kind other. */
@@ -287,6 +288,7 @@
   --focus-width: 2px; /* Focus outline width. */
   --focus-offset: 2px; /* Focus outline offset. */
   --underline-offset: 2px; /* Link hover underline. */
+  --kbd-pad-x: 0.5em; /* Kbd keycap side padding, relative to its text. */
   --share-aspect: 1200 / 630; /* @kind other. */
   --share-scale: 2.5; /* @kind other. */
   --share-w: 480px; /* Share image reference box width (× share-scale in the PNG). */
@@ -323,7 +325,7 @@
   --z-popover: 40; /* @kind other. */
   --z-overlay: 50; /* @kind other. */
   --z-toast: 60; /* @kind other. */
-  --z-nav: 80; /* @kind other. */
+  --z-nav: 20; /* @kind other. */
   --z-skip-link: 100; /* @kind other. */
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-cond: "IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif;

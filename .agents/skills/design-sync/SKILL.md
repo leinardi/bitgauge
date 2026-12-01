@@ -73,9 +73,10 @@ contradicts `docs/features/` goes to the spec first.
    the design system's, then the prototype's `ds/` copy of
    the same files and its boards. Set `lastChange` in `design-system.json` last, read right before.
    Record each publish that succeeded. After a `tokens.json` change, list the design system until
-   its `tokens.css` is the regenerated one (if it stays old, ask the user to open the design
-   system's page once), check that it differs only by the approved change, and send it unchanged as
-   the prototype's `ds/<folder>/tokens.css`.
+   its `tokens.css` is the regenerated one (the page writes it only on a save in its editor: if it
+   stays old, ask the user to make a small edit there and undo it, then look at what the save
+   changed), check that it differs only by the approved change, and send it unchanged as the
+   prototype's `ds/<folder>/tokens.css`.
 6. **Confirm** by listing again: the sent files have the hashes you sent, the others their old ones.
 7. **Sync** (section 1) into a pull request that also removes the fixed notes from
    [`design-system-upstream.md`](../../../docs/engineering/design-system-upstream.md) and the

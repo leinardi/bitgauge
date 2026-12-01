@@ -221,7 +221,7 @@ html { scrollbar-color: var(--surface-4) transparent; }
 .btn:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 /* Kbd keycap: decorative (aria-hidden); the shortcut is exposed with aria-keyshortcuts. See Kbd.d.ts. */
 .kbd-group { display: inline-flex; align-items: center; gap: var(--space-1); }
-.kbd { display: inline-flex; align-items: center; padding: var(--space-0-25) 0.5em; font-family: var(--font-mono); font-size: var(--text-micro); font-weight: var(--weight-regular); line-height: 1.4; color: var(--fg-faint); background: none; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-xs); }
+.kbd { display: inline-flex; align-items: center; padding: var(--space-0-25) var(--kbd-pad-x); font-family: var(--font-mono); font-size: var(--text-micro); font-weight: var(--weight-regular); line-height: var(--lh-kbd); color: var(--fg-faint); background: none; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-xs); }
 .btn.primary .kbd { color: color-mix(in oklch, var(--primary-fg) 70%, transparent); border-color: color-mix(in oklch, var(--primary-fg) 40%, transparent); }
 /* StartButton: the Test screen's one primary control. */
 .btn.start { min-width: var(--start-w); justify-content: center; }
