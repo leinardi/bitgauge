@@ -393,7 +393,8 @@ class Component extends DCLogic {
     const sayB = s => !s || s === '—' || /^0(\.0+)? /.test(s) ? '0 bytes' : s.replace(/ (\w+)$/, (_, u) => ' ' + (SPU[u] || u));
     const custom = on(this.props.custom) || unit === 'bytes';
     const OH = on(this.props.overhead) ? ['+' + (parseFloat(this.props.overhead) || 6) + ' % overhead compensation'] : [];
-    const RS = this.props.resp || 'ok';
+    // Only HTTP/1.1 ends an upload at its first failed request (measurement §5), so its responsiveness is unavailable.
+    const RS = this.props.state === 'upload-interrupted' ? 'needs-h2' : this.props.resp || 'ok';
     const C = {
       lat: 'var(--series-latency)',
       down: 'var(--series-download)',
@@ -1632,7 +1633,7 @@ class Component extends DCLogic {
             fit: fit(aim(IDLE.v, IDLE.jit, K.dV, (part ? Math.max(K.dLL, uLLc[0]) : K.dLL) - IDLE.v)),
             fitBasis: part ? '' : 'download only',
             meta: meta(BG.bytes(used(K.dPts) + uUsed), '', (PRE + 10 + Tt).toFixed(1) + ' s', ''),
-            notices: [].concat([part ? N('neutral', 'circle-minus', 'Partial — stopped early · upload based on a ' + win.toFixed(1) + ' s steady window', 'Latency and download completed. Upload stopped at ' + Ts + ' s; in-flight requests were aborted, and the ' + nReq + ' requests confirmed by ' + wEnd.toFixed(1) + ' s give the partial value.') : N('neutral', 'circle-minus', 'Test cancelled during upload', 'Latency and download completed.' + (npp ? ' The WebSocket closed ' + WSL + ' s into the download and its reopening was never answered, so no latency probe could be sent during the upload.' : '') + ' Upload stopped at ' + Ts + ' s, before a 3 s confirmed steady window' + (inWarm ? ' (still in warm-up)' : '') + ', so it has no value and no loaded latency. The grade and quality scores use download only.')]),
+            notices: [].concat([part ? N('neutral', 'circle-minus', 'Partial — stopped early · upload based on a ' + win.toFixed(1) + ' s steady window', 'Latency and download completed. Upload stopped at ' + Ts + ' s; in-flight requests were aborted, and the ' + nReq + ' requests confirmed by ' + wEnd.toFixed(1) + ' s give the partial value.') : N('neutral', 'circle-minus', 'Test cancelled during upload', 'Latency and download completed.' + (npp ? ' The WebSocket closed and its reopening was never answered, so no latency probe could be sent during the upload.' : '') + ' Upload stopped at ' + Ts + ' s, before a 3 s confirmed steady window' + (inWarm ? ' (still in warm-up)' : '') + ', so it has no value.')]),
             btn: BTN.again,
             partial: {
               kind: 'partial',
@@ -2253,7 +2254,7 @@ class Component extends DCLogic {
           const pts = BG.thr(19, 921e6, 6.2, 0.1, 0.05, 10),
             d = tail(pts);
           S = {
-            phases: [ph('lat', 'done', LATD), ph('down', 'cancelled', 'in warm-up · 0:06', 1, 'Download · continuous')],
+            phases: [ph('lat', 'done', LATD), ph('down', 'cancelled', '6.2 s', 100)],
             gauge: {
               opts: {
                 value: d.cur
@@ -2264,8 +2265,8 @@ class Component extends DCLogic {
             },
             R: {
               textual: true,
-              title: 'Stopped',
-              sub: 'During warm-up · not saved',
+              title: 'Cancelled',
+              sub: 'Partial results · not saved',
               icon: 'circle-minus',
               ec: 'var(--fg-subtle)'
             },
@@ -2288,13 +2289,12 @@ class Component extends DCLogic {
               markColor: 'var(--fg-muted)',
               title: 'Throughput · session',
               legend: [LG.d, LG.l],
-              meta: 'stopped at 6.2 s',
+              meta: '0:06 · stopped by you',
               noEnd: true
             },
-            prim: [em('Current', 'arrow-down', C.down, 'stopped'), em('Average', 'arrow-down', C.down, 'starts after warm-up'), em('Peak · p90, last hour', 'trending-up', C.down, 'starts after warm-up'), em('Loaded latency', 'activity', C.lat, 'starts after warm-up'), T(Object.assign({
+            prim: [em('Average', 'arrow-down', C.down, 'starts after warm-up'), em('Peak · p90, last hour', 'trending-up', C.down, 'starts after warm-up'), em('Minimum', 'arrow-down', C.down, 'starts after warm-up'), em('Loaded latency', 'activity', C.lat, 'median, last hour'), T(Object.assign({
               label: 'Data used',
               icon: 'database',
-              sub: 'warm-up included',
               span: m ? 'span 2' : 'auto'
             }, bparts(used(pts))))],
             resCols: m ? null : 'repeat(5, minmax(0,1fr))',
@@ -2305,14 +2305,14 @@ class Component extends DCLogic {
             metaCols: m ? 'minmax(0,1fr)' : 'repeat(4, minmax(0,1fr))',
             meta: [{
               icon: 'timer',
-              label: 'Elapsed',
-              sub: 'stopped during warm-up',
+              label: 'Duration',
+              sub: 'stopped by you',
               value: '0:06',
               vc: 'var(--fg)'
             }, {
               icon: 'arrow-up-down',
               label: 'Min / max',
-              sub: 'download, 1 s cells',
+              sub: 'download, run-wide, fully known 1 s cells',
               value: '—',
               vc: 'var(--fg-subtle)'
             }, {
@@ -2322,11 +2322,18 @@ class Component extends DCLogic {
               value: LATD,
               vc: 'var(--fg)'
             }, ...BR],
-            notices: [N('neutral', 'circle-minus', 'Continuous run stopped during warm-up', 'Stopped at 6.2 s, before warm-up ended (at the latest 10 s). Warm-up samples are left out of averages, so the run has no steady value.')],
+            notices: [N('neutral', 'circle-minus', 'Test cancelled during download', 'Latency completed. Download stopped before a 3 s steady window, so it has no value.')],
             btn: BTN.again,
             partial: {
               kind: 'partial',
               keep: true
+            },
+            ph: 'Download finished without a number',
+            sum: {
+              st: 'partial',
+              down: 'Download: insufficient data',
+              up: 'Upload not run',
+              used: BG.bytes(used(pts))
             }
           };
         }
@@ -2418,6 +2425,10 @@ class Component extends DCLogic {
             xStep: 600,
             xLabel: t => t / 60 + 'm',
             lat: cLat,
+            bands: [{
+              t0: 0,
+              t1: 6.5
+            }],
             title: 'Throughput · session',
             legend: up ? [LG.ur, LG.us, LG.l] : [LG.d, LG.l],
             series: up ? [ser(snd, C.up, true)].concat(segs.map(s => ser(s, C.up))) : [ser(pts, C.down)]
@@ -2500,6 +2511,7 @@ class Component extends DCLogic {
                   dir: 'download'
                 }
               },
+              ph: 'Download result: ' + sayR(K.av),
               sum: {
                 st: 'done',
                 down: 'Download average ' + sayR(K.av) + ', run-wide minimum ' + sayR(K.mn) + ', maximum ' + sayR(K.mx) + ', peak ' + sayR(K.p90) + ' p90, last hour',
@@ -2549,6 +2561,9 @@ class Component extends DCLogic {
             }, mm, idleM, ...BR],
             notices: [DUN(DUv[DUv.length - 1])],
             btn: BTN.stop,
+            ph: (up ? 'Upload sending, ' : 'Download, ') + sayR(K.cur),
+            phKey: up ? 'up' : 'down',
+            live: true,
             cont: true
           });
           S.cont = true;
@@ -2938,19 +2953,12 @@ class Component extends DCLogic {
         value: r.value
       })
     };
-    // Continuous keeps its own sentences and rate.
-    const PH = {
-      continuous: 'Continuous download running.',
-      'cont-upload': 'Continuous upload running.',
-      'cont-warmup': 'Continuous run stopped during warm-up. Partial results were not saved.',
-      'cont-done': 'Continuous run stopped. Saved to history.'
-    };
-    const phMsg = PH[st] || S.ph || '';
+    const phMsg = S.ph || '';
     this._live = {
       st,
       key: st + '|' + (S.phKey || ''),
       ph: phMsg,
-      rate: (st === 'continuous' || st === 'cont-upload') && R.numeric ? R.eyebrow + ' ' + R.num + ' ' + R.unit : S.live ? phMsg : null
+      rate: S.live ? phMsg : null
     };
     const SUMST = {
       done: 'Test complete.',
@@ -2979,7 +2987,8 @@ class Component extends DCLogic {
     }
     const bytesOnly = unit === 'bytes' && !on(this.props.custom);
     // A Continuous run's summary names what differs from the server defaults (screens.md §1).
-    const contChips = ['continuous', 'cont-upload', 'cont-warmup', 'cont-done'].includes(st) && !custom && !this.props.chips ? [{
+    const isCont = ['continuous', 'cont-upload', 'cont-warmup', 'cont-done'].includes(st);
+    const contChips = isCont ? [{
       t: 'Continuous',
       icon: 'timer'
     }].concat(st === 'cont-upload' ? [{
@@ -2988,11 +2997,13 @@ class Component extends DCLogic {
     }] : [], this.props.runLength && this.props.runLength !== 'none' ? [{
       t: 'Run length 2 h',
       icon: 'hourglass'
-    }] : []) : null;
-    const changedChips = contChips || (bytesOnly && !this.props.chips ? [{
+    }] : []) : [];
+    const ownChips = bytesOnly && !this.props.chips ? [{
       t: 'Units · MB/s',
       icon: 'sliders'
-    }] : customChips);
+    }] : isCont && !custom && !this.props.chips ? [] : customChips;
+    // Continuous is itself the preset, so it stands in for another preset's chip.
+    const changedChips = contChips.concat(isCont ? ownChips.filter(c => !/^(Quick|Extended|Continuous)( · |$)/.test(c.t)) : ownChips);
     return {
       ...base,
       ready: true,
@@ -3028,7 +3039,7 @@ class Component extends DCLogic {
         });
       },
       conn,
-      custom: custom || !!contChips,
+      custom: custom || isCont,
       customChips: changedChips,
       customCount: changedChips.length + ' changed:',
       phases: S.phases,

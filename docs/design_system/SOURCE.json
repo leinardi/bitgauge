@@ -1326,7 +1326,7 @@
       "artifact": "prototype",
       "path": "project/ResultDetail.dc.html",
       "dest": "docs/design_system/prototype/ResultDetail.dc.html",
-      "sha256": "86a8416aecc7e70474026960ff3efa0e8221153400ebe38b3bf5b4fc98251490"
+      "sha256": "1531478743e756da7474669fd7869f5b69dcc4e4a336281fc39f0fd1e1480d16"
     },
     {
       "artifact": "prototype",
@@ -1338,7 +1338,7 @@
       "artifact": "prototype",
       "path": "project/TestScreen.dc.html",
       "dest": "docs/design_system/prototype/TestScreen.dc.html",
-      "sha256": "00520c6ba78b01e8d6fbd652575be2599b5dee0c0cbd7bcba6f425d945ffba7d"
+      "sha256": "55467c8330968252fe1d50131e89751c1ee9372e6fce337c5688544b9e8104a4"
     },
     {
       "artifact": "prototype",

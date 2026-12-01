@@ -456,6 +456,8 @@ class Component extends DCLogic {
         up: resv ? 5 : 6
       },
       rsvOn = cont ? STR.down === 5 : STR.down === 5 || STR.up === 5;
+    // The stopped upload's ramp had opened one stream at 0.8 s and two at 3.1 s.
+    const SUP = npp ? 1 : 2;
     const pl = n => 'plateau: ' + (n === 5 ? 'HTTP/1.1 probe reservation' : 'cap');
     const vsIdle = ' ms vs idle' + (idleSrc !== src ? ' over ' + idleSrc : '');
     const delSt = this.state.del ?? (this.props.demo === 'deleted' ? 'pending' : 'none');
@@ -796,7 +798,9 @@ class Component extends DCLogic {
       num: '—',
       unit: '',
       nc: 'var(--fg-subtle)',
-      sub: 'insufficient data · stopped at ' + USTOP.toFixed(1) + ' s, in warm-up' + (BG ? ' · ' + BG.bytes(SUSED.up) + ' used' : '')
+      state: 'insufficient-data',
+      sub: 'Insufficient data — confirmed steady window shorter than 3 s (stopped in warm-up)',
+      notes: BG ? [BG.bytes(SUSED.up) + ' used'] : undefined
     } : {
       label: 'Upload',
       icon: 'arrow-up',
@@ -866,6 +870,12 @@ class Component extends DCLogic {
       if (H1) return {
         k,
         state: 'unavailable_h1',
+        samples: 0
+      };
+      // A direction without a steady window has no number (measurement §12.4).
+      if (stop && k === 'up') return {
+        k,
+        state: 'unavailable_insufficient',
         samples: 0
       };
       if (RS === 'few-samples' && k === 'up') return {
@@ -951,10 +961,10 @@ class Component extends DCLogic {
       items: DU.map(v => it('info', 'database', 'Data used: ' + fmtB(v), 'This run passed ' + fmtB(v) + '.')).concat(N_FB, N_RSV, N_OH)
     }] : [{
       h: 'Confidence',
-      items: [confLine('down'), stop ? it('warn', 'triangle-alert', 'Upload: insufficient data', 'Stopped at ' + USTOP.toFixed(1) + ' s, still in warm-up, before a 3 s confirmed steady window: no value and no loaded latency.') : confLine('up')]
+      items: [confLine('down')].concat(stop ? [] : [confLine('up')])
     }, {
       h: 'Notices',
-      items: (stop ? [it('neutral', 'circle-minus', 'Test cancelled during upload', 'Latency and download completed.' + (npp ? ' The WebSocket closed ' + WSL + ' s into the download and its reopening was never answered, so no latency probe could be sent during the upload.' : '') + ' Upload stopped at ' + USTOP.toFixed(1) + ' s, so the grade and quality scores use download only.')] : []).concat(N_BUL, N_FB, N_RSV, N_OH)
+      items: (stop ? [it('neutral', 'circle-minus', 'Test cancelled during upload', 'Latency and download completed.' + (npp ? ' The WebSocket closed and its reopening was never answered, so no latency probe could be sent during the upload.' : '') + ' Upload stopped at ' + USTOP.toFixed(1) + ' s, before a 3 s confirmed steady window (still in warm-up), so it has no value.')] : []).concat(N_BUL, N_FB, N_RSV, N_OH)
     }];
     const OHV = OH ? '+' + OHP + ' %' : 'None · 0 %';
     const P = (h, rows) => ({
@@ -966,7 +976,7 @@ class Component extends DCLogic {
     });
     const env = P('Environment', [['Server', 'Basement NAS · v1.4.0'], ['Browser', BRW.name + ' ' + BRW.major], ['OS', BRW.os], ['Client IP', '192.168.1.42'], ['Timer resolution', '0.02 ms'], ['Cross-origin isolated', 'Yes']]);
     const PROTO = RS === 'needs-h2' ? 'HTTP/1.1' : RS === 'not-reported' ? 'not reported' : resv ? 'HTTP/1.1' : 'HTTP/2';
-    const params = cont ? [P('Test', [['Preset', 'Continuous'], ['Phases and order', 'Idle latency → Download (continuous)'], ['Streams', 'Auto · ' + STR.down + ' · ' + pl(STR.down)]]), P('Limits', [['Run length', LONG ? 'None · ran ' + dhm(CEND) : '2 h'], ['Data cap', 'Off · ' + cUsed + ' used']]), P('Measurement', [['Units', 'Bits · Mbit/s'], ['Warm-up', 'Auto · ended at 6.5 s (download)'], ['Ping count', '20'], ['Overhead compensation', OHV], ['Protocol', PROTO]]), env] : [P('Test', [['Preset', 'Standard'], ['Phases and order', 'Idle latency → Download → Upload'], ['Streams', STR.down === STR.up ? 'Auto · ' + STR.down + ' · ' + pl(STR.down) : 'Auto · download ' + STR.down + ' · ' + pl(STR.down) + '; upload ' + STR.up + ' · ' + pl(STR.up)]]), P('Limits', [['Download', '10.0 s · min 10 · max 20'], ['Upload', stop ? USTOP.toFixed(1) + ' s · stopped by you · min 15 · max 25' : '16.0 s · min 15 · max 25'], ['Data cap', 'Off · ' + sUsed.toFixed(2) + ' GB used']]), P('Measurement', [['Units', 'Bits · Mbit/s'], ['Warm-up', stop ? 'Auto · ended at 6.5 s (download); upload stopped in warm-up' : 'Auto · ended at 6.5 s (download), 9.5 s (upload)'], ['Ping count', '20'], ['Overhead compensation', OHV], ['Protocol', PROTO]]), env];
+    const params = cont ? [P('Test', [['Preset', 'Continuous'], ['Phases and order', 'Idle latency → Download (continuous)'], ['Streams', 'Auto · ' + STR.down + ' · ' + pl(STR.down)]]), P('Limits', [['Run length', LONG ? 'None · ran ' + dhm(CEND) : '2 h'], ['Data cap', 'Off · ' + cUsed + ' used']]), P('Measurement', [['Units', 'Bits · Mbit/s'], ['Warm-up', 'Auto · ended at 6.5 s (download)'], ['Ping count', '20'], ['Overhead compensation', OHV], ['Protocol', PROTO]]), env] : [P('Test', [['Preset', 'Standard'], ['Phases and order', 'Idle latency → Download → Upload'], ['Streams', stop ? 'Auto · download ' + STR.down + ' · ' + pl(STR.down) + '; upload ' + SUP : STR.down === STR.up ? 'Auto · ' + STR.down + ' · ' + pl(STR.down) : 'Auto · download ' + STR.down + ' · ' + pl(STR.down) + '; upload ' + STR.up + ' · ' + pl(STR.up)]]), P('Limits', [['Download', '10.0 s · min 10 · max 20'], ['Upload', stop ? USTOP.toFixed(1) + ' s · stopped by you · min 15 · max 25' : '16.0 s · min 15 · max 25'], ['Data cap', 'Off · ' + sUsed.toFixed(2) + ' GB used']]), P('Measurement', [['Units', 'Bits · Mbit/s'], ['Warm-up', stop ? 'Auto · ended at 6.5 s (download); upload stopped in warm-up' : 'Auto · ended at 6.5 s (download), 9.5 s (upload)'], ['Ping count', '20'], ['Overhead compensation', OHV], ['Protocol', PROTO]]), env];
     // Share shows only where the browser can share files (the PNG goes to the system sheet).
     let canShare = false;
     try {
@@ -1316,7 +1326,7 @@ class Component extends DCLogic {
             status: 'skipped'
           } : stop ? {
             status: 'insufficient-data',
-            streams: STR.up,
+            streams: SUP,
             plateau: null,
             bytes: SUSED.up,
             loadedLatency: llJ({
