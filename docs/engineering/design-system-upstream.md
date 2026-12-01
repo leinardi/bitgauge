@@ -38,52 +38,6 @@ natural width (drop `min-width: 0` from `.lb`) and let the value wrap, right-ali
 `min-width: 0; text-align: right; overflow-wrap: break-word`, without `nowrap`), with the build
 date kept on one line. The Vue About page already does this.
 
-### Continuous chart: shade the warm-up, so its label says so
-
-From triage cluster `v03-cont-chart-title`. Kit file `ui_kits/app/TestScreen.jsx`, the Continuous
-states' throughput chart (`chartBase`) and its accessible label.
-
-The kit's label adds "; warm-up shaded" whenever a warm-up band is drawn, but the Continuous states'
-chart draws none, so neither the shading nor the words are there. The chart should shade the run's
-first seconds as warm-up, as every other throughput chart does, so its label says so too. The Vue
-chart already does this.
-
-### Continuous run stopped in its warm-up: the Cancelled state
-
-From triage cluster `v03-cont-stopped-in-warmup`. Kit file `ui_kits/app/TestScreen.jsx`, the
-`cont-warmup` state.
-
-The kit shows a separate Stopped state: "Stopped · During warm-up · not saved" on the gauge, a
-"Continuous run stopped during warm-up" notice, the phase list's "cancelled · in warm-up · 0:06"
-and the Elapsed row "stopped during warm-up". A Continuous run stopped before 3 fully known 1 s
-cells is `partial` with its direction `insufficient-data`, and gets the Cancelled state's Keep in
-history and Download JSON ([ui/screens.md](../features/ui/screens.md), Done: Continuous). It
-should show the Cancelled state: "Cancelled · Partial results · not saved" on the gauge, the phase
-list's "Download done · insufficient data", the "Test cancelled during download" notice, and the
-Duration row "stopped by you", as the Vue Test screen does.
-
-### Continuous states: the settings summary beside other changed settings
-
-From the review of the batch that added its chips. Kit file `prototype/TestScreen.dc.html`
-(`contChips`).
-
-The Continuous chips show only while no other setting differs: with the units in bytes, or with chips
-passed by the Settings board, the summary omits Continuous ("1 changed: Units · MB/s"). It should list
-them before the other changed settings, one chip per setting that differs
-([ui/screens.md](../features/ui/screens.md) section 1), as the Vue summary does.
-
-### Continuous states: the live announcements
-
-From triage cluster `v03-test-continuous-announcement`. Kit file `ui_kits/app/TestScreen.jsx`, the
-live region's messages (`PH`).
-
-The kit announces "Continuous download running.", "Continuous upload running.", and at the end
-"Continuous run stopped. Saved to history." or "Continuous run stopped during warm-up. Partial
-results were not saved.". The live region announces the phase as a standard run does, at most
-every 5 s ("Download, 921 megabits per second", "Upload sending, …"), and the result summary when
-the run ends ([ui/i18n-a11y.md](../features/ui/i18n-a11y.md)). It should announce those, without
-the separate Continuous messages, as the Vue Test screen does.
-
 ### History Compare dialog: its section headers
 
 From triage clusters `v02-compare-rows` and `v02-compare-table-headers`, and
@@ -96,7 +50,8 @@ The kit puts Parameters and Results in a row group each, headed by a `th scope="
 read as row headers. Both should sit in one table body, each section row's cell a column header
 spanning the table, and each metric name a row header (`th scope="row"`)
 ([ui/i18n-a11y.md](../features/ui/i18n-a11y.md#2-accessibility)). The Vue Compare dialog already
-does this.
+does this. The markup is the `Table` component's (`components/src/Table.jsx`), so the fix goes
+with the batch of component source and CSS.
 
 ### HTTP loaded responsiveness rows: each direction named in text
 
@@ -148,58 +103,6 @@ is open the header's server status and the page's announcements (the Test screen
 the save status) are silenced. A server that goes offline while the share dialog is open, for
 example, is never heard. The page behind the dialog should stay inert except for its `aria-live`
 regions, which keep announcing, as the Vue app does (Reka's `hideOthers` leaves them exposed).
-
-### Run stopped in the upload: the Result detail and the stop notice
-
-From triage clusters `v03-stopped-upload-tile`, `v03-stopped-confidence-card`,
-`v03-stopped-probe-sentence`, `v03-stopped-streams-row`, `feature-stop-notice-v02` and
-`v03-path-b-standard-wording`. Kit files `ui_kits/app/ResultDetail.jsx` and
-`ui_kits/app/TestScreen.jsx`, the run stopped in the upload's warm-up (`not-saved-partial`,
-`ll-no-steady-window`, `ll-no-probe-path`) and the Test screen's Cancelled state.
-
-- **Results tile.** The Result detail's upload tile reads "— insufficient data · stopped at 3.1 s,
-  in warm-up · 4.2 MB used" with no pill. It should read as the kit's own Test screen and
-  [ui/flows.md](../features/ui/flows.md#4-cancel-mid-test) §4 word it: an "Insufficient
-  data" pill and "Insufficient data — confirmed steady window shorter than 3 s (stopped in
-  warm-up)".
-- **HTTP loaded responsiveness.** `respOf` ignores the stop, so the stopped upload keeps the
-  complete run's "980 RPM · 13 samples". A direction without a steady window has no number
-  ([measurement.md](../features/measurement.md#124-states) §12.4, `unavailable_insufficient`):
-  it should read "not enough samples", as the kit's own Test screen does.
-- **Confidence.** The confidence card adds "Upload: insufficient data — Stopped at 3.1 s, still in
-  warm-up…". A confidence line belongs to a measured direction (normal, low or cpu-bound,
-  [measurement.md](../features/measurement.md#16-confidence-and-notices) §16); the stopped upload
-  should have none.
-- **Stop notice.** The Test screen's notice (the Cancelled state and the stopped cases) ends "…so
-  it has no value and no loaded latency. The grade and quality scores use download only.", and the
-  Result detail's ends "Upload stopped at 3.1 s, so the grade and quality scores use download
-  only." Both should end as flows.md §4 writes it: "Upload stopped at 3.1 s, before a 3 s confirmed
-  steady window (still in warm-up), so it has no value." The quality scores already name their
-  basis, and the load card says there is no loaded latency.
-- **Lost probe path.** The notice's sentence names the time: "The WebSocket closed 9.7 s into the
-  download…". The result does not record when the WebSocket closed, so the sentence should read
-  "The WebSocket closed and its reopening was never answered, so no latency probe could be sent
-  during the upload.", as flows.md §4 writes it.
-- **Streams row.** Test parameters reads "Auto · 6 · plateau: cap", although the kit's own JSON
-  gives the stopped upload no plateau. When the directions' counts or plateaus differ, the row
-  names each direction: "Auto · download 6 · plateau: cap; upload 2".
-
-The Vue Test screen and Result detail already do all of this.
-
-### Upload interrupted: the responsiveness of an HTTP/1.1 run
-
-From triage cluster `v03-upload-interrupted-responsiveness`. Kit file `ui_kits/app/TestScreen.jsx`,
-the `upload-interrupted` state's load card and live announcement.
-
-Only HTTP/1.1 ends an upload at its first failed request; over HTTP/2 the request becomes a gap
-and the upload carries on ([measurement.md](../features/measurement.md#5-adaptive-duration) §5,
-"Timeouts and failures"). The kit's own
-connection strip gives this state Protocol HTTP/1.1, but its load card (`respB(1420, 960)`) and
-its announcement read "over HTTP/2: download 1,420 round trips per minute, measured; upload 960
-round trips per minute, measured". Over HTTP/1.1 the HTTP loaded responsiveness is unavailable:
-both should read "over HTTP/1.1: download unavailable, needs HTTP/2 or HTTP/3 at the reverse
-proxy; upload unavailable, needs HTTP/2 or HTTP/3 at the reverse proxy", as the Vue Test screen
-does.
 
 ### Toasts: float over the page
 
