@@ -707,10 +707,11 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .ph { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .ph-r { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .ph-r .ic { display: inline-flex; flex: none; }
-.ph-r .nm { font-size: var(--text-sm); font-weight: var(--weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ph-r .mt { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-caption); color: var(--fg-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The name never shrinks and a long detail wraps, so neither is cut. */
+.ph-r .nm { flex: none; font-size: var(--text-sm); font-weight: var(--weight-semibold); white-space: nowrap; }
+.ph-r .mt { margin-left: auto; min-width: 0; font-family: var(--font-mono); font-size: var(--text-caption); color: var(--fg-subtle); text-align: right; line-height: var(--lh-snug); text-wrap: pretty; }
 .ph.stacked .ph-r { flex-wrap: wrap; row-gap: var(--space-0-5); }
-.ph.stacked .ph-r .mt { margin-left: 0; flex-basis: 100%; white-space: normal; line-height: var(--lh-snug); }
+.ph.stacked .ph-r .mt { margin-left: 0; flex-basis: 100%; text-align: left; }
 
 .ph-bar { order: -1; height: var(--progress-h); border-radius: var(--radius-2xs); background: var(--surface-3); overflow: hidden; }
 .ph-bar > span,
@@ -830,6 +831,11 @@ button.chip:hover { background: var(--surface-3); color: var(--fg); }
 .gauge-note { font-family: var(--font-mono); font-size: var(--text-micro); color: var(--fg-subtle); }
 .gauge-inner { display: flex; align-items: center; gap: var(--space-1-25); font-family: var(--font-mono); font-size: var(--text-caption); color: var(--fg-muted); }
 .gauge-inner .ic { color: var(--series-upload); display: inline-flex; }
+/* Pulled up toward the unit, clear of the bottom tick labels. */
+.gauge-rd .gauge-inner { margin-top: calc(-1 * var(--space-1-5)); }
+/* The inner value's qualifiers, under the dial: they do not fit between the bottom tick labels. */
+.gauge-inner-note { max-width: 100%; font-family: var(--font-mono); font-size: var(--text-caption); line-height: var(--lh-compact); color: var(--fg-muted); text-align: center; text-wrap: balance; }
+.gauge-inner-note .ic { color: var(--series-upload); display: inline-flex; vertical-align: text-bottom; margin-right: var(--space-1-25); }
 .gauge-st-ic { display: flex; margin-bottom: var(--space-1); }
 .gauge-title { font-size: var(--type-state-title); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--lh-tight); color: var(--fg); }
 .gauge.compact .gauge-title { font-size: var(--type-state-title-compact); }

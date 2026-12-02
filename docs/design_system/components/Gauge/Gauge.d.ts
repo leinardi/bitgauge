@@ -36,6 +36,8 @@ export interface GaugeProps {
   inner?: number;
   /** Text for the inner arc so it is not colour-only, e.g. "438 Mbit/s upload". */
   innerLabel?: string;
+  /** The inner value's qualifiers, on a line under the dial, e.g. "upload · low confidence: insufficient samples". */
+  innerNote?: string;
   /** Arc colour. @default "var(--series-download)" */
   color?: string;
   /** "Download", "Upload · sending", "Latency", "Auto-start in". */

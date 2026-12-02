@@ -30,10 +30,10 @@
     "Other"
   ],
   "lastChange": {
-    "at": "2026-12-01T16:49:48Z",
+    "at": "2026-12-02T18:03:48Z",
     "by": "Roberto",
-    "note": "Upstream fixes: z-nav under overlays, keycap tokens, phone target rule.",
-    "via": "Claude (chat)"
+    "note": "Upstream fixes: Gauge innerNote under the dial, phase step details wrap.",
+    "via": "Claude Code"
   },
   "layout": "files",
   "libraries": [

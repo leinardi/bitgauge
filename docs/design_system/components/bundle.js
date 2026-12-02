@@ -1779,6 +1779,7 @@ function Gauge({
   peak,
   inner,
   innerLabel,
+  innerNote,
   color = 'var(--series-download)',
   eyebrow,
   eyebrowIcon,
@@ -1997,7 +1998,15 @@ function Gauge({
     name: "arrow-up",
     size: 12,
     stroke: 2.25
-  })), innerLabel) : null))), /*#__PURE__*/React.createElement("span", {
+  })), innerLabel) : null))), innerNote ? /*#__PURE__*/React.createElement("span", {
+    className: "gauge-inner-note"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ic"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "arrow-up",
+    size: 12,
+    stroke: 2.25
+  })), innerNote) : null, /*#__PURE__*/React.createElement("span", {
     className: "gauge-cap"
   }, caption), sub ? /*#__PURE__*/React.createElement("span", {
     className: "gauge-sub"

@@ -1398,7 +1398,7 @@ class Component extends DCLogic {
         lx: pl - 6,
         xy: h - 14,
         scale: log ? 'log' : 'linear',
-        aria: `${title} trend, ${P.length} results, ${hollow} partial or error`
+        aria: `${title} trend, ${P.length} ${P.length === 1 ? 'result' : 'results'}, ${hollow} partial or error`
       };
     };
     let trends = [mkTrend('down', 'Download', 'arrow-down', 'var(--series-download)', true), mkTrend('up', 'Upload', 'arrow-up', 'var(--series-upload)', true), mkTrend('lat', 'Idle latency', 'activity', 'var(--series-latency)', false)];

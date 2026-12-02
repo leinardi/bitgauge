@@ -14,12 +14,14 @@ it. Product behaviour (BitGauge repo): `features/measurement.md` §14, `features
 - **Peak tick:** download = steady-window p90 so far, hidden while warming up. Upload: **none while
   running** (the gauge shows sending progress, not a measurement). Continuous: p90, last hour.
 - **Inner arc:** on completion, shows the upload headline, with `innerLabel` text ("438 Mbit/s upload") so
-  it is not colour-only.
+  it is not colour-only. Its qualifiers, when it has any ("low confidence: insufficient samples"), go in
+  `innerNote`, a line under the dial: they do not fit between the bottom tick labels.
 - Inside the dial: eyebrow (phase, e.g. "Upload · sending"), readout (Plex Mono 500,
   `--type-gauge-readout` 58 px / compact 46 px), separate unit span, one mono `note` line
   ("median 3.1 · ping 12 of 20", "avg so far 598 · peak 612", "Esc cancels").
-- Under the dial: the caption naming the current window (`log scale · 100 kbit/s – 1 Gbit/s · auto`,
-  optionally `· session average`), then an optional `sub` line (overhead compensation).
+- Under the dial: the `innerNote` line when set, then the caption naming the current window
+  (`log scale · 100 kbit/s – 1 Gbit/s · auto`, optionally `· session average`), then an optional
+  `sub` line (overhead compensation).
 - Size: 300 px; 272 px in the compact layout. Screens never pass font sizes.
 
 ## Units
