@@ -75,3 +75,38 @@ From the parity run on the artifact prototype (`settings/advanced`). Kit file
 The kit always says "Preset default: 20." While the chosen preset is the server's default one, the
 value is the server's, and the help should say "Server default: 20.", as the Vue app does: a setting
 counts as changed against the server default ([ui/screens.md](../features/ui/screens.md), Settings).
+
+### End of a run: the polite live region's last message
+
+From the parity run on the artifact prototype (`test/complete`, `test/slowdone`, `test/error` and
+the `test/cancelled*` and `test/cont-*` states). Kit file `prototype/TestScreen.dc.html`, the
+live region's phase message (`ph`).
+
+When a run ends, the kit's live region still holds the last direction's headline ("Upload result:
+438 megabits per second", "Download finished without a number"). The last direction to finish has
+no announcement of its own: the region is emptied when the run ends, however it ends, and the
+result summary ("Test complete. Download … Upload …", "Partial result: the test was stopped early.
+…", "Test failed. …") is the run's last message
+([ui/i18n-a11y.md](../features/ui/i18n-a11y.md#21-live-region-for-the-gauge)). The Vue app already
+does this.
+
+### Result detail: Keep in history for an unsaved result
+
+From the parity run on the artifact prototype (`result/not-saved-partial`,
+`result/ll-no-probe-path`, `result/ll-no-steady-window`). Kit file
+`prototype/ResultDetail.dc.html`, the not-saved notice.
+
+For a partial or error result that is not saved, the kit offers only Download JSON ("… Download JSON
+to keep it."). The Result detail of an unsaved result offers the same Keep in history, with its
+undo, as the Test screen, so viewing the details does not discard it
+([ui/flows.md](../features/ui/flows.md#4-cancel-mid-test), step 5). The Vue app already does this.
+
+### Continuous done: the plateau reason beside the stream count
+
+From the parity run on the artifact prototype (`test/cont-done`). Kit file
+`prototype/TestScreen.dc.html`, the connection info's stream count (`plateauD`).
+
+After a Continuous run with an automatic stream count, the kit shows "Streams 6 auto" without its
+plateau reason. Once a run has ended, the stream count carries its plateau reason afterwards
+("6 auto · plateau: cap"), as after a standard run
+([ui/screens.md](../features/ui/screens.md), Connection info). The Vue app already does this.
