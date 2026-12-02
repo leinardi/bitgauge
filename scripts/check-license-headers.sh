@@ -59,8 +59,9 @@ HEADER_WINDOW=25
 
 # The one accepted provenance line, after its comment marker (//, # or *).
 PROVENANCE_RE='^[[:space:]]*(//|#|\*)[[:space:]]*Adapted from [A-Za-z0-9._-]+/[^ ]+ at [0-9a-f]{7,40}, (MIT|Apache-2\.0), Copyright \(c\) [0-9]{4} [^ ].*[^ ,.]$'
-# Any line that claims an adaptation.
-PROVENANCE_CLAIM_RE='^[[:space:]]*(//|#|\*)[[:space:]]*Adapted from '
+
+# The separator of read_headers' fields (ASCII unit separator).
+FIELD=$'\x1f'
 
 REQUIRED_LINES=(
 	"This file is part of BitGauge."
@@ -133,29 +134,36 @@ is_exempt() {
 	return 1
 }
 
-has_header() {
-	local path="$1" head line
-	head="$(head -n "${HEADER_WINDOW}" -- "${path}")"
-
-	for line in "${REQUIRED_LINES[@]}"; do
-		if [[ ${head} != *"${line}"* ]]; then
-			return 1
-		fi
-	done
-
-	return 0
-}
-
-# Prints the provenance lines of the file's opening lines that do not have the accepted shape.
-bad_provenance() {
-	local path="$1"
-	head -n "$((HEADER_WINDOW + 5))" -- "${path}" | grep -E "${PROVENANCE_CLAIM_RE}" | grep -Ev "${PROVENANCE_RE}" || [[ $? -eq 1 ]]
+# Reads the opening lines of every file named on stdin, NUL-separated, in one awk process: starting
+# several per file took seconds on every commit. Prints "header path" for a file whose header window
+# holds every required line, and "provenance path line" for each opening line that claims an
+# adaptation, the fields separated by FIELD, since a path may hold a space or a tab. An empty file
+# prints nothing, so it counts as missing its header. The leading ./ of each path keeps awk from
+# reading one with an = in it as an assignment.
+read_headers() {
+	# shellcheck disable=SC2016 # the $ are awk's; ShellCheck knows awk's program only without xargs
+	LC_ALL=C xargs -0 -r awk -v OFS="${FIELD}" -v window="${HEADER_WINDOW}" -v required="$(printf '%s\t' "${REQUIRED_LINES[@]}")" '
+		BEGIN { wanted = split(required, lines, "\t") - 1 }
+		FNR == 1 { path = substr(FILENAME, 3); found = 0; for (i = 1; i <= wanted; i++) seen[i] = 0 }
+		FNR > window + 5 { nextfile }
+		FNR <= window {
+			for (i = 1; i <= wanted; i++)
+				if (!seen[i] && index($0, lines[i])) {
+					seen[i] = 1
+					if (++found == wanted) print "header", path
+				}
+		}
+		/^[[:space:]]*(\/\/|#|\*)[[:space:]]*Adapted from / { print "provenance", path, $0 }
+	'
 }
 
 COMMON_FILES="$(mk_common_files)"
+governed=()
 missing=()
 malformed=()
-checked=0
+last_malformed=""
+declare -A headed=()
+status=0
 
 while IFS= read -r -d '' path; do
 	if ! is_governed "${path}" || is_exempt "${path}"; then
@@ -163,22 +171,33 @@ while IFS= read -r -d '' path; do
 	fi
 
 	# A tracked file deleted in the working tree is not this check's concern.
-	if [[ ! -f ${path} ]]; then
-		continue
-	fi
-
-	checked=$((checked + 1))
-
-	if ! has_header "${path}"; then
-		missing+=("${path}")
-	fi
-
-	if [[ -n "$(bad_provenance "${path}")" ]]; then
-		malformed+=("${path}")
+	if [[ -f ${path} ]]; then
+		governed+=("${path}")
 	fi
 done < <(git ls-files -z)
 
-status=0
+if [[ ${#governed[@]} -eq 0 ]]; then
+	echo "No governed source file found; the check would read nothing." >&2
+	exit 1
+fi
+
+# A file awk cannot read fails the check, beside being listed below when its header was not seen.
+headers="$(printf './%s\0' "${governed[@]}" | read_headers)" || status=1
+
+while IFS="${FIELD}" read -r kind path line; do
+	if [[ ${kind} == header ]]; then
+		headed["${path}"]=1
+	elif [[ ${kind} == provenance && ! ${line} =~ ${PROVENANCE_RE} && ${last_malformed} != "${path}" ]]; then
+		malformed+=("${path}")
+		last_malformed="${path}"
+	fi
+done <<<"${headers}"
+
+for path in "${governed[@]}"; do
+	if [[ -z ${headed["${path}"]:-} ]]; then
+		missing+=("${path}")
+	fi
+done
 
 if [[ ${#missing[@]} -gt 0 ]]; then
 	echo "These files lack the BitGauge GPL-3.0-or-later header:" >&2
@@ -198,4 +217,4 @@ if [[ ${status} -ne 0 ]]; then
 	exit "${status}"
 fi
 
-echo "License headers: ${checked} files checked, all carry the GPL-3.0-or-later header."
+echo "License headers: ${#governed[@]} files checked, all carry the GPL-3.0-or-later header."

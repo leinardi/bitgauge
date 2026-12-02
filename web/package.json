@@ -8,7 +8,7 @@
     "dev:demo": "VITE_DEMO=1 vite",
     "build": "vite build",
     "build:demo": "VITE_DEMO=1 vite build --outDir dist-demo",
-    "typecheck": "vue-tsc --noEmit -p tsconfig.node.json && vue-tsc --noEmit -p tsconfig.engine.json && vue-tsc --noEmit -p tsconfig.json && vue-tsc --noEmit -p tsconfig.e2e.json && vue-tsc --noEmit -p tsconfig.parity.json",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.node.json --incremental --tsBuildInfoFile .cache/typecheck-node.tsbuildinfo && vue-tsc --noEmit -p tsconfig.engine.json --incremental --tsBuildInfoFile .cache/typecheck-engine.tsbuildinfo && vue-tsc --noEmit -p tsconfig.json --incremental --tsBuildInfoFile .cache/typecheck-app.tsbuildinfo && vue-tsc --noEmit -p tsconfig.e2e.json --incremental --tsBuildInfoFile .cache/typecheck-e2e.tsbuildinfo && vue-tsc --noEmit -p tsconfig.parity.json --incremental --tsBuildInfoFile .cache/typecheck-parity.tsbuildinfo",
     "lint": "eslint src e2e parity '*.config.ts' --max-warnings 0 --cache --cache-strategy content --cache-location .cache/eslint",
     "lint:fix": "eslint src e2e parity '*.config.ts' --fix --max-warnings 0 --cache --cache-strategy content --cache-location .cache/eslint",
     "test": "vitest run",
