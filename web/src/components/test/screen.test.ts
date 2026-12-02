@@ -103,6 +103,14 @@ describe('phaseSteps', () => {
     expect(gaugeInput(ended, { ...context, units: 'bits', server: 'nas' }).note).toContain('low confidence')
   })
 
+  it('puts the inner upload\'s qualifiers under the dial, not in its label', () => {
+    const result = resultFixture()
+    result.upload!.confidence = { level: 'low', reasons: ['insufficient-samples'] }
+    const gauge = gaugeInput(run({ status: 'ended', result }), { ...context, units: 'bits', server: 'nas' })
+    expect(gauge.innerLabel).toBe(`438${NB}Mbit/s upload`)
+    expect(gauge.innerNote).toBe('upload · low confidence: insufficient samples')
+  })
+
   it('shows every configured phase pending, with the durations, between runs', () => {
     const steps = phaseSteps(run({ status: 'idle', phases: phases({ idle: 'finished' }) }), SETTINGS, 'en')
     expect(steps).toEqual([

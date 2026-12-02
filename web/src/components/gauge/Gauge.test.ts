@@ -157,6 +157,9 @@ describe('the gauge', () => {
     const done = gauge({ value: 6e8, inner: 4.38e8, direction: 'download', note: 'avg so far 597 · peak 610', innerLabel: '438 Mbit/s upload' })
     expect(done.get('[data-testid="gauge-note"]').text()).toBe('avg so far 597 · peak 610')
     expect(done.get('[data-testid="gauge-inner-label"]').text()).toBe('438 Mbit/s upload')
+    expect(done.find('[data-testid="gauge-inner-note"]').exists()).toBe(false)
+    const noted = gauge({ value: 6e8, inner: 2.1e5, direction: 'download', innerLabel: '210 kbit/s upload', innerNote: 'upload · low confidence: insufficient samples' })
+    expect(noted.get('[data-testid="gauge-inner-note"]').text()).toBe('upload · low confidence: insufficient samples')
   })
 
   it('draws the value arc as a fraction of the track', () => {

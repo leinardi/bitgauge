@@ -161,9 +161,9 @@ const rows = computed(() =>
           class="flex-none"
           :style="{ color: row.marker.color }"
         />
-        <span class="truncate text-(length:--text-sm) font-semibold">{{ row.name }}</span>
+        <span class="flex-none text-(length:--text-sm) font-semibold whitespace-nowrap">{{ row.name }}</span>
         <span
-          class="ml-auto truncate font-mono text-(length:--text-caption) text-subtle-foreground max-desktop:ml-0 max-desktop:basis-full max-desktop:leading-(--lh-snug) max-desktop:whitespace-normal"
+          class="ml-auto min-w-0 text-right font-mono text-(length:--text-caption) leading-(--lh-snug) text-pretty text-subtle-foreground max-desktop:ml-0 max-desktop:basis-full max-desktop:text-left"
           data-testid="phase-meta"
         >{{ row.meta }}</span>
       </div>
