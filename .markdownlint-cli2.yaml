@@ -40,6 +40,8 @@ gitignore: true
 ignores:
   # The design snapshot is never hand-edited (docs/internal/design-export.md).
   - docs/design_system/**
+  # The Contributor Covenant, kept verbatim.
+  - CODE_OF_CONDUCT.md
   # Third-party skills tracked in skills-lock.json.
   - .agents/skills/fallow/**
   - .agents/skills/vue-best-practices/**

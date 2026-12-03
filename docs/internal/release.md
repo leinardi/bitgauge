@@ -44,7 +44,7 @@ does it before its first dispatch, dry runs included.
 1. Make sure `main` is green, the accuracy harness's CI tier passes when dispatched by hand
    (`harness.yaml`), and its manual floor and ceiling tiers and the real Safari and iOS checks have
    passed for this commit and are recorded in
-   [`engineering/harness-runs/<version>.md`](qa/harness-runs/README.md), the first being
+   [`qa/harness-runs/<version>.md`](qa/harness-runs/README.md), the first being
    `0.1.0.md`. A release is blocked until they have ([features/technical-stack/testing.md
    §6](../features/technical-stack/testing.md#6-ci-placement)). v0.1.0 was the one exception: it
    shipped on the CI tier alone, by the maintainer's decision, and
