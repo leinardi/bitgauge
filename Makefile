@@ -33,7 +33,7 @@ MK_COMMON_FILES := docker.mk help.mk pre-commit.mk web.mk parity.mk rust.mk rust
 DOCS_UV_PROJECT := tools/docs
 
 # Repo-local snippets that are NOT in make-common
-MK_LOCAL_FILES := run.mk e2e.mk verify.mk audit-deps.mk docker-run.mk image-test.mk harness.mk idle-measure.mk
+MK_LOCAL_FILES := run.mk e2e.mk verify.mk audit-deps.mk docker-run.mk image-test.mk harness.mk idle-measure.mk screenshots.mk
 
 MK_COMMON_BOOTSTRAP_SCRIPT := $(REPO_ROOT)/scripts/bootstrap-mk-common.sh
 
