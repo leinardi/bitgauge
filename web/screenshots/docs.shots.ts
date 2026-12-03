@@ -98,6 +98,8 @@ for (const scheme of SCHEMES) {
   test(`history ${scheme}`, async ({ page }) => {
     await open(page, scheme, { scenario: 'idle', history: 'populated' }, 'history')
     await expect(page.getByRole('heading', { name: 'History' })).toBeVisible()
+    // The heading renders before the stored results load; wait for the rows.
+    await expect(page.getByTestId('history-row').first()).toBeVisible()
     await shoot(page, 'history', scheme, GRID_HEIGHT)
   })
 }

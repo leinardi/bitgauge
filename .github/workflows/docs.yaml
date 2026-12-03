@@ -20,11 +20,12 @@ permissions:
 env:
   DOCS_UV_PROJECT: tools/docs
 
-# A pull request's runs share one group per branch, so a newer push cancels the older build. Every
+# A pull request's runs share one group per pull request number (a branch name can repeat across
+# forks), so a newer push cancels the older build. Every
 # other run shares pages-<ref>, and a deployment is never cancelled half-way: a newer push to main
 # waits for the running one (GitHub keeps only the newest pending run, which is the one to deploy).
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('{0} @ {1}', github.workflow, github.head_ref) || format('pages-{0}', github.ref) }}
+  group: ${{ github.event_name == 'pull_request' && format('{0} @ pr-{1}', github.workflow, github.event.pull_request.number) || format('pages-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

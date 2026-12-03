@@ -26,11 +26,13 @@ MK_LOCAL_SCREENSHOTS_INCLUDED := 1
 # installed, then shrinks the PNGs without loss.
 
 SCREENSHOTS_DIR ?= $(REPO_ROOT)/docs/assets/screenshots
+# Absolute, so that npm (which runs from web/) and optipng see the same directory.
+_SCREENSHOTS_OUT = $(abspath $(SCREENSHOTS_DIR))
 
 .PHONY: docs-screenshots
 docs-screenshots: $(WEB_INSTALLED) ## Regenerate the docs site's screenshots of the web app into docs/assets/screenshots
-	SCREENSHOTS_DIR="$(SCREENSHOTS_DIR)" npm --prefix "$(WEB_DIR)" run screenshots
-	@if command -v optipng >/dev/null; then optipng -quiet -o2 "$(SCREENSHOTS_DIR)"/*.png; \
+	SCREENSHOTS_DIR="$(_SCREENSHOTS_OUT)" npm --prefix "$(WEB_DIR)" run screenshots
+	@if command -v optipng >/dev/null; then optipng -quiet -o2 "$(_SCREENSHOTS_OUT)"/*.png; \
 	  else echo "optipng not installed: the PNGs are left as Chromium wrote them" >&2; fi
 
 endif  # MK_LOCAL_SCREENSHOTS_INCLUDED
