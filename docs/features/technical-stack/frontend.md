@@ -123,7 +123,8 @@ Pages orchestrate, components render, composables hold state, `api/` talks to th
   COEP are satisfied.
 - Module Workers are supported by every target browser (current Chromium, Firefox and Safari).
 - The engine chunk has no dependency on Vue, Tailwind or component code. Its budget, in bytes
-  of minified output, lives in [`.chunk-budget`](../../../.chunk-budget) and is enforced by the
+  of minified output, lives in [`.chunk-budget`](https://github.com/leinardi/bitgauge/blob/main/.chunk-budget)
+  and is enforced by the
   `chunk-size` step of `web.yaml` ([build-packaging.md §4](build-packaging.md#4-ci-workflows)).
   The path B prober, the quality scores and the Continuous retention stay inside that budget.
 - The application's chunks take from the engine only `engine/messages.ts`'s runtime exports
@@ -298,7 +299,8 @@ Details: [../ui/i18n-a11y.md](../ui/i18n-a11y.md).
 - Visual design comes from the BitGauge Design System artifact on claude.ai, called the export here;
   shadcn-vue defaults cover what it does not, and nothing visual is hand-authored. Its source and
   precedence are in
-  [../../internal/design-export.md](../../internal/design-export.md#design-export). The files the
+  [../../internal/design-export.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/design-export.md#design-export).
+  The files the
   app ships from it are vendored unchanged in `web/design/`: `tokens.css`, `colors_and_type.css`,
   `base.css`, `fonts/` and `assets/` (icons, web manifest).
 - `styles/` imports the export's `colors_and_type.css`, which imports `tokens.css` (the generated

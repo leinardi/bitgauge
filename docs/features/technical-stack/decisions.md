@@ -26,7 +26,7 @@ The Vue SPA is built before the binary and embedded with `include_dir`; one bina
 image, one port. Simple to deploy next to other homelab services, nothing to keep in sync between a
 frontend and a backend deployment. The server was first written in Go and then ported to Rust; the
 port and its reasons are recorded in
-[rust-port.md](../../internal/history/rust-port.md).
+[rust-port.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/history/rust-port.md).
 
 **Not chosen:** separate frontend container or static hosting (two artifacts and a CORS setup for
 no benefit).
@@ -249,7 +249,8 @@ Dependabot monthly (`cargo`, `npm`, `docker`, `github-actions`, `pre-commit`). T
 platform image in `release.yaml` before anything is pushed, and the release binaries carry build
 provenance attestations. A version tag, git or image, never moves: base-image fixes ship as a new
 release, and the release model follows swarm-scheduler-exporter's, which has shipped releases
-([release.md](../../internal/release.md)). GHCR only was decided by the user on 2026-10-08; Trivy
+([release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md)).
+GHCR only was decided by the user on 2026-10-08; Trivy
 gating, binary attestations and the build-before-tag release model on 2026-10-09; dropping the
 weekly rebuild on 2026-10-11.
 

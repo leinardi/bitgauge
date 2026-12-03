@@ -11,14 +11,17 @@ package map is [technical-stack/backend.md §1](technical-stack/backend.md#1-pac
 
 ## 1. One Binary
 
-```text
-                                 ┌────────── bitgauge (one static Rust binary) ──────────┐
- browser ──TLS/h2──▶ reverse ──HTTP/1.1──▶ hyper    ─▶ middleware ─▶ axum router        │
- (SPA + Worker)      proxy       │                                    ├─ SPA (embedded)  │
-                     (Traefik,   │                                    ├─ /api/v1/*       │
-                      Caddy,     │                                    ├─ compat groups   │
-                      nginx)     │                                    └─ /metrics        │
-                                 └───────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+  browser["browser<br>(SPA + Worker)"] -- "TLS/h2" --> proxy["reverse proxy<br>(Traefik, Caddy, nginx)"]
+  proxy -- "HTTP/1.1" --> hyper
+  subgraph bitgauge ["bitgauge (one static Rust binary)"]
+    hyper --> middleware --> router["axum router"]
+    router --> spa["SPA (embedded)"]
+    router --> api["/api/v1/*"]
+    router --> compat["compat groups"]
+    router --> metrics["/metrics"]
+  end
 ```
 
 - One process, one image, one port (8080). Subcommands: `serve` (the default) and `healthcheck`.
@@ -29,26 +32,27 @@ package map is [technical-stack/backend.md §1](technical-stack/backend.md#1-pac
 
 ## 2. Request Path
 
-```text
-browser ─▶ proxy: TLS, HTTP/2 or HTTP/1.1, X-Forwarded-For
-        ─▶ BitGauge's hyper server (plain HTTP/1.1, request-head and idle deadlines)
-        ─▶ middleware chain
-             1. panic recovery
-             2. client IP (trusted proxies only)
-             3. security headers: on SPA responses the full set (CSP, COOP/COEP/CORP,
-                Referrer-Policy, …); on every response, API and compat included,
-                X-Content-Type-Options: nosniff; CORS per route group
-             4. structured logging (debug level only) and Prometheus instrumentation
-             5. rate limiting (throughput route groups only)
-        ─▶ axum router under server.base_path
-             ├─ SPA group:        /, /result/{id}, /history, /settings, /about, /assets/*,
-             │                    and the root assets: /favicon.svg, /favicon-16.png,
-             │                    /favicon-32.png, /apple-touch-icon.png, /icon-192.png,
-             │                    /icon-512.png, /icon-512-maskable.png, /site.webmanifest
-             ├─ native API group: /api/v1/{download,upload,ping,small,ws,info}
-             ├─ compat groups:    OpenSpeedTest, LibreSpeed, networkQuality (each optional)
-             └─ operations:       /metrics (optional)
-        ─▶ handlers
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 480}}}%%
+flowchart TD
+  browser --> proxy["proxy: TLS, HTTP/2 or HTTP/1.1, X-Forwarded-For"]
+  proxy --> hyper["BitGauge's hyper server<br>(plain HTTP/1.1, request-head and idle deadlines)"]
+  hyper --> m1
+  subgraph chain ["middleware chain"]
+    m1["1. panic recovery"] --> m2["2. client IP (trusted proxies only)"]
+    m2 --> m3["3. security headers: on SPA responses the full set<br>(CSP, COOP/COEP/CORP, Referrer-Policy, …)#59; on every response,<br>API and compat included, X-Content-Type-Options: nosniff#59;<br>CORS per route group"]
+    m3 --> m4["4. structured logging (debug level only)<br>and Prometheus instrumentation"]
+    m4 --> m5["5. rate limiting (throughput route groups only)"]
+  end
+  m5 --> router["axum router under server.base_path"]
+  router --> spa["SPA group: /, /result/{id}, /history, /settings, /about, /assets/*,<br>and the root assets: /favicon.svg, /favicon-16.png,<br>/favicon-32.png, /apple-touch-icon.png, /icon-192.png,<br>/icon-512.png, /icon-512-maskable.png, /site.webmanifest"]
+  router --> native["native API group: /api/v1/{download,upload,ping,small,ws,info}"]
+  router --> compat["compat groups: OpenSpeedTest, LibreSpeed,<br>networkQuality (each optional)"]
+  router --> ops["operations: /metrics (optional)"]
+  spa --> handlers
+  native --> handlers
+  compat --> handlers
+  ops --> handlers
 ```
 
 The exact middleware order and handler rules are in
@@ -278,14 +282,20 @@ or to start, and every later `start` ends at once the same way.
 
 ### 5.1 Download
 
-```text
-Worker (stream k)                        proxy                      BitGauge
-  │ fetch GET /api/v1/download?bytes=N ───▶│──────────────────────────▶│ write N bytes from the
-  │                                        │                           │ random buffer (no alloc)
-  │◀── chunk ──────────────────────────────│◀──────────────────────────│
-  │ t = performance.now(); S_down[bucket(t)] += chunk.length; discard chunk
-  │◀── chunk … last chunk ─────────────────│◀──────────────────────────│
-  │ request done: rate_s, next size; issue next request on stream k immediately
+```mermaid
+sequenceDiagram
+  participant W as Worker (stream k)
+  participant P as proxy
+  participant B as BitGauge
+  W->>P: fetch GET /api/v1/download?bytes=N
+  P->>B: GET /api/v1/download?bytes=N
+  Note right of B: write N bytes from the<br>random buffer (no alloc)
+  B-->>P: chunk
+  P-->>W: chunk
+  Note over W: t = performance.now()#59; S_down[bucket(t)] += chunk.length#59; discard chunk
+  B-->>P: chunk … last chunk
+  P-->>W: chunk … last chunk
+  Note over W: request done: rate_s, next size#59;<br>issue next request on stream k immediately
 ```
 
 Every chunk lands in a client-side 100 ms bucket; the series is exact and live
@@ -293,15 +303,18 @@ Every chunk lands in a client-side 100 ms bucket; the series is exact and live
 
 ### 5.2 Upload (Grid-Aligned Server Arrival Counts)
 
-```text
-Worker (stream k)                        proxy                      BitGauge
-  │ t_send; XHR POST /api/v1/upload ──────▶│──── body (streamed) ─────▶│ for each read:
-  │   upload.onprogress ─▶ gauge only      │                           │   cell = grid(now)
-  │                                        │                           │   counts[cell] += n
-  │                                        │                           │ body fully drained
-  │◀── 200 {epoch, bucketMs, firstBucket, buckets[], bytes, startMs, durationMs} + Server-Timing: bg-recv ──│
-  │ t_done; validate bytes and epoch; S_up[firstBucket + i] += buckets[i]
-  │ recompute watermark C and window end W_end; issue next request on stream k
+```mermaid
+sequenceDiagram
+  participant W as Worker (stream k)
+  participant P as proxy
+  participant B as BitGauge
+  W->>P: t_send#59; XHR POST /api/v1/upload
+  Note over W: upload.onprogress → gauge only
+  P->>B: body (streamed)
+  Note right of B: for each read:<br>cell = grid(now)<br>counts[cell] += n<br>body fully drained
+  B-->>P: 200 {epoch, bucketMs, firstBucket, buckets[], bytes, startMs, durationMs}<br>+ Server-Timing: bg-recv
+  P-->>W: 200 {…} + Server-Timing: bg-recv
+  Note over W: t_done#59; validate bytes and epoch#59; S_up[firstBucket + i] += buckets[i]<br>recompute watermark C and window end W_end#59; issue next request on stream k
 ```
 
 The per-request counts exist only while the body is read. The client sums them on the shared
@@ -310,18 +323,17 @@ server grid; cells after `W_end` stay `unknown`
 
 ### 5.3 Latency: Two Probe Paths
 
-```text
-Path A — WebSocket echo (idle latency, loaded latency, bufferbloat grade)
-  Worker ── {"type":"ping","seq":n,"t":…} ──▶ /api/v1/ws ── {"type":"pong","seq":n,"t":…} ──▶ Worker
-           every 300 ms under load; up to 4 outstanding; RTT = arrival − t
-  fallback: GET /api/v1/ping (204), single-outstanding, Resource Timing; 5-stream reservation on h1
-
-Path B — HTTP loaded responsiveness (RPM-style), h2/h3 only
-  capability: the Info phase's idle GET /api/v1/small (h1, empty or failed → unavailable_h1)
-  Worker ── GET /api/v1/small ──▶ (multiplexed with the load on the shared connection, unverifiable)
-           every 300 ms from warm-up end to the direction's end, single-outstanding, beside
-           path A; http_l = responseStart − requestStart, quantized; connectStart ≠ connectEnd
-           marks a new connection; RPM = 60000 / TM95 over the last 4 s
+```mermaid
+sequenceDiagram
+  participant W as Worker
+  participant B as BitGauge
+  Note over W,B: Path A — WebSocket echo (idle latency, loaded latency, bufferbloat grade)
+  W->>B: /api/v1/ws: {"type":"ping","seq":n,"t":…}
+  B-->>W: {"type":"pong","seq":n,"t":…}
+  Note over W,B: every 300 ms under load#59; up to 4 outstanding#59; RTT = arrival − t<br>fallback: GET /api/v1/ping (204), single-outstanding, Resource Timing#59;<br>5-stream reservation on h1
+  Note over W,B: Path B — HTTP loaded responsiveness (RPM-style), h2/h3 only<br>capability: the Info phase's idle GET /api/v1/small<br>(h1, empty or failed → unavailable_h1)
+  W->>B: GET /api/v1/small (multiplexed with the load on the shared connection, unverifiable)
+  Note over W,B: every 300 ms from warm-up end to the direction's end, single-outstanding,<br>beside path A#59; http_l = responseStart − requestStart, quantized#59;<br>connectStart ≠ connectEnd marks a new connection#59; RPM = 60000 / TM95 over the last 4 s
 ```
 
 Path B never feeds the grade; path A never feeds RPM
@@ -368,14 +380,14 @@ the body drainer, the client IP, the rate limiter) and adds its own headers and 
 cannot reach into the native handlers' telemetry, and the native API never depends on a layer
 ([compatibility.md](compatibility.md)).
 
-```text
-router (base_path)
- ├─ web routes              SPA, always (module web)
- ├─ native routes           /api/v1, always (module handlers)
- ├─ openspeedtest::routes() if compat.openspeedtest.enabled
- ├─ librespeed::routes()    if compat.librespeed.enabled
- ├─ nq::routes()            if compat.networkquality.enabled
- └─ metrics endpoint        if metrics.enabled, at metrics.path
+```mermaid
+flowchart LR
+  router["router (base_path)"] -- "always (module web)" --> web["web routes: SPA"]
+  router -- "always (module handlers)" --> native["native routes: /api/v1"]
+  router -- "if compat.openspeedtest.enabled" --> ost["openspeedtest::routes()"]
+  router -- "if compat.librespeed.enabled" --> ls["librespeed::routes()"]
+  router -- "if compat.networkquality.enabled" --> nq["nq::routes()"]
+  router -- "if metrics.enabled" --> metrics["metrics endpoint, at metrics.path"]
 ```
 
 ## Related

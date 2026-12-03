@@ -4,7 +4,7 @@ How the Rust server is put together: which crates it uses in place of the Go lib
 ported from, the lint boundary, the server design, the only differences from the Go binary that are
 allowed, and what is reused from the sibling projects and rust-common. The record of the port
 itself, with its decisions, findings and API and test maps, is
-[`internal/history/rust-port.md`](../../internal/history/rust-port.md).
+[`internal/history/rust-port.md`](https://github.com/leinardi/bitgauge/blob/main/docs/internal/history/rust-port.md).
 
 The spec in [`features/`](../README.md) stays the behavior contract. Where this page and the spec
 disagree, the spec wins, and [`decisions.md`](decisions.md) wins on technical choices.

@@ -115,4 +115,4 @@ parameter; the one-letter aliases are not supported.
 - [Flows](flows.md)
 - [Screens](screens.md)
 - [Configuration](../configuration.md)
-- [OpenSpeedTest research](../../internal/research/openspeedtest.md)
+- [OpenSpeedTest research](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/openspeedtest.md)

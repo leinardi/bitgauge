@@ -149,18 +149,16 @@ Then, per route group (not globally), in this order:
 
 ## 4. Router Groups
 
-```text
-axum Router, every route under server.base_path
- ├─ web routes                GET and HEAD /, /result/{id}, /history, /settings, /about,
- │                            /assets/*, and the root assets: /favicon.svg, /favicon-16.png,
- │                            /favicon-32.png, /apple-touch-icon.png, /icon-192.png,
- │                            /icon-512.png, /icon-512-maskable.png, /site.webmanifest
- ├─ native routes             /api/v1/{download,upload,ping,small,ws,info}
- ├─ openspeedtest::routes()   if compat.openspeedtest.enabled
- ├─ librespeed::routes()      if compat.librespeed.enabled
- ├─ nq::routes()              if compat.networkquality.enabled
- └─ metrics endpoint          if metrics.enabled, at metrics.path
- everything else: 404 (error envelope under /api/v1, plain 404 elsewhere)
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 480}}}%%
+flowchart LR
+  router["axum Router, every route under server.base_path"] --> web["web routes: GET and HEAD /, /result/{id}, /history,<br>/settings, /about, /assets/*, and the root assets:<br>/favicon.svg, /favicon-16.png, /favicon-32.png,<br>/apple-touch-icon.png, /icon-192.png, /icon-512.png,<br>/icon-512-maskable.png, /site.webmanifest"]
+  router --> native["native routes: /api/v1/{download,upload,ping,small,ws,info}"]
+  router -- "if compat.openspeedtest.enabled" --> ost["openspeedtest::routes()"]
+  router -- "if compat.librespeed.enabled" --> ls["librespeed::routes()"]
+  router -- "if compat.networkquality.enabled" --> nq["nq::routes()"]
+  router -- "if metrics.enabled" --> metrics["metrics endpoint, at metrics.path"]
+  router -. "everything else" .-> notfound["404: error envelope under /api/v1,<br>plain 404 elsewhere"]
 ```
 
 Route collisions are impossible by construction and are also checked at startup, which is how

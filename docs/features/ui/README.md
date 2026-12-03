@@ -8,7 +8,7 @@ This section specifies **what the UI shows and does**: the screens, the elements
 screen, the user flows, the URL parameters, and the i18n and accessibility requirements. It does
 **not** author visual design: layout details, colors, typography, spacing, iconography and
 illustrations come from the design export
-([../../internal/design-export.md](../../internal/design-export.md#design-export)).
+([../../internal/design-export.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/design-export.md#design-export)).
 
 ## Source of Truth
 
@@ -24,18 +24,19 @@ illustrations come from the design export
 
 ## Screen Hierarchy
 
-```text
-BitGauge SPA (base path)
-├─ Test (home)                 /
-│  ├─ connection info, start/stop, phase indicator
-│  ├─ live gauge + live chart
-│  └─ result summary + notices ─────────▶ Result detail
-├─ Result detail               /result/{id}
-├─ History                     /history
-│  ├─ list, filters, trend chart
-│  └─ compare two results
-├─ Settings                    /settings
-└─ Other clients / About       /about
+```mermaid
+flowchart LR
+  spa["BitGauge SPA (base path)"] --> test["Test (home)<br>/"]
+  test --> info["connection info, start/stop, phase indicator"]
+  test --> live["live gauge + live chart"]
+  test --> summary["result summary + notices"]
+  summary --> detail
+  spa --> detail["Result detail<br>/result/{id}"]
+  spa --> history["History<br>/history"]
+  history --> list["list, filters, trend chart"]
+  history --> compare["compare two results"]
+  spa --> settings["Settings<br>/settings"]
+  spa --> about["Other clients / About<br>/about"]
 ```
 
 The routes are the SPA's fixed route list ([../compatibility.md
@@ -53,5 +54,5 @@ Settings, About) is available on every screen.
 
 - [Measurement methodology](../measurement.md)
 - [Frontend design](../technical-stack/frontend.md)
-- [Design export](../../internal/design-export.md#design-export)
+- [Design export](https://github.com/leinardi/bitgauge/blob/main/docs/internal/design-export.md#design-export)
 - [Edge cases](../edge-cases.md)
