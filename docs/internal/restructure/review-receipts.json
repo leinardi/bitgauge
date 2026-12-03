@@ -1889,6 +1889,49 @@
   },
   {
    "baseline": [
+    "94a84b2d846946df",
+    "8d086d8674e927ae",
+    "0de475b817a8c8f7",
+    "6c3aae36b5a0a717",
+    "5277476f3985f994",
+    "327d057c7143d353",
+    "89c1901aa343eca7",
+    "6cd0ae253028f483"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "087f4b25c4f648f2",
+    "5dd298b7c0a03002",
+    "94a84b2d846946df",
+    "369ae314057cb79b",
+    "37a116f4a27e968e",
+    "8d086d8674e927ae",
+    "0de475b817a8c8f7",
+    "12cb6fbd9ad80a20",
+    "71ad3ecb7cd714e8",
+    "334f91af711161b9",
+    "89c1901aa343eca7",
+    "6cd0ae253028f483",
+    "9342ef6cdef0036e",
+    "d9bc1d414380cc96",
+    "7fcc034e4d0fc384",
+    "e6727d50dcd2c261",
+    "93fd60d201c55ac8",
+    "c9f855720fbd9a00",
+    "676aca78fcdc2abe",
+    "f81abe30b1ff0bc1",
+    "a2e56505608778ca",
+    "f47848b4f0a12726",
+    "bce1d4fbd5dadada",
+    "0da345722da15fc5",
+    "b03396850edf1065"
+   ],
+   "entry_sha256": "7b83de292f1a1551687ef11de473369badae2d55a97b3a67f2169f4ec645b8cc",
+   "id": "m89",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
     "e4cf62ac90432b8e"
    ],
    "date": "2026-12-03",
@@ -2071,6 +2114,14 @@
    "destination": [],
    "entry_sha256": "14755fccc0f211ca36a573236c33fc6d5e335f3078c2c19bbf3278bad6be24f5",
    "id": "m71",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "8ed3c22a20c1b5ea3025b86d56d58789d2992e765527fef1c540e8bc37f28580",
+   "id": "m90",
    "reviewer": "Roberto Leinardi"
   }
  ]

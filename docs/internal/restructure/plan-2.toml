@@ -1,0 +1,26 @@
+# Plan 2 of the documentation restructure: archive the engineering index merged into
+# docs/internal/README.md by plan 1 (decision d6 of plan.toml, changed by the owner from delete to archive).
+
+[meta]
+schema = 1
+base_commit = "432637fe0d60ee28bce0766626576a6ce40748bc"
+docs_dir = "docs"
+blocks = "docs/internal/restructure/plan-2-blocks.json"
+
+[meta.sources]
+"docs/engineering/README.md" = "48840367c56aa0b88647025a840ef2ba0978d3ba25eb8dfa0de608ae0f244698"
+"docs/internal/restructure/plan-2-blocks.json" = "7b679ba64ab96d894c6bd501348912a3cb360844e45b8b9fb5fafb4957b0b1bd"
+
+[[archive]]
+from = "docs/engineering/README.md"
+to = "docs/internal/history/engineering-README.md"
+status = "Historical: the index of docs/engineering/, which the restructure of December 2026 dissolved. Current index: docs/internal/README.md."
+
+[[keep]]
+paths = ["docs/"]
+
+[approval]
+plan_sha256 = "b088886b9634bf94ce684cd04ac280f7f9ed14dda76efe6c2f3f222421c2f0f0"
+decisions_sha256 = "bdd869d346b2b4980d6ff8cf06488e91e91752edf4f691fad5d62d62b3b93469"
+approved_by = "Roberto Leinardi"
+date = "2026-12-03"

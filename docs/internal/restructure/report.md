@@ -1,9 +1,9 @@
 # Documentation Restructure Report
 
 Stage 1 of the documentation rework: `docs/` becomes a published set plus an unpublished
-`docs/internal/`. The plan is [`plan.toml`](plan.toml). Status: **plan approved by the owner and
-applied; all 88 mappings reviewed by the owner; plan 2 (deleting the merged `engineering/README.md`,
-decision d6) follows**.
+`docs/internal/`. The plan is [`plan.toml`](plan.toml). Status: **done.** Plan 1 and plan 2 approved
+by the owner and applied; all 90 mappings reviewed by the owner; `plan verify` passes but for one
+finding the owner accepted (below).
 
 ## Baselines
 
@@ -143,11 +143,45 @@ keys that exist (`src/config/decode.rs:106-179`); `BITGAUGE_PORT`, `BITGAUGE_SER
 citations: `web/src/components/test/SaveBar.vue:36` and `tiles.ts:80` cite headings that the design
 export's `save-bar.md` and `tiles.md` do not have (the export is never edited here).
 
+## Plan 2
+
+[`plan-2.toml`](plan-2.toml) archives `docs/engineering/README.md`, merged into
+`docs/internal/README.md` by plan 1, to `docs/internal/history/engineering-README.md`. Decision d6
+said delete; `plan validate` refused, because the merge reworded three rows and left out the intro,
+so the file is not an exact duplicate, and the owner chose to archive it instead.
+
+## Edits Beyond the Plan
+
+Made by hand after apply, under decisions d1 and d3, and covered by the reviewed mappings:
+
+- directory mentions the inventory does not record as citations: `docs/engineering/qa/` and
+  `docs/engineering/harness-runs/` in the qa-round and accuracy-harness skills, `testing.md` and two
+  testenv comments; the docs layout line in AGENTS.md; four link labels that still spelled an old
+  path;
+- comment paragraphs in workflows, tomls, the Dockerfile, scripts and Rust rewrapped where the
+  longer paths pushed a line past 100 columns. Workflow `echo` and `message=` strings stay on one
+  line.
+
+## Verification
+
+- `docstool check`: 0 findings.
+- `docstool plan verify --urls docs/internal/restructure/urls.json` against plan 1's baseline, which
+  covers both plans: 7,969 baseline blocks, none unaccounted (49 excused by reviewed mappings), 188
+  GitHub paths compared. One finding remains, accepted by the owner: `order-changed` for the
+  engineering index's table rows, which moved into the internal index's table on purpose (mapping
+  m89). A mapping cannot excuse an order finding.
+- URL preservation partially verified: the repository had no site, so the baseline is
+  source-derived; there were no site URLs to preserve.
+- Every commit hook on the changed files: lychee, markdownlint, actionlint, yamllint, meta-tests,
+  cargo fmt, clippy, doc, test and deny, eslint, vue-tsc.
+
 ## Toolkit Findings
 
 - docstool 0.3.0 keeps only the last `[[split]]` per source file (`split_sources` is a dict keyed by
   source) and `plan validate` does not refuse the others; a plan with four splits of `rust-port.md`
   dry-ran with only one. This plan uses one split per file.
+- `plan verify --plan plan-2.toml` reads the shared `mappings.toml` against plan 2's baseline and
+  reports every plan 1 receipt invalid, so plan 2 was verified against plan 1's baseline instead.
 - `[[freeze]]` did not stop link rewrites in `browser-upload-limits.md`; its path, which is what the
   SPA cites, does not change.
 
@@ -161,4 +195,4 @@ export's `save-bar.md` and `tiles.md` do not have (the export is never edited he
 - The audits sampled several sections (each audit lists its coverage); `measurement.md` §7.5-§7.8,
   the `ui/` per-state visuals and `testing.md` §1-§3 were not checked line by line. The internal
   pages (release runbook, QA rounds, research) were not audited; they move unchanged.
-- Nothing was built, run or tested for this stage so far.
+- Nothing was built or run beyond the commit hooks; the site does not exist until stage 2.

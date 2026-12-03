@@ -682,3 +682,18 @@ id = "m88"
 blocks = ["74f5c4b6dd670ec2"]
 to = "docs/internal/history/rust-port.md"
 heading = "Findings During the Port"
+
+# docs/engineering/README.md:6-14 table-rows: the engineering index's rows, merged into the internal
+# index's table among its other rows (decision d6), so their order changed
+[[rewritten]]
+id = "m89"
+blocks = ["94a84b2d846946df", "8d086d8674e927ae", "0de475b817a8c8f7", "6c3aae36b5a0a717", "5277476f3985f994", "327d057c7143d353", "89c1901aa343eca7", "6cd0ae253028f483"]
+to = "docs/internal/README.md"
+heading = "Internal Documentation"
+
+# the GitHub URL of docs/engineering/README.md is lost
+[[github_loss]]
+id = "m90"
+path = "docs/engineering/README.md"
+page = true
+reason = "archived to docs/internal/history/engineering-README.md by plan 2 (decision d6); its GitHub URL changes with the path"
