@@ -54,6 +54,7 @@ body{margin:0}
 				</div>
 				<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); max-width: 100%">
 					<div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center">
+						<sc-if value="{{v.keep}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="secondary" icon="history" on-click="{{v.doKeep}}">Keep in history</x-import></sc-if>
 						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="secondary" icon="file-json" on-click="{{v.dlJson}}" aria-describedby="json-warn">Download JSON</x-import>
 						<x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="primary" icon="rotate-ccw">Run again</x-import>
 						<sc-if value="{{v.canEdit}}" hint-placeholder-val="{{true}}"><x-import component-from-global-scope="BitGaugeDesignSystem_1ab699.Button" variant="danger" icon-only="{{iconOnly3}}" icon="trash" aria-label="Delete result" title="Delete result" on-click="{{v.del}}"></x-import></sc-if>
@@ -445,7 +446,10 @@ class Component extends DCLogic {
       npp = gapK === 'no-probe-path',
       WSL = 9.7;
     const st0 = this.props.state || 'result',
-      st = stop && st0 === 'result' ? 'not-saved-partial' : st0,
+      st1 = stop && st0 === 'result' ? 'not-saved-partial' : st0,
+      // Keep in history (flows.md §4): a kept partial result shows as saved; the toast's Undo brings the not-saved view back.
+      keepable = st1 === 'not-saved-partial',
+      st = keepable && this.state.kept ? 'result' : st1,
       hu = !!UNS[st],
       histOff = st === 'history-unavailable';
     const gapSrc = k => k === 'no-probe-path' ? null : k === 'reservation-broken' ? 'HTTP/1.1 reserved' : src;
@@ -951,10 +955,11 @@ class Component extends DCLogic {
     })] : [];
     const N_OH = OH ? [it('neutral', 'sliders', OH, 'Throughput is multiplied by ' + OHF.toFixed(OHP % 1 ? 4 : 2).replace(/0+$/, '') + '. The uncompensated values are kept in the JSON.')] : [];
     // Same notice and sentences as the Test screen.
-    const N_FB = src !== 'WebSocket' ? [it('info', 'info', 'WebSocket unavailable — HTTP latency fallback', wsClose ? 'The WebSocket closed after idle latency, so latency under load is measured with HTTP requests; the change vs idle compares the two paths.' : 'The reverse proxy did not accept a WebSocket, so latency is measured with HTTP requests.')] : [];
+    const N_FB = src !== 'WebSocket' ? [it('info', 'info', 'WebSocket unavailable — HTTP latency fallback', wsClose ? 'The WebSocket closed after idle latency, so latency under load is measured with HTTP requests; the change vs idle compares the two paths.' : 'The server or a reverse proxy did not accept a WebSocket, so latency is measured with HTTP requests. Other tabs on this address may be using the server\'s 4 WebSocket connections.')] : [];
     const N_RSV = rsvOn ? [it('info', 'layers', 'HTTP/1.1 probe reservation active — 5 streams', STR.down === 5 ? 'One HTTP/1.1 connection is kept free for the latency probe, so throughput uses at most 5 streams.' : 'From the upload on, one HTTP/1.1 connection is kept free for the latency probe, so the upload uses at most 5 streams.')] : [];
     // One confidence line per direction, then every notice (screens.md §7); one column, so the card's height follows its lines.
-    const confGroups = cont ? [{
+    // A group with no line is left out: no empty Notices heading.
+    const confGroups = (cont ? [{
       h: 'Confidence',
       items: [confLine('down')]
     }, {
@@ -966,7 +971,7 @@ class Component extends DCLogic {
     }, {
       h: 'Notices',
       items: (stop ? [it('neutral', 'circle-minus', 'Test cancelled during upload', 'Latency and download completed.' + (npp ? ' The WebSocket closed and its reopening was never answered, so no latency probe could be sent during the upload.' : '') + ' Upload stopped at ' + USTOP.toFixed(1) + ' s, before a 3 s confirmed steady window (still in warm-up), so it has no value.')] : []).concat(N_BUL, N_FB, N_RSV, N_OH)
-    }];
+    }]).filter(g => g.items.length);
     const OHV = OH ? '+' + OHP + ' %' : 'None · 0 %';
     const P = (h, rows) => ({
       h,
@@ -1012,6 +1017,18 @@ class Component extends DCLogic {
       hu,
       histOff,
       unsavedWhy: UNS[st] || '',
+      keep: keepable && !this.state.kept,
+      doKeep: () => {
+        this.setState({
+          kept: true
+        });
+        this.toast({
+          icon: 'history',
+          t: 'Kept in history as partial.',
+          undo: true,
+          keep: true
+        });
+      },
       canEdit: !hu,
       found: !notFound,
       notFound,
@@ -1081,6 +1098,14 @@ class Component extends DCLogic {
         }
       },
       undo: () => {
+        if (this.state.toast && this.state.toast.keep) {
+          clearTimeout(this._tt);
+          this.setState({
+            kept: false,
+            toast: null
+          });
+          return;
+        }
         clearInterval(this._di);
         this.setState({
           del: 'none'

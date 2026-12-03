@@ -1,7 +1,7 @@
 {
   "prototype": "https://claude.ai/code/artifact/c49fb23b-e09e-49eb-8785-5941e24198e2",
   "designSystem": "https://claude.ai/code/artifact/e664a16f-a2e2-47c2-b705-5ffccd37e87e",
-  "retrieved": "2026-12-01",
+  "retrieved": "2026-12-02",
   "runtime": {
     "path": "artifact-type/dc-runtime.js",
     "sha256": "7b8f5628bd01794c11723b327302ac3fbb59b225ec44a6eb1e18b5c9c167f519"
@@ -240,7 +240,7 @@
       "artifact": "design-system",
       "path": "project/components/Gauge/Gauge.d.ts",
       "dest": "docs/design_system/components/Gauge/Gauge.d.ts",
-      "sha256": "2e0c2bd0ef87b31469bae171c1e653ab0bb42e0cd0b2344be50af521d8473030"
+      "sha256": "199fb8de3b98f3cc5b23a6c492710d19c612776ad241b5517176addfc2abea37"
     },
     {
       "artifact": "design-system",
@@ -882,19 +882,19 @@
       "artifact": "design-system",
       "path": "project/components/bundle.css",
       "dest": "docs/design_system/components/bundle.css",
-      "sha256": "2a1aa25325414d0aadd4b6dc6716c054c461ef3db9aaef7f70098f8977677012"
+      "sha256": "7ba0c0e90d732df95394b4002a4357ffadb51a6ec62a51602677b30b393950eb"
     },
     {
       "artifact": "design-system",
       "path": "project/components/bundle.js",
       "dest": "docs/design_system/components/bundle.js",
-      "sha256": "9c4f7b92d46b76d3f8cd2d71e2ac93b61428e900c325fd4ba003015bd8ec535d"
+      "sha256": "70f399ffb86ee41bbd86c2956ae5f281068a726c067f030c565188d2817ce67e"
     },
     {
       "artifact": "design-system",
       "path": "project/components/index.d.ts",
       "dest": "docs/design_system/components/index.d.ts",
-      "sha256": "2a27ab1c3c4cf54c8383fe9e8606e3d75ed96167c361dfd1034dcdd47acc3fc1"
+      "sha256": "6df1dc4ed965b3d95316d32950ad56b3bb397d69ef7b0ab05febd4368ebdbd7c"
     },
     {
       "artifact": "design-system",
@@ -972,7 +972,7 @@
       "artifact": "design-system",
       "path": "project/components/src/Gauge.jsx",
       "dest": "docs/design_system/components/src/Gauge.jsx",
-      "sha256": "26c35ade3f16ea0711dac72b7e70d8ce64a423e8bf1152e8f1c0b4f918d97154"
+      "sha256": "f401af3cb5e3238ab56afda3c77f57e6f0042e22e9674a2a349aab4006a5bd57"
     },
     {
       "artifact": "design-system",
@@ -1218,7 +1218,7 @@
       "artifact": "design-system",
       "path": "project/components/styles/gauge.css",
       "dest": "docs/design_system/components/styles/gauge.css",
-      "sha256": "82919b9645e1ce769ccb94d1cf35867045d518d7bcde1f34e06dac3c684138d5"
+      "sha256": "15fc8afe69170c736f9350370bb48a1bdbfde10ed1b92f9981724d76605c54d0"
     },
     {
       "artifact": "design-system",
@@ -1230,7 +1230,7 @@
       "artifact": "design-system",
       "path": "project/components/styles/measurement.css",
       "dest": "docs/design_system/components/styles/measurement.css",
-      "sha256": "43795802664c6a25a92df664053b9582957c12e456eaf41640b0744353f6de83"
+      "sha256": "34cff2eefb604cef2da7c7c2f9171782aa1522144c68b207f5b430c1bdacd769"
     },
     {
       "artifact": "design-system",
@@ -1248,7 +1248,7 @@
       "artifact": "design-system",
       "path": "project/design-system.json",
       "dest": "docs/design_system/design-system.json",
-      "sha256": "1e4fe1755e38981345d5adf96c7e825ed128a9308263201c0f42b57192ff7656"
+      "sha256": "c671c4e3145ebe4c98fc1fc2b71d4ac8e13ea14f529a3bdeb1746f849c1f17ff"
     },
     {
       "artifact": "design-system",
@@ -1260,7 +1260,7 @@
       "artifact": "design-system",
       "path": "project/docs/components/gauge.md",
       "dest": "docs/design_system/docs/components/gauge.md",
-      "sha256": "250c8019adbf9b62ebbc0b0bb13b68ee06a3d9635e0cfcd80741efaccbc277fe"
+      "sha256": "fcd5b89f0754aeeba0b40bc0ef698ca9c3c35327afd35274d0302f22de1cb451"
     },
     {
       "artifact": "design-system",
@@ -1278,7 +1278,7 @@
       "artifact": "design-system",
       "path": "project/docs/components/phase-indicator.md",
       "dest": "docs/design_system/docs/components/phase-indicator.md",
-      "sha256": "f1f25476ca2d86203b7e07a5601da900f5f51cdf4ced201e642c55f562ad4a01"
+      "sha256": "fcc660e4a999e8fcd6968234c5c0976afca5f2a9afa57fcb1eb72a838eb51f83"
     },
     {
       "artifact": "design-system",
@@ -1308,7 +1308,7 @@
       "artifact": "prototype",
       "path": "project/History.dc.html",
       "dest": "docs/design_system/prototype/History.dc.html",
-      "sha256": "beb8d1df4dca4895046d597fd71b71038a3fd8f3730d2183b95a2053f599c3a1"
+      "sha256": "8724b9dd2f6462c92353c1dacc9f326ecf30b1114b36dad952c262c13bda7dfa"
     },
     {
       "artifact": "prototype",
@@ -1326,19 +1326,19 @@
       "artifact": "prototype",
       "path": "project/ResultDetail.dc.html",
       "dest": "docs/design_system/prototype/ResultDetail.dc.html",
-      "sha256": "2ecbaf1101aa0275acaa166cb6c6d63184f878c4c7e7b6e61225794ea2695906"
+      "sha256": "3d14c345fa3413fa60316f7f035c6f83387fefa6d2d25eb028614c7b1ff18f46"
     },
     {
       "artifact": "prototype",
       "path": "project/Settings.dc.html",
       "dest": "docs/design_system/prototype/Settings.dc.html",
-      "sha256": "644908b07dfd7b30a4e3f8c1b1be27b50f289a884e18a044cc2e2a359d33d749"
+      "sha256": "ef07a91c8b9b97ca409db2869704280dcc546dba904e2a131a546a789ac80746"
     },
     {
       "artifact": "prototype",
       "path": "project/TestScreen.dc.html",
       "dest": "docs/design_system/prototype/TestScreen.dc.html",
-      "sha256": "55467c8330968252fe1d50131e89751c1ee9372e6fce337c5688544b9e8104a4"
+      "sha256": "0bd46a9bc1c5a65a0a37aa489cbcc646ccacee945d5aa51d8daacf7fbe08590c"
     },
     {
       "artifact": "prototype",

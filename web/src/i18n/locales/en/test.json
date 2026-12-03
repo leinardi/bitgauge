@@ -72,6 +72,7 @@
       "idle": "Latency",
       "median": "median {median} · {ping}",
       "inner": "{rate} upload",
+      "innerNote": "upload · {qualifiers}",
       "cancelled": "Cancelled",
       "notSaved": "Partial results · not saved",
       "kept": "Partial results · saved as partial",

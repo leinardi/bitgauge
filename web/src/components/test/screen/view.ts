@@ -67,6 +67,8 @@ export interface GaugeInput {
   note: string | null
   /** The inner arc's value in words, so it is not told by color alone. */
   innerLabel: string | null
+  /** The inner value's qualifiers, on a line under the dial: they do not fit inside it. */
+  innerNote?: string | null
   /** A textual state in place of the reading; the dial then shows no needle. */
   text: GaugeText | null
   /** What the reading is, after the scale under the dial: a Continuous run's "session average", its tick or "sending". */
@@ -262,7 +264,7 @@ export function gaugeInput(run: RunView, context: GaugeContext): GaugeInput {
   return {
     ...gauge,
     ...(main === '' ? {} : { qualifiers: main, note: [gauge.note, main].filter(Boolean).join(' · ') }),
-    ...(inner === '' ? {} : { innerLabel: [gauge.innerLabel, inner].filter(Boolean).join(' · ') }),
+    ...(inner === '' ? {} : { innerNote: context.t('test.gauge.innerNote', { qualifiers: inner }) }),
   }
 }
 

@@ -428,7 +428,7 @@ class Component extends DCLogic {
     };
     const slow = ['slow', 'slowdone', 'cancelled-slow', 'cancelled-slow-up'].includes(st);
     // Plateau reason: shown for the reported direction once its ramp has ended ('cancelled' stops during upload warm-up).
-    const after = ['complete', 'error', 'cancelled-late', 'slowdone', 'upload-interrupted', 'cancelled-slow'].includes(st);
+    const after = ['complete', 'error', 'cancelled-late', 'slowdone', 'upload-interrupted', 'cancelled-slow', 'cont-done'].includes(st);
     // No request has run yet: the protocol is read from a request. The auto stream count is known once the ramp starts.
     const preReq = ['idle', 'countdown', 'param-ignored', 'connecting'].includes(st);
     const preRamp = preReq || ['latency', 'cancelled-latency'].includes(st);
@@ -1172,7 +1172,7 @@ class Component extends DCLogic {
             }), lrow('up')], respB(null, null), 'Graded after upload'),
             fit: fit(null),
             meta: meta(BG.bytes(used(dp)), 'so far', (t + PRE).toFixed(1) + ' s', 'elapsed'),
-            notices: st === 'ws-fallback' ? [N('info', 'info', 'WebSocket unavailable — HTTP latency fallback', 'The reverse proxy did not accept a WebSocket, so latency is measured with HTTP requests.')] : [],
+            notices: st === 'ws-fallback' ? [N('info', 'info', 'WebSocket unavailable — HTTP latency fallback', 'The server or a reverse proxy did not accept a WebSocket, so latency is measured with HTTP requests. Other tabs on this address may be using the server\'s 4 WebSocket connections.')] : [],
             btn: BTN.stop,
             ph: 'Download, ' + sayR(d.cur),
             live: true
@@ -1964,7 +1964,7 @@ class Component extends DCLogic {
             SUL = BG.lat(15, 48, 310, SUEND, 0.25, 0.25, 2),
             tot = (PRE + 10 + SUEND).toFixed(1);
           S = {
-            phases: [ph('lat', 'done', LATD), ph('down', 'done', rs(640e3)), ph('up', 'done', rs(210e3))],
+            phases: [ph('lat', 'done', LATD), ph('down', 'done', rs(640e3)), ph('up', 'done', rs(210e3) + ' · low confidence: insufficient samples')],
             gauge: {
               opts: {
                 value: 640e3,
@@ -1982,6 +1982,7 @@ class Component extends DCLogic {
               unit: BG.rate(640e3, unit).u,
               sub: '',
               up: rs(210e3) + ' upload',
+              upNote: 'upload · low confidence: insufficient samples',
               oh: OH[0]
             },
             chart: {
@@ -2180,7 +2181,7 @@ class Component extends DCLogic {
             })], respB('few', null), 'Graded after upload'),
             fit: fit(null),
             meta: meta(BG.bytes(50e3 + used(snd)), 'so far · download ' + BG.bytes(50e3), (t + PRE + 20).toFixed(1) + ' s', 'elapsed'),
-            notices: [EXT(true, uext), N('warn', 'database', 'Download: insufficient data', 'Download reached its 20 s maximum without a confirmed steady window long enough for a number. ' + BG.bytes(50e3) + ' used. Upload continues; Extended allows up to 40 s per direction.', [{
+            notices: [EXT(true, uext), N('warn', 'database', 'Download: insufficient data', 'Download reached its 20 s maximum without a confirmed steady window long enough for a number. ' + BG.bytes(50e3) + ' used. Extended allows up to 40 s per direction.', [{
               label: 'Try Extended',
               icon: 'timer',
               cls: 'btn sm secondary'
@@ -2658,7 +2659,7 @@ class Component extends DCLogic {
     if (!preRamp && !unreach && st !== 'error-early') {
       const FB = 'WebSocket unavailable — HTTP latency fallback',
         add = [];
-      if (src !== 'WebSocket' && !S.notices.some(n => n.title === FB)) add.push(N('info', 'info', FB, idleSrc === 'WebSocket' ? 'The WebSocket closed after idle latency, so latency under load is measured with HTTP requests; the change vs idle compares the two paths.' : 'The reverse proxy did not accept a WebSocket, so latency is measured with HTTP requests.'));
+      if (src !== 'WebSocket' && !S.notices.some(n => n.title === FB)) add.push(N('info', 'info', FB, idleSrc === 'WebSocket' ? 'The WebSocket closed after idle latency, so latency under load is measured with HTTP requests; the change vs idle compares the two paths.' : 'The server or a reverse proxy did not accept a WebSocket, so latency is measured with HTTP requests. Other tabs on this address may be using the server\'s 4 WebSocket connections.'));
       if (reserved && (!wsH1 || upOn)) add.push(N('info', 'layers', 'HTTP/1.1 probe reservation active — 5 streams', wsH1 ? 'From the upload on, one HTTP/1.1 connection is kept free for the latency probe, so the upload uses at most 5 streams.' : 'One HTTP/1.1 connection is kept free for the latency probe, so throughput uses at most 5 streams.'));
       S.notices = S.notices.concat(add);
     }
@@ -2716,7 +2717,7 @@ class Component extends DCLogic {
       } else bar = {
         icon: 'circle-minus',
         ic: 'var(--fg-subtle)',
-        title: 'Partial results are not saved',
+        title: S.partial.kind === 'error' ? 'Results of a failed test are not saved' : 'Partial results are not saved',
         time: '',
         sub: canKeep ? null : 'No phase finished, so there is nothing to keep in history.',
         labelled: false,
@@ -2809,6 +2810,7 @@ class Component extends DCLogic {
       peak: sc(G.peak),
       inner: sc(G.inner),
       innerLabel: R.up || undefined,
+      innerNote: R.upNote || undefined,
       startDecade: S.gauge.prev && G.mode !== 'ms' ? BG.track(S.gauge.prev, {
         unit
       }).k : undefined,
@@ -2953,7 +2955,8 @@ class Component extends DCLogic {
         value: r.value
       })
     };
-    const phMsg = S.ph || '';
+    // The polite region is emptied when the run ends, however it ends: the result summary is the run's last message (i18n-a11y §2.1).
+    const phMsg = S.sum ? '' : S.ph || '';
     this._live = {
       st,
       key: st + '|' + (S.phKey || ''),

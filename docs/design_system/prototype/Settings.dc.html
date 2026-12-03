@@ -1195,7 +1195,8 @@ class Component extends DCLogic {
       }),
       advSummary: 'Warm-up, ping count, overhead compensation',
       warmFixed: s.warm === 'fixed',
-      pingsHelp: 'Preset default: ' + P.pings + '.',
+      // Under the server's default preset the value is the server's: a setting counts as changed against the server default.
+      pingsHelp: (s.preset === D.preset ? 'Server default: ' : 'Preset default: ') + P.pings + '.',
       overhead: s.overhead,
       setOverhead: ev => set({
         overhead: ev.target.value

@@ -161,6 +161,7 @@ const latencyMark = computed(() => (props.state === 'cancelled' || props.state =
           :note="gauge.note"
           :basis="gauge.basis ?? null"
           :inner-label="gauge.innerLabel"
+          :inner-note="gauge.innerNote ?? null"
           :text="gauge.text"
         >
           <template

@@ -14,7 +14,8 @@ spec's terms); Continuous uses the label "Download · continuous".
 
 ## Step states
 
-The meta line is always `<state>[ · <detail>]`; screens pass only the detail.
+The meta line is always `<state>[ · <detail>]`; screens pass only the detail. A long meta line wraps
+onto more lines; the label never shrinks, so neither is cut.
 
 | State | Icon | Bar | Meta |
 | --- | --- | --- | --- |

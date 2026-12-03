@@ -83,7 +83,7 @@ function useTweenK(k, reduce, resetKey) {
 const TEXT_STATES = { idle: 1, connecting: 1, cancelled: 1, error: 1, offline: 1 };
 const ST_COLOR = { cancelled: 'var(--fg-subtle)', error: 'var(--danger)', offline: 'var(--danger)' };
 // gauge.md — modes (rate, ms) × states (live, countdown, idle, connecting, cancelled, error, offline).
-export function Gauge({ size, compact = false, value, mode = 'rate', units = 'bits', state = 'live', startDecade, onWindowChange, bandLo, bandHi, peak, inner, innerLabel,
+export function Gauge({ size, compact = false, value, mode = 'rate', units = 'bits', state = 'live', startDecade, onWindowChange, bandLo, bandHi, peak, inner, innerLabel, innerNote,
   color = 'var(--series-download)', eyebrow, eyebrowIcon, readout, unit, note, sub, captionNote,
   title, message, detail, icon, action, countdownTotal = 3, countdownLeft }) {
   size = size || (compact ? 272 : 300);
@@ -146,6 +146,7 @@ export function Gauge({ size, compact = false, value, mode = 'rate', units = 'bi
       </>}
     </div>
     </div>
+    {innerNote ? <span className="gauge-inner-note"><span className="ic"><Icon name="arrow-up" size={12} stroke={2.25} /></span>{innerNote}</span> : null}
     <span className="gauge-cap">{caption}</span>
     {sub ? <span className="gauge-sub">{sub}</span> : null}
   </div>;
