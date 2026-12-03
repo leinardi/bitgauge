@@ -2,8 +2,8 @@ name: Scheduled scan
 
 # A release is scanned once, when it is built. Vulnerabilities are published every day, so the
 # dependencies on main, and the image people pull once releases exist, should be scanned again
-# regularly with the release's own tools and settings (docs/release.md). A failure fails the run,
-# which is what makes it visible: fix it on main, and with a new release if it ships.
+# regularly with the release's own tools and settings (docs/internal/release.md). A failure fails
+# the run, which is what makes it visible: fix it on main, and with a new release if it ships.
 on:
   schedule:
     # Mondays, 06:17 UTC: off the hour, when scheduled runs pile up.
@@ -24,7 +24,7 @@ env:
 
 jobs:
   # The published image, each platform by its own digest, with the release's gate (trivy-gate, the
-  # latest Trivy, .trivyignore.yaml) (docs/release.md, Scheduled Scan).
+  # latest Trivy, .trivyignore.yaml) (docs/internal/release.md, Scheduled Scan).
   image:
     runs-on: ubuntu-latest
     timeout-minutes: 30

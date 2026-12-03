@@ -13,12 +13,12 @@ description: >
 
 # Demo parity: the design kit vs the Vue demo
 
-The full reference is [`docs/engineering/demo-parity.md`](../../../docs/engineering/demo-parity.md).
+The full reference is [`docs/internal/demo-parity.md`](../../../docs/internal/demo-parity.md).
 This skill is the working loop.
 
-Parity runs on demand and never in CI. The kit is the design's prototype, which is never
-edited here ([docs/README.md](../../../docs/README.md#design-export)), even when it is the side
-that is wrong.
+Parity runs on demand and never in CI. The kit is the design's prototype, which is never edited here
+([docs/internal/design-export.md](../../../docs/internal/design-export.md#design-export)), even when
+it is the side that is wrong.
 
 ## 1. Run
 
@@ -70,7 +70,7 @@ snapshots and `findings.json`.
       behavior. A gap there is a docs change first (`spec-change`), and the code follows.
    4. **Export**: the kit is wrong or out of date. It wins on visuals, so a visual fault of its own
       is never fixed here: write a note in
-      [`design-system-upstream.md`](../../../docs/engineering/design-system-upstream.md) to be
+      [`design-system-upstream.md`](../../../docs/internal/notes/design-system-upstream.md) to be
       worked off in the artifact (`design-sync`), and the next sync carries the fix.
    5. **Intentional**: the difference is right. Accepting it is the user's decision (§4).
 4. Fix it, rerun the scenario, then `make demo-parity-update` for the entries the fix removed.

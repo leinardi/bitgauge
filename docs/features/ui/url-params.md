@@ -62,7 +62,7 @@ comma:
 | `streams` | 1–`streams.max` for a number, otherwise auto, single, or 1–`streams.max` | Streams stay on the run's mode ("Auto", "Single" or the count) |
 | `cap` | 1 MiB or more, 0, or none | The data cap stays on the run's ("none" or the size) |
 | `units` | bits or bytes | Units stay on the run's ("bits") |
-| `lang` | the supported locale tags (`en`) | The language stays on the page's ("English") |
+| `lang` | the supported locale tags (`en`, `it`) | The language stays on the page's ("English") |
 | `theme` | system, light, or dark | The theme stays on the page's ("System") |
 | `label` | at most 64 characters | The label stays on the stored one, or the suggested one when none is stored |
 
@@ -115,4 +115,4 @@ parameter; the one-letter aliases are not supported.
 - [Flows](flows.md)
 - [Screens](screens.md)
 - [Configuration](../configuration.md)
-- [OpenSpeedTest research](../../research/openspeedtest.md)
+- [OpenSpeedTest research](../../internal/research/openspeedtest.md)

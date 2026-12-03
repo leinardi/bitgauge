@@ -22,7 +22,7 @@
 //! `BuildKit` frontend pin, and which Dockerfiles may be built and by what.
 //!
 //! The shipped Dockerfile is the Rust build; the Go build and the Rust candidate it replaced are
-//! gone (`docs/rust-port.md`). The Dockerfile reader and the generic image rules are
+//! gone (`rust.md`). The Dockerfile reader and the generic image rules are
 //! rust-common's `repo_meta::dockerfile` and `repo_meta::image`; the test images and the
 //! Makefile's image target are BitGauge's own, and so are the stage rules: `repo_meta::image`'s
 //! `BasePolicy` knows no internal stages, while two targets here share one base stage (adapted

@@ -35,13 +35,12 @@ make audit-deps
 ```
 
 That is the pinned cargo-deny (`cargo deny --workspace check`: `Cargo.lock` against the RustSec
-advisory database, plus the licenses, bans and sources of `deny.toml`), plus
-`npm audit --audit-level=high` over the `web/` lockfile (`.mk/audit-deps.mk`). The commit hooks run
-the same targets only when a dependency file changes, and CI's `audit` job only on pull requests
-and pushes, so neither says anything about a CVE disclosed against a dependency nobody has touched.
-The scheduled scan does, once its schedule is restored
-([going-public.md §3](going-public.md#3-restore-the-scheduled-scan)); this run is the one a person
-reads.
+advisory database, plus the licenses, bans and sources of `deny.toml`), plus `npm audit
+--audit-level=high` over the `web/` lockfile (`.mk/audit-deps.mk`). The commit hooks run the same
+targets only when a dependency file changes, and CI's `audit` job only on pull requests and pushes,
+so neither says anything about a CVE disclosed against a dependency nobody has touched. The
+scheduled scan does, once its schedule is restored ([going-public.md
+§3](history/going-public.md#3-restore-the-scheduled-scan)); this run is the one a person reads.
 
 **Triage every finding.** Triage means one of three answers:
 
@@ -124,7 +123,7 @@ Record these in the audit file, each beside the previous milestone's number. The
 finding; the absolute value rarely is.
 
 Three of the commands need the previous milestone's tag. Releases are tagged `vX.Y.Z`
-([release.md](../release.md#tags)), so:
+([release.md](release.md#tags)), so:
 
 ```bash
 PREVIOUS="$(git describe --tags --abbrev=0)"   # before the first release: the commit that closed

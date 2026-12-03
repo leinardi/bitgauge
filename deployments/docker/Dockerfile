@@ -34,7 +34,8 @@
 #
 # The syntax line above pins the BuildKit frontend by index digest, so a moved 1.7 tag cannot change
 # how this file is built. It is a parser directive and has to be the file's first line, ahead of
-# this header. Dependabot's docker ecosystem does not update it: bump it by hand (docs/release.md).
+# this header. Dependabot's docker ecosystem does not update it: bump it by hand
+# (docs/internal/release.md).
 
 ########################
 # web: build the SPA the binary embeds.

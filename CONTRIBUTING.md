@@ -2,9 +2,9 @@
 
 ## Code and Specification Contributions
 
-The maintainer approved the specification in [`docs/`](docs/README.md) on 2026-10-12, and the
-product is implemented against it. Code contributions are now welcome: a fix to the binary, the web
-app or the tooling, or a feature the specification already describes. The specification is the
+The maintainer approved the specification in [`docs/`](docs/internal/README.md) on 2026-10-12, and
+the product is implemented against it. Code contributions are now welcome: a fix to the binary, the
+web app or the tooling, or a feature the specification already describes. The specification is the
 contract, and changes to it stay welcome too:
 
 - **Issues** for anything unclear, inconsistent, wrong or missing in the specification: a number
@@ -67,7 +67,7 @@ maintainer then pushes your commits unchanged, with their authorship preserved, 
 repository and opens a replacement pull request that references yours; once it is green it is
 merged, and your pull request is closed with a link to it. This merge path is **unverified**: it
 has not yet been tested with a real fork from a second account. See
-[`docs/release.md`](docs/release.md#required-checks-and-fork-pull-requests).
+[`docs/internal/release.md`](docs/internal/release.md#required-checks-and-fork-pull-requests).
 
 ## Commit Messages
 
@@ -82,7 +82,7 @@ fix(upload): count bytes on the server grid
 
 Release versions are derived by `svu` from these types: `feat` is a minor, `fix` a patch, `!` or a
 `BREAKING CHANGE:` footer a major; every other type bumps nothing. See
-[AGENTS.md](AGENTS.md#commit-messages) and [`docs/release.md`](docs/release.md).
+[AGENTS.md](AGENTS.md#commit-messages) and [`docs/internal/release.md`](docs/internal/release.md).
 
 ## License
 
@@ -94,4 +94,5 @@ license of the project ([LICENSE](LICENSE)).
 Do not vendor, copy or adapt code, assets or configuration from OpenSpeedTest, LibreSpeed or any
 other speed test, whatever its license. BitGauge implements their documented behavior and wire
 protocols for compatibility, and records what it learned from them as ideas in
-[`docs/research/`](docs/research/README.md). A contribution that contains such code is declined.
+[`docs/research/`](docs/internal/research/README.md). A contribution that contains such code is
+declined.

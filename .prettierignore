@@ -2,6 +2,6 @@
 *.iml
 .idea/*
 
-# The design, never hand-edited (docs/README.md).
+# The design, never hand-edited (docs/internal/design-export.md).
 docs/design_system/
 web/design/

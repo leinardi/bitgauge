@@ -25,12 +25,12 @@ MK_LOCAL_IMAGE_TEST_INCLUDED := 1
 # themselves; they run on the image test-impl-image builds from the shipped Dockerfile and assert
 # what it does once started, plus the netguard and syscall-analyser negative controls they rely on.
 #
-# Every Docker suite names the implementation it tests, never a default (docs/rust-port.md,
-# Implementation identity): BITGAUGE_TEST_IMPL=rust, the one the shipped Dockerfile builds since
-# the cutover. The suite checks, before any test, that the image answers -help as that
-# implementation, carries GIT_COMMIT as its revision label and holds the binary it copies out, and
-# fails otherwise; its crossed control checks that the Go expectation is refused. go is refused here,
-# because no Dockerfile builds the Go server any more.
+# Every Docker suite names the implementation it tests, never a default
+# (docs/features/technical-stack/rust.md, Implementation identity): BITGAUGE_TEST_IMPL=rust, the one
+# the shipped Dockerfile builds since the cutover. The suite checks, before any test, that the image
+# answers -help as that implementation, carries GIT_COMMIT as its revision label and holds the
+# binary it copies out, and fails otherwise; its crossed control checks that the Go expectation is
+# refused. go is refused here, because no Dockerfile builds the Go server any more.
 #
 # Prerequisites: a running Docker daemon with buildx, a dhi.io login, and network access on a cold
 # build cache.

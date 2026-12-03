@@ -22,10 +22,11 @@ Decided before the implementation started.
 ### 1. Delivery — One Rust binary with the SPA embedded
 
 The Cargo package `bitgauge`, built with the toolchain pinned in `rust-toolchain.toml` (1.98.1).
-The Vue SPA is built at image build time and embedded with `include_dir`; one binary, one container
+The Vue SPA is built before the binary and embedded with `include_dir`; one binary, one container
 image, one port. Simple to deploy next to other homelab services, nothing to keep in sync between a
 frontend and a backend deployment. The server was first written in Go and then ported to Rust; the
-port and its reasons are recorded in [rust-port.md](../../rust-port.md).
+port and its reasons are recorded in
+[rust-port.md](../../internal/history/rust-port.md).
 
 **Not chosen:** separate frontend container or static hosting (two artifacts and a CORS setup for
 no benefit).
@@ -44,7 +45,7 @@ leaving the browser).
 
 Plain HTTP and JSON under `/api/v1`; the contract is `api/openapi.yaml`, and the SPA's types are
 generated with `openapi-typescript`. axum 0.8 routes and tower middleware run on hyper 1's HTTP/1
-server, driven by BitGauge's own hyper-util accept loop and connection wrapper; axum is built
+server, driven by rust-common's `service-kit` accept loop and connection driver; axum is built
 without its `ws` and `http2` features. They give route groups and middleware without hiding the
 body frames the throughput handlers write directly.
 
@@ -73,8 +74,9 @@ and validation must report every problem); flags-only configuration (not IaC-fri
 
 ### 6. Logging — tracing and tracing-subscriber
 
-tracing and tracing-subscriber, with its `fmt` text and `json` renderings and UTC timestamps,
-built by the `logger` module for format and level. Logs go to stdout/stderr only.
+tracing and tracing-subscriber, with its `fmt` text and `json` renderings and UTC timestamps, built
+by rust-common's `tracing-setup` from the `logger` module's format and level. Logs go to
+stdout/stderr only.
 
 ### 7. Metrics — `prometheus-client`, root `/metrics`, off by default
 
@@ -99,7 +101,7 @@ clippy on the whole workspace with `--all-targets --all-features`, the lints set
 `#[expect(lint, reason = "…")]` on one item, never an `allow`. rustfmt formats, cargo-deny checks
 licenses, advisories and banned crates, and cargo-machete finds unused dependencies. The lint
 boundary that keeps the server stateless and silent is in
-[rust-port.md](../../rust-port.md#lint-boundary).
+[rust.md](rust.md#lint-boundary).
 
 ### 10. Frontend — Vue 3 + Vite + TypeScript + Tailwind 4 + shadcn-vue (Reka UI)
 
@@ -247,9 +249,9 @@ Dependabot monthly (`cargo`, `npm`, `docker`, `github-actions`, `pre-commit`). T
 platform image in `release.yaml` before anything is pushed, and the release binaries carry build
 provenance attestations. A version tag, git or image, never moves: base-image fixes ship as a new
 release, and the release model follows swarm-scheduler-exporter's, which has shipped releases
-([release.md](../../release.md)). GHCR only was decided by the user on 2026-10-08; Trivy gating,
-binary attestations and the build-before-tag release model on 2026-10-09; dropping the weekly
-rebuild on 2026-10-11.
+([release.md](../../internal/release.md)). GHCR only was decided by the user on 2026-10-08; Trivy
+gating, binary attestations and the build-before-tag release model on 2026-10-09; dropping the
+weekly rebuild on 2026-10-11.
 
 **Not chosen:** Docker Hub (a mirror can be added later if users ask); a scheduled weekly rebuild
 of the latest release (it would move `X.Y.Z` to a new digest under a second signing identity,

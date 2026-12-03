@@ -163,7 +163,7 @@ quotas; storage can also be blocked by policy.
 
 **Behavior.** The history module opens its database at startup; if that fails or the quota is
 exhausted, history is disabled for the session. Tests run normally; the current result can still
-be exported as JSON or CSV and shared as an image.
+be exported as JSON and shared as an image.
 
 **User sees.** "History is unavailable in this browser mode — results are not saved" on the
 History screen and after each test.

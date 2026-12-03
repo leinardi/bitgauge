@@ -703,7 +703,7 @@ fn value_syntax() {
             "BITGAUGE_SERVER__PUBLIC_URL=https://speed.example.lan",
             |config| config.server.public_url == origin("https://speed.example.lan"),
         ),
-        // Rust implementation: jiff's friendly syntax (rust-port.md, row 3).
+        // Rust implementation: jiff's friendly syntax (rust.md, row 3).
         (
             "BITGAUGE_TEST_DEFAULTS__DOWNLOAD__MAX_DURATION=1m30s",
             |config| {

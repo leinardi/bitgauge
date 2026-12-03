@@ -7,7 +7,7 @@ default_stages: [pre-commit]
 # as upstream ships it, so no hook may rewrite them (whitespace, end of file, markdown fixes). The
 # skills this repository writes itself, beside them under .agents/skills, are linted as usual.
 # The design under docs/design_system and web/design is copied from the claude.ai artifacts unedited
-# (docs/README.md, Provenance Rule): excluded too.
+# (docs/internal/design-export.md, Provenance Rule): excluded too.
 exclude: '^(\.agents/skills/(fallow|vue-best-practices|vue-router-best-practices|vue-testing-best-practices)/|docs/design_system/|web/design/)'
 
 repos:
@@ -214,7 +214,7 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-commit]
-  # The Rust workspace (docs/rust-port.md). The same commands make verify-rust runs (.mk/rust.mk), workspace-wide so the meta and testenv crates are
+  # The Rust workspace (docs/features/technical-stack/rust.md). The same commands make verify-rust runs (.mk/rust.mk), workspace-wide so the meta and testenv crates are
   # held to the same lints and tests as the server. clippy takes --all-features, so testenv's
   # Docker-only code is linted too; the tests do not, since those suites need Docker. The toolchain
   # comes from rust-toolchain.toml.

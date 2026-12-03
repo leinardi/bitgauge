@@ -12,9 +12,9 @@ measurement engine ([principles.md §2.7](principles.md#27-compatibility-is-a-la
   are not mounted and answer the plain `404` of any unmatched path.
 - All routes are mounted under `server.base_path`, like the native API.
 - No layer stores anything: LibreSpeed's telemetry and results routes are not implemented.
-- No OpenSpeedTest or LibreSpeed code or assets are copied or served. BitGauge implements their
-  wire contracts from the documented behavior ([research/](../research/README.md)); the names are
-  used only to describe compatibility. OpenSpeedTest™ is a trademark of its owner.
+- No OpenSpeedTest or LibreSpeed code or assets are copied or served. BitGauge implements their wire
+  contracts from the documented behavior ([research/](../internal/research/README.md)); the names
+  are used only to describe compatibility. OpenSpeedTest™ is a trademark of its owner.
 - Numbers reported by these clients come from their own methodologies, not BitGauge's: client-timed
   upload, fixed request sizes and overhead factors stay theirs.
 
@@ -310,8 +310,8 @@ Apple's default paths would collide with BitGauge's `/api/v1`.
 `small_https_download_url`, `large_https_download_url` and `https_upload_url` are the keys of
 Apple's server specification and its reference configurations; `small_download_url`,
 `large_download_url` and `upload_url` are the names the IETF responsiveness draft uses
-([research/networkquality.md](../research/networkquality.md)). Both sets point at the same routes
-and are emitted so that every client version finds the keys it reads.
+([research/networkquality.md](../internal/research/networkquality.md)). Both sets point at the same
+routes and are emitted so that every client version finds the keys it reads.
 
 ### 3.3 Absolute URL Construction
 
@@ -451,6 +451,6 @@ gets `200` with the whole file.
 - [Configuration](configuration.md)
 - [Security model](security.md)
 - [Example deployment and proxy requirements](deployment-example.md)
-- [OpenSpeedTest research](../research/openspeedtest.md)
-- [LibreSpeed research](../research/librespeed.md)
-- [networkQuality research](../research/networkquality.md)
+- [OpenSpeedTest research](../internal/research/openspeedtest.md)
+- [LibreSpeed research](../internal/research/librespeed.md)
+- [networkQuality research](../internal/research/networkquality.md)

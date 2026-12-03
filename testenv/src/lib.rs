@@ -18,7 +18,8 @@
  */
 
 //! The Docker test environments of BitGauge: the image suite and the accuracy harness, with the
-//! network guard and the syscall tracer they share (`docs/rust-port.md`, phase 17).
+//! network guard and the syscall tracer they share (`docs/internal/history/rust-port.md`, phase
+//! 17).
 //!
 //! The modules compile without a feature, so their rules are unit-tested in every `cargo test`;
 //! nothing here starts a container unless a feature-gated suite asks it to.

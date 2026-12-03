@@ -44,7 +44,7 @@ use toml::Table;
 /// The workspace members, each with the clippy configuration that must govern it.
 const MEMBERS: &[&str] = &[".", "meta", "testenv"];
 
-/// Every path the root `clippy.toml` must disallow (`docs/rust-port.md`, Lint Boundary).
+/// Every path the root `clippy.toml` must disallow (`rust.md`, Lint Boundary).
 const PRODUCTION_METHOD_BANS: &[&str] = &[
     "std::fs::write",
     "std::fs::File::create",

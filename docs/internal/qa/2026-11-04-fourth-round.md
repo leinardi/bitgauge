@@ -56,12 +56,12 @@ run. The uncovered platforms, real screen readers and other release checks liste
 uncovered; closing these findings does not claim those checks passed. No design-kit prototype,
 parity baseline, measurement timing or accuracy tolerance was changed.
 
-The fourth exploratory QA round of BitGauge, run with the `qa-round` skill after the
-[third round](2026-11-02-third-round.md) closed and the server was ported from Go to Rust
-([rust-port.md](../../rust-port.md)). It looked for blockers of the first public release: the
-first hand-driven pass over the Rust binary's edge, real runs meeting the new server in three
-browsers, and a re-check of the earlier rounds' fixes. Differences from the design kit's prototype
-were not looked for. IDs continue from QA-119.
+The fourth exploratory QA round of BitGauge, run with the `qa-round` skill after the [third
+round](2026-11-02-third-round.md) closed and the server was ported from Go to Rust
+([rust-port.md](../../features/technical-stack/rust.md)). It looked for blockers of the first public
+release: the first hand-driven pass over the Rust binary's edge, real runs meeting the new server in
+three browsers, and a re-check of the earlier rounds' fixes. Differences from the design kit's
+prototype were not looked for. IDs continue from QA-119.
 
 ## The setup
 

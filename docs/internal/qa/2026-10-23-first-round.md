@@ -100,7 +100,7 @@ their edit is listed for pasting into Claude Design.
   targets ≥ 44 px" is not met by the kit's own controls (QA-25). Decision: on phones every control
   is at least 24 × 24 px (WCAG 2.2, 2.5.8), and the primary actions (Start, dialog actions, the tab
   bar, History's cards) at least 44 px. Spec: i18n-a11y.md §2†, and a note in
-  [design-system-upstream.md](../design-system-upstream.md) rewording the export's rule.
+  [design-system-upstream.md](../notes/design-system-upstream.md) rewording the export's rule.
 - **D-8 — connection info keeps its grid on narrow screens.** Context: screens.md §1 says it
   collapses to one line with a disclosure; the kit and the app show the full grid. Decision: the
   spec is stale; the sentence is removed from screens.md §1†. No code change.
@@ -353,7 +353,7 @@ wait for a `parity-triage` session with the user, which also extends the cluster
   ([screens.md §4](../../features/ui/screens.md#4-settings--settings)).
 - **Cause:** `web/src/components/settings/ChangedList.vue:66-70`: the name column is
   `min-w-0 flex-1` and the value has no width limit. The export's `MetaList` has the same defect,
-  already noted in [design-system-upstream.md](../design-system-upstream.md).
+  already noted in [design-system-upstream.md](../notes/design-system-upstream.md).
 - **Evidence:** verified: the name's `clientWidth` is 0; screenshots.
 - **Status:** Fixed in 5ac186d, which fixes the Vue MetaList too.
 
@@ -518,7 +518,7 @@ the items that only compare the app with the design kit are left to demo-parity 
 - **Kit-level overlaps at 390 px that the app reproduces:** the offline "Server unreachable" title
   over the gauge's tick labels, the Continuous gauge caption cut on both sides, and the Continuous
   readout's second line over the tick labels. If confirmed, they are notes for
-  [design-system-upstream.md](../design-system-upstream.md).
+  [design-system-upstream.md](../notes/design-system-upstream.md).
   **Verdict:** kit layout, left to parity triage and the upstream notes.
 - **The share image's long label** ends in an ellipsis while the copied text keeps it whole.
   **Verdict:** by design: the image is a fixed 1200 × 630 (flows.md §8), and the text has no width.

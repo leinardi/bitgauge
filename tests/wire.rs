@@ -29,7 +29,7 @@
 //! embedded too.
 //!
 //! Every difference must be in [`ALLOWED`], which cites its row of the differences table in
-//! `docs/rust-port.md`; an entry no case needs fails the test too, so the table stays exact.
+//! `rust.md`; an entry no case needs fails the test too, so the table stays exact.
 
 mod support;
 
@@ -71,11 +71,11 @@ struct Allowed {
     case: &'static str,
     /// What may differ: `status`, `header <name>` or `body`. Each must differ somewhere.
     parts: &'static [&'static str],
-    /// The row of the differences table in `docs/rust-port.md`.
+    /// The row of the differences table in `rust.md`.
     row: u8,
 }
 
-/// The differences the port allows, each with its row of `docs/rust-port.md`.
+/// The differences the port allows, each with its row of `rust.md`.
 const ALLOWED: &[Allowed] = &[
     // Row 5: OpenMetrics only, as one sized body, so no Accept negotiation and no chunking.
     Allowed {

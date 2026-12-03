@@ -21,7 +21,7 @@
 // The harness compares only what scenarios.ts visits, so a screen or a Test screen state added to
 // either side is invisible to it until someone adds a scenario. This test makes that a failure
 // instead of a silent gap: it reads the screens and states both sides declare straight from their
-// sources. Dialogs cannot be enumerated this way; the checklist in docs/engineering/demo-parity.md
+// sources. Dialogs cannot be enumerated this way; the checklist in docs/internal/demo-parity.md
 // covers them.
 
 import { readFileSync } from 'node:fs'

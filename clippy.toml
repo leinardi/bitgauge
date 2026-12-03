@@ -18,10 +18,10 @@
 #
 # Adapted from swarm-scheduler-exporter/clippy.toml at 722b8a3, MIT, Copyright (c) 2026 Roberto Leinardi
 #
-# The production half of the lint boundary (docs/rust-port.md, Lint Boundary). clippy reads the
-# clippy.toml nearest to each crate's manifest, so this file governs the bitgauge package only;
-# meta/clippy.toml and testenv/clippy.toml carry the test settings and none of these bans, since
-# those crates write reports, run Docker and dial test servers by design.
+# The production half of the lint boundary (docs/features/technical-stack/rust.md, Lint Boundary).
+# clippy reads the clippy.toml nearest to each crate's manifest, so this file governs the bitgauge
+# package only; meta/clippy.toml and testenv/clippy.toml carry the test settings and none of these
+# bans, since those crates write reports, run Docker and dial test servers by design.
 #
 # The server never stores a result and never calls out (AGENTS.md): no file write, no outbound
 # connection, no name lookup, and no wall-clock read outside the injected clock. An exemption is an

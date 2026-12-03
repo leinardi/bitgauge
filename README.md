@@ -3,7 +3,7 @@
 > A self-hosted, browser-based network speed test for LAN, homelab and VPN links.
 >
 > **Status: released.** Each release attaches the static binaries and publishes the signed image;
-> how one is cut is in [docs/release.md](docs/release.md).
+> how one is cut is in [docs/internal/release.md](docs/internal/release.md).
 
 BitGauge measures the link between a browser and a server you run yourself: a NAS on the LAN, a
 homelab box behind Wi-Fi, or your home server reached over a VPN from a phone. It is built to give
@@ -88,7 +88,7 @@ Verify an image before you trust it, with the commands in
 
 ## Documentation
 
-- [Documentation index](docs/README.md): how the doc trees fit together.
+- [Documentation index](docs/internal/README.md): how the doc trees fit together.
 - [Feature specification](docs/features/README.md): product, measurement, protocol, architecture.
 - [Measurement methodology](docs/features/measurement.md): how every number is produced.
 - [Later and open items](docs/features/README.md#later-and-open-items).
@@ -98,7 +98,7 @@ Verify an image before you trust it, with the commands in
 
 BitGauge copies no code or assets from the projects below; it learns from their documented
 behavior and implements their wire protocols for compatibility
-([research](docs/research/README.md)).
+([research](docs/internal/research/README.md)).
 
 - **OpenSpeedTest**, for its self-hosted model and its web UI, supported through a compatibility
   layer.

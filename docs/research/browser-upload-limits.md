@@ -1,6 +1,7 @@
 # Browser Upload Limits
 
-[Feature index](../features/README.md) / [Research](README.md) / Browser upload limits
+[Feature index](../features/README.md) / [Research](../internal/research/README.md) / Browser upload
+limits
 
 Every browser speed test uploads from JavaScript, so the browser's own networking stack sits
 between the test and the link. On fast links that stack, not the link, can be the limit, and the
@@ -54,7 +55,7 @@ The Firefox floor is low on purpose: the preparation rate measured on a high-end
 - LibreSpeed's worker settings start concurrent streams 300 ms apart so that they do not finish
   together, use one upload stream on Firefox for a steadier number, wait 3 s before measuring the
   upload "to let buffers fill", and build the body as a Blob of repeated 1 MB buffers
-  ([librespeed.md](librespeed.md)).
+  ([../internal/research/librespeed.md](../internal/research/librespeed.md)).
 - A 2026 [benchmark](https://dev.to/coffer/the-bug-was-in-my-benchmark-attaching-a-debugger-to-chromium-throttles-fetch-uploads-20x-38db)
   of `fetch()` upload bodies found no difference between Blob and typed-array bodies in Firefox,
   which matches BitGauge's phone probe: the body's construction does not move the ceiling.
@@ -88,6 +89,6 @@ release ([testing.md §5](../features/technical-stack/testing.md#5-accuracy-harn
 
 ## Related
 
-- [Prior-art summary](prior-art-summary.md)
+- [Prior-art summary](../internal/research/prior-art-summary.md)
 - [Edge cases: very fast links](../features/edge-cases.md#10-very-fast-links-where-the-browser-cpu-is-the-bottleneck)
 - [Upload mechanics](../features/measurement.md#7-upload-mechanics)

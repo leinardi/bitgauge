@@ -1,6 +1,6 @@
 # Cloudflare Speed Test
 
-[Feature index](../features/README.md) / [Research](README.md) / Cloudflare
+[Feature index](../../features/README.md) / [Research](README.md) / Cloudflare
 
 Cloudflare's speed test (speed.cloudflare.com) is built on the open-source `@cloudflare/speedtest`
 JavaScript library, which runs in the browser against Cloudflare's edge. BitGauge takes its
@@ -44,7 +44,7 @@ Requests within a step run **sequentially**, one at a time; there are no paralle
   at least 1 s, that direction skips its remaining larger steps. On a slow link a direction ends
   after a few small requests; on a fast link it climbs to the largest size. This is the idea behind
   BitGauge's 1 s request target
-  ([../features/measurement.md §3](../features/measurement.md#3-adaptive-request-size)).
+  ([../features/measurement.md §3](../../features/measurement.md#3-adaptive-request-size)).
 - **Minimum duration** (`bandwidthMinRequestDuration`, 10 ms). Requests shorter than this are
   excluded from bandwidth, because their timing is dominated by latency and timer resolution.
 
@@ -61,7 +61,7 @@ Requests within a step run **sequentially**, one at a time; there are no paralle
 
 BitGauge uses `Server-Timing` too, for a different purpose: its upload response carries the server's
 receive duration (`bg-recv`) next to the per-bucket arrival counts
-([../features/wire-protocol.md](../features/wire-protocol.md)).
+([../features/wire-protocol.md](../../features/wire-protocol.md)).
 
 ## 5. Percentiles
 
@@ -73,7 +73,7 @@ receive duration (`bg-recv`) next to the per-bucket arrival counts
   streams a request gets a *share* of the link: a percentile over requests would measure how fairly
   streams share it, and would change with the stream count. BitGauge's headline is therefore the
   steady-window average, and the p90 of 100 ms buckets is shown only as "peak"
-  ([../features/measurement.md §9.1](../features/measurement.md#91-evaluation)).
+  ([../features/measurement.md §9.1](../../features/measurement.md#91-evaluation)).
 
 ## 6. Loaded Latency
 
@@ -85,17 +85,16 @@ receive duration (`bg-recv`) next to the per-bucket arrival counts
 
 BitGauge probes every 300 ms, over a WebSocket echo so the probe does not queue behind the load on
 an HTTP/1.1 connection
-([../features/measurement.md §11](../features/measurement.md#11-latency-under-load)).
+([../features/measurement.md §11](../../features/measurement.md#11-latency-under-load)).
 
 ## 7. AIM Scores
 
 The Aggregated Internet Measurement (AIM) scores turn the metrics into a rating per experience
 (streaming, gaming, video calls). Each metric is mapped to points by a threshold table; each
 experience sums the points of its metrics and maps the sum to a band: bad, poor, average, good or
-great. The tables BitGauge uses unchanged are reproduced in
-[../features/measurement.md §13](../features/measurement.md#13-quality-scores). When packet loss is
-unavailable, the library treats it as 0 points; BitGauge does the same and labels it "not
-measured".
+great. The tables BitGauge uses unchanged are reproduced in [../features/measurement.md
+§13](../../features/measurement.md#13-quality-scores). When packet loss is unavailable, the library
+treats it as 0 points; BitGauge does the same and labels it "not measured".
 
 ## 8. Packet Loss via TURN
 
@@ -105,7 +104,7 @@ measured".
   replies, and reports the fraction not returned as packet loss.
 - This needs a TURN server and a credentials service; BitGauge would have to embed or require one.
   It is deferred ([../features/measurement.md
-  §18](../features/measurement.md#18-packet-loss)).
+  §18](../../features/measurement.md#18-packet-loss)).
 
 ## 9. What BitGauge Takes and What It Changes
 
@@ -122,7 +121,7 @@ kept only in the user's browser.
 
 ## Related
 
-- [Measurement methodology](../features/measurement.md)
-- [Wire protocol](../features/wire-protocol.md)
+- [Measurement methodology](../../features/measurement.md)
+- [Wire protocol](../../features/wire-protocol.md)
 - [Prior-art summary](prior-art-summary.md)
 - [Apple networkQuality](networkquality.md)

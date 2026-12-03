@@ -17,7 +17,8 @@
 # along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
 #
 
-# cargo-deny bans for the graph the binary ships (docs/rust-port.md, Lint Boundary):
+# cargo-deny bans for the graph the binary ships (docs/features/technical-stack/rust.md, Lint
+# Boundary):
 #
 #   cargo deny --config deny-shipped.toml check bans
 #

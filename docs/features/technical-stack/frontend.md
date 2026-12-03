@@ -33,6 +33,7 @@ web/
     pages/                    route-level views: Test, ResultDetail, History, Settings, About
     router/                   Vue Router, HTML5 history under the base path
     i18n/                     vue-i18n setup and locale files, one directory per language
+    export/                   the JSON export of a result
     history/                  idb database, schema migrations, export/import
     share/                    share content, summary lines, the share image's canvas, actions
     styles/                   Tailwind entry, design tokens from the design export
@@ -50,7 +51,7 @@ Pages orchestrate, components render, composables hold state, `api/` talks to th
   `engine/messages.ts` ([../architecture.md §4](../architecture.md#4-engine--ui-message-contract)),
   which defines them in `engine/messages/` and re-exports them; the app imports only the former.
   `loop.ts` holds the message loop and `worker.ts` only wires it to the Worker's messages; every
-  rule lives in plain modules. Besides the types, `engine/messages.ts` has two runtime exports:
+  rule lives in plain modules. Besides the types, `engine/messages.ts` has these runtime exports:
   `validateResult`, re-exported from `engine/result/validate.ts`, the structural check of the
   result object ([../measurement.md §17](../measurement.md#17-result-object)), so the application
   validates a result before exporting it without importing engine internals;
@@ -59,7 +60,10 @@ Pages orchestrate, components render, composables hold state, `api/` talks to th
   streams, durations and ping count and applies a stored preset as the engine resolves one; and
   `RING_LENGTHS`, the Continuous retention rings' lengths (`native` 6000, `hour` 3600,
   `day` 1440, `long` 1008) of [../measurement.md §15](../measurement.md#15-continuous-mode), so
-  the live chart keeps fixed rings of the same lengths.
+  the live chart keeps fixed rings of the same lengths; and `validateDerivedResult`,
+  `resolveSettings`, `browserIdentity` and `RAMP_SEQUENCE`, which check an imported result's
+  derived fields, resolve a run's settings, give the browser identity a result records and the auto
+  ramp's stream counts.
 - **Synthetic clock injection.** The engine never calls `performance.now()`, `setTimeout`,
   `fetch`, `XMLHttpRequest` or `WebSocket` directly. It receives two interfaces:
   - `Clock`: `now()`, `setTimer(ms, fn)`, `clearTimer(id)`, `busyMs()` (the time spent in the
@@ -123,7 +127,7 @@ Pages orchestrate, components render, composables hold state, `api/` talks to th
   `chunk-size` step of `web.yaml` ([build-packaging.md §4](build-packaging.md#4-ci-workflows)).
   The path B prober, the quality scores and the Continuous retention stay inside that budget.
 - The application's chunks take from the engine only `engine/messages.ts`'s runtime exports
-  (`validateResult`, `PRESETS` and `RING_LENGTHS`, §2); the measurement logic itself ships only in
+  (§2); the measurement logic itself ships only in
   the Worker chunk.
 
 ## 4. State Ownership
@@ -278,10 +282,11 @@ screens, and TanStack Query is not used ([decisions.md](decisions.md)).
 
 ## 7. i18n
 
-- vue-i18n in Composition API mode; one directory per language in `i18n/locales/`, holding one
-  JSON file per screen whose single top-level key is that screen's namespace (`app.json` for the
-  header and navigation, `test.json`, `history.json`, `result.json`, `settings.json`,
-  `about.json`); English as the source and fallback; non-default locales lazy-loaded.
+- vue-i18n in Composition API mode; one directory per language in `i18n/locales/`, holding one JSON
+  file per namespace whose single top-level key is that namespace (`app.json` for the header and
+  navigation, `test.json`, `history.json`, `result.json`, `settings.json`, `about.json`, and
+  `a11y.json`, `errors.json`, `notices.json` and `share.json` shared across screens); English as the
+  source and fallback; non-default locales lazy-loaded.
 - Numbers, units and dates go through `Intl` with the active locale; the engine returns raw numbers
   and enum codes only, never text.
 - The ESLint vue-i18n plugin flags raw strings in templates and missing keys, as in Runhold.
@@ -292,9 +297,10 @@ Details: [../ui/i18n-a11y.md](../ui/i18n-a11y.md).
 
 - Visual design comes from the BitGauge Design System artifact on claude.ai, called the export here;
   shadcn-vue defaults cover what it does not, and nothing visual is hand-authored. Its source and
-  precedence are in [../../README.md](../../README.md#design-export). The files the app ships from it
-  are vendored unchanged in `web/design/`: `tokens.css`, `colors_and_type.css`, `base.css`, `fonts/`
-  and `assets/` (icons, web manifest).
+  precedence are in
+  [../../internal/design-export.md](../../internal/design-export.md#design-export). The files the
+  app ships from it are vendored unchanged in `web/design/`: `tokens.css`, `colors_and_type.css`,
+  `base.css`, `fonts/` and `assets/` (icons, web manifest).
 - `styles/` imports the export's `colors_and_type.css`, which imports `tokens.css` (the generated
   token values and the font faces), and maps its tokens into Tailwind 4 `@theme` variables;
   components use only those tokens. It imports the export's `base.css`, the element

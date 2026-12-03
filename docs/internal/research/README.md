@@ -1,16 +1,16 @@
 # Research
 
-[Feature index](../features/README.md) / Research
+[Feature index](../../features/README.md) / Research
 
 Prior art studied while specifying BitGauge: how other speed tests measure and which ideas
 BitGauge takes. These pages record facts and ideas; the BitGauge behavior they
-inform is specified in [../features/](../features/README.md), which is canonical.
+inform is specified in [../features/](../../features/README.md), which is canonical.
 
 ## Ideas Only, No Code
 
 - **No code, assets, configuration files or text are copied** from any source below, whatever its
   license. BitGauge implements its own engine and, for the compatibility layers, the documented
-  wire contracts ([../features/compatibility.md](../features/compatibility.md)).
+  wire contracts ([../features/compatibility.md](../../features/compatibility.md)).
 - Short identifiers (route names, parameter names, JSON keys, constant names) are quoted only to
   describe behavior and wire compatibility.
 - A fact is recorded with where it came from (file, configuration or document), so it can be
@@ -26,7 +26,7 @@ inform is specified in [../features/](../features/README.md), which is canonical
 | [Cloudflare](cloudflare.md) | `@cloudflare/speedtest` | The 1 s request-size rule, Resource Timing for HTTP probes, `Server-Timing`, loaded-latency throttle, AIM score tables |
 | [Apple networkQuality](networkquality.md) | Apple's server specification and reference configurations, draft-ietf-ippm-responsiveness-05, `goresponsiveness` | The compatibility layer, the trimmed-mean RPM formula for the browser-feasible half |
 | [ndt7](ndt7.md) | The ndt7 protocol specification | Server-side measurement of upload, message size scaling as a cross-check |
-| [Browser upload limits](browser-upload-limits.md) | Mozilla bug reports, other tests' issue trackers and settings, BitGauge's own probes | The preparation turn, the upload gauge window and the `browser-upload-limit` notice |
+| [Browser upload limits](../../research/browser-upload-limits.md) | Mozilla bug reports, other tests' issue trackers and settings, BitGauge's own probes | The preparation turn, the upload gauge window and the `browser-upload-limit` notice |
 | [Prior-art summary](prior-art-summary.md) | All of the above plus fast.com and Waveform | Who each idea comes from |
 
 ## Licenses of the Sources
@@ -46,7 +46,7 @@ rule is easy to audit.
 
 ## Related
 
-- [Product](../features/product.md)
-- [Measurement methodology](../features/measurement.md)
-- [Compatibility layers](../features/compatibility.md)
-- [Technical decisions](../features/technical-stack/decisions.md)
+- [Product](../../features/product.md)
+- [Measurement methodology](../../features/measurement.md)
+- [Compatibility layers](../../features/compatibility.md)
+- [Technical decisions](../../features/technical-stack/decisions.md)

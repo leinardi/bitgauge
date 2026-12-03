@@ -399,11 +399,11 @@ jobs:
       - name: Audit the dependencies
         run: make audit-deps
 
-  # Decides whether this run may pull the dhi.io base, which the image job needs (docs/release.md,
-  # Required Checks and Fork Pull Requests). A pull request from a fork gets no secrets: it succeeds
-  # with a notice and pull=false, so the image job skips and ci-result fails with the reason, rather
-  # than a gate passing on nothing. Any other run is trusted, and one without the token is a setup
-  # error, so it fails.
+  # Decides whether this run may pull the dhi.io base, which the image job needs
+  # (docs/internal/release.md, Required Checks and Fork Pull Requests). A pull request from a fork
+  # gets no secrets: it succeeds with a notice and pull=false, so the image job skips and ci-result
+  # fails with the reason, rather than a gate passing on nothing. Any other run is trusted, and one
+  # without the token is a setup error, so it fails.
   credentials:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -421,7 +421,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${EVENT}" == "pull_request" && "${HEAD_REPOSITORY}" != "${REPOSITORY}" ]]; then
-            message="A pull request from a fork gets no dhi.io credentials, so the image job is skipped and ci-result fails; a maintainer merges it through a replacement pull request (docs/release.md, Required Checks and Fork Pull Requests)."
+            message="A pull request from a fork gets no dhi.io credentials, so the image job is skipped and ci-result fails; a maintainer merges it through a replacement pull request (docs/internal/release.md, Required Checks and Fork Pull Requests)."
             echo "::notice title=Image job skipped::${message}"
             echo "### Image job skipped" >>"${GITHUB_STEP_SUMMARY}"
             echo "${message}" >>"${GITHUB_STEP_SUMMARY}"
@@ -429,7 +429,7 @@ jobs:
             exit 0
           fi
           if [[ "${HAS_TOKEN}" != "true" ]]; then
-            echo "::error title=No dhi.io credentials::A trusted run needs the DHI_TOKEN secret, an Actions secret and a Dependabot secret (docs/release.md, One-Time Setup)."
+            echo "::error title=No dhi.io credentials::A trusted run needs the DHI_TOKEN secret, an Actions secret and a Dependabot secret (docs/internal/release.md, One-Time Setup)."
             exit 1
           fi
           echo "pull=true" >>"${GITHUB_OUTPUT}"
@@ -444,7 +444,7 @@ jobs:
   # mode and owner, the image config, the container starting, its stamps, its healthcheck and the
   # SPA it embeds). Both check that the image binary is byte for byte the dist/ binary built here.
   # The release builds the same target from the same make target on the same base tag, and runs
-  # only the short smoke tier of the same script (docs/release.md, What CI Proves).
+  # only the short smoke tier of the same script (docs/internal/release.md, What CI Proves).
   #
   # Never skipped on a trusted run: release.yaml gates on ci-result of the exact commit it
   # releases, and only this job on that commit proves its packaging. The prebuilt target never
@@ -669,7 +669,7 @@ jobs:
           # A fork pull request cannot pull dhi.io: its skipped image job fails with the documented
           # reason and the merge path, not as a generic skip.
           if [[ "$(jq -r '.credentials.outputs.pull // ""' <<<"${NEEDS}")" == "false" ]]; then
-            echo "::error title=Fork pull request::The image job was skipped because a pull request from a fork gets no dhi.io credentials. Merge it through a replacement pull request (docs/release.md, Required Checks and Fork Pull Requests)."
+            echo "::error title=Fork pull request::The image job was skipped because a pull request from a fork gets no dhi.io credentials. Merge it through a replacement pull request (docs/internal/release.md, Required Checks and Fork Pull Requests)."
             exit 1
           fi
           failed="$(jq -r --arg event "${EVENT}" '

@@ -1,6 +1,6 @@
 # Apple networkQuality and the Responsiveness Draft
 
-[Feature index](../features/README.md) / [Research](README.md) / networkQuality
+[Feature index](../../features/README.md) / [Research](README.md) / networkQuality
 
 `networkQuality` is the command-line tool in macOS 12 and later (and a hidden test on iOS) that
 measures capacity and **responsiveness** in round trips per minute (RPM). Its method is written up
@@ -50,7 +50,7 @@ The reference nginx setup shows what matters operationally:
 BitGauge's layer lives under `/nq/` instead, because these default paths collide with its native
 `/api/v1`; it needs its own, larger drain limit for uploads, and must drain fully before
 answering on HTTP/1.1 between proxy and server
-([../features/compatibility.md §3](../features/compatibility.md#3-apple-networkquality)).
+([../features/compatibility.md §3](../../features/compatibility.md#3-apple-networkquality)).
 
 ## 3. Draft Algorithm (-05)
 
@@ -104,7 +104,7 @@ reference for what each probe kind measures. It is used as a client only; nothin
 | Draft element | In a browser |
 | --- | --- |
 | Parallel HTTP/2 load connections | **No control.** A browser pools same-origin HTTP/2 traffic onto one connection; the page cannot ask for more. BitGauge loads with up to 6 streams on whatever the browser chooses |
-| Goodput stability | **Yes**, on the 100 ms server grid and the ramp; BitGauge's warm-up rule is its own ([../features/measurement.md §8](../features/measurement.md#8-warm-up-ramp-and-steady-window)) |
+| Goodput stability | **Yes**, on the 100 ms server grid and the ramp; BitGauge's warm-up rule is its own ([../features/measurement.md §8](../../features/measurement.md#8-warm-up-ramp-and-steady-window)) |
 | Foreign probes (`tcp_f`, `tls_f`, `http_f`) | **No.** The page cannot force a new connection, and handshake timings for a reused pool connection are absent |
 | Self probes (`http_l`) | **Approximately.** A small `GET` timed with Resource Timing; `nextHopProtocol` shows h2 or h3, and `connectStart === connectEnd` shows *a* connection was reused, but not *which* one |
 | 95 % trimmed mean | **Yes**, over the last four 1 s intervals |
@@ -113,7 +113,7 @@ reference for what each probe kind measures. It is used as a client only; nothin
 BitGauge's result is therefore "HTTP loaded responsiveness — connection sharing not verifiable",
 `RPM = 60000 / TM95(http_l)` over the self-probe approximation only, with states that say when even
 that is unavailable, and never presented as comparable to Apple's RPM
-([../features/measurement.md §12](../features/measurement.md#12-http-loaded-responsiveness)).
+([../features/measurement.md §12](../../features/measurement.md#12-http-loaded-responsiveness)).
 
 ## 6. What BitGauge Takes
 
@@ -125,7 +125,7 @@ that is unavailable, and never presented as comparable to Apple's RPM
 
 ## Related
 
-- [Measurement methodology](../features/measurement.md)
-- [Compatibility layers](../features/compatibility.md)
-- [Deployment example](../features/deployment-example.md)
+- [Measurement methodology](../../features/measurement.md)
+- [Compatibility layers](../../features/compatibility.md)
+- [Deployment example](../../features/deployment-example.md)
 - [Cloudflare](cloudflare.md)

@@ -56,7 +56,7 @@ no results, history, per-client history, request bodies or upload telemetry afte
 ## 2. What the lint boundary catches and misses
 
 The bans apply to the shipped `bitgauge` package only, outside `#[cfg(test)]`
-([rust-port.md, Lint Boundary](../../../docs/rust-port.md#lint-boundary)):
+([rust.md, Lint Boundary](../../../docs/features/technical-stack/rust.md#lint-boundary)):
 
 - **Root [`clippy.toml`](../../../clippy.toml)**, `disallowed-methods`: the `std::fs` writes
   (`write`, `File::create`, `File::create_new`, `OpenOptions::open`, `create_dir*`, `remove*`,
@@ -74,14 +74,14 @@ The bans apply to the shipped `bitgauge` package only, outside `#[cfg(test)]`
   hyper-util `client` and `http2`, tokio `fs` and `process`, and axum `ws` and `http2`. It does not
   check that the two shipped crates are present.
 
-They are pinned because a rule that stops matching fails nothing on its own:
-clippy fails an `expect` of `disallowed_methods`, `disallowed_macros` or `disallowed_types` that
-matches nothing, [`meta/tests/test_support_boundary.rs`](../../../meta/tests/test_support_boundary.rs)
-holds `src/test_support.rs` (the `dial_loopback` helper) to `#[cfg(test)]`, and
+They are pinned because a rule that stops matching fails nothing on its own: clippy fails an
+`expect` of `disallowed_methods`, `disallowed_macros` or `disallowed_types` that matches nothing,
+[`meta/tests/test_support_boundary.rs`](../../../meta/tests/test_support_boundary.rs) holds
+`src/test_support.rs` (the `dial_loopback` helper) to `#[cfg(test)]`, and
 [`meta/tests/lint_inheritance.rs`](../../../meta/tests/lint_inheritance.rs) holds the lint set and
 the root `clippy.toml` to the crates they must reach (`meta/` and `testenv/` carry their own
-`clippy.toml`, without the I/O and clock bans). The negative controls are listed in
-rust-port.md; changing a rule means changing its test too.
+`clippy.toml`, without the I/O and clock bans). The negative controls are listed in rust.md;
+changing a rule means changing its test too.
 
 The rules see only the names they list and only this package. Each row passes lint:
 

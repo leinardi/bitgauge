@@ -109,12 +109,13 @@ return leftmost parsed entry, or peer if there were no entries
   on a LAN every SLAAC host shares one `/64` and would share one budget.
 - **Entry:** active throughput requests, a token bucket for new throughput requests (refill
   `requests_per_minute / 60` per second, burst `max(60, requests_per_minute / 4)`), open WebSocket
-  count, active networkQuality flows, last-seen time.
-- **Table:** a map plus an LRU list, at most `limits.tracked_clients` entries. Entries with no
-  active request, WebSocket or flow are evictable; the least recently seen evictable entry is
-  removed when a new client arrives at a full table. Entries with active work are never evicted, so
-  their counters cannot be lost; if every entry is active, the new client is refused with `429`
-  (`table_full` in metrics) and a `warn` log line, failing closed.
+  count, active networkQuality flows, the time of the last refill.
+- **Table:** a map plus a list of the idle entries from most to least recently seen, at most
+  `limits.tracked_clients` entries. Entries with no active request, WebSocket or flow are evictable;
+  the least recently seen evictable entry is removed when a new client arrives at a full table.
+  Entries with active work are never evicted, so their counters cannot be lost; if every entry is
+  active, the new client is refused with `429` (`table_full` in metrics) and a `warn` log line,
+  failing closed.
 - **Release:** each slot is held by a guard whose drop decrements the counter when the request,
   WebSocket or flow ends, so an aborted transfer always frees its slot.
 - **Concurrency:** one mutex around the map and list; each operation is constant time. At expected

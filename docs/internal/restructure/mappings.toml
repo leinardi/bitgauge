@@ -1,0 +1,684 @@
+# Blocks reworded or dropped on purpose in stage 1 of the documentation rework (report.md).
+# Reviewed by the owner with plan approve --mappings.
+
+# .agents/skills/accuracy-harness/SKILL.md:232 list-item: The maintainer commits the run's `report.md` as `docs/engineering/harness-runs/<
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m1"
+blocks = ["003dbcf0f47a3d90"]
+to = ".agents/skills/accuracy-harness/SKILL.md"
+heading = "7. Recording manual runs for a release"
+
+# .agents/skills/accuracy-harness/SKILL.md:270 list-item: [ ] Manual tiers recorded in `docs/engineering/harness-runs/<version>.md` before
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m2"
+blocks = ["c929bbd9c4f86cbd"]
+to = ".agents/skills/accuracy-harness/SKILL.md"
+heading = "Checklist"
+
+# .agents/skills/design-system-guard/SKILL.md:52 paragraph: Per [docs/README.md § Precedence](../../../docs/README.md#precedence); do not pi
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m3"
+blocks = ["fe59feffc75624ae"]
+to = ".agents/skills/design-system-guard/SKILL.md"
+heading = "2. Precedence"
+
+# .agents/skills/design-system-guard/references/states-a11y-responsive.md:34 list-item: **Contrast** (§2.6): WCAG 2.2 AA in both themes, checked by axe in the Playwrigh
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m4"
+blocks = ["05ee061658a303b3"]
+to = ".agents/skills/design-system-guard/references/states-a11y-responsive.md"
+heading = "Accessibility"
+
+# .agents/skills/qa-round/SKILL.md:1 front-matter: --- name: qa-round description: > Run a hand-driven exploratory QA round of BitG
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m5"
+blocks = ["7351ecac2a83a3dd"]
+to = ".agents/skills/qa-round/SKILL.md"
+
+# .agents/skills/qa-round/SKILL.md:15 paragraph: A QA round finds what the automated suites cannot see: a number shown without it
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m6"
+blocks = ["fdd695082829c7db"]
+to = ".agents/skills/qa-round/SKILL.md"
+heading = "QA round: exploratory testing of BitGauge"
+
+# .agents/skills/qa-round/SKILL.md:26 list-item: Read the newest file in `docs/engineering/qa/` in full, and skim the older ones'
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m7"
+blocks = ["841f17183402dfcb"]
+to = ".agents/skills/qa-round/SKILL.md"
+heading = "1. Before the round"
+
+# .agents/skills/qa-round/SKILL.md:140 paragraph: `docs/engineering/qa/<date>-<name>.md`, laid out as [references/finding-format.m
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m8"
+blocks = ["28c478ff29dbc86f"]
+to = ".agents/skills/qa-round/SKILL.md"
+heading = "7. Write the QA file"
+
+# .agents/skills/qa-round/SKILL.md:146 code: pre-commit run --files docs/engineering/qa/<file>.md pre-commit run lychee --all
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m9"
+blocks = ["512408dd556757ec"]
+to = ".agents/skills/qa-round/SKILL.md"
+heading = "7. Write the QA file"
+
+# .agents/skills/qa-round/references/areas.md:3 paragraph: Four areas. Each lists what to cover and the **standing checks**: classes of bug
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m10"
+blocks = ["bd037639b269f711"]
+to = ".agents/skills/qa-round/references/areas.md"
+heading = "QA areas and their standing checks"
+
+# .agents/skills/qa-round/references/finding-format.md:38 paragraph: `docs/engineering/qa/<date>-<name>.md`. Prose wraps at 100 columns; tables may r
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m11"
+blocks = ["2f52d7fe19524816"]
+to = ".agents/skills/qa-round/references/finding-format.md"
+heading = "The QA file"
+
+# .agents/skills/server-invariants/SKILL.md:58 paragraph: The bans apply to the shipped `bitgauge` package only, outside `#[cfg(test)]` ([
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m12"
+blocks = ["7c89b584cb3335fe"]
+to = ".agents/skills/server-invariants/SKILL.md"
+heading = "2. What the lint boundary catches and misses"
+
+# AGENTS.md:17 list-item: Spec: [`docs/features/`](docs/features/README.md). `docs/engineering/` holds run
+# a path the restructure moved, updated in place
+[[rewritten]]
+id = "m13"
+blocks = ["5dc5459925df99e0"]
+to = "AGENTS.md"
+heading = "What this is"
+
+# docs/README.md:3 paragraph: Two documentation trees with distinct ownership, plus one for running the projec
+# the docs map rewritten as the internal index (decision d3)
+[[rewritten]]
+id = "m14"
+blocks = ["5675f729a755813b"]
+to = "docs/internal/README.md"
+heading = "Internal Documentation"
+
+# docs/README.md:7 table-row: Tree | Owns | Authority
+[[dropped]]
+id = "m15"
+blocks = ["e4cf62ac90432b8e"]
+proof = "the header row of the docs map, which the internal index's table and the site nav replace (decision d3)"
+
+# docs/README.md:9 table-row: [`features/`](features/README.md) | Product spec, measurement methodology, wire
+# the docs map rewritten as the internal index (decision d3)
+[[rewritten]]
+id = "m16"
+blocks = ["19957c159229f77b"]
+to = "docs/internal/README.md"
+heading = "Internal Documentation"
+
+# docs/README.md:10 table-row: [`engineering/`](engineering/README.md) | How the project is run rather than wha
+# the docs map rewritten as the internal index (decision d3)
+[[rewritten]]
+id = "m17"
+blocks = ["a7ffb1e9cac058e7"]
+to = "docs/internal/README.md"
+heading = "Internal Documentation"
+
+# docs/README.md:11 table-row: [`research/`](research/README.md) | How other speed tests work and which ideas B
+# the docs map rewritten as the internal index (decision d3)
+[[rewritten]]
+id = "m18"
+blocks = ["0f4dcacfa9ee0344"]
+to = "docs/internal/README.md"
+heading = "Internal Documentation"
+
+# docs/README.md:13 paragraph: How releases are made: [`release.md`](release.md). The record of the port from G
+# the docs map rewritten as the internal index (decision d3)
+[[rewritten]]
+id = "m19"
+blocks = ["d2fe58fb695c6f8b"]
+to = "docs/internal/README.md"
+heading = "Internal Documentation"
+
+# docs/features/README.md:10 paragraph: The specification was approved by the maintainer on 2026-10-12, and it is implem
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m20"
+blocks = ["e7ede7de19358074"]
+to = "docs/features/README.md"
+heading = "BitGauge Feature Specification"
+
+# docs/features/architecture.md:27 list-item: The SPA is built by Vite at image build time and embedded with include_dir; the
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m21"
+blocks = ["9aa8c4bd85f39670"]
+to = "docs/features/architecture.md"
+heading = "1. One Binary"
+
+# docs/features/architecture.md:69 list-item: Hashed assets are cacheable forever; `index.html` is `no-cache`. Assets may be e
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m22"
+blocks = ["f385417056be61fd"]
+to = "docs/features/architecture.md"
+heading = "3. SPA Embedding and Base Path"
+
+# docs/features/deployment-example.md:150 list-item: BitGauge's server is light (no database, no disk I/O), but at Gbit rates its CPU
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m23"
+blocks = ["96ec965fd2788bd7"]
+to = "docs/features/deployment-example.md"
+heading = "7. Raspberry Pi and arm64"
+
+# docs/features/edge-cases.md:164 paragraph: **Behavior.** The history module opens its database at startup; if that fails or
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m24"
+blocks = ["bd10888a450bec7f"]
+to = "docs/features/edge-cases.md"
+heading = "7. IndexedDB Unavailable (Private Mode)"
+
+# docs/features/measurement.md:1293 list-item: **Precision.** Three significant digits for rates (e.g. 472 kbit/s, 94.1 Mbit/s,
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m25"
+blocks = ["cee0424d4e8b623a"]
+to = "docs/features/measurement.md"
+heading = "14. Units and Gauge"
+
+# docs/features/security.md:87 list-item: **Enforced by lint** on the shipped code: the root `clippy.toml` disallows the `
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m26"
+blocks = ["93f4f6d150af6d40"]
+to = "docs/features/security.md"
+heading = "3. No Outbound Calls"
+
+# docs/features/technical-stack/build-packaging.md:22 table-row: `web` | `dhi.io/node:…-alpine…-dev`, pinned by tag in the Dockerfile, on the bui
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m27"
+blocks = ["501957a040ebe805"]
+to = "docs/features/technical-stack/build-packaging.md"
+heading = "1. Container Image"
+
+# docs/features/technical-stack/build-packaging.md:24 table-row: `runtime` | `dhi.io/static`, pinned by tag | Copies the binary to `/bitgauge`; n
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m28"
+blocks = ["36874fe673e82589"]
+to = "docs/features/technical-stack/build-packaging.md"
+heading = "1. Container Image"
+
+# docs/features/technical-stack/build-packaging.md:93 table-row: `harness.yaml` | monthly, manual dispatch, and before a release | The accuracy h
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m29"
+blocks = ["aa57fbf4b99083cc"]
+to = "docs/features/technical-stack/build-packaging.md"
+heading = "4. CI Workflows"
+
+# docs/features/technical-stack/build-packaging.md:96 table-row: `web-cache-warmup.yaml`, `pre-commit-warmup.yaml` | push to `main` on their inpu
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m30"
+blocks = ["5c145d319f026ea2"]
+to = "docs/features/technical-stack/build-packaging.md"
+heading = "4. CI Workflows"
+
+# docs/features/technical-stack/configuration-security.md:110 list-item: **Entry:** active throughput requests, a token bucket for new throughput request
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m31"
+blocks = ["a2eb6809795837d4"]
+to = "docs/features/technical-stack/configuration-security.md"
+heading = "5. Bounded Rate Limiter"
+
+# docs/features/technical-stack/configuration-security.md:113 list-item: **Table:** a map plus an LRU list, at most `limits.tracked_clients` entries. Ent
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m32"
+blocks = ["7f2d3596c513ffc2"]
+to = "docs/features/technical-stack/configuration-security.md"
+heading = "5. Bounded Rate Limiter"
+
+# docs/features/technical-stack/decisions.md:24 paragraph: The Cargo package `bitgauge`, built with the toolchain pinned in `rust-toolchain
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m33"
+blocks = ["978e2346e869e3b1"]
+to = "docs/features/technical-stack/decisions.md"
+heading = "1. Delivery — One Rust binary with the SPA embedded"
+
+# docs/features/technical-stack/decisions.md:45 paragraph: Plain HTTP and JSON under `/api/v1`; the contract is `api/openapi.yaml`, and the
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m34"
+blocks = ["ee24e67c1ff26f42"]
+to = "docs/features/technical-stack/decisions.md"
+heading = "3. HTTP and API — axum on hyper, REST + OpenAPI 3"
+
+# docs/features/technical-stack/decisions.md:76 paragraph: tracing and tracing-subscriber, with its `fmt` text and `json` renderings and UT
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m35"
+blocks = ["efdf0b0864b27319"]
+to = "docs/features/technical-stack/decisions.md"
+heading = "6. Logging — tracing and tracing-subscriber"
+
+# docs/features/technical-stack/decisions.md:97 paragraph: clippy on the whole workspace with `--all-targets --all-features`, the lints set
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m36"
+blocks = ["1cafdc9b4a0916a8"]
+to = "docs/features/technical-stack/decisions.md"
+heading = "9. Lint policy — clippy with the workspace lints"
+
+# docs/features/technical-stack/frontend.md:11 code: web/   index.html                  template; base path substituted by the server
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m37"
+blocks = ["24c9dfbfea2c7d6e"]
+to = "docs/features/technical-stack/frontend.md"
+heading = "1. SPA Layout"
+
+# docs/features/technical-stack/frontend.md:49 list-item: **Message schema.** All traffic between the UI and the Worker uses the discrimin
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m38"
+blocks = ["2f4434cff5981ded"]
+to = "docs/features/technical-stack/frontend.md"
+heading = "2. Engine Package Rules"
+
+# docs/features/technical-stack/frontend.md:125 list-item: The application's chunks take from the engine only `engine/messages.ts`'s runtim
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m39"
+blocks = ["ec3e692cb69172e0"]
+to = "docs/features/technical-stack/frontend.md"
+heading = "3. Worker Bundling With Vite"
+
+# docs/features/technical-stack/frontend.md:281 list-item: vue-i18n in Composition API mode; one directory per language in `i18n/locales/`,
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m40"
+blocks = ["d3d2c8137282556a"]
+to = "docs/features/technical-stack/frontend.md"
+heading = "7. i18n"
+
+# docs/features/technical-stack/testing.md:225 table-row: Manual range floor | 300 kbit/s + 300 ms + 1 % loss; 300 kbit/s + 600 ms (VPN ov
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m41"
+blocks = ["0e708ccbd61d1a81"]
+to = "docs/features/technical-stack/testing.md"
+heading = "5. Accuracy Harness"
+
+# docs/features/technical-stack/testing.md:226 table-row: Manual range ceiling | 2.5 Gbit and 10 Gbit on bare metal or veth without shapin
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m42"
+blocks = ["421a3efae437f13a"]
+to = "docs/features/technical-stack/testing.md"
+heading = "5. Accuracy Harness"
+
+# docs/features/technical-stack/testing.md:352 paragraph: **Continuous memory (manual).** Beside the three tiers, `make harness-continuous
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m43"
+blocks = ["1fc5f9e9109a22ac"]
+to = "docs/features/technical-stack/testing.md"
+heading = "5. Accuracy Harness"
+
+# docs/features/technical-stack/testing.md:422 list-item: **Reports.** Each run writes `dist/harness/<tier>-<UTC>-<envid>/report.json` and
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m44"
+blocks = ["2d435bfcf63d23f2"]
+to = "docs/features/technical-stack/testing.md"
+heading = "5.1 Implementation"
+
+# docs/features/technical-stack/testing.md:447 table-row: Accuracy harness, floor and ceiling tiers, Continuous memory check | manual (`ma
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m45"
+blocks = ["6e1068a6fc02c5c7"]
+to = "docs/features/technical-stack/testing.md"
+heading = "6. CI Placement"
+
+# docs/features/ui/url-params.md:65 table-row: `lang` | the supported locale tags (`en`) | The language stays on the page's ("E
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m46"
+blocks = ["7da9d5d3dbe025fd"]
+to = "docs/features/ui/url-params.md"
+heading = "2. Parameters"
+
+# docs/features/wire-protocol.md:40 table-row: `GET` | `/metrics` | — | — | Prometheus text exposition, or OpenMetrics when `Ac
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m47"
+blocks = ["8d330adde7cf50d5"]
+to = "docs/features/wire-protocol.md"
+heading = "2. Endpoint Table"
+
+# docs/features/wire-protocol.md:357 paragraph: The contract is maintained as OpenAPI 3.1 in `api/openapi.yaml` (planned) and dr
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m48"
+blocks = ["d4019f2d4001ad88"]
+to = "docs/features/wire-protocol.md"
+heading = "11. OpenAPI Outline"
+
+# docs/features/wire-protocol.md:365 list-item: **Components / schemas:** `UploadTelemetry` (§4), `Info`, `InfoServer`, `InfoCli
+# corrected to match the code (report.md, Claims the Code Contradicts)
+[[rewritten]]
+id = "m49"
+blocks = ["582980e608516844"]
+to = "docs/features/wire-protocol.md"
+heading = "11. OpenAPI Outline"
+
+# the GitHub URL of docs/README.md is lost
+[[github_loss]]
+id = "m50"
+path = "docs/README.md"
+page = true
+reason = "moved to docs/internal/README.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/accuracy-harness.md is lost
+[[github_loss]]
+id = "m51"
+path = "docs/engineering/accuracy-harness.md"
+page = true
+reason = "moved to docs/internal/accuracy-harness.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/demo-parity.md is lost
+[[github_loss]]
+id = "m52"
+path = "docs/engineering/demo-parity.md"
+page = true
+reason = "moved to docs/internal/demo-parity.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/design-system-upstream.md is lost
+[[github_loss]]
+id = "m53"
+path = "docs/engineering/design-system-upstream.md"
+page = true
+reason = "moved to docs/internal/notes/design-system-upstream.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/going-public.md is lost
+[[github_loss]]
+id = "m54"
+path = "docs/engineering/going-public.md"
+page = true
+reason = "moved to docs/internal/history/going-public.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/harness-runs/0.1.0.md is lost
+[[github_loss]]
+id = "m55"
+path = "docs/engineering/harness-runs/0.1.0.md"
+page = true
+reason = "moved to docs/internal/qa/harness-runs/0.1.0.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/harness-runs/README.md is lost
+[[github_loss]]
+id = "m56"
+path = "docs/engineering/harness-runs/README.md"
+page = true
+reason = "moved to docs/internal/qa/harness-runs/README.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/health-audit.md is lost
+[[github_loss]]
+id = "m57"
+path = "docs/engineering/health-audit.md"
+page = true
+reason = "moved to docs/internal/health-audit.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/qa/2026-10-23-first-round.md is lost
+[[github_loss]]
+id = "m58"
+path = "docs/engineering/qa/2026-10-23-first-round.md"
+page = true
+reason = "moved to docs/internal/qa/2026-10-23-first-round.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/qa/2026-11-02-second-round.md is lost
+[[github_loss]]
+id = "m59"
+path = "docs/engineering/qa/2026-11-02-second-round.md"
+page = true
+reason = "moved to docs/internal/qa/2026-11-02-second-round.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/qa/2026-11-02-third-round.md is lost
+[[github_loss]]
+id = "m60"
+path = "docs/engineering/qa/2026-11-02-third-round.md"
+page = true
+reason = "moved to docs/internal/qa/2026-11-02-third-round.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/qa/2026-11-04-fourth-round.md is lost
+[[github_loss]]
+id = "m61"
+path = "docs/engineering/qa/2026-11-04-fourth-round.md"
+page = true
+reason = "moved to docs/internal/qa/2026-11-04-fourth-round.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/engineering/qa/2026-11-05-fifth-round.md is lost
+[[github_loss]]
+id = "m62"
+path = "docs/engineering/qa/2026-11-05-fifth-round.md"
+page = true
+reason = "moved to docs/internal/qa/2026-11-05-fifth-round.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/release.md is lost
+[[github_loss]]
+id = "m63"
+path = "docs/release.md"
+page = true
+reason = "moved to docs/internal/release.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/research/README.md is lost
+[[github_loss]]
+id = "m64"
+path = "docs/research/README.md"
+page = true
+reason = "moved to docs/internal/research/README.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/research/cloudflare.md is lost
+[[github_loss]]
+id = "m65"
+path = "docs/research/cloudflare.md"
+page = true
+reason = "moved to docs/internal/research/cloudflare.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/research/librespeed.md is lost
+[[github_loss]]
+id = "m66"
+path = "docs/research/librespeed.md"
+page = true
+reason = "moved to docs/internal/research/librespeed.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/research/ndt7.md is lost
+[[github_loss]]
+id = "m67"
+path = "docs/research/ndt7.md"
+page = true
+reason = "moved to docs/internal/research/ndt7.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/research/networkquality.md is lost
+[[github_loss]]
+id = "m68"
+path = "docs/research/networkquality.md"
+page = true
+reason = "moved to docs/internal/research/networkquality.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/research/openspeedtest.md is lost
+[[github_loss]]
+id = "m69"
+path = "docs/research/openspeedtest.md"
+page = true
+reason = "moved to docs/internal/research/openspeedtest.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/research/prior-art-summary.md is lost
+[[github_loss]]
+id = "m70"
+path = "docs/research/prior-art-summary.md"
+page = true
+reason = "moved to docs/internal/research/prior-art-summary.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# the GitHub URL of docs/rust-port.md is lost
+[[github_loss]]
+id = "m71"
+path = "docs/rust-port.md"
+page = true
+reason = "moved to docs/features/technical-stack/rust.md (plan.toml, decisions d1 to d7); its GitHub URL changes with the path"
+
+# docs/engineering/README.md: the order of the table-rows under Engineering Notes changed
+# (resolved when plan 2 deletes the merged source)
+
+# docs/rust-port.md:111 list-item: cargo-deny cannot require that `service-kit` and `tracing-setup` are present, or
+# unchanged text; its section path changed (the page title became "Rust Implementation")
+[[rewritten]]
+id = "m72"
+blocks = ["521bdf9170261e50"]
+to = "docs/features/technical-stack/rust.md"
+heading = "Lint Boundary"
+
+# docs/rust-port.md:150 list-item: **The WebSocket task is registered before the 101.** After the Origin, handshake
+# unchanged text; its section path changed (the page title became "Rust Implementation")
+[[rewritten]]
+id = "m73"
+blocks = ["f7338ece1c2e1ef6"]
+to = "docs/features/technical-stack/rust.md"
+heading = "Shutdown and Signals"
+
+# docs/rust-port.md:165 paragraph: `bitgauge -help` exited 0 with usage under Go, and exits 2 with the pre-scan ref
+# unchanged text; its section path changed (the page title became "Rust Implementation")
+[[rewritten]]
+id = "m74"
+blocks = ["e0e4e07d41f32fcc"]
+to = "docs/features/technical-stack/rust.md"
+heading = "Implementation Identity"
+
+# docs/rust-port.md:243 paragraph: Application image tests, the Docker runner, accuracy harness and other repositor
+# unchanged text; its section path changed (the page title became "Rust Implementation")
+[[rewritten]]
+id = "m75"
+blocks = ["e5967b1f94565789"]
+to = "docs/features/technical-stack/rust.md"
+heading = "Shared release and image snippets"
+
+# docs/rust-port.md:259 paragraph: A crate whose types cross rust-common's API comes through rust-common's re-expor
+# unchanged text; its section path changed (the page title became "Rust Implementation")
+[[rewritten]]
+id = "m76"
+blocks = ["327cec555627c8ed"]
+to = "docs/features/technical-stack/rust.md"
+heading = "Shared Crates"
+
+# docs/rust-port.md:286 list-item: a float is `f64`'s `Display`, which never uses an exponent (`1e+21` is `10000000
+# unchanged text; its section path changed (the page title became "Rust Implementation")
+[[rewritten]]
+id = "m77"
+blocks = ["10eddfe278d022b5"]
+to = "docs/features/technical-stack/rust.md"
+heading = "Shared Crates"
+
+# docs/README.md:76 list-item: [`features/principles.md`](features/principles.md): guiding principles, includin
+# unchanged text; its section path changed (the page title became "Rust Implementation")
+[[rewritten]]
+id = "m78"
+blocks = ["f81abe30b1ff0bc1"]
+to = "docs/internal/README.md"
+heading = "Reading Order"
+
+# docs/rust-port.md:23 list-item: the project rules: stateless, never calls out, honest numbers, fail-closed confi
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m79"
+blocks = ["4dc6d58c8dc9742a"]
+to = "docs/internal/history/rust-port.md"
+heading = "Decisions"
+
+# docs/rust-port.md:40 list-item: Go reference values come from Go runs, never from reasoning: throwaway Go progra
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m80"
+blocks = ["57f54f8a765ee1b9"]
+to = "docs/internal/history/rust-port.md"
+heading = "Decisions"
+
+# docs/rust-port.md:303 list-item: **Phase 4, the pinned `graceful_shutdown()`.** It finishes an in-flight response
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m81"
+blocks = ["e66cf3db89ee4595"]
+to = "docs/internal/history/rust-port.md"
+heading = "Findings During the Port"
+
+# docs/rust-port.md:327 list-item: **Phase 5, Go's parsers where they decide a problem's kind.** A `server.public_u
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m82"
+blocks = ["46337464503191c2"]
+to = "docs/internal/history/rust-port.md"
+heading = "Findings During the Port"
+
+# docs/rust-port.md:357 list-item: **Phase 6, the client IP middleware moves to phase 12.** `Middleware`, `FromCont
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m83"
+blocks = ["e890bb5aff1ddb02"]
+to = "docs/internal/history/rust-port.md"
+heading = "Findings During the Port"
+
+# docs/rust-port.md:431 list-item: **Phase 9, an abort writes nothing.** Go's handler panicked with `http.ErrAbortH
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m84"
+blocks = ["b395d2b9e2a11bbc"]
+to = "docs/internal/history/rust-port.md"
+heading = "Findings During the Port"
+
+# docs/rust-port.md:439 list-item: **Phase 10, the WebSocket.** `WebSockets::respond` checks the Origin (a plain 40
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m85"
+blocks = ["e0e97d8f5264fffb"]
+to = "docs/internal/history/rust-port.md"
+heading = "Findings During the Port"
+
+# docs/rust-port.md:575 list-item: **Phase 14, timing in the replay.** An open request (the upload that holds the o
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m86"
+blocks = ["4eba7da3d0dc5125"]
+to = "docs/internal/history/rust-port.md"
+heading = "Findings During the Port"
+
+# docs/rust-port.md:585 list-item: **Phase 14, the defects it found,** each fixed here with a unit test: a `Connect
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m87"
+blocks = ["3b4e29b05e0c89b1"]
+to = "docs/internal/history/rust-port.md"
+heading = "Findings During the Port"
+
+# docs/rust-port.md:620 list-item: **Phase 17, the testenv crate.** `testenv/` holds the Docker suites in Rust: the
+# unchanged text; its section path changed (the history page)
+[[rewritten]]
+id = "m88"
+blocks = ["74f5c4b6dd670ec2"]
+to = "docs/internal/history/rust-port.md"
+heading = "Findings During the Port"

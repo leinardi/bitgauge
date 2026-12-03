@@ -20,7 +20,7 @@ limits bound that, but do not prevent it.
 
 Only the latest release receives security fixes; older releases are not patched. A published
 version never changes: a fix, base-image fixes included, ships as a new release
-([docs/release.md](docs/release.md#tags)).
+([docs/internal/release.md](docs/internal/release.md#tags)).
 
 ## Reporting a Vulnerability
 
@@ -91,4 +91,4 @@ gh attestation verify bitgauge-linux-amd64 --repo leinardi/bitgauge \
   --signer-workflow leinardi/bitgauge/.github/workflows/release.yaml
 ```
 
-How releases are built and signed: [docs/release.md](docs/release.md).
+How releases are built and signed: [docs/internal/release.md](docs/internal/release.md).

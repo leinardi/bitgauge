@@ -38,7 +38,7 @@ fix: true
 gitignore: true
 
 ignores:
-  # The design snapshot is never hand-edited (docs/README.md).
+  # The design snapshot is never hand-edited (docs/internal/design-export.md).
   - docs/design_system/**
   # Third-party skills tracked in skills-lock.json.
   - .agents/skills/fallow/**

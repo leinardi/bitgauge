@@ -21,7 +21,7 @@
 //! (configuration.md section 2.5), with UTC timestamps, writing to stdout. What may and may never
 //! be logged is configuration-security.md section 6; this module parses the log settings and
 //! builds the logger with rust-common's `tracing-setup`, the target and the JSON span fields
-//! hidden. The rendering is tracing's, not slog's (rust-port.md, row 1): the messages, the fields
+//! hidden. The rendering is tracing's, not slog's (rust.md, row 1): the messages, the fields
 //! and the levels are kept.
 
 use std::str::FromStr;

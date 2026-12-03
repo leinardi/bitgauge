@@ -1,0 +1,2077 @@
+{
+ "receipts": [
+  {
+   "baseline": [
+    "003dbcf0f47a3d90"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "af8de7705645cb74",
+    "703f5eff708b3ee7",
+    "5207edcb29040a00",
+    "9df449f341f6b61b"
+   ],
+   "entry_sha256": "1a1dd85158b2362da83e3afe925ad8e2eac8019174f62b59fe37616f046a67dc",
+   "id": "m1",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "c929bbd9c4f86cbd"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "6cf88f6a0135a745",
+    "0f8a2fab5a4ebd3c",
+    "82ea796801bc2d1d",
+    "1c71b22723ddabbc",
+    "dc6f8c10de601221",
+    "e79b6bd81e191161",
+    "ab7ec8d6d4cd845b",
+    "b34279ace565a330",
+    "2473676528308309",
+    "10630d57ac04b6b3",
+    "e318c01eb3587c56"
+   ],
+   "entry_sha256": "dc30dcf83bd4fb85500f16419502ca5ecad0f52abee0a657e32085de3be24212",
+   "id": "m2",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "fe59feffc75624ae"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "435470f0d7c189ac",
+    "fa150fd1e641d637",
+    "e94288730e7c745a",
+    "ca3b404949a7e5fc",
+    "2221220e5b81a470",
+    "02183e73027e84e9",
+    "ef490daf8059f252",
+    "64b245addd4c79a6",
+    "813f6929481aaa54",
+    "03b6a9c9728c781a"
+   ],
+   "entry_sha256": "e680da08747ea3e4268f15dce7f6010fb51720a42f51e479626fa1716a4848ea",
+   "id": "m3",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "05ee061658a303b3"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "421e5d8f86682c3d",
+    "90f95fdb5831199a",
+    "75bfc24709eacd62",
+    "b4fc0ee684b57b0b",
+    "5aba7c7dc5a957d7",
+    "15a877a8ea71b3f0"
+   ],
+   "entry_sha256": "e77f7079607116a00416e70861d1eb92f47114f00d4f6b61ed0bdb9de35d28a3",
+   "id": "m4",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "7351ecac2a83a3dd"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "55d2a458ddd1441a",
+    "58b09284a5403f53",
+    "abbed298469998fd",
+    "0dc60a3c99fea54f",
+    "b8e43e5dda0bc77f",
+    "930302b03b67016d",
+    "de43ef7f40463218",
+    "1e08efe462b9f5d4",
+    "688cabc6af1f5465",
+    "208e5aa4f1ce7d04",
+    "5a6f452a607eadff",
+    "5c7195e80a6f6109",
+    "160abda87c16fa7a",
+    "3d5c9f943164bf46",
+    "43ec8afeaaebdb96",
+    "f41b42a64c786a8d",
+    "92242c290a692892",
+    "e24c79d1528d147d",
+    "61bb76720ec6b18c",
+    "0ad6bb0145e73cfb",
+    "b3c2cf3fcdd25455",
+    "942265e13ea21689",
+    "decdda0b05104588",
+    "cd6c325c25ae0e22",
+    "2047ed1780021f78",
+    "4aaf1817d383a08e",
+    "01d25b1867a307ef",
+    "c9691940c8abc1cc",
+    "0267fa191f34f70e",
+    "78439f66f50cdbd6",
+    "c00fa80c27e7964a",
+    "a24dc87bdc70b4e2",
+    "d3915eed449a3d35",
+    "48202e77442cad54",
+    "30c5f44aab34b20b",
+    "288c011eb5c59e22",
+    "fbe24f2419b205d7",
+    "dff2d0638051d599",
+    "65709222f541fcd3",
+    "076641f7ad633271",
+    "a119721bb129707a",
+    "8a7f723453bd782c",
+    "6358e39cecd06234",
+    "e5fc7d1a74dd7da4",
+    "66fd52f021f61269",
+    "1d0bf368e8dc5416",
+    "b4847787e2764f7c",
+    "f2c789c0e669cd07",
+    "200fca0c8c3349c9",
+    "e9f59dce8ad7f93e",
+    "a6ca54684774cdf6",
+    "2aca5b8ee8ce68de",
+    "70c78fb504891f61"
+   ],
+   "entry_sha256": "638d7c9a15d8aa9c52a1570e38211c58bdc7761bcd2d73e682049bb9b95627c4",
+   "id": "m5",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "fdd695082829c7db"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "58b09284a5403f53",
+    "abbed298469998fd",
+    "0dc60a3c99fea54f",
+    "b8e43e5dda0bc77f",
+    "930302b03b67016d",
+    "de43ef7f40463218",
+    "1e08efe462b9f5d4",
+    "688cabc6af1f5465",
+    "208e5aa4f1ce7d04",
+    "5a6f452a607eadff",
+    "5c7195e80a6f6109",
+    "160abda87c16fa7a",
+    "3d5c9f943164bf46",
+    "43ec8afeaaebdb96",
+    "f41b42a64c786a8d",
+    "92242c290a692892",
+    "e24c79d1528d147d",
+    "61bb76720ec6b18c",
+    "0ad6bb0145e73cfb",
+    "b3c2cf3fcdd25455",
+    "942265e13ea21689",
+    "decdda0b05104588",
+    "cd6c325c25ae0e22",
+    "2047ed1780021f78",
+    "4aaf1817d383a08e",
+    "01d25b1867a307ef",
+    "c9691940c8abc1cc",
+    "0267fa191f34f70e",
+    "78439f66f50cdbd6",
+    "c00fa80c27e7964a",
+    "a24dc87bdc70b4e2",
+    "d3915eed449a3d35",
+    "48202e77442cad54",
+    "30c5f44aab34b20b",
+    "288c011eb5c59e22",
+    "fbe24f2419b205d7",
+    "dff2d0638051d599",
+    "65709222f541fcd3",
+    "076641f7ad633271",
+    "a119721bb129707a",
+    "8a7f723453bd782c",
+    "6358e39cecd06234",
+    "e5fc7d1a74dd7da4",
+    "66fd52f021f61269",
+    "1d0bf368e8dc5416",
+    "b4847787e2764f7c",
+    "f2c789c0e669cd07",
+    "200fca0c8c3349c9",
+    "e9f59dce8ad7f93e",
+    "a6ca54684774cdf6",
+    "2aca5b8ee8ce68de",
+    "70c78fb504891f61"
+   ],
+   "entry_sha256": "af23a54e003c64179d5a779245267e745e40cc5bc049b035450597bba1aa648e",
+   "id": "m6",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "841f17183402dfcb"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "0dc60a3c99fea54f",
+    "b8e43e5dda0bc77f",
+    "930302b03b67016d"
+   ],
+   "entry_sha256": "e0b0904ba4596a24ef29967f02f339943273b562fd0ede6de1832a2b6c03ebcf",
+   "id": "m7",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "28c478ff29dbc86f"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "a119721bb129707a",
+    "8a7f723453bd782c",
+    "6358e39cecd06234",
+    "e5fc7d1a74dd7da4"
+   ],
+   "entry_sha256": "9924565edadebff9d9274fed57c88f189532c8d80e972a535d2011fcdbbda96f",
+   "id": "m8",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "512408dd556757ec"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "a119721bb129707a",
+    "8a7f723453bd782c",
+    "6358e39cecd06234",
+    "e5fc7d1a74dd7da4"
+   ],
+   "entry_sha256": "6fe2f04b2e1c5d26702908af4fb3ed3acd324feaa5c821cc103f4480a74bc39d",
+   "id": "m9",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "bd037639b269f711"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "11ab81deb16965a4",
+    "822e58cec5f7cd79",
+    "64813f1868f8909d",
+    "7d490a53ed78d698",
+    "1c2cefbcf32db874",
+    "2512a1b66cfcdd7a",
+    "9e7a5ccb68ec7055",
+    "c543ef319dac4dd2",
+    "1d9b0bf161f0e02e",
+    "a90563da0138c7d7",
+    "442f59ced79a2d29",
+    "76bcbc161ff37fcc",
+    "6c02d6a92838f697",
+    "4ef2af179ec6e690",
+    "1134ae49113d8759",
+    "a346f2795cd588bf",
+    "f1ae54dacf296c44",
+    "9b44dd32a26803f5",
+    "34a8ae8bc37895b7",
+    "2d7a3241896bf529",
+    "3429517cfd9343ea",
+    "ed1d2af4981c8b44",
+    "7d91080b270f9d04",
+    "88267f8ca61c3948",
+    "6d97542fa59d6afc",
+    "ab987182c2fbd96a",
+    "b9ad7b2605481d76",
+    "1bf6e42f63818f33",
+    "1f9c1f04826eeaea",
+    "863c40599028df1b",
+    "828b8d9727d4089e",
+    "042fcac7007d0558",
+    "35e2b414f14ab985",
+    "09879e5be3aa3a03",
+    "798813690c2ae568",
+    "0528142ad952789b",
+    "60ed9edcd5b735ac",
+    "14683785fec70777",
+    "15586331eb01071f"
+   ],
+   "entry_sha256": "aabf8ecdfd9ec4ed6b7a53f4732e6b2bad576adfe6cb49922e65d1f7f8d600ed",
+   "id": "m10",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "2f52d7fe19524816"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "029ee677841ce7ce",
+    "9de0bbbd5240a942",
+    "818a25a82e856bc4",
+    "d3a2cd50544018c4",
+    "0d148a869245c654",
+    "e1893e8518b1bea9",
+    "b41a30b4511b33ee",
+    "5da05902610dab52",
+    "6b7faef2ed3c874f",
+    "92c92b8809c8f40f",
+    "9cf4a15aeca719a6"
+   ],
+   "entry_sha256": "bdd1560b4c59cc68fa2447c2df98d10e16656ac08ac9a899d20ab7397ae6656e",
+   "id": "m11",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "7c89b584cb3335fe"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "e7ec5b83aa0bc653",
+    "c26ced50b7def685",
+    "db6a710c32f05647",
+    "f85568587104984a",
+    "bf38f7a1aa58fda4",
+    "13a28240014f3f96",
+    "83f757778a1a1075",
+    "891e7e95d2b8160d",
+    "c39b2cbd44dad51e",
+    "01d83a7edbff4b13",
+    "ebea02af3b4d3d31",
+    "42d83db09216b28b",
+    "43cc84bfc016e554",
+    "0ecb4e41e882a3fa",
+    "3fbb65c46b609e21"
+   ],
+   "entry_sha256": "1c54ef5899b21a8e5f14b1ea12b92e0fdd3d2fa51a991a45c5603754521c2d39",
+   "id": "m12",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "5dc5459925df99e0"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "8ca7a7104c971ab3",
+    "45225b1ad3de6e15",
+    "a8a01a99a793949a",
+    "2c301e077537c60e",
+    "6d5cda64ed941c59",
+    "af99f613d8846696",
+    "6b908d2dcf4c1b15",
+    "1b3b2ca69cdc55b7",
+    "b112c5e54282d963",
+    "e7486d6eaadf76bd"
+   ],
+   "entry_sha256": "774110320be358baa5dc053d34cd209dff59a36b4287c9d0d1f79af3849fac28",
+   "id": "m13",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "5675f729a755813b"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "087f4b25c4f648f2",
+    "5dd298b7c0a03002",
+    "94a84b2d846946df",
+    "369ae314057cb79b",
+    "37a116f4a27e968e",
+    "8d086d8674e927ae",
+    "0de475b817a8c8f7",
+    "12cb6fbd9ad80a20",
+    "71ad3ecb7cd714e8",
+    "334f91af711161b9",
+    "89c1901aa343eca7",
+    "6cd0ae253028f483",
+    "9342ef6cdef0036e",
+    "d9bc1d414380cc96",
+    "7fcc034e4d0fc384",
+    "e6727d50dcd2c261",
+    "93fd60d201c55ac8",
+    "c9f855720fbd9a00",
+    "676aca78fcdc2abe",
+    "f81abe30b1ff0bc1",
+    "a2e56505608778ca",
+    "f47848b4f0a12726",
+    "bce1d4fbd5dadada",
+    "0da345722da15fc5",
+    "b03396850edf1065"
+   ],
+   "entry_sha256": "c5a2a2af617ad474fb936292eb22f50070099d3930a4b70e5be589d193379608",
+   "id": "m14",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "19957c159229f77b"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "087f4b25c4f648f2",
+    "5dd298b7c0a03002",
+    "94a84b2d846946df",
+    "369ae314057cb79b",
+    "37a116f4a27e968e",
+    "8d086d8674e927ae",
+    "0de475b817a8c8f7",
+    "12cb6fbd9ad80a20",
+    "71ad3ecb7cd714e8",
+    "334f91af711161b9",
+    "89c1901aa343eca7",
+    "6cd0ae253028f483",
+    "9342ef6cdef0036e",
+    "d9bc1d414380cc96",
+    "7fcc034e4d0fc384",
+    "e6727d50dcd2c261",
+    "93fd60d201c55ac8",
+    "c9f855720fbd9a00",
+    "676aca78fcdc2abe",
+    "f81abe30b1ff0bc1",
+    "a2e56505608778ca",
+    "f47848b4f0a12726",
+    "bce1d4fbd5dadada",
+    "0da345722da15fc5",
+    "b03396850edf1065"
+   ],
+   "entry_sha256": "2780570290ac33df62de337f19d1e487f912a60ad6cf04becd7be58515d6ee9f",
+   "id": "m16",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "a7ffb1e9cac058e7"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "087f4b25c4f648f2",
+    "5dd298b7c0a03002",
+    "94a84b2d846946df",
+    "369ae314057cb79b",
+    "37a116f4a27e968e",
+    "8d086d8674e927ae",
+    "0de475b817a8c8f7",
+    "12cb6fbd9ad80a20",
+    "71ad3ecb7cd714e8",
+    "334f91af711161b9",
+    "89c1901aa343eca7",
+    "6cd0ae253028f483",
+    "9342ef6cdef0036e",
+    "d9bc1d414380cc96",
+    "7fcc034e4d0fc384",
+    "e6727d50dcd2c261",
+    "93fd60d201c55ac8",
+    "c9f855720fbd9a00",
+    "676aca78fcdc2abe",
+    "f81abe30b1ff0bc1",
+    "a2e56505608778ca",
+    "f47848b4f0a12726",
+    "bce1d4fbd5dadada",
+    "0da345722da15fc5",
+    "b03396850edf1065"
+   ],
+   "entry_sha256": "ca85193740a8e8e280c7ac618604f30572c91145481c67c46889c71a37af6a3a",
+   "id": "m17",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "0f4dcacfa9ee0344"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "087f4b25c4f648f2",
+    "5dd298b7c0a03002",
+    "94a84b2d846946df",
+    "369ae314057cb79b",
+    "37a116f4a27e968e",
+    "8d086d8674e927ae",
+    "0de475b817a8c8f7",
+    "12cb6fbd9ad80a20",
+    "71ad3ecb7cd714e8",
+    "334f91af711161b9",
+    "89c1901aa343eca7",
+    "6cd0ae253028f483",
+    "9342ef6cdef0036e",
+    "d9bc1d414380cc96",
+    "7fcc034e4d0fc384",
+    "e6727d50dcd2c261",
+    "93fd60d201c55ac8",
+    "c9f855720fbd9a00",
+    "676aca78fcdc2abe",
+    "f81abe30b1ff0bc1",
+    "a2e56505608778ca",
+    "f47848b4f0a12726",
+    "bce1d4fbd5dadada",
+    "0da345722da15fc5",
+    "b03396850edf1065"
+   ],
+   "entry_sha256": "9db59d9ebf44598329f4e844ea04a5f3c27ac8a0282df608aa99d8c27a0eb70b",
+   "id": "m18",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "d2fe58fb695c6f8b"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "087f4b25c4f648f2",
+    "5dd298b7c0a03002",
+    "94a84b2d846946df",
+    "369ae314057cb79b",
+    "37a116f4a27e968e",
+    "8d086d8674e927ae",
+    "0de475b817a8c8f7",
+    "12cb6fbd9ad80a20",
+    "71ad3ecb7cd714e8",
+    "334f91af711161b9",
+    "89c1901aa343eca7",
+    "6cd0ae253028f483",
+    "9342ef6cdef0036e",
+    "d9bc1d414380cc96",
+    "7fcc034e4d0fc384",
+    "e6727d50dcd2c261",
+    "93fd60d201c55ac8",
+    "c9f855720fbd9a00",
+    "676aca78fcdc2abe",
+    "f81abe30b1ff0bc1",
+    "a2e56505608778ca",
+    "f47848b4f0a12726",
+    "bce1d4fbd5dadada",
+    "0da345722da15fc5",
+    "b03396850edf1065"
+   ],
+   "entry_sha256": "136ac9cf779b6be2b394a65f3f972879377172dc9631eaf8ed95264bfd63c860",
+   "id": "m19",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "e7ede7de19358074"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "725b560e141d738b",
+    "95eaf2782826b056",
+    "8e9a2e4865ec3c04",
+    "8b96a25d0d207f12",
+    "20e8460b25161ca2",
+    "449034e189b037ee",
+    "8bbee7386f9624a4",
+    "445012789f914b13",
+    "72b988f698ed12c3",
+    "b71f9c15ecc67939",
+    "04182df1c35c0c19",
+    "e3f7335ce5067266",
+    "08560d0aaba79dd7",
+    "a330557652c27f6e",
+    "e72aa5cd31a7872b",
+    "fb18414ad5650d5c",
+    "8ee0a6ad7356ef3f",
+    "4ae50f4b509a97b1",
+    "1f12b292c5f801d2",
+    "86c83af6018a1b0a",
+    "8340696609a0d899",
+    "e8502031442b744f",
+    "ab40c262785acbb5",
+    "b5d6ea2be564e325",
+    "2a1b4df64803beb8",
+    "69e108bef4a27c28",
+    "0c6ade3b9979bb57",
+    "01b4be9d631de5ba",
+    "f0d1627922839e04"
+   ],
+   "entry_sha256": "a24d63d6b469a914bc035bddc13be74ee874a082c6c7b04d425c9dc6572bff3a",
+   "id": "m20",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "9aa8c4bd85f39670"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "b565008aa66199bb",
+    "b5d285d2f8e159ec",
+    "333af7d4d1a5c724",
+    "4bf0cd74841ff47d"
+   ],
+   "entry_sha256": "f12bfb65a5598f28e3a41578072f0934504a73dba07ca079fb81cb150ab3b74c",
+   "id": "m21",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "f385417056be61fd"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "5404222e0c935f16",
+    "fdb4a350bc8c878d",
+    "fd6be14b2f14ecba",
+    "67878c1740d32c12",
+    "a63f865af28628fa"
+   ],
+   "entry_sha256": "3c834dca161e1a51fbc637695411fd1c4f11776f43b9e2debfa7ee96b55bb8c2",
+   "id": "m22",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "96ec965fd2788bd7"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "03d9ca80683f1557",
+    "0a79bc9a9ef996bd",
+    "931af64f768d2270"
+   ],
+   "entry_sha256": "68a202361809ad7784c14bbf904b6a11fed21d5588bb6e9352f33b3bb3c4f7d3",
+   "id": "m23",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "bd10888a450bec7f"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "f028ffef4f48c1e8",
+    "80f7bb6680f5a932",
+    "2cb1abe7e94090b3"
+   ],
+   "entry_sha256": "c068980425c1a492a52b9af6cf6ad29996161e0cd4e074dcf88a7f386b9b0bb0",
+   "id": "m24",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "cee0424d4e8b623a"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "722a1d57a2d6bc2f",
+    "9069e1bc790e785f",
+    "01bfb3f1e97419db",
+    "f099addc6d104fd6",
+    "22a0bb830343c42e",
+    "f14957c89c267e5b",
+    "cffdd0ec3d37d525",
+    "3c2dd9f17b344fae",
+    "5d53d33fa50a6398",
+    "a57fabd9acd1b522",
+    "73234daa1f42f946"
+   ],
+   "entry_sha256": "56c06ffbe914683ddb127674f9124e6ed99b63e8f5c45b72be9807d0c669486c",
+   "id": "m25",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "93f4f6d150af6d40"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "eed0255ce2ef166c",
+    "c640ee134f2678de",
+    "e7c9caff7cc6ab2b",
+    "950b81a013b9de27",
+    "68d7c01c00568547",
+    "262283893606d685"
+   ],
+   "entry_sha256": "5b29d97542018dfe84fb2a15727e902d8aa1dff8491039434a4e087b986cb764",
+   "id": "m26",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "501957a040ebe805"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "ea1407abea35907f",
+    "3794b92a08c7fe28",
+    "196211afc03f179b",
+    "6d74f55592d34f96",
+    "e6fc8b1b7c23d34b",
+    "6efa67009428a7e0",
+    "52aefb173e2c9aba",
+    "ad76e6a71dd7c3d4",
+    "3b8c6fdac9eec928",
+    "3a1361723d12afd1",
+    "6dea07610b5d4029",
+    "333a982011e1df75",
+    "43183a0f74cca97b",
+    "e196485006af8419",
+    "4f5f66d2570bf11a",
+    "2cb1304e5351a9e2",
+    "5ca88befc101a080",
+    "426c0d2bd1a29243"
+   ],
+   "entry_sha256": "a7ed97cf854005800d4a8421514ef24f222ca269fe3f6ba83dad09b0db5104c8",
+   "id": "m27",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "36874fe673e82589"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "ea1407abea35907f",
+    "3794b92a08c7fe28",
+    "196211afc03f179b",
+    "6d74f55592d34f96",
+    "e6fc8b1b7c23d34b",
+    "6efa67009428a7e0",
+    "52aefb173e2c9aba",
+    "ad76e6a71dd7c3d4",
+    "3b8c6fdac9eec928",
+    "3a1361723d12afd1",
+    "6dea07610b5d4029",
+    "333a982011e1df75",
+    "43183a0f74cca97b",
+    "e196485006af8419",
+    "4f5f66d2570bf11a",
+    "2cb1304e5351a9e2",
+    "5ca88befc101a080",
+    "426c0d2bd1a29243"
+   ],
+   "entry_sha256": "31ad023df31e9f230ff587c0781be0dfb57eb885f677a9a8b8444d2ffec98b6d",
+   "id": "m28",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "aa57fbf4b99083cc"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "5985b210ae057a2f",
+    "2f0c08c5fd78e12d",
+    "8e7a12d0df65a196",
+    "c4dc919b6404c1c9",
+    "55d62883ab435557",
+    "2043f3960c8ce23f",
+    "5e7668ff652ed926",
+    "a87838a28343dcdd",
+    "5d4d5995c9bf4983",
+    "43829ada355da7c5",
+    "66085f05c4d09420",
+    "29e4d6aff04f6668",
+    "9d922162744bb59f",
+    "e9a4f483f7227da2"
+   ],
+   "entry_sha256": "380131b5da1b10de8a9822735c7df62ca3c7c759f1af33f84efbf6deb7260a52",
+   "id": "m29",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "5c145d319f026ea2"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "5985b210ae057a2f",
+    "2f0c08c5fd78e12d",
+    "8e7a12d0df65a196",
+    "c4dc919b6404c1c9",
+    "55d62883ab435557",
+    "2043f3960c8ce23f",
+    "5e7668ff652ed926",
+    "a87838a28343dcdd",
+    "5d4d5995c9bf4983",
+    "43829ada355da7c5",
+    "66085f05c4d09420",
+    "29e4d6aff04f6668",
+    "9d922162744bb59f",
+    "e9a4f483f7227da2"
+   ],
+   "entry_sha256": "f8ad6e37bbb08b98b1e3a78da17a474c49b4960089214d2598aa3a2cbd0215c6",
+   "id": "m30",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "a2eb6809795837d4"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "1f235947a4083f15",
+    "57b806ad774b8ce5",
+    "88245fdf49e2892d",
+    "fad789b420da7794",
+    "50f31fa3bc036911",
+    "a1a549d8cd73cf43"
+   ],
+   "entry_sha256": "2c4674eed338065a23247382b919d0ee15a50d8ce2213ca1e55b7045feb8160a",
+   "id": "m31",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "7f2d3596c513ffc2"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "1f235947a4083f15",
+    "57b806ad774b8ce5",
+    "88245fdf49e2892d",
+    "fad789b420da7794",
+    "50f31fa3bc036911",
+    "a1a549d8cd73cf43"
+   ],
+   "entry_sha256": "ad3268f586edc83d7b52d7c64d1acc45af38671d04d96a09ce37ec9bf2a099fe",
+   "id": "m32",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "978e2346e869e3b1"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "45093289e8fa58b9",
+    "6964df232cff7328"
+   ],
+   "entry_sha256": "8432d901c4d03308b9bb38d164e5817f5961c98e56e6dbd2024e3a1351576c5b",
+   "id": "m33",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "ee24e67c1ff26f42"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "d08cf0133c8bfd5c",
+    "cf8bcac3fd086fe7"
+   ],
+   "entry_sha256": "66117b694c6ee8f3869cf805341cf3b57ae1d30dd8f73e6551a4d8fa9c456675",
+   "id": "m34",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "efdf0b0864b27319"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "6cd40f88f49a8aa3"
+   ],
+   "entry_sha256": "48c7b604099138ae1c02cb2141ec3fee6b77a2d0db797e623021d851b3486824",
+   "id": "m35",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "1cafdc9b4a0916a8"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "3c26a5bde653dcbc"
+   ],
+   "entry_sha256": "df555e9d571dba0bf652d3d9915fd6fe4906163212177b9ad4501dd418f256f2",
+   "id": "m36",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "24c9dfbfea2c7d6e"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "20f5d8d71d0ef3ea",
+    "e9b9b8143a069852"
+   ],
+   "entry_sha256": "7da1d0cb7bb45b14bdc8012461c1a478dda15c35418bedc566e8ae444419386b",
+   "id": "m37",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "2f4434cff5981ded"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "fdfadbbd332b47e7",
+    "a5638748c0643cff",
+    "2ff02de758fe8a97",
+    "418f14c801de42f0",
+    "e36878064480e8ee",
+    "42aeba8f3f7d9232",
+    "1c71001831c9e0a5",
+    "5a7ae235d1da7428",
+    "e30ac0ff715164c2",
+    "9a052181c53aa9cf",
+    "29b512fa3466c1fc",
+    "858e00d2d73c89b4",
+    "4215f3cb8c1e1dd9"
+   ],
+   "entry_sha256": "691731ccd0cbbb07190a90dfa3e03e5a38c9c477883cd1f7d307f3b7652450f3",
+   "id": "m38",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "ec3e692cb69172e0"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "00ff80756a90efb8",
+    "295f96bca89a4f25",
+    "e67222c2e436151a",
+    "f367aff63f9bad2d"
+   ],
+   "entry_sha256": "db6ed85e67dd4bfa18f11ad8f9535fa78bb9a2789242be4bd76047a2f9670f5a",
+   "id": "m39",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "d3d2c8137282556a"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "6082f5bfd617e55c",
+    "b9d49dc1bd068c3b",
+    "95f5dfb02c865e35",
+    "328f19c0383a8ca7"
+   ],
+   "entry_sha256": "a2dcf57d14413389e838cccd723e7ad993dfef0043ab8a5f00cc6bc0155d1f2c",
+   "id": "m40",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "0e708ccbd61d1a81"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "dcc4578f13b0d68b",
+    "b55396575a9f5aea",
+    "a013c28cdbbec231",
+    "602f021436d3a987",
+    "ef2167f4d6431f25",
+    "947fc24b1035c1db",
+    "55c2caeeb6b5b9ff",
+    "5ffcb0415ae05c62",
+    "0988aa028f6264b6",
+    "f0d1004b56104a78",
+    "b3438a45548f72e2",
+    "f0cf8a504cc1b0da",
+    "8616e70dcea8136c",
+    "74e8fb331110b419",
+    "0cbdd53cb1954256",
+    "8f995cd1a106a787",
+    "c317b7daf9385bb8",
+    "86d19ff1a0c8d14d",
+    "57b7205fb113fad5",
+    "176c50130f1efb8f",
+    "23f37e3f96a31841",
+    "8a7d4a6181db236b",
+    "33dabeb75c4dc693",
+    "35e6e51c5d5d391c",
+    "76eab6b1d8f426a4",
+    "0d5d03a22ecc330e",
+    "518892b6bab82770",
+    "6fa834a87f0c42cd",
+    "06cd1e51b92eb74e",
+    "429f524a4874801f",
+    "98d92d94d9de6a08",
+    "0262afbeb09cb630",
+    "f44792c684eacfc2",
+    "0a5ba69040f39498",
+    "3bee76b87682edfb",
+    "c80be2ec60a5cc53",
+    "3cd75d5bf5447165",
+    "9ef9d479693b8cf8",
+    "11972235afd684f8",
+    "e3942713424ee27f",
+    "05d20c2a56a119c8",
+    "7d4111f7f616a124"
+   ],
+   "entry_sha256": "65d7458713a8b19829f32048d7cd4de78300c3c4ac9c5c6e0082c157ada70390",
+   "id": "m41",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "421a3efae437f13a"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "dcc4578f13b0d68b",
+    "b55396575a9f5aea",
+    "a013c28cdbbec231",
+    "602f021436d3a987",
+    "ef2167f4d6431f25",
+    "947fc24b1035c1db",
+    "55c2caeeb6b5b9ff",
+    "5ffcb0415ae05c62",
+    "0988aa028f6264b6",
+    "f0d1004b56104a78",
+    "b3438a45548f72e2",
+    "f0cf8a504cc1b0da",
+    "8616e70dcea8136c",
+    "74e8fb331110b419",
+    "0cbdd53cb1954256",
+    "8f995cd1a106a787",
+    "c317b7daf9385bb8",
+    "86d19ff1a0c8d14d",
+    "57b7205fb113fad5",
+    "176c50130f1efb8f",
+    "23f37e3f96a31841",
+    "8a7d4a6181db236b",
+    "33dabeb75c4dc693",
+    "35e6e51c5d5d391c",
+    "76eab6b1d8f426a4",
+    "0d5d03a22ecc330e",
+    "518892b6bab82770",
+    "6fa834a87f0c42cd",
+    "06cd1e51b92eb74e",
+    "429f524a4874801f",
+    "98d92d94d9de6a08",
+    "0262afbeb09cb630",
+    "f44792c684eacfc2",
+    "0a5ba69040f39498",
+    "3bee76b87682edfb",
+    "c80be2ec60a5cc53",
+    "3cd75d5bf5447165",
+    "9ef9d479693b8cf8",
+    "11972235afd684f8",
+    "e3942713424ee27f",
+    "05d20c2a56a119c8",
+    "7d4111f7f616a124"
+   ],
+   "entry_sha256": "235154d52d003a376a673bdac07c20e71eb800aeb0031789d17a8aaf165b0c64",
+   "id": "m42",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "1fc5f9e9109a22ac"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "dcc4578f13b0d68b",
+    "b55396575a9f5aea",
+    "a013c28cdbbec231",
+    "602f021436d3a987",
+    "ef2167f4d6431f25",
+    "947fc24b1035c1db",
+    "55c2caeeb6b5b9ff",
+    "5ffcb0415ae05c62",
+    "0988aa028f6264b6",
+    "f0d1004b56104a78",
+    "b3438a45548f72e2",
+    "f0cf8a504cc1b0da",
+    "8616e70dcea8136c",
+    "74e8fb331110b419",
+    "0cbdd53cb1954256",
+    "8f995cd1a106a787",
+    "c317b7daf9385bb8",
+    "86d19ff1a0c8d14d",
+    "57b7205fb113fad5",
+    "176c50130f1efb8f",
+    "23f37e3f96a31841",
+    "8a7d4a6181db236b",
+    "33dabeb75c4dc693",
+    "35e6e51c5d5d391c",
+    "76eab6b1d8f426a4",
+    "0d5d03a22ecc330e",
+    "518892b6bab82770",
+    "6fa834a87f0c42cd",
+    "06cd1e51b92eb74e",
+    "429f524a4874801f",
+    "98d92d94d9de6a08",
+    "0262afbeb09cb630",
+    "f44792c684eacfc2",
+    "0a5ba69040f39498",
+    "3bee76b87682edfb",
+    "c80be2ec60a5cc53",
+    "3cd75d5bf5447165",
+    "9ef9d479693b8cf8",
+    "11972235afd684f8",
+    "e3942713424ee27f",
+    "05d20c2a56a119c8",
+    "7d4111f7f616a124"
+   ],
+   "entry_sha256": "a18da475ae96adddade5f864d4e631fbed670545c60c13af7578b2ad0c421fc3",
+   "id": "m43",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "2d435bfcf63d23f2"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "3bee76b87682edfb",
+    "c80be2ec60a5cc53",
+    "3cd75d5bf5447165",
+    "9ef9d479693b8cf8",
+    "11972235afd684f8",
+    "e3942713424ee27f",
+    "05d20c2a56a119c8",
+    "7d4111f7f616a124"
+   ],
+   "entry_sha256": "09f7a262ecdad54c063edea5f9fcca65bf916c22c8ff74914be64eb8dcbd569d",
+   "id": "m44",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "6e1068a6fc02c5c7"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "5f1b55cdc374390b",
+    "d85e0811803e56d1",
+    "d6153413e6d02a72",
+    "7600dbb9d38687e9",
+    "d9410db68e6862fd",
+    "91337747ca901d0b",
+    "db9ca7aa36f627ae",
+    "07042ba04ca160ad"
+   ],
+   "entry_sha256": "f5e4826effba72422c9dc6564070fdc183b19c61b29e55856891c2ad8741a54e",
+   "id": "m45",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "7da9d5d3dbe025fd"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "555fb51eae1435f8",
+    "d468fd6ef53a93ff",
+    "150e0055f40efdf6",
+    "761dbbc96e1fa405",
+    "90860e62810f58af",
+    "9b0276d97cd44044",
+    "a81e3fd79774c628",
+    "d53163efec8cfc27",
+    "bd889c5829923399",
+    "804e47fc98f9ba05",
+    "36e9d184450b95c8",
+    "cf21579e2c0481d5",
+    "f1166bcfebb84d4b",
+    "0d5b04b026b102b8",
+    "f3f99885a3bcdd8a",
+    "022a7d4b5677ebfb",
+    "062ac6ecec155c68",
+    "aa1a895ebd1b2c37",
+    "795e203b9f727b7c",
+    "48151fccddf721a9",
+    "3ac603a08ec04f84",
+    "fb7b42fc4363b02f",
+    "bca02a4ed0f795b3",
+    "06cda669af924806"
+   ],
+   "entry_sha256": "d382daf15e2d42a7b34cd4e4cb1e83e361a8967647017d35406e0c2351ae9cea",
+   "id": "m46",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "8d330adde7cf50d5"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "7ec509ff8ba8f5c4",
+    "efcff1a6e5c5849e",
+    "6f5dbf1e9cc975a1",
+    "ca9048e069240270",
+    "26326d274dd7a673",
+    "4c1737cf52954d9a",
+    "53874302754bf38c",
+    "57d1b7d27cf3a988",
+    "723c2667623cb853"
+   ],
+   "entry_sha256": "71e80aeb3ef57fb4d24578b0e4f8e6733bf451a164a5429bc61e43248ee9ae60",
+   "id": "m47",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "d4019f2d4001ad88"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "98f90777115ce554",
+    "fd77422cc9263bda",
+    "d7f5a4636e562eab",
+    "dc4f7f760c1219c4",
+    "9b1f813233af5d08",
+    "ed9d28dec164d18a",
+    "35fd72f7a3addb3b"
+   ],
+   "entry_sha256": "5cd380ab0627fa54c88bfadcf3ad92d530242d5e893cafa1ee345454a211346d",
+   "id": "m48",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "582980e608516844"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "98f90777115ce554",
+    "fd77422cc9263bda",
+    "d7f5a4636e562eab",
+    "dc4f7f760c1219c4",
+    "9b1f813233af5d08",
+    "ed9d28dec164d18a",
+    "35fd72f7a3addb3b"
+   ],
+   "entry_sha256": "0d4d8553afc8592d4ceda1c537a4873256211763f674a89a326e8f7919da6aac",
+   "id": "m49",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "521bdf9170261e50"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "f4d8076560705e28",
+    "e7d05958c560a0dc",
+    "a79d3156864ca87c",
+    "4c77b859f436d93c",
+    "debe7e19f3da2f9f",
+    "8367821943df6868",
+    "ee0eaf95ccffa587",
+    "7a815d1fd09eaf9c",
+    "8f9c49dd33dac53b",
+    "541a40b694dd0627",
+    "b5b05edf77c90bf8",
+    "01f0655ee36bc04e",
+    "a5344ac9204d8abc",
+    "320c2f5e645a86a0",
+    "b34afb592ea3da73",
+    "51b51c6e25a95706",
+    "4ca83a53e92b7808",
+    "521bdf9170261e50",
+    "bc875686cb2b413c"
+   ],
+   "entry_sha256": "72966ea9da501130be54ac0fee5ecd1f6ab959bbcbb082c85b226683fb3e298a",
+   "id": "m72",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "f7338ece1c2e1ef6"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "41328bb4c27960bb",
+    "b1f563a7da0bbe07",
+    "f7338ece1c2e1ef6",
+    "db85e286b96ac855"
+   ],
+   "entry_sha256": "c6b19684eefe24d0a8b0a9fc59a3baff19bdc80c02b5172c8d511997029ac265",
+   "id": "m73",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "e0e4e07d41f32fcc"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "e0e4e07d41f32fcc",
+    "7e0836feddb0f147"
+   ],
+   "entry_sha256": "f61e530a71ebf919175dae56f1d002e677f2223dc84a0a9dec6305d09a34c1cb",
+   "id": "m74",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "e5967b1f94565789"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "2287d5263638fe87",
+    "e5967b1f94565789"
+   ],
+   "entry_sha256": "546ad08c0e096124d9f4b5262f9b665af2a7b2cdeb6156f7bf1da5cabe8f90ca",
+   "id": "m75",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "327cec555627c8ed"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "f524661f8a50b918",
+    "f2c55a40ec8f5e6d",
+    "327cec555627c8ed",
+    "51af0a2e613f0b34",
+    "4a72c10cbe947479",
+    "a6493fb384848787",
+    "13d1c1584aaee252",
+    "b4b30a4ac58a19fa",
+    "26c93a49864d4ce7",
+    "8a64c84b797a99aa",
+    "516811f97f8f0289",
+    "10eddfe278d022b5",
+    "c5f1366c22aed5ee",
+    "c2002824b0e8bb6a",
+    "4c3006f25238a509"
+   ],
+   "entry_sha256": "90728923faf52603e7d64cb73b135b1ed527fe745b72bdc6eee77df942bbf668",
+   "id": "m76",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "10eddfe278d022b5"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "f524661f8a50b918",
+    "f2c55a40ec8f5e6d",
+    "327cec555627c8ed",
+    "51af0a2e613f0b34",
+    "4a72c10cbe947479",
+    "a6493fb384848787",
+    "13d1c1584aaee252",
+    "b4b30a4ac58a19fa",
+    "26c93a49864d4ce7",
+    "8a64c84b797a99aa",
+    "516811f97f8f0289",
+    "10eddfe278d022b5",
+    "c5f1366c22aed5ee",
+    "c2002824b0e8bb6a",
+    "4c3006f25238a509"
+   ],
+   "entry_sha256": "41dde4fcd02ae3b0de93caf40d08c30839dae429ba4bc211236380230e525a5d",
+   "id": "m77",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "f81abe30b1ff0bc1"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "676aca78fcdc2abe",
+    "f81abe30b1ff0bc1",
+    "a2e56505608778ca",
+    "f47848b4f0a12726",
+    "bce1d4fbd5dadada",
+    "0da345722da15fc5",
+    "b03396850edf1065"
+   ],
+   "entry_sha256": "c2ba5c941a3a99ba0f9a19630f3ab03a7e69df34fd26f5aab22dc7b3de674559",
+   "id": "m78",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "4dc6d58c8dc9742a"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "d1f4813699332309",
+    "3e4f4d76757d21f7",
+    "4dc6d58c8dc9742a",
+    "eedf9dcc2b4c2154",
+    "928ae75fe2144681",
+    "cdd623abd2d581f8",
+    "797c62e11f83afaa",
+    "2ecf215ef4f9e0c2",
+    "1e827909db460327",
+    "436f7f657a8f6df7",
+    "15f53e99550095df",
+    "cdc3a3d8d2514ffe",
+    "57f54f8a765ee1b9",
+    "3ffda05cd6b9e82b",
+    "ad3a38c263257ccd"
+   ],
+   "entry_sha256": "b8e9bf487e68c0556c02b84547571dcbf5696773487bff4e37754a435299af61",
+   "id": "m79",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "57f54f8a765ee1b9"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "d1f4813699332309",
+    "3e4f4d76757d21f7",
+    "4dc6d58c8dc9742a",
+    "eedf9dcc2b4c2154",
+    "928ae75fe2144681",
+    "cdd623abd2d581f8",
+    "797c62e11f83afaa",
+    "2ecf215ef4f9e0c2",
+    "1e827909db460327",
+    "436f7f657a8f6df7",
+    "15f53e99550095df",
+    "cdc3a3d8d2514ffe",
+    "57f54f8a765ee1b9",
+    "3ffda05cd6b9e82b",
+    "ad3a38c263257ccd"
+   ],
+   "entry_sha256": "bbfa10597c7122f522409bb3296556419eb358d0d20edc9ae5392cf217ff8f55",
+   "id": "m80",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "e66cf3db89ee4595"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "71b5a51b120ad165",
+    "e66cf3db89ee4595",
+    "6070f227b47309f1",
+    "3ea274dc0ecfb96d",
+    "46337464503191c2",
+    "40aeb86ed4406ce1",
+    "c7d50ce43f78d9a4",
+    "29b38e021a2f63e4",
+    "997bc57c55541b75",
+    "e890bb5aff1ddb02",
+    "296819ffd77b058f",
+    "389d2f78f41b3bcd",
+    "c7cff76263ba1a2d",
+    "f373f3a0ba8c2e85",
+    "1ea3603ea2b3afe0",
+    "fb8b2ade8041759b",
+    "c28579c7ba99dd66",
+    "4ef0f44a08c0f8e5",
+    "30de961c8458e62b",
+    "b395d2b9e2a11bbc",
+    "ce13848c52d3ccf1",
+    "e0e97d8f5264fffb",
+    "5dea28de2b6375a1",
+    "7f7abc3dcb0c5277",
+    "40144a6aa0e6bf3b",
+    "d46a557f53c029ba",
+    "111f317cdba55a87",
+    "04b97c5bbf3b0fc4",
+    "f73052b717ad8eec",
+    "08c902937ee4a479",
+    "f0ce273553692000",
+    "9d0b34dacd9efe3c",
+    "a48b0fdf41d6993e",
+    "8db102547336ea0e",
+    "c36f09418a01bdc0",
+    "3c33aa2bbf1017ad",
+    "9940abbcd167b796",
+    "71c962cb429153c1",
+    "4eba7da3d0dc5125",
+    "3b4e29b05e0c89b1",
+    "bb2907523a3a8a44",
+    "f7a8c484b9e85460",
+    "74f5c4b6dd670ec2",
+    "ee47f195d4c1763f",
+    "22e4e41c22540e6c",
+    "828c619ef9b7d0d7",
+    "78b0a4a5078338e5"
+   ],
+   "entry_sha256": "9cdc4c473bfbd5e8185fb9dbbbba764440e44ed5218e4ff807ebaa12e8a6e77d",
+   "id": "m81",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "46337464503191c2"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "71b5a51b120ad165",
+    "e66cf3db89ee4595",
+    "6070f227b47309f1",
+    "3ea274dc0ecfb96d",
+    "46337464503191c2",
+    "40aeb86ed4406ce1",
+    "c7d50ce43f78d9a4",
+    "29b38e021a2f63e4",
+    "997bc57c55541b75",
+    "e890bb5aff1ddb02",
+    "296819ffd77b058f",
+    "389d2f78f41b3bcd",
+    "c7cff76263ba1a2d",
+    "f373f3a0ba8c2e85",
+    "1ea3603ea2b3afe0",
+    "fb8b2ade8041759b",
+    "c28579c7ba99dd66",
+    "4ef0f44a08c0f8e5",
+    "30de961c8458e62b",
+    "b395d2b9e2a11bbc",
+    "ce13848c52d3ccf1",
+    "e0e97d8f5264fffb",
+    "5dea28de2b6375a1",
+    "7f7abc3dcb0c5277",
+    "40144a6aa0e6bf3b",
+    "d46a557f53c029ba",
+    "111f317cdba55a87",
+    "04b97c5bbf3b0fc4",
+    "f73052b717ad8eec",
+    "08c902937ee4a479",
+    "f0ce273553692000",
+    "9d0b34dacd9efe3c",
+    "a48b0fdf41d6993e",
+    "8db102547336ea0e",
+    "c36f09418a01bdc0",
+    "3c33aa2bbf1017ad",
+    "9940abbcd167b796",
+    "71c962cb429153c1",
+    "4eba7da3d0dc5125",
+    "3b4e29b05e0c89b1",
+    "bb2907523a3a8a44",
+    "f7a8c484b9e85460",
+    "74f5c4b6dd670ec2",
+    "ee47f195d4c1763f",
+    "22e4e41c22540e6c",
+    "828c619ef9b7d0d7",
+    "78b0a4a5078338e5"
+   ],
+   "entry_sha256": "1967c9ca0917a46985ddd576ca635742fa8f521ab13a8e1d8d73d987c2249233",
+   "id": "m82",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "e890bb5aff1ddb02"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "71b5a51b120ad165",
+    "e66cf3db89ee4595",
+    "6070f227b47309f1",
+    "3ea274dc0ecfb96d",
+    "46337464503191c2",
+    "40aeb86ed4406ce1",
+    "c7d50ce43f78d9a4",
+    "29b38e021a2f63e4",
+    "997bc57c55541b75",
+    "e890bb5aff1ddb02",
+    "296819ffd77b058f",
+    "389d2f78f41b3bcd",
+    "c7cff76263ba1a2d",
+    "f373f3a0ba8c2e85",
+    "1ea3603ea2b3afe0",
+    "fb8b2ade8041759b",
+    "c28579c7ba99dd66",
+    "4ef0f44a08c0f8e5",
+    "30de961c8458e62b",
+    "b395d2b9e2a11bbc",
+    "ce13848c52d3ccf1",
+    "e0e97d8f5264fffb",
+    "5dea28de2b6375a1",
+    "7f7abc3dcb0c5277",
+    "40144a6aa0e6bf3b",
+    "d46a557f53c029ba",
+    "111f317cdba55a87",
+    "04b97c5bbf3b0fc4",
+    "f73052b717ad8eec",
+    "08c902937ee4a479",
+    "f0ce273553692000",
+    "9d0b34dacd9efe3c",
+    "a48b0fdf41d6993e",
+    "8db102547336ea0e",
+    "c36f09418a01bdc0",
+    "3c33aa2bbf1017ad",
+    "9940abbcd167b796",
+    "71c962cb429153c1",
+    "4eba7da3d0dc5125",
+    "3b4e29b05e0c89b1",
+    "bb2907523a3a8a44",
+    "f7a8c484b9e85460",
+    "74f5c4b6dd670ec2",
+    "ee47f195d4c1763f",
+    "22e4e41c22540e6c",
+    "828c619ef9b7d0d7",
+    "78b0a4a5078338e5"
+   ],
+   "entry_sha256": "42f1d8fde0d79c001ff214c4774f5369ecb29fbaf3baaa70132fb8951a8ac65d",
+   "id": "m83",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "b395d2b9e2a11bbc"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "71b5a51b120ad165",
+    "e66cf3db89ee4595",
+    "6070f227b47309f1",
+    "3ea274dc0ecfb96d",
+    "46337464503191c2",
+    "40aeb86ed4406ce1",
+    "c7d50ce43f78d9a4",
+    "29b38e021a2f63e4",
+    "997bc57c55541b75",
+    "e890bb5aff1ddb02",
+    "296819ffd77b058f",
+    "389d2f78f41b3bcd",
+    "c7cff76263ba1a2d",
+    "f373f3a0ba8c2e85",
+    "1ea3603ea2b3afe0",
+    "fb8b2ade8041759b",
+    "c28579c7ba99dd66",
+    "4ef0f44a08c0f8e5",
+    "30de961c8458e62b",
+    "b395d2b9e2a11bbc",
+    "ce13848c52d3ccf1",
+    "e0e97d8f5264fffb",
+    "5dea28de2b6375a1",
+    "7f7abc3dcb0c5277",
+    "40144a6aa0e6bf3b",
+    "d46a557f53c029ba",
+    "111f317cdba55a87",
+    "04b97c5bbf3b0fc4",
+    "f73052b717ad8eec",
+    "08c902937ee4a479",
+    "f0ce273553692000",
+    "9d0b34dacd9efe3c",
+    "a48b0fdf41d6993e",
+    "8db102547336ea0e",
+    "c36f09418a01bdc0",
+    "3c33aa2bbf1017ad",
+    "9940abbcd167b796",
+    "71c962cb429153c1",
+    "4eba7da3d0dc5125",
+    "3b4e29b05e0c89b1",
+    "bb2907523a3a8a44",
+    "f7a8c484b9e85460",
+    "74f5c4b6dd670ec2",
+    "ee47f195d4c1763f",
+    "22e4e41c22540e6c",
+    "828c619ef9b7d0d7",
+    "78b0a4a5078338e5"
+   ],
+   "entry_sha256": "19cb6cee3e4164599fb66fce37ec5cdbf575a9ba61e1884fa5d62b76c4f530b5",
+   "id": "m84",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "e0e97d8f5264fffb"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "71b5a51b120ad165",
+    "e66cf3db89ee4595",
+    "6070f227b47309f1",
+    "3ea274dc0ecfb96d",
+    "46337464503191c2",
+    "40aeb86ed4406ce1",
+    "c7d50ce43f78d9a4",
+    "29b38e021a2f63e4",
+    "997bc57c55541b75",
+    "e890bb5aff1ddb02",
+    "296819ffd77b058f",
+    "389d2f78f41b3bcd",
+    "c7cff76263ba1a2d",
+    "f373f3a0ba8c2e85",
+    "1ea3603ea2b3afe0",
+    "fb8b2ade8041759b",
+    "c28579c7ba99dd66",
+    "4ef0f44a08c0f8e5",
+    "30de961c8458e62b",
+    "b395d2b9e2a11bbc",
+    "ce13848c52d3ccf1",
+    "e0e97d8f5264fffb",
+    "5dea28de2b6375a1",
+    "7f7abc3dcb0c5277",
+    "40144a6aa0e6bf3b",
+    "d46a557f53c029ba",
+    "111f317cdba55a87",
+    "04b97c5bbf3b0fc4",
+    "f73052b717ad8eec",
+    "08c902937ee4a479",
+    "f0ce273553692000",
+    "9d0b34dacd9efe3c",
+    "a48b0fdf41d6993e",
+    "8db102547336ea0e",
+    "c36f09418a01bdc0",
+    "3c33aa2bbf1017ad",
+    "9940abbcd167b796",
+    "71c962cb429153c1",
+    "4eba7da3d0dc5125",
+    "3b4e29b05e0c89b1",
+    "bb2907523a3a8a44",
+    "f7a8c484b9e85460",
+    "74f5c4b6dd670ec2",
+    "ee47f195d4c1763f",
+    "22e4e41c22540e6c",
+    "828c619ef9b7d0d7",
+    "78b0a4a5078338e5"
+   ],
+   "entry_sha256": "3b648e68a5387d5349342680915a4ce1bcd03515571dbe8b664eb8e41f4dcdee",
+   "id": "m85",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "4eba7da3d0dc5125"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "71b5a51b120ad165",
+    "e66cf3db89ee4595",
+    "6070f227b47309f1",
+    "3ea274dc0ecfb96d",
+    "46337464503191c2",
+    "40aeb86ed4406ce1",
+    "c7d50ce43f78d9a4",
+    "29b38e021a2f63e4",
+    "997bc57c55541b75",
+    "e890bb5aff1ddb02",
+    "296819ffd77b058f",
+    "389d2f78f41b3bcd",
+    "c7cff76263ba1a2d",
+    "f373f3a0ba8c2e85",
+    "1ea3603ea2b3afe0",
+    "fb8b2ade8041759b",
+    "c28579c7ba99dd66",
+    "4ef0f44a08c0f8e5",
+    "30de961c8458e62b",
+    "b395d2b9e2a11bbc",
+    "ce13848c52d3ccf1",
+    "e0e97d8f5264fffb",
+    "5dea28de2b6375a1",
+    "7f7abc3dcb0c5277",
+    "40144a6aa0e6bf3b",
+    "d46a557f53c029ba",
+    "111f317cdba55a87",
+    "04b97c5bbf3b0fc4",
+    "f73052b717ad8eec",
+    "08c902937ee4a479",
+    "f0ce273553692000",
+    "9d0b34dacd9efe3c",
+    "a48b0fdf41d6993e",
+    "8db102547336ea0e",
+    "c36f09418a01bdc0",
+    "3c33aa2bbf1017ad",
+    "9940abbcd167b796",
+    "71c962cb429153c1",
+    "4eba7da3d0dc5125",
+    "3b4e29b05e0c89b1",
+    "bb2907523a3a8a44",
+    "f7a8c484b9e85460",
+    "74f5c4b6dd670ec2",
+    "ee47f195d4c1763f",
+    "22e4e41c22540e6c",
+    "828c619ef9b7d0d7",
+    "78b0a4a5078338e5"
+   ],
+   "entry_sha256": "1b78529a43efc2b122d398886475fab7b6f58ec9b4c51da7caad460308086c27",
+   "id": "m86",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "3b4e29b05e0c89b1"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "71b5a51b120ad165",
+    "e66cf3db89ee4595",
+    "6070f227b47309f1",
+    "3ea274dc0ecfb96d",
+    "46337464503191c2",
+    "40aeb86ed4406ce1",
+    "c7d50ce43f78d9a4",
+    "29b38e021a2f63e4",
+    "997bc57c55541b75",
+    "e890bb5aff1ddb02",
+    "296819ffd77b058f",
+    "389d2f78f41b3bcd",
+    "c7cff76263ba1a2d",
+    "f373f3a0ba8c2e85",
+    "1ea3603ea2b3afe0",
+    "fb8b2ade8041759b",
+    "c28579c7ba99dd66",
+    "4ef0f44a08c0f8e5",
+    "30de961c8458e62b",
+    "b395d2b9e2a11bbc",
+    "ce13848c52d3ccf1",
+    "e0e97d8f5264fffb",
+    "5dea28de2b6375a1",
+    "7f7abc3dcb0c5277",
+    "40144a6aa0e6bf3b",
+    "d46a557f53c029ba",
+    "111f317cdba55a87",
+    "04b97c5bbf3b0fc4",
+    "f73052b717ad8eec",
+    "08c902937ee4a479",
+    "f0ce273553692000",
+    "9d0b34dacd9efe3c",
+    "a48b0fdf41d6993e",
+    "8db102547336ea0e",
+    "c36f09418a01bdc0",
+    "3c33aa2bbf1017ad",
+    "9940abbcd167b796",
+    "71c962cb429153c1",
+    "4eba7da3d0dc5125",
+    "3b4e29b05e0c89b1",
+    "bb2907523a3a8a44",
+    "f7a8c484b9e85460",
+    "74f5c4b6dd670ec2",
+    "ee47f195d4c1763f",
+    "22e4e41c22540e6c",
+    "828c619ef9b7d0d7",
+    "78b0a4a5078338e5"
+   ],
+   "entry_sha256": "f821e54e8edcfdc42b284fc258956bb4dec61ff12d08b41e7c846bac521a98ea",
+   "id": "m87",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "74f5c4b6dd670ec2"
+   ],
+   "date": "2026-12-03",
+   "destination": [
+    "71b5a51b120ad165",
+    "e66cf3db89ee4595",
+    "6070f227b47309f1",
+    "3ea274dc0ecfb96d",
+    "46337464503191c2",
+    "40aeb86ed4406ce1",
+    "c7d50ce43f78d9a4",
+    "29b38e021a2f63e4",
+    "997bc57c55541b75",
+    "e890bb5aff1ddb02",
+    "296819ffd77b058f",
+    "389d2f78f41b3bcd",
+    "c7cff76263ba1a2d",
+    "f373f3a0ba8c2e85",
+    "1ea3603ea2b3afe0",
+    "fb8b2ade8041759b",
+    "c28579c7ba99dd66",
+    "4ef0f44a08c0f8e5",
+    "30de961c8458e62b",
+    "b395d2b9e2a11bbc",
+    "ce13848c52d3ccf1",
+    "e0e97d8f5264fffb",
+    "5dea28de2b6375a1",
+    "7f7abc3dcb0c5277",
+    "40144a6aa0e6bf3b",
+    "d46a557f53c029ba",
+    "111f317cdba55a87",
+    "04b97c5bbf3b0fc4",
+    "f73052b717ad8eec",
+    "08c902937ee4a479",
+    "f0ce273553692000",
+    "9d0b34dacd9efe3c",
+    "a48b0fdf41d6993e",
+    "8db102547336ea0e",
+    "c36f09418a01bdc0",
+    "3c33aa2bbf1017ad",
+    "9940abbcd167b796",
+    "71c962cb429153c1",
+    "4eba7da3d0dc5125",
+    "3b4e29b05e0c89b1",
+    "bb2907523a3a8a44",
+    "f7a8c484b9e85460",
+    "74f5c4b6dd670ec2",
+    "ee47f195d4c1763f",
+    "22e4e41c22540e6c",
+    "828c619ef9b7d0d7",
+    "78b0a4a5078338e5"
+   ],
+   "entry_sha256": "c4b618fa792a3b044497bd99641a7c45b25560fc04fc6935499abf029d6fed1b",
+   "id": "m88",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [
+    "e4cf62ac90432b8e"
+   ],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "140fd01f06718adc5c9144d751e04427f08c2318426719ff42190a315f995f13",
+   "id": "m15",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "cdc6bbe171763db93d612c27d56a81a41d7373942623405266f052ee045ef226",
+   "id": "m50",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "3534d12aefea782f664b4d6337a6b9dbf1680f3838446fb2fc5d456a22744b36",
+   "id": "m51",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "b136d9e36de10e66b05939c1c0ced1668c59d8b9072aee9917b820419c150ea3",
+   "id": "m52",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "40f06218c0ca5c5ac06587bc11dfab43df9d29bdb2f480f47640a975f1648dc3",
+   "id": "m53",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "34741a38b37c1b45e494ba1fdabd8321376e37c237d4c23b99ead7785d43135d",
+   "id": "m54",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "c7f441650b3caedacc548ed8dc6249f9512a5a09183e0ee2ae479e9c57d7c03b",
+   "id": "m55",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "436ad98e95813209ccd0a92e8e35b46ee65a081fb258bba29e5a2b7fef347c70",
+   "id": "m56",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "280ba2eada9af65676b822cc0ca61deb65e8235a272b5b03b861521201a4abfd",
+   "id": "m57",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "73077d8d8a1104198afd51674b4dcefb1e08f008d37147247e987407b72f4798",
+   "id": "m58",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "dd945da1a41b431c5d8ed8a32d49a76f1dd8e4248e763aa5516beeed0ee0dc68",
+   "id": "m59",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "3c742bee35308594237dda7e3da452cde0bca5ef6613e58b51d93fb96385a20d",
+   "id": "m60",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "1c573943e038ffec279506b39478ddc71983d7066d944e0f8395e98707175f97",
+   "id": "m61",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "25cc96bd6b7d492cc78c9d90be6c6b7e8e48463089a642326e6282b39b526f8e",
+   "id": "m62",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "d1c61f3c15b39ad6c096c5c7cc82fa874cc86239024446792a5719ce3f4cff19",
+   "id": "m63",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "7336be6c1902b0ed2b7b04124e6f64a7d65dcfa5d25727f5e2c830fe74518bc1",
+   "id": "m64",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "25d36c18d9cc64252c6cdd22bcb49039df2d9b9749297665e737748338d77b41",
+   "id": "m65",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "ccbeea83669a57ac06df37a1f11c9a623889e0b07de0e3b9a0ee800083ce5741",
+   "id": "m66",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "77701e42ed4503414b84a9a089bce5918b93f7409eb07456784b06e8dd7237f0",
+   "id": "m67",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "b1008e85c24f0f6dd3cfe06b3070579f5babd19373f3fda9f85c89a2e34990d0",
+   "id": "m68",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "400152d6abb1e96bff5e9fe561ef6485fde7e623c0b8469c0bcc5bef45a35749",
+   "id": "m69",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "912eb7476ed9709e38ec07a37a2113b4165fa88174b0888255d217a0efe0e633",
+   "id": "m70",
+   "reviewer": "Roberto Leinardi"
+  },
+  {
+   "baseline": [],
+   "date": "2026-12-03",
+   "destination": [],
+   "entry_sha256": "14755fccc0f211ca36a573236c33fc6d5e335f3078c2c19bbf3278bad6be24f5",
+   "id": "m71",
+   "reviewer": "Roberto Leinardi"
+  }
+ ]
+}

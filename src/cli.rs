@@ -17,7 +17,7 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-//! The command line (backend.md sections 1 and 6, `docs/rust-port.md` row 2):
+//! The command line (backend.md sections 1 and 6, `rust.md` row 2):
 //! `bitgauge [serve|healthcheck] [--config <PATH>]`, read by clap behind a pre-scan.
 //!
 //! The pre-scan walks the arguments left to right before clap sees them. `--config` without `=`
@@ -175,7 +175,7 @@ mod tests {
         })
     }
 
-    /// Go: `TestParseArgs`, with the Rust spellings (`docs/rust-port.md` row 2): `--config`
+    /// Go: `TestParseArgs`, with the Rust spellings (`rust.md` row 2): `--config`
     /// only, its value free to start with `-`.
     #[test]
     fn parse_accepts_the_command_lines_that_run() {

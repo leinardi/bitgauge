@@ -6,7 +6,7 @@
 well under 1 Mbit/s to multi-Gbit. One stateless Rust binary with an embedded Vue SPA; the
 measurement engine runs in the browser, in a Web Worker. Optional compatibility layers for
 OpenSpeedTest, LibreSpeed and Apple `networkQuality` clients. Released; how to cut a
-release is in [`docs/release.md`](docs/release.md#how-to-release).
+release is in [`docs/internal/release.md`](docs/internal/release.md#how-to-release).
 
 - `src/` (the `bitgauge` package: `serve`, `healthcheck`; module map:
   [backend.md §1](docs/features/technical-stack/backend.md#1-package-map)), `api/openapi.yaml`
@@ -14,10 +14,10 @@ release is in [`docs/release.md`](docs/release.md#how-to-release).
 - `meta/`: repository meta-tests (no Docker). `testenv/`: the image tests (feature `image`) and the
   accuracy harness (feature `harness`). `deployments/`: the Dockerfile and the deployment
   examples.
-- Spec: [`docs/features/`](docs/features/README.md). `docs/engineering/` holds runbooks,
-  `docs/research/` prior art. `docs/design_system/` is a pinned snapshot of the design, edited in two
-  claude.ai artifacts; `web/design/` holds the files the app ships from it
-  ([`docs/README.md`](docs/README.md#design-export)).
+- Spec: [`docs/features/`](docs/features/README.md). [`docs/internal/`](docs/internal/README.md)
+  holds runbooks, prior art and records, not published. `docs/design_system/` is a pinned snapshot
+  of the design, edited in two claude.ai artifacts; `web/design/` holds the files the app ships from
+  it ([`docs/internal/design-export.md`](docs/internal/design-export.md#design-export)).
 
 ### Never hand-edit
 
@@ -28,7 +28,7 @@ release is in [`docs/release.md`](docs/release.md#how-to-release).
 - The vendored skills in `skills-lock.json` (hashed).
 - `docs/design_system/` and `web/design/`: copied from the design artifacts, replaced by the next
   sync (`design-sync` skill); a commit hook compares them with `docs/design_system/SOURCE.json`
-  ([`docs/README.md`](docs/README.md#design-export)).
+  ([`docs/internal/design-export.md`](docs/internal/design-export.md#design-export)).
 - `.parity-baseline`: only through `make demo-parity-update` or `make demo-parity-accept REASON=`.
 
 ## Common commands
@@ -68,14 +68,14 @@ every file. Beyond that, run what the hooks cannot:
   and, with QEMU, `make image-build-test IMAGE_PLATFORM=linux/arm64 IMAGE_TEST_TIER=reduced`. Pass
   the same `GIT_VERSION`, `GIT_COMMIT` and `BUILD_DATE` to every call.
 - `.github/workflows/**`: `make check` (actionlint) and the meta-tests; the release itself is first
-  exercised by a dry run ([`docs/release.md`](docs/release.md#dry-runs)).
+  exercised by a dry run ([`docs/internal/release.md`](docs/internal/release.md#dry-runs)).
 - `web/e2e/**` or a flow change: `make e2e`.
 - `testenv/src/harness/**` or `testenv/tests/harness/**` runner changes:
   `make harness-ci BITGAUGE_TEST_IMPL=rust`
-  ([runbook](docs/engineering/accuracy-harness.md)).
+  ([runbook](docs/internal/accuracy-harness.md)).
 - `web/src/demo/**`: `make web-build`, then `scripts/check-dist-demo-free.sh web/dist`.
 - A UI, token, theme or layout change, when the user asks for it, never in CI: `make demo-parity` or
-  `make demo-parity-full` ([runbook](docs/engineering/demo-parity.md)).
+  `make demo-parity-full` ([runbook](docs/internal/demo-parity.md)).
 - A `Cargo.toml` or `deny.toml` change, or a rust-common pin bump, needs the network: cargo fetches
   the git dependency and cargo-deny its advisories. To work on a shared crate locally, point each
   crate at `../rust-common/crates/<name>` in an uncommitted
@@ -100,7 +100,7 @@ so a wrong type ships a wrong version:
 image or the web app and that users should receive is `fix` (or `feat`), even a performance
 improvement, a refactor or a revert. `svu` matches `feat`/`fix` anywhere in the subject (`prefix:`
 counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colon. See
-[`docs/release.md`](docs/release.md).
+[`docs/internal/release.md`](docs/internal/release.md).
 
 ## Project rules
 
@@ -125,20 +125,20 @@ counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colo
   errors; an `#[expect]` or `#[allow]` names its lint and a `reason`. The lint boundary keeps
   shipped code from writing files, dialing, resolving, reading the wall clock or printing (the root
   `clippy.toml`, the `deny.toml` bans and the meta-tests that pin both; only the healthcheck's one
-  connect is exempt): [`docs/rust-port.md`](docs/rust-port.md#lint-boundary). Handlers hold no
-  state beyond the request; download allocates nothing per request; upload drains before
-  responding. Never log request bodies, headers or WebSocket messages. Client IP from
+  connect is exempt):
+  [`docs/features/technical-stack/rust.md`](docs/features/technical-stack/rust.md#lint-boundary).
+  Handlers hold no state beyond the request; download allocates nothing per request; upload drains
+  before responding. Never log request bodies, headers or WebSocket messages. Client IP from
   `X-Forwarded-For` only through `server.trusted_proxies`. Configuration is read-only and validated
   fail-closed (exit status 2).
 - **Shared code lives in rust-common.** The crates shared with the sibling Rust projects come from
-  `leinardi/rust-common`, a git dependency pinned by its release tag in
-  `[workspace.dependencies]` ([Shared Crates](docs/rust-port.md#shared-crates)). A behaviour
-  BitGauge needs differently is a parameter there, never a fork or copy here; a fix to shared code
-  lands in rust-common first and reaches BitGauge by a pin bump (`make rust-pin-bump TAG=vX.Y.Z`).
-  A crate whose types cross rust-common's API comes through its re-export
-  ([Shared Crates](docs/rust-port.md#shared-crates); `meta/tests/rust_common_boundary.rs`).
-  BitGauge's intended differences
-  from the siblings:
+  `leinardi/rust-common`, a git dependency pinned by its release tag in `[workspace.dependencies]`
+  ([Shared Crates](docs/features/technical-stack/rust.md#shared-crates)). A behaviour BitGauge needs
+  differently is a parameter there, never a fork or copy here; a fix to shared code lands in
+  rust-common first and reaches BitGauge by a pin bump (`make rust-pin-bump TAG=vX.Y.Z`). A crate
+  whose types cross rust-common's API comes through its re-export ([Shared
+  Crates](docs/features/technical-stack/rust.md#shared-crates);
+  `meta/tests/rust_common_boundary.rs`). BitGauge's intended differences from the siblings:
   - the root `clippy.toml` bans file writes, connects, name lookups and the print macros beside the
     wall-clock reads the siblings ban too, and `deny.toml` bans HTTP clients, stores and RPC, since
     the server never stores a result and never calls out;
@@ -157,14 +157,15 @@ counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colo
   Docker.
 - **Lean release:** `release.yaml` re-runs no test. It requires `ci-result` green on the commit's
   push run (`require-ci-green`), audits alongside the build, builds the SPA and the binaries once
-  and the image's `prebuilt` target from exactly those binaries, and only smoke-tests and scans
-  it. So CI's `image` job must keep testing the release's packaging path (the same make target,
-  the same Dockerfile target, both platforms), and a recovery uses "Re-run all jobs"
-  ([`docs/release.md`](docs/release.md#what-ci-proves)). Workflows follow the shared conventions:
-  actions pinned by SHA, `contents: read` at the top, `persist-credentials: false`, a timeout on
-  every job, caches written from `main` only, Trivy never pinned.
+  and the image's `prebuilt` target from exactly those binaries, and only smoke-tests and scans it.
+  So CI's `image` job must keep testing the release's packaging path (the same make target, the same
+  Dockerfile target, both platforms), and a recovery uses "Re-run all jobs"
+  ([`docs/internal/release.md`](docs/internal/release.md#what-ci-proves)). Workflows follow the
+  shared conventions: actions pinned by SHA, `contents: read` at the top, `persist-credentials:
+  false`, a timeout on every job, caches written from `main` only, Trivy never pinned.
 
 Read the matching skill in `.agents/skills/` before editing an area it covers; each skill's
 description says when it applies.
 
-The server was ported from Go to Rust ([`docs/rust-port.md`](docs/rust-port.md)).
+The server was ported from Go to Rust
+([`docs/features/technical-stack/rust.md`](docs/features/technical-stack/rust.md)).

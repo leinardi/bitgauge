@@ -1,6 +1,6 @@
 # LibreSpeed
 
-[Feature index](../features/README.md) / [Research](README.md) / LibreSpeed
+[Feature index](../../features/README.md) / [Research](README.md) / LibreSpeed
 
 LibreSpeed is a self-hosted speed test with a JavaScript web worker client, PHP and Go backends
 (`speedtest-go`), a command-line client (`librespeed-cli`) and an Android app template. BitGauge
@@ -11,7 +11,7 @@ studied version works. Later versions may differ.
 
 LGPL-3.0 (web client, `speedtest-go` and `librespeed-cli`). BitGauge uses **ideas only**: no code,
 no assets, no configuration is copied. The compatibility layer implements the wire behavior
-described here ([../features/compatibility.md §2](../features/compatibility.md#2-librespeed)).
+described here ([../features/compatibility.md §2](../../features/compatibility.md#2-librespeed)).
 
 ## 2. Server Routes
 
@@ -91,7 +91,7 @@ Its documentation lists:
 
 BitGauge reports goodput with **0 % compensation by default** and offers these values as presets,
 always shown next to the number
-([../features/measurement.md §9.3](../features/measurement.md#93-overhead-compensation)).
+([../features/measurement.md §9.3](../../features/measurement.md#93-overhead-compensation)).
 
 ## 6. `librespeed-cli`
 
@@ -127,7 +127,7 @@ always shown next to the number
   uploads the result to the telemetry server for a share link.
 
 How BitGauge serves it, including `/.well-known/librespeed`, is in
-[../features/compatibility.md §2.3](../features/compatibility.md#23-librespeed-cli-server-list).
+[../features/compatibility.md §2.3](../../features/compatibility.md#23-librespeed-cli-server-list).
 
 ## 7. What BitGauge Takes and Where It Differs
 
@@ -141,21 +141,21 @@ How BitGauge serves it, including `/.well-known/librespeed`, is in
 **Differs:**
 
 - Adaptive request sizes and stream counts instead of fixed `ckSize` and 6 or 3 streams
-  ([../features/measurement.md §3–§4](../features/measurement.md#3-adaptive-request-size)).
+  ([../features/measurement.md §3–§4](../../features/measurement.md#3-adaptive-request-size)).
 - Streams added by a gain-tested ramp, or started together in fixed mode, instead of a fixed
   300 ms stagger.
 - A measured warm-up end instead of a fixed grace time
-  ([../features/measurement.md §8](../features/measurement.md#8-warm-up-ramp-and-steady-window)).
+  ([../features/measurement.md §8](../../features/measurement.md#8-warm-up-ramp-and-steady-window)).
 - Server-timed upload instead of upload progress events.
 - Loaded latency and a bufferbloat grade.
 - No results database, telemetry, ISP lookup or stats page, because BitGauge's server stores
   nothing and calls nowhere.
 - The client IP is derived through a trusted-proxy rule
-  ([../features/security.md §4](../features/security.md#4-client-ip-and-trusted-proxies)).
+  ([../features/security.md §4](../../features/security.md#4-client-ip-and-trusted-proxies)).
 
 ## Related
 
-- [Compatibility layers](../features/compatibility.md)
-- [Security](../features/security.md)
+- [Compatibility layers](../../features/compatibility.md)
+- [Security](../../features/security.md)
 - [Prior-art summary](prior-art-summary.md)
-- [Measurement methodology](../features/measurement.md)
+- [Measurement methodology](../../features/measurement.md)

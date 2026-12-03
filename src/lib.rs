@@ -20,7 +20,8 @@
 //! BitGauge: a self-hosted, browser-based network speed test. One stateless binary serves the
 //! embedded SPA, the native API under `/api/v1` and the optional compatibility layers.
 //!
-//! The package map is backend.md section 1; `docs/rust-port.md` records the port from Go.
+//! The package map is backend.md section 1; `docs/internal/history/rust-port.md` records the port
+//! from Go.
 
 pub mod buildinfo;
 pub mod cli;

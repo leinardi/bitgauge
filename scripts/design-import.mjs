@@ -18,8 +18,8 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// Imports the design from the two claude.ai artifacts into the repository (docs/README.md, Design
-// Export), and checks that nobody has changed it since.
+// Imports the design from the two claude.ai artifacts into the repository
+// (docs/internal/design-export.md, Design Export), and checks that nobody has changed it since.
 //
 //   node scripts/design-import.mjs <prototype-dir> <design-system-dir>
 //   node scripts/design-import.mjs --check
@@ -252,7 +252,7 @@ function check() {
     else if (!lstatSync(join(ROOT, path)).isFile() || sha256(readFileSync(join(ROOT, path))) !== listed.get(path)) problems.push(`changed: ${path}`)
   }
   for (const path of listed.keys()) if (!held.includes(path)) problems.push(`missing: ${path}`)
-  if (problems.length > 0) throw new Refusal(`the design files are not what ${SOURCE} records (docs/README.md, Provenance Rule):\n  ${problems.join('\n  ')}`)
+  if (problems.length > 0) throw new Refusal(`the design files are not what ${SOURCE} records (docs/internal/design-export.md, Provenance Rule):\n  ${problems.join('\n  ')}`)
   console.log(`Design files: ${files.length} match ${SOURCE}.`)
 }
 
