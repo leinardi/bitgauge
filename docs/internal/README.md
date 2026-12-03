@@ -3,7 +3,9 @@
 Documentation kept in the repository for maintainers and agents but not published on the
 documentation site. "Internal" is not "private": the
 repository is public, so secrets and personal data never belong here. Published pages never link
-here; pages here may link to published ones.
+here with a relative link, which the site could not resolve; when they need a page here, they link
+its GitHub URL (`https://github.com/leinardi/bitgauge/blob/main/docs/internal/...`). Pages here may
+link to published ones.
 
 The product and technical contract is the spec in [`features/`](../features/README.md). Technical
 decisions are **locked** in
