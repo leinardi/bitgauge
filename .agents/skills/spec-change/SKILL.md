@@ -69,6 +69,8 @@ The spec lives only in `docs/features/`; the design export carries no spec page.
 - US English spelling (license, behavior, color, normalize); `cancelled` keeps its double l.
 - Prose wraps at about 100 columns (markdownlint `line_length: 100`); lists indent by 2.
 - Keep each page's breadcrumb line and Related section.
+- Diagrams are `mermaid` fences, never ASCII art: GitHub and the documentation site both render
+  them. A directory listing or pseudocode stays a `text` block.
 - Honest numbers apply to the spec too: no number without its qualifiers.
 - A docs-only change is `docs(<scope>): ...` and ships no release
   ([release.md](../../../docs/internal/release.md#versioning)).
