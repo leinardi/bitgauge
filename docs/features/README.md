@@ -27,7 +27,7 @@ code follows. Implementation details live in the code.
 - [Configuration](configuration.md)
 - [Edge cases](edge-cases.md)
 - [Example deployment and proxy requirements](deployment-example.md)
-- [Prior-art research](../internal/research/README.md)
+- [Prior-art research](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/README.md)
 
 ## Technical Contract
 

@@ -5,7 +5,7 @@
 BitGauge is one container that speaks plain HTTP on port 8080. Behind a reverse proxy it gets TLS,
 HTTP/2 and a hostname. This page shows the shapes that work and the proxy settings that matter for
 accurate numbers. Image tags, signing and platforms are described in
-[release.md](../internal/release.md); configuration keys in [configuration.md](configuration.md).
+[Verifying releases](../verifying-releases.md); configuration keys in [configuration.md](configuration.md).
 
 ## 1. Compose, BitGauge Alone
 
@@ -157,4 +157,4 @@ labels:
 - [Edge cases](edge-cases.md)
 - [Security model](security.md)
 - [Build and packaging](technical-stack/build-packaging.md)
-- [Release process](../internal/release.md)
+- [Verifying releases](../verifying-releases.md)

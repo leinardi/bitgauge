@@ -2,10 +2,10 @@
 
 ## Code and Specification Contributions
 
-The maintainer approved the specification in [`docs/`](docs/internal/README.md) on 2026-10-12, and
-the product is implemented against it. Code contributions are now welcome: a fix to the binary, the
-web app or the tooling, or a feature the specification already describes. The specification is the
-contract, and changes to it stay welcome too:
+The maintainer approved the specification in [`docs/features/`](docs/features/README.md) on
+2026-10-12, and the product is implemented against it. Code contributions are now welcome: a fix to
+the binary, the web app or the tooling, or a feature the specification already describes. The
+specification is the contract, and changes to it stay welcome too:
 
 - **Issues** for anything unclear, inconsistent, wrong or missing in the specification: a number
   that differs between two pages, a measurement rule that fails on some link, an edge case not

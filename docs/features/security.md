@@ -248,7 +248,7 @@ exactly what each includes before anything is downloaded, copied or shared.
   pushed; a fixable `HIGH` or `CRITICAL` finding outside `.trivyignore.yaml` stops the run.
 - **Dependabot:** monthly updates for `cargo`, `npm`, `docker`, `github-actions` and `pre-commit`.
 - **Immutable releases:** a version tag never moves; base-image fixes ship as a new release, and
-  a scheduled scan of `:latest` says when one is needed ([release.md](../internal/release.md)).
+  a scheduled scan of `:latest` says when one is needed ([verifying-releases.md](../verifying-releases.md#image-tags)).
 - **Vulnerability checks:** cargo-deny checks every Cargo dependency's advisories (RustSec),
   licenses and sources, and bans the crates the lint boundary names; the npm audit runs beside it in
   CI. Lint runs clippy with the workspace lints

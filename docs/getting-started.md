@@ -55,6 +55,7 @@ Each release also attaches static binaries, `bitgauge-linux-amd64` and `bitgauge
 the web app embedded. They need no libc and no Node:
 
 ```bash
+chmod +x bitgauge-linux-amd64             # a downloaded file is not executable yet
 ./bitgauge-linux-amd64                    # serve, the default command
 ./bitgauge-linux-amd64 --config my.yaml   # with a configuration file
 ./bitgauge-linux-amd64 healthcheck        # ask the running server whether it answers

@@ -156,7 +156,7 @@ remain.
 
 The size rule is cross-checked against ndt7's message scaling rule, which grows WebSocket messages
 when they are small relative to the bytes already transferred
-([research/ndt7.md](../internal/research/ndt7.md)).
+([research/ndt7.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/ndt7.md)).
 
 ## 4. Adaptive Stream Count
 
@@ -871,7 +871,7 @@ For comparison with other tools, the settings UI offers LibreSpeed's documented 
 
 OpenSpeedTest applies a fixed 1.04 to both directions; Cloudflare uses no fixed factor and prefers
 the Resource Timing `transferSize`, falling back to a +0.5 % header estimate
-([research/cloudflare.md](../internal/research/cloudflare.md)).
+([research/cloudflare.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/cloudflare.md)).
 
 ## 10. Idle Latency
 
@@ -1084,7 +1084,7 @@ two kinds of probes: **foreign probes** on new connections (DNS, TCP handshake, 
 HTTP request, each timed separately) and **self probes** (`http_l`: a small GET multiplexed over a
 loaded connection). Responsiveness is reported in round trips per minute (RPM) from trimmed means of
 both, once the load and the probe results are stable
-([research/networkquality.md](../internal/research/networkquality.md)).
+([research/networkquality.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/networkquality.md)).
 
 ### 12.2 What Is Not Feasible in a Browser
 
@@ -1213,7 +1213,7 @@ statistics are (§17).
 ## 13. Quality Scores
 
 Quality scores follow Cloudflare's AIM (Aggregated Internet Measurement) point tables
-([research/cloudflare.md](../internal/research/cloudflare.md)).
+([research/cloudflare.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/cloudflare.md)).
 
 ### 13.1 Inputs
 
@@ -1881,5 +1881,5 @@ The shaper carries ≈ 0.478 Mbit/s of goodput, 1448 payload bytes in each 1514-
 - [Edge cases](edge-cases.md)
 - [UI screens](ui/screens.md)
 - [Testing and accuracy harness](technical-stack/testing.md)
-- [Cloudflare research](../internal/research/cloudflare.md)
-- [networkQuality research](../internal/research/networkquality.md)
+- [Cloudflare research](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/cloudflare.md)
+- [networkQuality research](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/networkquality.md)

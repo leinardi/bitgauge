@@ -42,7 +42,8 @@ is the way to receive it. Only the latest release receives security fixes
 ## Verify the Image
 
 The release workflow runs only on `main`, so the signing identity is always the one below. Verify
-an image by digest with cosign v3, or v2.6 or later with `--new-bundle-format`:
+an image by digest with cosign v3; with cosign v2.6 or later, add `--new-bundle-format` to the
+`cosign verify` command:
 
 ```bash
 IMAGE=ghcr.io/leinardi/bitgauge
