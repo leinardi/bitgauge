@@ -23,7 +23,7 @@ behavior: the tiers and their profiles, the method, the tolerances, the latency 
 compatibility clients and the Continuous memory check. Read it first; this skill does not repeat it.
 The code under `testenv/src/harness/` and `testenv/tests/harness/` follows it. When they disagree,
 the docs win, and a change to the method starts as a docs change (use the `spec-change` skill). The
-lab runbook is [`accuracy-harness.md`](../../../docs/engineering/accuracy-harness.md).
+lab runbook is [`accuracy-harness.md`](../../../docs/internal/accuracy-harness.md).
 
 How to use it: changing the harness, walk sections 1–8 and keep the pins of section 8 green with
 `cargo test --locked -p testenv` (no feature, no Docker); running it, sections 2–4;
@@ -226,14 +226,15 @@ closing statement of what the harness cannot prove. Never write a claim a report
 ## 7. Recording manual runs for a release
 
 A release is blocked until the floor and ceiling tiers, the Continuous memory check, and the real
-Safari and iOS checks have passed for it ([release.md](../../../docs/release.md#how-to-release),
-[testing.md §6](../../../docs/features/technical-stack/testing.md#6-ci-placement)):
+Safari and iOS checks have passed for it
+([release.md](../../../docs/internal/release.md#how-to-release), [testing.md
+§6](../../../docs/features/technical-stack/testing.md#6-ci-placement)):
 
-- The maintainer commits the run's `report.md` as `docs/engineering/harness-runs/<version>.md`,
-  one file per release, holding the floor and ceiling results, the Continuous memory check's
-  readings and verdict, the real-device checks (the report's "Manual runs this tier requires"
-  list) and the environmental notes ([`README.md`](../../../docs/engineering/harness-runs/README.md)).
-  The CI tier is not recorded there; its report is that run's artifact.
+- The maintainer commits the run's `report.md` as `docs/internal/qa/harness-runs/<version>.md`, one
+  file per release, holding the floor and ceiling results, the Continuous memory check's readings
+  and verdict, the real-device checks (the report's "Manual runs this tier requires" list) and the
+  environmental notes ([`README.md`](../../../docs/internal/qa/harness-runs/README.md)). The CI tier
+  is not recorded there; its report is that run's artifact.
 - A failed or inconclusive profile is recorded as such, with its re-run beside it, never replaced
   by a later pass.
 - The device runs (real Android Chrome, real iOS Safari, real Safari on macOS) have no runner, so
@@ -267,4 +268,4 @@ Safari and iOS checks have passed for it ([release.md](../../../docs/release.md#
 - [ ] Cleanup scoped to the run's own envid; kept and foreign environments untouched
 - [ ] Profiles, limits and closing statement still match testing.md §5
 - [ ] The Continuous memory check's 2 MiB bound and minute-5 baseline untouched; a short file fails
-- [ ] Manual tiers recorded in `docs/engineering/harness-runs/<version>.md` before tagging
+- [ ] Manual tiers recorded in `docs/internal/qa/harness-runs/<version>.md` before tagging

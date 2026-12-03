@@ -47,7 +47,7 @@ fn request<B>(length: Option<u64>, body: B) -> Request<B> {
     builder.body(body).expect("a request")
 }
 
-/// Go: `TestDrainCountsEveryRead`, by frames rather than 64 KiB reads (rust-port.md row 10).
+/// Go: `TestDrainCountsEveryRead`, by frames rather than 64 KiB reads (rust.md row 10).
 #[tokio::test(start_paused = true)]
 async fn drain_counts_every_frame() {
     let start = Instant::now();

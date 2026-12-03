@@ -3,7 +3,7 @@
 #   projects  scenario  layer  path  kind  detail  reason
 # where projects is * for all four projects, or the comma-separated projects it occurs in.
 # Maintained by the harness, never by hand: make demo-parity-update removes what has been fixed,
-# make demo-parity-accept REASON=... adds what is accepted. See docs/engineering/demo-parity.md.
+# make demo-parity-accept REASON=... adds what is accepted. See docs/internal/demo-parity.md.
 *	about	content	main > region "OpenSpeedTest™ web UI"	changed	text "…with the Host parameter. https://ost.example.lan/?Host=<page scheme>://<page host>" → "…with the Host parameter."	present when the harness moved to the artifact prototype; the app follows the spec, reviewed by cause
 *	about	content	main > region "OpenSpeedTest™ web UI"	extra	region "Copy OpenSpeedTest URL"	present when the harness moved to the artifact prototype; the app follows the spec, reviewed by cause
 *	about	content	main > region "librespeed-cli"	changed	text "…gainst it. bitgauge.json [ { "id": 1, "name": "Basement NAS", "server": "<page scheme>://<page host>/", "dlURL": "garbage", "ulURL": "empty", "pingURL":…	present when the harness moved to the artifact prototype; the app follows the spec, reviewed by cause

@@ -1,6 +1,6 @@
 # OpenSpeedTest
 
-[Feature index](../features/README.md) / [Research](README.md) / OpenSpeedTest
+[Feature index](../../features/README.md) / [Research](README.md) / OpenSpeedTest
 
 OpenSpeedTest is a widely used self-hosted speed test with a web app and a Docker image. This page
 records how the studied version works, from its web app (`app-2.5.4.js` and `index.html`) and its
@@ -62,7 +62,7 @@ Read case-insensitively, each with a one-letter alias:
 | `Host` | `H` | Server URL to test against |
 
 BitGauge's mapping of each one is in
-[url-params.md §4](../features/ui/url-params.md#4-mapping-from-openspeedtest-parameters).
+[url-params.md §4](../../features/ui/url-params.md#4-mapping-from-openspeedtest-parameters).
 
 ## 3. Docker Image
 
@@ -90,7 +90,7 @@ What a client running the OpenSpeedTest web app requires of a server. It is wide
 
 `n` is a cache-buster and is ignored; responses must not be cached. BitGauge's implementation, with
 its body cap and route-clash analysis, is
-[../features/compatibility.md §1](../features/compatibility.md#1-openspeedtest).
+[../features/compatibility.md §1](../../features/compatibility.md#1-openspeedtest).
 
 ## 5. What BitGauge Shares and Where It Differs
 
@@ -99,27 +99,28 @@ its body cap and route-clash analysis, is
 - The self-hosted, single-container model with no account and no outbound calls.
 - The `Run` and `Test` parameters, and a compatibility layer so a hosted copy of the OpenSpeedTest
   UI can run against BitGauge
-  ([../features/compatibility.md §1](../features/compatibility.md#1-openspeedtest)).
+  ([../features/compatibility.md §1](../../features/compatibility.md#1-openspeedtest)).
 
 **Differs, for its own target range** (from well under 1 Mbit/s to multi-Gbit):
 
 - Request sizes adapted to about 1 s per request
-  ([../features/measurement.md §3](../features/measurement.md#3-adaptive-request-size)) and a
+  ([../features/measurement.md §3](../../features/measurement.md#3-adaptive-request-size)) and a
   stream count chosen by a gain-tested ramp
-  ([../features/measurement.md §4](../features/measurement.md#4-adaptive-stream-count)).
+  ([../features/measurement.md §4](../../features/measurement.md#4-adaptive-stream-count)).
 - Upload timed by the server on a 100 ms grid
-  ([../features/measurement.md §7](../features/measurement.md#7-upload-mechanics)).
+  ([../features/measurement.md §7](../../features/measurement.md#7-upload-mechanics)).
 - Goodput reported with 0 % overhead compensation by default, and any factor shown next to the
-  number ([../features/measurement.md §9.3](../features/measurement.md#93-overhead-compensation)).
+  number ([../features/measurement.md
+  §9.3](../../features/measurement.md#93-overhead-compensation)).
 - A steady-window average after a measured warm-up
-  ([../features/measurement.md §8](../features/measurement.md#8-warm-up-ramp-and-steady-window)).
+  ([../features/measurement.md §8](../../features/measurement.md#8-warm-up-ramp-and-steady-window)).
 - Loaded latency and a bufferbloat grade next to idle latency
-  ([../features/measurement.md §11](../features/measurement.md#11-latency-under-load)).
+  ([../features/measurement.md §11](../../features/measurement.md#11-latency-under-load)).
 - A logarithmic gauge from 0.1 Mbit/s to 10 Gbit/s.
 
 ## Related
 
 - [Prior-art summary](prior-art-summary.md)
-- [Product: the problem](../features/product.md#14-the-problem)
-- [Compatibility layers](../features/compatibility.md)
-- [URL parameters](../features/ui/url-params.md)
+- [Product: the problem](../../features/product.md#14-the-problem)
+- [Compatibility layers](../../features/compatibility.md)
+- [URL parameters](../../features/ui/url-params.md)

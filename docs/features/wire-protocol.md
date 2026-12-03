@@ -37,7 +37,7 @@ lowercase wording.
 | `GET` | `/api/v1/small` | — | — | 1 byte, `application/octet-stream` | `Content-Length: 1`, `Cache-Control: no-store` | 200 | — |
 | `GET` (upgrade) | `/api/v1/ws` | — | WebSocket handshake | WebSocket, JSON text frames (§6) | — | 101, 400, 403, 429 | 4 WebSocket connections per client IP |
 | `GET` | `/api/v1/info` | — | — | info JSON (§5) | `Cache-Control: no-store` | 200 | — |
-| `GET` | `/metrics` | — | — | Prometheus text exposition, or OpenMetrics when `Accept` asks for it | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, no `Content-Encoding` | 200, 405, 500; 404 when disabled | path from `metrics.path`; off by default |
+| `GET` | `/metrics` | — | — | OpenMetrics text exposition, whatever `Accept` asks for | `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, no `Content-Encoding` | 200, 405, 500; 404 when disabled | path from `metrics.path`; off by default |
 
 Any other method on these paths answers `405` with an `Allow` header (a plain `405` on
 `/metrics`). Unknown paths under `/api/v1` answer `404` with the error envelope (§7). The
@@ -354,7 +354,7 @@ Limits are per client IP (§1) and held in a bounded in-memory table
 
 ## 11. OpenAPI Outline
 
-The contract is maintained as OpenAPI 3.1 in `api/openapi.yaml` (planned) and drives
+The contract is maintained as OpenAPI 3.1 in `api/openapi.yaml` and drives
 `openapi-typescript` types for the SPA. It contains:
 
 - **Paths:** `/api/v1/download`, `/api/v1/upload`, `/api/v1/ping`, `/api/v1/small`,
@@ -363,8 +363,8 @@ The contract is maintained as OpenAPI 3.1 in `api/openapi.yaml` (planned) and dr
   `/metrics` (tagged `operations`; a `text/plain` or `application/openmetrics-text` response,
   `405` with `Allow: GET` and `500`).
 - **Components / schemas:** `UploadTelemetry` (§4), `Info`, `InfoServer`, `InfoClient`,
-  `InfoLimits`, `TestDefaults`, `CompatFlags` (§5), `WsPing`, `WsPong` (§6), `Error`, `ErrorBody`
-  (§7).
+  `InfoLimits`, `TestDefaults`, `DurationBounds`, `CompatFlags` (§5), `WsPing`, `WsPong` (§6),
+  `Error`, `ErrorBody` (§7).
 - **Components / headers:** `ServerTiming`, `RetryAfter`, `CacheControlNoStore`.
 - **Components / responses:** `BadRequest`, `NotFound`, `MethodNotAllowed`, `RequestTimeout`,
   `LengthRequired`, `PayloadTooLarge`, `RateLimited`, `InternalError`.

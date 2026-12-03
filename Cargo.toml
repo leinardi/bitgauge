@@ -33,18 +33,18 @@ license = "GPL-3.0-or-later"
 authors = ["Roberto Leinardi"]
 repository = "https://github.com/leinardi/bitgauge"
 
-# The crates shared with the other Rust projects, from leinardi/rust-common: a git dependency
-# pinned by the release tag (`tag`) with `version`, the tag's `<major>.<minor>` (docs/rust-port.md
-# names the current one), which keeps cargo-deny's `wildcards = "deny"` satisfied and makes cargo
-# refuse a checkout of another version. To move the pin: `make rust-pin-bump TAG=vX.Y.Z`, which
-# rewrites `tag` and `version` on every rust-common line, re-resolves Cargo.lock and fails unless
-# only the rust-common packages moved. The crates whose types cross rust-common's API come through
-# it (tokio-util and tower-service from service-kit, tracing-subscriber from tracing-setup);
-# meta/tests/rust_common_boundary.rs holds each to one package. Each member opts in with
-# `<name>.workspace = true` and its own features. Local work on both repositories: an uncommitted
-# `[patch."https://github.com/leinardi/rust-common"]` table naming each crate with
-# `path = "../rust-common/crates/<name>"`, never in a release or image build (its paths are not
-# remapped, and the image's build context does not hold them).
+# The crates shared with the other Rust projects, from leinardi/rust-common: a git dependency pinned
+# by the release tag (`tag`) with `version`, the tag's `<major>.<minor>`
+# (docs/features/technical-stack/rust.md names the current one), which keeps cargo-deny's `wildcards
+# = "deny"` satisfied and makes cargo refuse a checkout of another version. To move the pin: `make
+# rust-pin-bump TAG=vX.Y.Z`, which rewrites `tag` and `version` on every rust-common line,
+# re-resolves Cargo.lock and fails unless only the rust-common packages moved. The crates whose
+# types cross rust-common's API come through it (tokio-util and tower-service from service-kit,
+# tracing-subscriber from tracing-setup); meta/tests/rust_common_boundary.rs holds each to one
+# package. Each member opts in with `<name>.workspace = true` and its own features. Local work on
+# both repositories: an uncommitted `[patch."https://github.com/leinardi/rust-common"]` table naming
+# each crate with `path = "../rust-common/crates/<name>"`, never in a release or image build (its
+# paths are not remapped, and the image's build context does not hold them).
 [workspace.dependencies]
 config-layer = { git = "https://github.com/leinardi/rust-common", tag = "v4.0.0", version = "4.0" }
 repo-meta = { git = "https://github.com/leinardi/rust-common", tag = "v4.0.0", version = "4.0" }
@@ -70,9 +70,9 @@ expect_used = "deny"
 wildcard_enum_match_arm = "deny"
 # Descriptive names; clippy's default allow-list applies.
 min_ident_chars = "deny"
-# The lint boundary (docs/rust-port.md): the lists live in each crate's nearest clippy.toml, and
-# they are enforced only because these lints are denied. The root clippy.toml carries the
-# production bans; the meta and testenv ones carry none.
+# The lint boundary (docs/features/technical-stack/rust.md): the lists live in each crate's nearest
+# clippy.toml, and they are enforced only because these lints are denied. The root clippy.toml
+# carries the production bans; the meta and testenv ones carry none.
 disallowed_methods = "deny"
 disallowed_macros = "deny"
 disallowed_types = "deny"
@@ -95,8 +95,8 @@ path = "src/lib.rs"
 name = "bitgauge"
 path = "src/main.rs"
 
-# The server is service-kit's HTTP/1 server on hyper (docs/rust-port.md, Server Design): no
-# client, no HTTP/2.
+# The server is service-kit's HTTP/1 server on hyper (docs/features/technical-stack/rust.md, Server
+# Design): no client, no HTTP/2.
 [dependencies]
 # Generic YAML/environment layering and scalar typing; schema and reporting stay here.
 config-layer.workspace = true

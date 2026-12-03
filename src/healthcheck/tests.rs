@@ -18,7 +18,7 @@
  */
 
 //! The health check's tests (Go's `TestHealthcheckAddress` and `TestHealthcheckExitCodes`, and
-//! the deadline cases of `docs/rust-port.md`) against plain listeners on loopback threads.
+//! the deadline cases of `rust.md`) against plain listeners on loopback threads.
 
 use std::io::{Read as _, Write as _};
 use std::net::{SocketAddr, TcpListener, TcpStream};

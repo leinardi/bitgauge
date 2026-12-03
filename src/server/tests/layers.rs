@@ -127,7 +127,7 @@ async fn openspeedtest_routes() {
 }
 
 /// Go: `TestOpenSpeedTestUnlistedMethodIs405`. Elsewhere a method a path does not serve is the
-/// SPA's own 405, whose Allow lists `HEAD` too (`docs/rust-port.md` row 12).
+/// SPA's own 405, whose Allow lists `HEAD` too (`rust.md` row 12).
 #[tokio::test]
 async fn openspeedtest_unlisted_method_is_405() {
     let stack = layer_stack("/", openspeedtest).await;

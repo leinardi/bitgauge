@@ -105,5 +105,5 @@ runs taken just before and just after the browser run on a stable profile
 
 - [Guiding principles](principles.md)
 - [Measurement methodology](measurement.md)
-- [Prior-art summary](../research/prior-art-summary.md)
+- [Prior-art summary](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/prior-art-summary.md)
 - [Later and open items](README.md#later-and-open-items)

@@ -19,7 +19,7 @@
 
 //! The `bitgauge` binary's command line, run as a process: the identity check of the Docker
 //! suites (`-help` is refused with exit 2), the help on stdout, and the exit statuses of a
-//! command line or configuration that cannot run (`docs/rust-port.md` row 2).
+//! command line or configuration that cannot run (`rust.md` row 2).
 
 use std::process::{Command, Output};
 

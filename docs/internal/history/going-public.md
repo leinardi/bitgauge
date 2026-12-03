@@ -1,5 +1,8 @@
 # Going Public
 
+> **Status:** Historical: the checklist for making the repository public on 2026-11-09. Its open
+> items were not carried over; decide them in issues.
+
 The checklist for the day this repository stopped being private (2026-11-09). As a private solo
 repository it had one contributor, direct pushes to `main`, no branch ruleset, and settings that a
 private repository on a free plan cannot enforce. None of that survives contact with a pull
@@ -9,12 +12,12 @@ request from someone else. The open items below are what is still to decide or v
 
 ## 1. Revise the Release Model
 
-The release model of [`docs/release.md`](../release.md) was chosen while the repository was
+The release model of [`docs/internal/release.md`](../release.md) was chosen while the repository was
 private: the lean model of swarm-scheduler-exporter (gate on CI, build once, smoke-test and scan
 before the tag, immutable tags, recovery by re-run, no rebuild of a published version). It stays.
 
 - [x] Re-read [`release.md`](../release.md) and
-      [build-packaging.md §4](../features/technical-stack/build-packaging.md#4-ci-workflows) as a
+      [build-packaging.md §4](../../features/technical-stack/build-packaging.md#4-ci-workflows) as a
       whole and decide whether the model stays. Whatever changes, change the docs first, then the
       workflows.
 - [x] Re-check what a private repository could not do and a public one can: environments and
@@ -55,7 +58,7 @@ commit-message hook is replaced by the `conventional-commits` job.
 
 - [x] **Run `make audit-deps` and triage every finding** before the repository is made public,
       the same way as
-      [health-audit.md §1](health-audit.md#1-run-make-audit-deps-and-triage-what-it-finds).
+      [health-audit.md §1](../health-audit.md#1-run-make-audit-deps-and-triage-what-it-finds).
       Whatever the scan reports on the day the repository opens is what the first reader sees.
       Done 2026-11-07: cargo-deny clean, npm audit clean for the production dependencies; 15
       moderate advisories (`minimatch`, `glob`) only in lint and test tooling, below the `high`
@@ -63,7 +66,7 @@ commit-message hook is replaced by the `conventional-commits` job.
 - [x] Uncomment the `schedule:` block of `scheduled-scan.yaml`, and dispatch the workflow once by
       hand to see it pass.
 - [x] Uncomment the nightly `schedule:` block of `harness.yaml`, the accuracy harness's CI tier
-      ([testing.md §6](../features/technical-stack/testing.md#6-ci-placement)), or decide to keep
+      ([testing.md §6](../../features/technical-stack/testing.md#6-ci-placement)), or decide to keep
       it a manual, pre-release run. Nightly at first, monthly since 2026-11-10.
 - [ ] Decide where a failing scheduled run goes. A run that fails into an inbox nobody reads is not
       a control; an issue opened automatically is.
@@ -74,13 +77,13 @@ commit-message hook is replaced by the `conventional-commits` job.
 
 Every stage of the Dockerfile pulls from `dhi.io` (`dhi.io/rust` and `dhi.io/node` for the build
 stages, `dhi.io/static` at runtime), a registry that needs credentials. A pull request from a fork
-gets no secrets, so the image jobs (the image build and its tests, the accuracy harness) are
-skipped with a notice and `ci-result` fails on it. That is decided
-([decisions.md §26](../features/technical-stack/decisions.md#26-image--multi-stage-build-on-dhiiostatic),
+gets no secrets, so the image jobs (the image build and its tests, the accuracy harness) are skipped
+with a notice and `ci-result` fails on it. That is decided ([decisions.md
+§26](../../features/technical-stack/decisions.md#26-image--multi-stage-build-on-dhiiostatic),
 [release.md](../release.md#required-checks-and-fork-pull-requests)); what remains is making it
 livable.
 
-- [x] Say plainly in [`CONTRIBUTING.md`](../../CONTRIBUTING.md) that `make docker-build`,
+- [x] Say plainly in [`CONTRIBUTING.md`](../../../CONTRIBUTING.md) that `make docker-build`,
       `make rust-test-image` and the harness targets need a `dhi.io` account (`make e2e` does not:
       it runs a host-built binary), so an outside contributor is not left debugging an
       authentication failure that is by design.
@@ -97,21 +100,21 @@ livable.
 The [one-time setup in release.md](../release.md#one-time-setup) is the full list; the items that
 only make sense on a public repository:
 
-- [x] Private vulnerability reporting enabled, as [`SECURITY.md`](../../SECURITY.md) promises.
+- [x] Private vulnerability reporting enabled, as [`SECURITY.md`](../../../SECURITY.md) promises.
 - [x] Dependabot enabled with `.github/dependabot.yml`, and its `DHI_TOKEN` secret set.
 - [x] After the first release, the `ghcr.io/leinardi/bitgauge` package set to public (an anonymous
       pull of `0.1.0` works).
 
 ## 6. License Check
 
-The project is GPL-3.0-or-later ([`LICENSE`](../../LICENSE)).
+The project is GPL-3.0-or-later ([`LICENSE`](../../../LICENSE)).
 
 - [x] A header check: `scripts/check-license-headers.sh`, run by the `license headers` hook in
       `pre-commit-all`, fails a source file without the GPL header.
 - [x] A dependency-license check. GPL-3.0 constrains what may be linked in, and a transitive
       dependency under an incompatible license is much more expensive to remove after the first
       release. The Rust graph is gated by cargo-deny's `[licenses]` allow list in
-      [`deny.toml`](../../deny.toml). The web production dependencies (`npm ls --omit=dev`) were
+      [`deny.toml`](../../../deny.toml). The web production dependencies (`npm ls --omit=dev`) were
       checked by hand on 2026-11-07: MIT, Apache-2.0, ISC, BSD-2-Clause, BSD-3-Clause and 0BSD,
       plus MPL-2.0 for the build-only `lightningcss`, all compatible. Check again by hand when a
       runtime dependency is added to `web/package.json`.

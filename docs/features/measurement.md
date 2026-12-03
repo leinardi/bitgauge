@@ -156,7 +156,7 @@ remain.
 
 The size rule is cross-checked against ndt7's message scaling rule, which grows WebSocket messages
 when they are small relative to the bytes already transferred
-([research/ndt7.md](../research/ndt7.md)).
+([research/ndt7.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/ndt7.md)).
 
 ## 4. Adaptive Stream Count
 
@@ -871,7 +871,7 @@ For comparison with other tools, the settings UI offers LibreSpeed's documented 
 
 OpenSpeedTest applies a fixed 1.04 to both directions; Cloudflare uses no fixed factor and prefers
 the Resource Timing `transferSize`, falling back to a +0.5 % header estimate
-([research/cloudflare.md](../research/cloudflare.md)).
+([research/cloudflare.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/cloudflare.md)).
 
 ## 10. Idle Latency
 
@@ -1084,7 +1084,7 @@ two kinds of probes: **foreign probes** on new connections (DNS, TCP handshake, 
 HTTP request, each timed separately) and **self probes** (`http_l`: a small GET multiplexed over a
 loaded connection). Responsiveness is reported in round trips per minute (RPM) from trimmed means of
 both, once the load and the probe results are stable
-([research/networkquality.md](../research/networkquality.md)).
+([research/networkquality.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/networkquality.md)).
 
 ### 12.2 What Is Not Feasible in a Browser
 
@@ -1213,7 +1213,7 @@ statistics are (§17).
 ## 13. Quality Scores
 
 Quality scores follow Cloudflare's AIM (Aggregated Internet Measurement) point tables
-([research/cloudflare.md](../research/cloudflare.md)).
+([research/cloudflare.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/cloudflare.md)).
 
 ### 13.1 Inputs
 
@@ -1291,7 +1291,8 @@ Every result carries `scores: {basis, packetLoss: "not-measured", streaming, gam
   (kB, MB, GB). Request sizes in this specification are in KiB and MiB because they are buffer
   sizes, not rates.
 - **Precision.** Three significant digits for rates (e.g. 472 kbit/s, 94.1 Mbit/s, 2.38 Gbit/s);
-  latencies in whole milliseconds above 10 ms and one decimal below.
+  latencies in whole milliseconds from 10 ms, or at a timer resolution of 1 ms or coarser, and one
+  decimal below; a latency below the timer resolution shows as "< resolution".
 - **Gauge value.** The needle shows the rate over the last 5 buckets; on upload, the client's
   sending progress (§2) over the last **10** buckets (1 s), because a browser that reports each
   request's progress in one burst (§7.2) makes a shorter window swing with every burst. The
@@ -1880,5 +1881,5 @@ The shaper carries ≈ 0.478 Mbit/s of goodput, 1448 payload bytes in each 1514-
 - [Edge cases](edge-cases.md)
 - [UI screens](ui/screens.md)
 - [Testing and accuracy harness](technical-stack/testing.md)
-- [Cloudflare research](../research/cloudflare.md)
-- [networkQuality research](../research/networkquality.md)
+- [Cloudflare research](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/cloudflare.md)
+- [networkQuality research](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/networkquality.md)

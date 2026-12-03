@@ -8,7 +8,7 @@ This section specifies **what the UI shows and does**: the screens, the elements
 screen, the user flows, the URL parameters, and the i18n and accessibility requirements. It does
 **not** author visual design: layout details, colors, typography, spacing, iconography and
 illustrations come from the design export
-([../../README.md](../../README.md#design-export)).
+([../../internal/design-export.md](../../internal/design-export.md#design-export)).
 
 ## Source of Truth
 
@@ -53,5 +53,5 @@ Settings, About) is available on every screen.
 
 - [Measurement methodology](../measurement.md)
 - [Frontend design](../technical-stack/frontend.md)
-- [Design export](../../README.md#design-export)
+- [Design export](../../internal/design-export.md#design-export)
 - [Edge cases](../edge-cases.md)

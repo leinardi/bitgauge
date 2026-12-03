@@ -23,7 +23,7 @@ Names used throughout:
 
 - **the export**: `docs/design_system/` and `web/design/`, the pinned snapshot of the design
   artifacts. It is copied in unchanged and **never hand-edited**
-  ([docs/README.md](../../../docs/README.md#design-export)).
+  ([docs/internal/design-export.md](../../../docs/internal/design-export.md#design-export)).
 - **the app kit**: `docs/design_system/prototype/`, the high-fidelity prototype of the app's
   screens, the visual and interaction reference. Its markup is read for reference and translated
   into Vue and shadcn-vue, never copied.
@@ -49,8 +49,8 @@ Names used throughout:
 
 ## 2. Precedence
 
-Per [docs/README.md § Precedence](../../../docs/README.md#precedence); do not pick a winner
-blindly:
+Per [docs/internal/design-export.md §
+Precedence](../../../docs/internal/design-export.md#precedence); do not pick a winner blindly:
 
 1. **Technical decisions** in
    [`decisions.md`](../../../docs/features/technical-stack/decisions.md) win over both the export
@@ -73,9 +73,9 @@ When the export and `docs/features/ui/` disagree:
 2. On behavior, the spec is changed first if it is the stale side (`spec-change`), then the code
    follows.
 3. On visuals, the export wins; if the export itself is wrong, write a note in
-   [`design-system-upstream.md`](../../../docs/engineering/design-system-upstream.md), worked off in
-   the artifact (`design-sync`). **Never edit the snapshot to fix it**: the commit hook refuses it
-   and the next sync would overwrite it.
+   [`design-system-upstream.md`](../../../docs/internal/notes/design-system-upstream.md), worked off
+   in the artifact (`design-sync`). **Never edit the snapshot to fix it**: the commit hook refuses
+   it and the next sync would overwrite it.
 
 ---
 
@@ -101,11 +101,10 @@ Hard constraints, not style preferences:
   [references/missing-token.md](references/missing-token.md).
 - **The one exception: the kit's own literal.** A value the app kit draws as a literal and no token
   or Tailwind scale step can express is copied exactly as the kit has it, as an arbitrary value,
-  only while
-  [`design-system-upstream.md`](../../../docs/engineering/design-system-upstream.md) lists it in a
-  "Kit Literals With No Token" note asking the export for a token. It is never rounded to the
-  nearest token: the export wins on visuals. A new one gets its row in that note in the same change,
-  and a row the export has since tokenised goes, with its literal.
+  only while [`design-system-upstream.md`](../../../docs/internal/notes/design-system-upstream.md)
+  lists it in a "Kit Literals With No Token" note asking the export for a token. It is never rounded
+  to the nearest token: the export wins on visuals. A new one gets its row in that note in the same
+  change, and a row the export has since tokenised goes, with its literal.
 
 A token wins over a scale step that happens to give the same value: `max-w-[1200px]` is
 `max-w-(--layout-max)`, the Start button's 46 px is `h-(--control-h-xl)`, a 400 px column is

@@ -33,9 +33,10 @@ What each state contains, says and offers is in
 - **Color independence** (§2.5): a grade or status always pairs its color with text or an icon.
 - **Contrast** (§2.6): WCAG 2.2 AA in both themes, checked by axe in the Playwright tests. A token
   that fails it is fixed in the design artifact, never overridden in code
-  ([docs/README.md § Precedence](../../../../docs/README.md#precedence)): write an upstream note.
-  The one rendering drawn differently in code is the one §2.6 names, the start button's key hint
-  at full text color without the export's reduced opacity.
+  ([docs/internal/design-export.md §
+  Precedence](../../../../docs/internal/design-export.md#precedence)): write an upstream note. The
+  one rendering drawn differently in code is the one §2.6 names, the start button's key hint at full
+  text color without the export's reduced opacity.
 
 ## Responsive layout
 

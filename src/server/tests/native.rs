@@ -122,7 +122,7 @@ async fn routes_unknown_path_is_404_envelope() {
 }
 
 /// Go: `TestMalformedFramingIsNetHTTPsPlain400`. A `Content-Length` that cannot be parsed is
-/// answered by hyper before any handler runs: its empty-body 400 (`docs/rust-port.md` row 6),
+/// answered by hyper before any handler runs: its empty-body 400 (`rust.md` row 6),
 /// then the connection is closed.
 #[tokio::test]
 async fn malformed_framing_is_hypers_400_and_close() {

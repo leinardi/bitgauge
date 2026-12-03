@@ -51,7 +51,7 @@ fn is_slice_of(frame: &Bytes, buffer: &Bytes) -> bool {
 }
 
 /// Go: `TestNewBufferIsFourMiBOfRandomBytes`. The 30 s stall deadline is the connection
-/// driver's here (rust-port.md row 7).
+/// driver's here (rust.md row 7).
 #[test]
 fn new_buffer_is_four_mib_of_random_bytes() {
     let source = RandomSource::new().expect("a random source");
@@ -87,7 +87,7 @@ async fn random_body_exact_count_and_wrap_around() {
 }
 
 /// Go: `TestWriteRandomBoundsEachWrite`, and every frame a slice of the shared buffer
-/// (rust-port.md row 9).
+/// (rust.md row 9).
 #[tokio::test]
 async fn random_body_bounds_each_frame() {
     let source = RandomSource::new().expect("a random source");

@@ -203,7 +203,7 @@ async fn closed_with(socket: &mut Socket) -> Option<CloseCode> {
 }
 
 /// Go: `TestWebSocketEchoesSeqAndTUnchanged`, plus `null` and a value with whitespace inside,
-/// both echoed as sent (`docs/rust-port.md` row 11).
+/// both echoed as sent (`rust.md` row 11).
 #[tokio::test]
 async fn echoes_seq_and_t_unchanged() {
     let server = WsServer::start(&[], WEBSOCKET_IDLE).await;
@@ -234,7 +234,7 @@ async fn echoes_seq_and_t_unchanged() {
 }
 
 /// Go: `TestWebSocketIgnoresUnknownTypes`, with a `null` type and a key of another case, which
-/// Rust matches case-sensitively (`docs/rust-port.md` row 11).
+/// Rust matches case-sensitively (`rust.md` row 11).
 #[tokio::test]
 async fn ignores_unknown_types() {
     let server = WsServer::start(&[], WEBSOCKET_IDLE).await;
@@ -250,7 +250,7 @@ async fn ignores_unknown_types() {
     );
 }
 
-/// Go: `TestWebSocketCloseCodes`, plus the 1007 cases of `docs/rust-port.md` row 11.
+/// Go: `TestWebSocketCloseCodes`, plus the 1007 cases of `rust.md` row 11.
 #[tokio::test]
 async fn close_codes() {
     let server = WsServer::start(&[], WEBSOCKET_IDLE).await;
@@ -305,7 +305,7 @@ async fn close_codes() {
     }
 }
 
-/// Invalid UTF-8 in a text frame closes with 1007 (`docs/rust-port.md` row 11); no Go test, as
+/// Invalid UTF-8 in a text frame closes with 1007 (`rust.md` row 11); no Go test, as
 /// Go's library does not check it. The frame is written by hand, since a client library will not
 /// send one.
 #[tokio::test]

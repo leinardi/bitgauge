@@ -191,7 +191,7 @@ async fn routes_serve_the_fixed_list_only() {
 
 /// Go: `TestAssetsAreImmutable`, with the content types of the fixed table: Go's built-in
 /// types, the font types the build ships, and `application/octet-stream` for any other
-/// extension (`docs/rust-port.md` row 12).
+/// extension (`rust.md` row 12).
 #[tokio::test]
 async fn assets_are_immutable() {
     let router = server(dist(), "/");
@@ -331,7 +331,7 @@ fn render_fails_on_an_incomplete_dist() {
     }
 }
 
-/// `HEAD` on every SPA route answers as `GET` without the body (`docs/rust-port.md` row 12).
+/// `HEAD` on every SPA route answers as `GET` without the body (`rust.md` row 12).
 #[tokio::test]
 async fn head_on_spa_routes_has_the_get_headers_and_no_body() {
     let router = server(dist(), "/speed");
@@ -459,7 +459,7 @@ async fn an_empty_if_range_keeps_the_range() {
     assert_eq!(text(response).await, "ex");
 }
 
-/// Several ranges answer the whole file with 200 (`docs/rust-port.md` row 12), as does a range
+/// Several ranges answer the whole file with 200 (`rust.md` row 12), as does a range
 /// under an `If-Range`, which never matches a file without an `ETag` or a modification time.
 #[tokio::test]
 async fn several_ranges_or_an_if_range_answer_the_whole_file() {

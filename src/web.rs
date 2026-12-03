@@ -51,7 +51,7 @@ const CACHE_HASHED: &str = "public, max-age=31536000, immutable";
 const CACHE_ROOT: &str = "public, max-age=86400";
 const CONTENT_TYPE_HTML: &str = "text/html; charset=utf-8";
 
-/// The methods of every SPA route: `GET`, and `HEAD` with it (`docs/rust-port.md` row 12).
+/// The methods of every SPA route: `GET`, and `HEAD` with it (`rust.md` row 12).
 pub const METHODS: &[Method] = &[Method::GET, Method::HEAD];
 /// The Allow value of an SPA route's 405.
 const ALLOW_SPA: &str = "GET, HEAD";

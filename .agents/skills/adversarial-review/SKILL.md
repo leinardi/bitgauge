@@ -74,8 +74,8 @@ past them:
 - **Dishonest numbers by omission.** A number exported or shown without its `status`,
   `confidence` and `notices`, a non-zero overhead default, a smoothing step, or a phase reporting
   a number from one request.
-- **Release hardening** ([release.md](../../../docs/release.md)): an action not pinned to a full
-  commit SHA, an image not by digest (`dhi.io` stages by tag), a permission widened at workflow
+- **Release hardening** ([release.md](../../../docs/internal/release.md)): an action not pinned to a
+  full commit SHA, an image not by digest (`dhi.io` stages by tag), a permission widened at workflow
   level, `pull_request_target`, a secret reachable from a fork, or a job reordered so a tag can
   exist before the scan and the build.
 - **Commit type matches whether it ships.** `svu` derives the release from the commits: user-facing
@@ -128,7 +128,7 @@ a standing decision to let a linter stay silent. The workspace lints require a `
 unfixable or merely inconvenient. Demand the attempt: for a complexity or length rule, was the
 extraction tried and what broke? For a cast or a `too_many_arguments`, why is the type or the
 grouping wrong here? A reason that restates the rule, or no reason, is a finding; an `expect` of a
-`disallowed_*` lint outside the items `docs/rust-port.md` (Lint Boundary) lists is a finding, and
+`disallowed_*` lint outside the items `rust.md` (Lint Boundary) lists is a finding, and
 clippy fails one that matches nothing. The same goes for a lint
 disabled or narrowed in the root `Cargo.toml` `[workspace.lints]`, a `clippy.toml`, `deny.toml`,
 `web/eslint.config.ts` or `.pre-commit-config.yaml`.

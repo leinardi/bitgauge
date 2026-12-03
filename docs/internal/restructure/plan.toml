@@ -1,0 +1,805 @@
+# Stage 1 of the documentation rework: docs/ becomes a published set plus docs/internal/.
+# The reasons for every entry are in report.md; the owner's answers are the [[decision]] entries.
+
+[meta]
+schema = 1
+base_commit = "8c8be02a9b9e5736fc54ca14a2d0a7fd4377d627"
+docs_dir = "docs"
+blocks = "docs/internal/restructure/blocks.json"
+
+[meta.sources]
+"docs/README.md" = "2fbd7b467eee4cff3efe3c6f405b25fcb1b33f33eec8cbdfdd8a330e898f0911"
+"docs/engineering/accuracy-harness.md" = "48f794b3db30111ece7f22db7bd6fcf958937073b5501c83aa4390c749f846a5"
+"docs/engineering/demo-parity.md" = "c4941c4bf3f6c9970607fbc7b5d3c6f0544f84af2ff775538a7221b49f224e09"
+"docs/engineering/design-system-upstream.md" = "2b75cb1990798668a3a11dac08d57ea42c3b2cd2cd4a2421f9a1ec7583f9e31c"
+"docs/engineering/harness-runs/0.1.0.md" = "d5b48856b5680bafaff3f1c93fcc818a2483b950e38c729ae52416973caf341f"
+"docs/engineering/qa/2026-10-23-first-round.md" = "53e054879916aeb41fce9d2a8671f5e1984adb428e15db0d4e2710cf13e077cb"
+"docs/engineering/qa/2026-11-02-second-round.md" = "f1a05a0b647844ec4cd98ac53a8a385abe7c0e1b0127392b2ec91eee1b035cd4"
+"docs/engineering/qa/2026-11-02-third-round.md" = "90510ef33029902fa60b60b93ce617cce51a1156c7c5bf998ebc25d170c095cf"
+"docs/internal/restructure/blocks.json" = "b8ae3b6c3764c4afef4598bf456b32e10eeacf1d0fc380afd0ad8f76e5205e0b"
+"docs/research/README.md" = "96af51b3a2b223e45ed5d317b9b6f6bd9668c81705b766d6915ef9cb70ec1dcb"
+"docs/research/cloudflare.md" = "5bb3198aef8a3e9bcfe916efe529500881a029630f984fc40f9eea1c00b72b18"
+"docs/research/librespeed.md" = "6dfa0f8de124d8ecdb5c49a6ed15026c335e9f9fdd1e48829974bd95620d467a"
+"docs/research/ndt7.md" = "201a3d5f06eafe5d7d5440a9a578a2f825a41089c2a4881202fd4df66c0a4988"
+"docs/research/networkquality.md" = "854731d720c32652437045e67109a5bffb26bfaedab49e149ccdac23aef75f46"
+"docs/research/openspeedtest.md" = "9708da296b4ee2999aa38d63e29f9ee2e25fccf47de6fa4e6a15efd1b09690a7"
+"docs/research/prior-art-summary.md" = "c1d20a19b035f34f2a1b25bf20ef944d6550f16a054f6d2b4d0a419b29f2fe68"
+"docs/rust-port.md" = "1daea65e6151fcd1a4f35f5a454dd431ba697521f111052dc36dcef6d99b4af2"
+".agents/skills/accuracy-harness/SKILL.md" = "1b80adf8560f58f8447f54051ab40dd0e2825e6519467e4aa66ce27a22b32dd1"
+".agents/skills/adversarial-review/SKILL.md" = "f41c523fbac8de5b94e6083188da66920c32d928948352a07077ddbc52b20f81"
+".agents/skills/demo-parity/SKILL.md" = "c41b8e0201b9ca16214c2e06f64dc2c3b49ce408959cebb8a62e478c3301edbf"
+".agents/skills/design-sync/SKILL.md" = "e1a5e124d6a86f4eff54977de9f63758667135e343eb4437272b40520bca12ec"
+".agents/skills/design-system-guard/SKILL.md" = "fbbd973f5eaf37da1be50f082e401f0059b63e329d762c397458dc30ed975ba3"
+".agents/skills/design-system-guard/references/missing-token.md" = "77c5932f2339f13bad1da163e50f15d2182415534c65307cbf43f42bc4e8b629"
+".agents/skills/design-system-guard/references/states-a11y-responsive.md" = "faa9e1e13d68c76c66c41ad6fe02fa7c05e84c74a581198dd3ee723bc9737cb4"
+".agents/skills/qa-round/SKILL.md" = "c4b179aae03e1707ed8b0ae105cfde2e6b7534b1a80eb552f4e9520ab1ad11e2"
+".agents/skills/server-invariants/SKILL.md" = "80d6bc64bcf00cc91c4f24070cda63581745c8e2df91693f175d0242db5c639f"
+".agents/skills/spec-change/SKILL.md" = "71606e94d9febb62685a5248c6d8d5079885a8fc42ed791923cbdaf481272878"
+".agents/skills/wire-compat/SKILL.md" = "70653a193c60c512c5b7a72477d7407dc4eb02ccb4d94852446840e18dbfb429"
+"AGENTS.md" = "fb3e1fb7097d7da0f6ddb5aee5feb50bf3c20222930f68df43e34148aa7d9f8b"
+"CONTRIBUTING.md" = "4abd65dcff63a2038344cb34be9cfd3fda75d439fad3f98259c6cd79a367fe0a"
+"README.md" = "a3a5ab19f36b8436596528e1cce1ee92198b3309cad9990c6fa2afbe3a1a9536"
+"SECURITY.md" = "31e7a20cd9abef5b8490c8361d567d2c577109e9046c311fc0cd0147c6b6a2fb"
+".github/dependabot.yml" = "9682d30176de8c87243280bb8e6f7ce36cb6d1df597c858865c4d582d80534a6"
+".github/workflows/ci.yaml" = "0c81ec1f1c617c902ae390b49263be829d273912d89f066348b13634beb0506d"
+".github/workflows/release.yaml" = "34435d5eb90e8b8fdf7defea71dea079ddc32344911caa98f3441a25489c3642"
+".github/workflows/scheduled-scan.yaml" = "f623515235d41f1e236911897e0d216503aaa42de3872e29865d27bf7d02a193"
+".markdownlint-cli2.yaml" = "1a7a678256a93f6447f0bc3fcf95c7d202a35dc72eedbc437c9c81aadd02fe74"
+".mk/image-test.mk" = "c70d3bd9cd55aedd8c7bc27e9c663c858b7a9df5aa6887f08b5c7b12c06c68fb"
+".parity-baseline" = "e28d5f8bf43572a7a71fea9bacf87c35c9a8ddba6710f8f767e03e53090b9235"
+".pre-commit-config.yaml" = "d6433b13e922d9f4127fe80dce9b9794137da738628568063026ee53b2a881a7"
+".prettierignore" = "0357c119f90e45dc77a6f27e833de9b0f708a39464a2e3acb1d323d9c175ecfe"
+".serena/memories/core.md" = "300f75f8bb79bf659bfa244aaedf99023b69b59bb77044e21c20059b73802dfe"
+".trivyignore.yaml" = "40e6e6e2b2ec4723640c4f4a1b16a001266bd0f4ce4a0bfdbbd9249f4ac27789"
+"Cargo.toml" = "6533c35bbfabf77201867bdc43fb385bda699e58a08cdc5ab456ca5adaa275c7"
+"Makefile" = "94fd69e865e82589e91f215c20246ffd10735be78522374cfd6c18b8566f2702"
+"clippy.toml" = "b29b62bce927672cf04514a0120fde3d58dd77e6e9d56e42c1b340e61fd1354c"
+"deny-shipped.toml" = "6804cb106a5eaf8f1db6c7076260d3727f4851b342afa3f436b3a1a685c28b6d"
+"deployments/docker/Dockerfile" = "193cafe12a6e34413abefc718e16195af2d9905216b6b8f0d295af2efb494277"
+"meta/clippy.toml" = "38f272f9cabb1964e05c076197d4d52531efbcd0817aa2a1cccaf8ee20a2610e"
+"meta/tests/dockerfiles.rs" = "f9929d6cdda224f2ad5f32df7833bffa1541e153c28c2b993c5124b3929e0aff"
+"meta/tests/lint_inheritance.rs" = "79b4902df7d7c6bd426835a87a0434dec81e56919e4999934abce0657615d78a"
+"scripts/check-license-headers.sh" = "4c7bf545f671025efb9b3a141a24d24f284097cef70794dab4c08c0f3eab4d20"
+"scripts/design-import.mjs" = "85652d59626d8ba35c6ac3d0314b6f0039d97dcebd9b81b6a3b84503b766d344"
+"src/cli.rs" = "4179395e45ccb105d7b06d71dc199477d98b76d8916d501e8f41d3c16a1c08dc"
+"src/config/tests/load.rs" = "8a435cc0a1b7c3a83c9b235118df193ee84ef04cc016b035f8265a78a10c703f"
+"src/handlers/random.rs" = "e6952c704724805721d6257745bf8012858463576e1ad1811ac00708b2423893"
+"src/handlers/tests/drain.rs" = "61fc8e8790b8cad13755741028b4465391b846e62f107062739f705b2cab7947"
+"src/handlers/tests/random.rs" = "05d9c5099b23dbd2ba5c545cd01689229a0baead39e1317261edb8742789b172"
+"src/handlers/tests/ws.rs" = "71e80e3f7b455ddc2d503a4ec182b9f9aed9dd612cb606c68e1e20f358470221"
+"src/handlers/ws/message.rs" = "538da9b376bbd1ba2a0250c05ac6dcf0884941319fb3e28474df16bf09d4b004"
+"src/healthcheck/tests.rs" = "15265a45c8ace959f50a97a3df987b2bee06259243ff50c8b29dcaab8b2f4aa6"
+"src/lib.rs" = "a3c2df85d3494de1b44fbfc0e5d7e289f7fbd631e9325e7fde44d1f62b26a7fa"
+"src/logger.rs" = "475adb0ee2bbeb105a1d92c3a0e10f548637baa1d1ffad3bcbc8af1c03906a77"
+"src/metrics/tests.rs" = "c030485de8213de2dde36953aa5ff699869805d91db4a8e01bee906252086918"
+"src/server/tests/layers.rs" = "78686b1ee8da2a5d9de19f78d1d8a34d0989cf9a96e687801171a14f6a2c13fa"
+"src/server/tests/metrics.rs" = "25bc470c9691e10f249cfc0e302401d0e80445627e2d03493ca3f392c06c92fb"
+"src/server/tests/native.rs" = "38fe8daf91099ca483ea056a5cd876ff37c17d00384d59f928a33bd01fcbd0cc"
+"src/server/upgrade.rs" = "93f525367165f31ceb8d1786504deda8e93bf7a38632952841ace6775e2b335a"
+"src/web.rs" = "7af27e866f299b7b9a619da8eb754bbf7ef491b1218f9bc0c74549d9f1c4d599"
+"src/web/files.rs" = "96f3302fb47fb4be2b5079c478e883537d5c1b80d183b5350fe626cdcec5fa03"
+"src/web/tests.rs" = "abc91cd8ba6e98d2331e69980f4ac6b396821f19aa75828bb594ef6f01060473"
+"testenv/clippy.toml" = "e923952f85af784c5379f61bceb0d79d1bdde015e13b0605625484bee8d85b36"
+"testenv/src/lib.rs" = "b8b23cd0b2a47cd6f329b4d64e8139265cdc63112682542b86cf4b95d4edab37"
+"tests/cli.rs" = "860a8f108351ad083931f4838a136d9e4ed9ea0d6b81f92b4cce596b40172df8"
+"tests/wire.rs" = "9bf10b5afe3f2d2eb0621b6e9285a30506441c9f2701c3849398c96c0f0c9986"
+"web/parity/baseline.ts" = "f007a7f2e9ae8d936ed0efbfa85f2bb6943488ac85e20cf97342744b0f639c3a"
+"web/parity/coverage.test.ts" = "15d6929a70329b2bdfcc6a96c96bd58af9b8af377c892182e0e3037f9128546e"
+"web/harness/continuous.spec.ts" = "1251e28969bb4c0b918fd9ad79e72b36c94141b041cde46df7b1dd65270b2d96"
+"docs/engineering/README.md" = "e6fd0e8e22016f49b5982933bc3a497eb7af05b54590f697eef16e2588be1dd7"
+"docs/engineering/going-public.md" = "b4d5459171fc0101196bbd9c21258a52815c940c629dc3f440416d129633f0fc"
+"docs/engineering/harness-runs/README.md" = "c3d6f33318e5a4d188ea33dfb819f69d2bec0c313b6f7972a1b7f9c08d05ab59"
+"docs/engineering/health-audit.md" = "2370ed865fc2fb970cf950598f23582520c54aec84b7a6b20353d411e908593b"
+"docs/engineering/qa/2026-11-04-fourth-round.md" = "9020f5f7c7867b2ef19154b4de0e420370ee7b32f505b7d61fc85afb22f6a60c"
+"docs/engineering/qa/2026-11-05-fifth-round.md" = "751013b18be53f0e8c8dc5eced537167864cb786e4e64fc2580c1ce7438a8437"
+"docs/release.md" = "0e5c20e9a33ee0d0842235f428388b02b298bef5ac64439935e5439455788f71"
+
+# The docs index: its Design Export part becomes an internal runbook page; the rest becomes the
+# internal index (d3).
+[[split]]
+from = "docs/README.md"
+heading = "Design Export"
+to = "docs/internal/design-export.md"
+
+[[move]]
+from = "docs/README.md"
+to = "docs/internal/README.md"
+
+[[merge]]
+from = ["docs/engineering/README.md"]
+into = "docs/internal/README.md"
+
+# The release runbook (d1).
+[[move]]
+from = "docs/release.md"
+to = "docs/internal/release.md"
+
+# The port record: the living sections become the Rust implementation page of the technical stack;
+# the rest is archived (d2).
+[[split]]
+from = "docs/rust-port.md"
+heading = "Findings During the Port"
+to = "docs/internal/history/rust-port.md"
+status = "Historical: the record of the port from Go to Rust, completed with the cutover in November 2026. The current Rust design is docs/features/technical-stack/rust.md."
+
+# docstool applies one split per source file, so Decisions, API Map and Test Map join the history
+# page by hand after apply, each recorded in mappings.toml.
+[[move]]
+from = "docs/rust-port.md"
+to = "docs/features/technical-stack/rust.md"
+
+# Maintainer runbooks.
+[[move]]
+from = "docs/engineering/accuracy-harness.md"
+to = "docs/internal/accuracy-harness.md"
+
+[[move]]
+from = "docs/engineering/demo-parity.md"
+to = "docs/internal/demo-parity.md"
+
+[[move]]
+from = "docs/engineering/health-audit.md"
+to = "docs/internal/health-audit.md"
+
+[[move]]
+from = "docs/engineering/design-system-upstream.md"
+to = "docs/internal/notes/design-system-upstream.md"
+
+[[archive]]
+from = "docs/engineering/going-public.md"
+to = "docs/internal/history/going-public.md"
+status = "Historical: the checklist for making the repository public on 2026-11-09. Its open items were not carried over; decide them in issues."
+
+[[move]]
+from = "docs/engineering/qa/2026-10-23-first-round.md"
+to = "docs/internal/qa/2026-10-23-first-round.md"
+
+[[move]]
+from = "docs/engineering/qa/2026-11-02-second-round.md"
+to = "docs/internal/qa/2026-11-02-second-round.md"
+
+[[move]]
+from = "docs/engineering/qa/2026-11-02-third-round.md"
+to = "docs/internal/qa/2026-11-02-third-round.md"
+
+[[move]]
+from = "docs/engineering/qa/2026-11-04-fourth-round.md"
+to = "docs/internal/qa/2026-11-04-fourth-round.md"
+
+[[move]]
+from = "docs/engineering/qa/2026-11-05-fifth-round.md"
+to = "docs/internal/qa/2026-11-05-fifth-round.md"
+
+[[move]]
+from = "docs/engineering/harness-runs/README.md"
+to = "docs/internal/qa/harness-runs/README.md"
+
+[[move]]
+from = "docs/engineering/harness-runs/0.1.0.md"
+to = "docs/internal/qa/harness-runs/0.1.0.md"
+
+[[move]]
+from = "docs/research/README.md"
+to = "docs/internal/research/README.md"
+
+[[move]]
+from = "docs/research/cloudflare.md"
+to = "docs/internal/research/cloudflare.md"
+
+[[move]]
+from = "docs/research/librespeed.md"
+to = "docs/internal/research/librespeed.md"
+
+[[move]]
+from = "docs/research/ndt7.md"
+to = "docs/internal/research/ndt7.md"
+
+[[move]]
+from = "docs/research/networkquality.md"
+to = "docs/internal/research/networkquality.md"
+
+[[move]]
+from = "docs/research/openspeedtest.md"
+to = "docs/internal/research/openspeedtest.md"
+
+[[move]]
+from = "docs/research/prior-art-summary.md"
+to = "docs/internal/research/prior-art-summary.md"
+
+# Linked from the shipped SPA (web/src/lib/links.ts): its URL must not change.
+[[freeze]]
+paths = ["docs/research/browser-upload-limits.md"]
+
+# Never hand-edited: the pinned design snapshot.
+[[freeze]]
+paths = ["docs/design_system/"]
+
+[[keep]]
+paths = ["docs/features/", "docs/internal/"]
+
+[[decision]]
+id = "d1"
+question = "docs/release.md: how does it go internal (G3, G10)?"
+answer = "Move to docs/internal/release.md and rewrite every citation, workflow messages included; add a published docs/verifying-releases.md with the user-facing parts (G8)."
+
+[[decision]]
+id = "d2"
+question = "docs/rust-port.md: living sections or record (G3, G10)?"
+answer = "Its living sections become docs/features/technical-stack/rust.md (unpublished, like the rest of technical-stack/); Decisions, Findings During the Port, API Map and Test Map are archived in docs/internal/history/rust-port.md; code and config citations are rewritten."
+
+[[decision]]
+id = "d3"
+question = "docs/README.md clashes with the site's index.md: keep or move (G3, G10)?"
+answer = "Move to internal: Design Export becomes docs/internal/design-export.md; the rest becomes the internal index docs/internal/README.md, whose map of published pages is replaced by the site nav; hooks, scripts, configs and AGENTS.md are updated."
+
+[[decision]]
+id = "d4"
+question = "Which pages are published (G2, G8)?"
+answer = "The docs/features/ core pages, research/browser-upload-limits.md (linked from the shipped SPA) and a new getting-started.md. features/ui/ and features/technical-stack/ stay in place but are excluded from the site (stage 2)."
+
+[[decision]]
+id = "d5"
+question = ".parity-baseline's header comment names docs/engineering/demo-parity.md: how is it updated?"
+answer = "Edit web/parity/baseline.ts:38 and the identical comment at .parity-baseline:6, byte for byte what the harness now writes; parseBaseline skips comment lines. A deliberate exception to the make-only rule."
+
+[[decision]]
+id = "d6"
+question = "What happens to docs/engineering/README.md after it is merged into docs/internal/README.md (G5)?"
+answer = "Deleted by a follow-up plan with an approved [[delete]] entry once every block is proven to be in docs/internal/README.md."
+
+[[decision]]
+id = "d7"
+question = "docs/engineering/going-public.md: notes or history (G7)?"
+answer = "Archived to docs/internal/history/ with a status line."
+
+[[reference]]
+file = ".agents/skills/adversarial-review/SKILL.md"
+line = 131
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = ".agents/skills/server-invariants/SKILL.md"
+line = 84
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = ".github/dependabot.yml"
+line = 8
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/dependabot.yml"
+line = 71
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/ci.yaml"
+line = 402
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/ci.yaml"
+line = 424
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/ci.yaml"
+line = 432
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/ci.yaml"
+line = 447
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/ci.yaml"
+line = 672
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 15
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 19
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 21
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 86
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 159
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 160
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 217
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 326
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 714
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 752
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 919
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 1033
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/release.yaml"
+line = 1112
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/scheduled-scan.yaml"
+line = 5
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".github/workflows/scheduled-scan.yaml"
+line = 27
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".markdownlint-cli2.yaml"
+line = 41
+old = "docs/README.md"
+new = "docs/internal/design-export.md"
+
+[[reference]]
+file = ".mk/image-test.mk"
+line = 28
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = ".parity-baseline"
+line = 6
+old = "docs/engineering/demo-parity.md"
+new = "docs/internal/demo-parity.md"
+
+[[reference]]
+file = ".pre-commit-config.yaml"
+line = 10
+old = "docs/README.md"
+new = "docs/internal/design-export.md"
+
+[[reference]]
+file = ".pre-commit-config.yaml"
+line = 217
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = ".prettierignore"
+line = 5
+old = "docs/README.md"
+new = "docs/internal/design-export.md"
+
+[[reference]]
+file = ".serena/memories/core.md"
+line = 10
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = ".trivyignore.yaml"
+line = 1
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = "Cargo.toml"
+line = 37
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "Cargo.toml"
+line = 73
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "Cargo.toml"
+line = 98
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "Makefile"
+line = 51
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "clippy.toml"
+line = 21
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "deny-shipped.toml"
+line = 20
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "deployments/docker/Dockerfile"
+line = 37
+old = "docs/release.md"
+new = "docs/internal/release.md"
+
+[[reference]]
+file = "meta/clippy.toml"
+line = 20
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "meta/tests/dockerfiles.rs"
+line = 25
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "meta/tests/lint_inheritance.rs"
+line = 47
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "scripts/check-license-headers.sh"
+line = 34
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "scripts/design-import.mjs"
+line = 21
+old = "docs/README.md"
+new = "docs/internal/design-export.md"
+
+[[reference]]
+file = "scripts/design-import.mjs"
+line = 255
+old = "docs/README.md"
+new = "docs/internal/design-export.md"
+
+[[reference]]
+file = "src/cli.rs"
+line = 20
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/cli.rs"
+line = 178
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/config/tests/load.rs"
+line = 706
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = "src/handlers/random.rs"
+line = 36
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = "src/handlers/random.rs"
+line = 46
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = "src/handlers/tests/drain.rs"
+line = 50
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = "src/handlers/tests/random.rs"
+line = 54
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = "src/handlers/tests/random.rs"
+line = 90
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = "src/handlers/tests/ws.rs"
+line = 206
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/handlers/tests/ws.rs"
+line = 237
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/handlers/tests/ws.rs"
+line = 253
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/handlers/tests/ws.rs"
+line = 308
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/handlers/ws/message.rs"
+line = 21
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/healthcheck/tests.rs"
+line = 21
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/lib.rs"
+line = 23
+old = "`docs/rust-port.md` records the port from Go"
+new = "`docs/internal/history/rust-port.md` records the port from Go"
+
+[[reference]]
+file = "src/logger.rs"
+line = 24
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = "src/metrics/tests.rs"
+line = 322
+old = "rust-port.md"
+new = "rust.md"
+
+[[reference]]
+file = "src/server/tests/layers.rs"
+line = 130
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/server/tests/metrics.rs"
+line = 42
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/server/tests/native.rs"
+line = 125
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/server/upgrade.rs"
+line = 20
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/web.rs"
+line = 54
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/web/files.rs"
+line = 36
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/web/tests.rs"
+line = 194
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/web/tests.rs"
+line = 334
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "src/web/tests.rs"
+line = 462
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "testenv/clippy.toml"
+line = 20
+old = "docs/rust-port.md"
+new = "docs/features/technical-stack/rust.md"
+
+[[reference]]
+file = "testenv/src/lib.rs"
+line = 21
+old = "(`docs/rust-port.md`, phase 17)"
+new = "(`docs/internal/history/rust-port.md`, phase 17)"
+
+[[reference]]
+file = "tests/cli.rs"
+line = 22
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "tests/wire.rs"
+line = 32
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "tests/wire.rs"
+line = 74
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "tests/wire.rs"
+line = 78
+old = "`docs/rust-port.md`"
+new = "`rust.md`"
+
+[[reference]]
+file = "web/parity/baseline.ts"
+line = 38
+old = "docs/engineering/demo-parity.md"
+new = "docs/internal/demo-parity.md"
+
+[[reference]]
+file = "web/parity/coverage.test.ts"
+line = 24
+old = "docs/engineering/demo-parity.md"
+new = "docs/internal/demo-parity.md"
+
+[[reference]]
+file = ".agents/skills/design-sync/SKILL.md"
+line = 8
+old = "design-system-upstream.md"
+new = "design-system-upstream.md"
+
+[[reference]]
+file = "web/harness/continuous.spec.ts"
+line = 20
+old = "accuracy-harness.md"
+new = "accuracy-harness.md"
+
+[[reference]]
+file = "docs/engineering/README.md"
+line = 12
+old = "accuracy-harness.md §5"
+new = "accuracy-harness.md §5"
+
+[[reference]]
+file = "docs/engineering/going-public.md"
+line = 24
+old = "`release.md`"
+new = "`release.md`"
+
+[[reference]]
+file = "docs/engineering/going-public.md"
+line = 58
+old = "health-audit.md §1"
+new = "health-audit.md §1"
+
+[[reference]]
+file = "docs/engineering/going-public.md"
+line = 91
+old = "`release.md`"
+new = "`release.md`"
+
+[[reference]]
+file = "docs/engineering/harness-runs/README.md"
+line = 6
+old = "accuracy-harness.md §5"
+new = "accuracy-harness.md §5"
+
+[[reference]]
+file = "docs/engineering/health-audit.md"
+line = 43
+old = "going-public.md §3"
+new = "going-public.md §3"
+
+[[reference]]
+file = "docs/engineering/qa/2026-11-04-fourth-round.md"
+line = 272
+old = "`docs/rust-port.md:197`"
+new = "`docs/rust-port.md:197`"
+
+[[reference]]
+file = "docs/engineering/qa/2026-11-05-fifth-round.md"
+line = 27
+old = "going-public.md §1"
+new = "going-public.md §1"
+
+[[reference]]
+file = "docs/engineering/qa/2026-11-04-fourth-round.md"
+line = 296
+old = "rust-port.md intended difference 12"
+new = "rust-port.md intended difference 12"
+
+[[reference]]
+file = "docs/release.md"
+line = 48
+old = "`0.1.0.md`"
+new = "`0.1.0.md`"
+
+[approval]
+plan_sha256 = "7d04fab7cda4052333627f042c716b3864387c305f09424982ba74ce04986ac2"
+decisions_sha256 = "3190f435cdb3c88d7ee7fd723acccc85ed1e346f96c8ba31550b99485c7d3faf"
+approved_by = "Roberto Leinardi"
+date = "2026-12-03"

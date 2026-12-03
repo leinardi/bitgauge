@@ -31,8 +31,9 @@
 # components (generated from upstream templates), the six vendored skills pinned in
 # skills-lock.json and the design export. BitGauge's own skills are governed like any source.
 #
-# A governed file adapted from another repository (docs/rust-port.md, Reuse Ledger) says so in one
-# provenance line right after its header, and that line must name its source exactly:
+# A governed file adapted from another repository (docs/features/technical-stack/rust.md, Reuse
+# Ledger) says so in one provenance line right after its header, and that line must name its source
+# exactly:
 #   Adapted from <repo>/<path> at <commit>, <license>, Copyright (c) <year> <holder>
 # A line that starts "Adapted from" in any other shape is refused, so a source cannot go unnamed.
 

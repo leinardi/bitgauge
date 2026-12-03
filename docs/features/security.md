@@ -87,9 +87,9 @@ fonts, icons and scripts are embedded in the binary.
 - **Enforced by lint** on the shipped code: the root `clippy.toml` disallows the `std::fs` writes,
   TCP and UDP connects and binds outside the listener, name lookups, wall-clock reads and the print
   macros in the `bitgauge` package, outside a few pinned exemptions (the healthcheck's one
-  connect); `deny.toml` bans HTTP-client, database and RPC crates; and a meta-test rejects a
+  connect); `deny.toml` bans HTTP-client, database and RPC crates; and `deny-shipped.toml` rejects a
   production dependency graph that enables hyper's or hyper-util's client features. The full
-  boundary is in [rust-port.md](../rust-port.md#lint-boundary).
+  boundary is in [rust.md](technical-stack/rust.md#lint-boundary).
 - **Verifiable in two layers**
   ([technical-stack/testing.md §5](technical-stack/testing.md#5-accuracy-harness)): the accuracy
   harness and the image test run BitGauge on a Docker network with no route out and prove
@@ -248,7 +248,7 @@ exactly what each includes before anything is downloaded, copied or shared.
   pushed; a fixable `HIGH` or `CRITICAL` finding outside `.trivyignore.yaml` stops the run.
 - **Dependabot:** monthly updates for `cargo`, `npm`, `docker`, `github-actions` and `pre-commit`.
 - **Immutable releases:** a version tag never moves; base-image fixes ship as a new release, and
-  a scheduled scan of `:latest` says when one is needed ([release.md](../release.md)).
+  a scheduled scan of `:latest` says when one is needed ([verifying-releases.md](../verifying-releases.md#image-tags)).
 - **Vulnerability checks:** cargo-deny checks every Cargo dependency's advisories (RustSec),
   licenses and sources, and bans the crates the lint boundary names; the npm audit runs beside it in
   CI. Lint runs clippy with the workspace lints

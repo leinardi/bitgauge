@@ -18,7 +18,7 @@
  */
 
 //! One echo message: the strict decode of a client message and the pong written from it
-//! (wire-protocol.md section 6, `docs/rust-port.md` row 11).
+//! (wire-protocol.md section 6, `rust.md` row 11).
 
 use std::fmt;
 

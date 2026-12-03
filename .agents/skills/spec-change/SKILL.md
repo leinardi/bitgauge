@@ -61,7 +61,7 @@ those, so grep the other pages for every value you change.
 The spec lives only in `docs/features/`; the design export carries no spec page.
 
 - Never hand-edit `docs/design_system/` or `web/design/`: the next sync replaces them
-  (`design-sync`; [provenance rule](../../../docs/README.md#provenance-rule)).
+  (`design-sync`; [provenance rule](../../../docs/internal/design-export.md#provenance-rule)).
 - `docs/features/ui/` is canonical for behavior, the export for visuals.
 
 ## 6. Form
@@ -71,7 +71,7 @@ The spec lives only in `docs/features/`; the design export carries no spec page.
 - Keep each page's breadcrumb line and Related section.
 - Honest numbers apply to the spec too: no number without its qualifiers.
 - A docs-only change is `docs(<scope>): ...` and ships no release
-  ([release.md](../../../docs/release.md#versioning)).
+  ([release.md](../../../docs/internal/release.md#versioning)).
 
 ## Checklist
 

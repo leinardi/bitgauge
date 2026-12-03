@@ -16,16 +16,15 @@ release is recommended; none demonstrated lost results, an unfinishable run, an 
 invented measurement or a security-policy bypass.
 
 Passing exploratory cases are not release approval. The repository has **no recorded first-release
-manual accuracy/device evidence**:
-`docs/engineering/harness-runs/` contains only its README, which says no run is recorded. Floor,
-ceiling, Continuous memory and real-device results must be recorded for the release; the CI tier
-must also pass for this commit
-([release.md](../../release.md#how-to-release),
-[testing.md §6](../../features/technical-stack/testing.md#6-ci-placement)). This round did not run
-those gates or inspect remote CI artifacts. Their missing committed evidence remains a release
-gate, not a new product-bug finding. The provisional public-release model and one-time setup also
-remain explicitly open in [going-public.md §1](../going-public.md#1-revise-the-release-model);
-remote repository settings were not audited here.
+manual accuracy/device evidence**: `docs/engineering/harness-runs/` contains only its README, which
+says no run is recorded. Floor, ceiling, Continuous memory and real-device results must be recorded
+for the release; the CI tier must also pass for this commit
+([release.md](../release.md#how-to-release), [testing.md
+§6](../../features/technical-stack/testing.md#6-ci-placement)). This round did not run those gates
+or inspect remote CI artifacts. Their missing committed evidence remains a release gate, not a new
+product-bug finding. The provisional public-release model and one-time setup also remain explicitly
+open in [going-public.md §1](../history/going-public.md#1-revise-the-release-model); remote
+repository settings were not audited here.
 
 ## The setup
 

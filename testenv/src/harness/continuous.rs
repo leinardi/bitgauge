@@ -361,7 +361,7 @@ impl ContinuousReport {
         report::write_report(dir, self, &self.markdown())
     }
 
-    /// The report for `docs/engineering/harness-runs/<version>.md`.
+    /// The report for `docs/internal/qa/harness-runs/<version>.md`.
     #[must_use]
     pub fn markdown(&self) -> String {
         let mut out = String::new();

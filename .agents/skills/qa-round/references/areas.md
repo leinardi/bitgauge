@@ -2,7 +2,7 @@
 
 Four areas. Each lists what to cover and the **standing checks**: classes of bug that recur
 wherever new code is added, re-checked every round. They are classes, not findings; the findings
-themselves live in `docs/engineering/qa/`.
+themselves live in `docs/internal/qa/`.
 
 The screens are in [screens.md](../../../../docs/features/ui/screens.md), the flows in
 [flows.md](../../../../docs/features/ui/flows.md). Use the demo scenario that holds a state rather

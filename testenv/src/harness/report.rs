@@ -491,7 +491,7 @@ impl Report {
         write_report(dir, self, &self.markdown())
     }
 
-    /// The report for the CI step summary and for docs/engineering/harness-runs.
+    /// The report for the CI step summary and for docs/internal/qa/harness-runs.
     #[must_use]
     pub fn markdown(&self) -> String {
         let mut out = String::new();

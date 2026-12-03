@@ -1,6 +1,6 @@
 # ndt7
 
-[Feature index](../features/README.md) / [Research](README.md) / ndt7
+[Feature index](../../features/README.md) / [Research](README.md) / ndt7
 
 ndt7 is the current version of the Network Diagnostic Tool protocol run by Measurement Lab
 (M-Lab). Its specification lives with the Apache-2.0 `ndt-server`. BitGauge borrows one idea from
@@ -37,7 +37,7 @@ dominates.
 ## 3. Why `TCP_INFO` and BBR Are Out of Scope
 
 - **The kernel socket is the wrong hop.** BitGauge runs behind a reverse proxy that terminates TLS
-  ([../features/deployment-example.md](../features/deployment-example.md)). The TCP connection
+  ([../features/deployment-example.md](../../features/deployment-example.md)). The TCP connection
   BitGauge's kernel sees is proxy → BitGauge, usually on the same host or LAN. Its `TCP_INFO`
   (RTT, retransmits, delivery rate) describes that hop, not the client's link, and would be
   confidently wrong.
@@ -54,18 +54,18 @@ dominates.
 
 - **Message size scaling as a cross-check.** BitGauge sizes requests to take about 1 s at the
   observed rate, growing at most 8× per step
-  ([../features/measurement.md §3](../features/measurement.md#3-adaptive-request-size)). The ndt7
+  ([../features/measurement.md §3](../../features/measurement.md#3-adaptive-request-size)). The ndt7
   rule, growing when a unit is small relative to the bytes already moved, is an independent sanity
   check on that design: both rules reach large units on fast links within the first second or two
   and keep small ones on slow links, so a size schedule that diverges sharply from ndt7's on the
   same timeline needs an explanation.
 - **Measure upload where it arrives.** ndt7's server-reported upload is the same principle as
   BitGauge's server-timed upload
-  ([../features/measurement.md §7](../features/measurement.md#7-upload-mechanics)), implemented
+  ([../features/measurement.md §7](../../features/measurement.md#7-upload-mechanics)), implemented
   over HTTP with per-bucket arrival counts instead of a WebSocket.
 
 ## Related
 
-- [Measurement methodology](../features/measurement.md)
+- [Measurement methodology](../../features/measurement.md)
 - [Prior-art summary](prior-art-summary.md)
-- [Testing and accuracy harness](../features/technical-stack/testing.md)
+- [Testing and accuracy harness](../../features/technical-stack/testing.md)

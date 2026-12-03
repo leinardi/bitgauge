@@ -1,13 +1,13 @@
 # Demo Parity Harness
 
 The design's prototype (`docs/design_system/prototype/`,
-[docs/README.md](../README.md#design-export)) is a clickable kit of every screen and state; the Vue
-app in demo mode (`VITE_DEMO=1`, [frontend.md §9](../features/technical-stack/frontend.md#9-demo-build))
-runs the real engine against a simulated link. The harness drives both into the same states,
-compares what they show, and holds the known differences in a committed baseline
-(`.parity-baseline`) that may only shrink. It finds two kinds of drift: the Vue app moving away from
-the design, and gaps in the demo (its links, fixtures and scenarios in `web/src/demo/`) that keep it
-from reaching the state the kit shows.
+[docs/internal/design-export.md](design-export.md#design-export)) is a clickable kit of every screen
+and state; the Vue app in demo mode (`VITE_DEMO=1`, [frontend.md
+§9](../features/technical-stack/frontend.md#9-demo-build)) runs the real engine against a simulated
+link. The harness drives both into the same states, compares what they show, and holds the known
+differences in a committed baseline (`.parity-baseline`) that may only shrink. It finds two kinds of
+drift: the Vue app moving away from the design, and gaps in the demo (its links, fixtures and
+scenarios in `web/src/demo/`) that keep it from reaching the state the kit shows.
 
 It runs on demand, never in CI, and never touches the image or `web/dist`. It needs no network: both
 sides are served locally, and a request to anything but the two local servers is blocked.
@@ -218,10 +218,10 @@ For each new difference, decide where it belongs, in this order:
    [`docs/features/ui/`](../features/ui/README.md), which wins over the export on behavior: a gap
    there is a docs change first, and the code follows.
 4. **The export** is wrong or out of date. It is never edited here
-   ([docs/README.md](../README.md#design-export)): the export wins on visuals, so a visual
-   difference where the export is at fault becomes an upstream note
-   ([design-system-upstream.md](design-system-upstream.md)), worked off by editing the artifact, and
-   the next sync carries the fix.
+   ([docs/internal/design-export.md](design-export.md#design-export)): the export wins on visuals,
+   so a visual difference where the export is at fault becomes an upstream note
+   ([notes/design-system-upstream.md](notes/design-system-upstream.md)), worked off by editing the
+   artifact, and the next sync carries the fix.
 5. **Intentional.** Accept it with a reason that says why.
 
 `make demo-parity-servers` serves both sides on the harness ports for looking at a difference by

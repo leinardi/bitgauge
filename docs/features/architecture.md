@@ -24,7 +24,7 @@ package map is [technical-stack/backend.md §1](technical-stack/backend.md#1-pac
 - One process, one image, one port (8080). Subcommands: `serve` (the default) and `healthcheck`.
 - No database, no files written, no outbound connections, no background jobs beyond the HTTP
   server itself.
-- The SPA is built by Vite at image build time and embedded with include_dir; the binary has no
+- The SPA is built by Vite before the binary and embedded with include_dir; the binary has no
   runtime dependency on Node.
 
 ## 2. Request Path
@@ -66,8 +66,8 @@ The exact middleware order and handler rules are in
 - The SPA router uses HTML5 history mode with the base path as its base. The server answers
   `index.html` only for the fixed list of SPA routes, never as a catch-all, so compatibility routes
   are never shadowed ([compatibility.md §1.5](compatibility.md#15-route-clash-analysis)).
-- Hashed assets are cacheable forever; `index.html` is `no-cache`. Assets may be embedded
-  precompressed (Brotli, gzip) and served when `Accept-Encoding` allows.
+- Hashed assets are cacheable forever; `index.html` is `no-cache`. Assets are embedded and served
+  uncompressed.
 - The design export's root assets are served from the base path itself, as its README requires:
   `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`,
   `icon-512.png`, `icon-512-maskable.png` and `site.webmanifest`. They are an explicit file list

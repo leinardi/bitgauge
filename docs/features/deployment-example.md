@@ -5,7 +5,7 @@
 BitGauge is one container that speaks plain HTTP on port 8080. Behind a reverse proxy it gets TLS,
 HTTP/2 and a hostname. This page shows the shapes that work and the proxy settings that matter for
 accurate numbers. Image tags, signing and platforms are described in
-[release.md](../release.md); configuration keys in [configuration.md](configuration.md).
+[Verifying releases](../verifying-releases.md); configuration keys in [configuration.md](configuration.md).
 
 ## 1. Compose, BitGauge Alone
 
@@ -148,7 +148,7 @@ labels:
   and 5 have full Gigabit Ethernet. A test against a Pi measures the path to the Pi, including its
   NIC and CPU; compare with iperf3 on the same device to tell the two apart.
 - BitGauge's server is light (no database, no disk I/O), but at Gbit rates its CPU use is real;
-  watch the Prometheus process metrics if enabled.
+  watch the host's CPU (BitGauge exports no process metrics).
 
 ## Related
 
@@ -157,4 +157,4 @@ labels:
 - [Edge cases](edge-cases.md)
 - [Security model](security.md)
 - [Build and packaging](technical-stack/build-packaging.md)
-- [Release process](../release.md)
+- [Verifying releases](../verifying-releases.md)

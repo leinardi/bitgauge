@@ -76,15 +76,15 @@ Docs, spec and router list exactly these six, with these methods: `GET /api/v1/d
 
 ## 3. Documented behavior only, never copied code
 
-- Nothing from OpenSpeedTest, LibreSpeed (`speedtest`, `speedtest-go`, `librespeed-cli`) or
-  Apple's reference configurations, whatever their license
+- Nothing from OpenSpeedTest, LibreSpeed (`speedtest`, `speedtest-go`, `librespeed-cli`) or Apple's
+  reference configurations, whatever their license
   ([decisions.md](../../../docs/features/technical-stack/decisions.md) §33,
-  [research/README.md](../../../docs/research/README.md#ideas-only-no-code)). Short identifiers
-  (route names, parameters, JSON keys) are quoted only to describe the wire.
+  [research/README.md](../../../docs/internal/research/README.md#ideas-only-no-code)). Short
+  identifiers (route names, parameters, JSON keys) are quoted only to describe the wire.
 - A wire fact is recorded with its source on a research page
-  ([openspeedtest.md](../../../docs/research/openspeedtest.md),
-  [librespeed.md](../../../docs/research/librespeed.md),
-  [networkquality.md](../../../docs/research/networkquality.md)), made contract in
+  ([openspeedtest.md](../../../docs/internal/research/openspeedtest.md),
+  [librespeed.md](../../../docs/internal/research/librespeed.md),
+  [networkquality.md](../../../docs/internal/research/networkquality.md)), made contract in
   compatibility.md, then implemented. Behavior missing from compatibility.md is not implemented.
 - BitGauge never ships or serves the OpenSpeedTest or LibreSpeed UI (OpenSpeedTest™ is a
   trademark of its owner). Deliberately **not** carried over: ISP and geolocation lookups

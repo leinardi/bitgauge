@@ -319,7 +319,7 @@ fn a_group_without_transfers_records_nothing() {
     assert_eq!(meter.encode().expect("the exposition"), before);
 }
 
-/// Go: `TestRegistryHoldsTheRuntimeCollectors`, inverted by rust-port.md row 5: the registry
+/// Go: `TestRegistryHoldsTheRuntimeCollectors`, inverted by rust.md row 5: the registry
 /// holds no `go_*` or `process_*` families, nothing but BitGauge's own. prometheus-client has
 /// no default registry to leak into.
 #[test]

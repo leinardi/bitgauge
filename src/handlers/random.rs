@@ -33,7 +33,7 @@ use crate::metrics::Transfer;
 pub const BUFFER_SIZE: usize = 4 << 20;
 /// The most a frame holds, so a write in progress is never long on a slow link: 64 KiB take
 /// about 5 s at 100 kbit/s. The connection driver's stall rule cuts a client that stops
-/// reading (rust-port.md row 7).
+/// reading (rust.md row 7).
 pub const MAX_FRAME: usize = 64 << 10;
 
 /// The system random source could not be read.
@@ -43,7 +43,7 @@ pub struct RandomError(#[from] getrandom::Error);
 
 /// The in-memory random buffer, generated once from the system random source and leaked, so
 /// that every frame of every response is a slice of it: shared by every request without
-/// locking, copying or a per-request data buffer (rust-port.md row 9). Clones share it.
+/// locking, copying or a per-request data buffer (rust.md row 9). Clones share it.
 #[derive(Debug, Clone)]
 pub struct RandomSource {
     data: Bytes,

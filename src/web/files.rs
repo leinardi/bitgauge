@@ -33,7 +33,7 @@ use crate::handlers::Body;
 
 /// The content types by extension: Go's built-in table, plus the text and font types the build
 /// ships, which Go sniffed. Any other extension is `application/octet-stream`
-/// (`docs/rust-port.md` row 12).
+/// (`rust.md` row 12).
 const CONTENT_TYPES: [(&str, &str); 19] = [
     ("avif", "image/avif"),
     ("css", "text/css; charset=utf-8"),

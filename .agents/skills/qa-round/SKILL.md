@@ -4,7 +4,7 @@ description: >
   Run a hand-driven exploratory QA round of BitGauge with playwright-cli, curl and the server's own
   answers as the source of truth: start the real server on loopback and the demo's simulated links,
   cover every area at every viewport, re-check the previous round's fixes, verify and deduplicate
-  the findings, write them to a new file under docs/engineering/qa/, ask the open product questions
+  the findings, write them to a new file under docs/internal/qa/, ask the open product questions
   as decisions, and suggest how to split the findings into fix plans of 30-40 each. Use when the
   user asks for "a QA round", "another round of QA", "exploratory QA", "QA with playwright", or
   runs /qa-round.
@@ -15,7 +15,7 @@ description: >
 A QA round finds what the automated suites cannot see: a number shown without its qualifier, a
 result saved when it must not be, a flow that breaks at a viewport, copy that contradicts the state
 beside it, a header or limit that fails open. It never fixes anything. Its product is a QA file
-under `docs/engineering/qa/`, the decisions it needs, and a suggested split into fix plans.
+under `docs/internal/qa/`, the decisions it needs, and a suggested split into fix plans.
 
 This skill holds the method. Findings live in the QA files, never here: they go stale, the files
 already track them, and a checklist copied from one round would re-report what the next round
@@ -23,7 +23,7 @@ fixed.
 
 ## 1. Before the round
 
-1. Read the newest file in `docs/engineering/qa/` in full, and skim the older ones' **Decisions**,
+1. Read the newest file in `docs/internal/qa/` in full, and skim the older ones' **Decisions**,
    **By design, no action** and **To investigate** sections. A decided or by-design item is not
    re-reported; an item under investigation gets a verdict this round. The first round has no
    previous file: create the directory with its file in §7.
@@ -78,7 +78,7 @@ Compare everything against three sources, never against what the app shows elsew
 
 - the spec in `docs/features/` (cite the file and line in each finding),
 - the app kit in `docs/design_system/prototype/`
-  ([docs/README.md](../../../docs/README.md#design-export)),
+  ([docs/internal/design-export.md](../../../docs/internal/design-export.md#design-export)),
 - the real state: `GET /api/v1/info` and the other routes with `curl` (contract in
   `api/openapi.yaml`), the `/metrics` counters, the server's debug log, the result's Download JSON
   and the browser's IndexedDB.
@@ -137,14 +137,14 @@ restart them on the same ports and resume each agent, which keeps its findings i
 
 ## 7. Write the QA file
 
-`docs/engineering/qa/<date>-<name>.md`, laid out as
+`docs/internal/qa/<date>-<name>.md`, laid out as
 [references/finding-format.md](references/finding-format.md) says. IDs continue from the previous
 round so one finding keeps one name across files; decisions continue the D-n sequence.
 
 Then:
 
 ```bash
-pre-commit run --files docs/engineering/qa/<file>.md
+pre-commit run --files docs/internal/qa/<file>.md
 pre-commit run lychee --all-files
 ```
 

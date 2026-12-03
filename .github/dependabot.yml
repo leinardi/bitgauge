@@ -5,7 +5,7 @@ registries:
     type: docker-registry
     url: https://dhi.io
     # The account the token belongs to; Dependabot sees only Dependabot secrets, so DHI_TOKEN is
-    # one (docs/release.md, One-Time Setup).
+    # one (docs/internal/release.md, One-Time Setup).
     username: leinardi
     password: ${{ secrets.DHI_TOKEN }}
     replaces-base: false
@@ -68,8 +68,8 @@ updates:
       # The build stage's Rust release is rust-toolchain.toml's, and meta/tests/toolchain.rs holds
       # the image tag, rust-toolchain.toml, the Cargo rust-version and the rust-std pins to one
       # release, so a bump of the tag alone could only fail. Move them together, by hand
-      # (docs/release.md, Bumping the Rust Toolchain). The release never uses this stage: it
-      # builds the prebuilt target.
+      # (docs/internal/release.md, Bumping the Rust Toolchain). The release never uses this stage:
+      # it builds the prebuilt target.
       - dependency-name: "rust"
     groups:
       docker-base-images:

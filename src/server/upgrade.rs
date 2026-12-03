@@ -17,7 +17,7 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-//! The task that owns an upgraded connection (`docs/rust-port.md`, Shutdown and Signals).
+//! The task that owns an upgraded connection (`rust.md`, Shutdown and Signals).
 //!
 //! A handler that answers `101` registers the socket's task on the lifecycle's tracker *before*
 //! it returns the response, while its HTTP connection task still runs, so the tracker is never

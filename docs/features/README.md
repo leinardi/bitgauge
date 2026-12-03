@@ -7,7 +7,7 @@ This feature specification is split by topic so each area can evolve independent
 linking back to the same product constraints. Terms used across all pages are defined once in the
 [glossary](glossary.md).
 
-The specification was approved by the maintainer on 2026-10-12, and it is implemented, not yet
+The specification was approved by the maintainer on 2026-10-12, and it is implemented and
 released. These pages are the behavior contract: a change to what the product does starts here, and
 code follows. Implementation details live in the code.
 
@@ -27,7 +27,7 @@ code follows. Implementation details live in the code.
 - [Configuration](configuration.md)
 - [Edge cases](edge-cases.md)
 - [Example deployment and proxy requirements](deployment-example.md)
-- [Prior-art research](../research/README.md)
+- [Prior-art research](https://github.com/leinardi/bitgauge/blob/main/docs/internal/research/README.md)
 
 ## Technical Contract
 

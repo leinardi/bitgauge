@@ -222,8 +222,8 @@ harness has three tiers:
 | Tier | Profiles (tc tbf/netem on a Docker network, iperf3 reference) | Browsers | Where it runs |
 | --- | --- | --- | --- |
 | CI | 500 kbit/s + 300 ms; 10 Mbit; 100 Mbit + 50 ms; 1 Gbit; 100 Mbit + 50 ms through Traefik (h1) and through Caddy (h2); 100 Mbit + 50 ms through Traefik (h1) with WebSocket upgrades blocked, forcing the HTTP latency fallback | headless Chromium, headless Firefox, Playwright WebKit | monthly, by hand, and before each release |
-| Manual range floor | 300 kbit/s + 300 ms + 1 % loss; 300 kbit/s + 600 ms (VPN over mobile) | Chromium, Firefox, WebKit; one real Android Chrome and one real iOS Safari run over an actual VPN | before each release, results recorded in `docs/engineering/harness-runs/<version>.md` |
-| Manual range ceiling | 2.5 Gbit and 10 Gbit on bare metal or veth without shaping (shaping at 10 Gbit is CPU-bound and not representative) | Chromium, Firefox, Safari on a machine with ≥ 4 cores; documented CPU/memory counters | before each release, results recorded in `docs/engineering/harness-runs/<version>.md` |
+| Manual range floor | 300 kbit/s + 300 ms + 1 % loss; 300 kbit/s + 600 ms (VPN over mobile) | Chromium, Firefox, WebKit; one real Android Chrome and one real iOS Safari run over an actual VPN | before each release, results recorded in `docs/internal/qa/harness-runs/<version>.md` |
+| Manual range ceiling | 2.5 Gbit and 10 Gbit on bare metal or veth without shaping (shaping at 10 Gbit is CPU-bound and not representative) | Chromium, Firefox, Safari on a machine with ≥ 4 cores; documented CPU/memory counters | before each release, results recorded in `docs/internal/qa/harness-runs/<version>.md` |
 
 **Method.** For each profile, a Playwright-driven browser runs a Standard test (Extended for the
 600 ms floor profile, which the shortfall rule otherwise covers), and iperf3 measures the same
@@ -354,7 +354,7 @@ hour of a Continuous download on the `ci-100m-50ms` profile in Chromium. Every 6
 steady start the browser driver forces a garbage collection on the Worker's target and reads its
 `Runtime.getHeapUsage` through the Chrome DevTools Protocol. The run passes when every sample from
 minute 5 to minute 60 lies within 2 MiB of the minute-5 sample. It runs before each release, not on
-CI, and is recorded in `docs/engineering/harness-runs/<version>.md` with the floor and ceiling
+CI, and is recorded in `docs/internal/qa/harness-runs/<version>.md` with the floor and ceiling
 tiers.
 
 **What the harness cannot prove:** real Wi-Fi behavior, real VPN MTU effects, carrier-grade NAT,
@@ -422,7 +422,7 @@ and anything about networks the project does not target.
 - **Reports.** Each run writes `dist/harness/<tier>-<UTC>-<envid>/report.json` and `report.md`,
   with the raw exports, both iperf3 values and the environmental limits above. CI uploads them as
   an artifact and writes the Markdown to the step summary. For the floor and ceiling tiers, the
-  maintainer commits `report.md` as `docs/engineering/harness-runs/<version>.md`, which the
+  maintainer commits `report.md` as `docs/internal/qa/harness-runs/<version>.md`, which the
   release requires before tagging.
 - **Evaluation.** The evaluator judges every run with the rules above: `pass`, `fail` or
   `inconclusive`, with its verdict line and findings, beside `failed` for a run that could not
@@ -444,11 +444,11 @@ and anything about networks the project does not target.
 | Engine and component tests (vitest), ESLint, `vue-tsc` | `ci.yaml` | every PR and push |
 | Playwright E2E (three browsers) | `ci.yaml` | every PR and push |
 | Accuracy harness, CI tier | `harness.yaml`, or `make harness-ci` | monthly, by hand, and before each release |
-| Accuracy harness, floor and ceiling tiers, Continuous memory check | manual (`make harness-floor`, `make harness-ceiling`, `make harness-continuous`) | before each release; results in `docs/engineering/harness-runs/<version>.md` |
+| Accuracy harness, floor and ceiling tiers, Continuous memory check | manual (`make harness-floor`, `make harness-ceiling`, `make harness-continuous`) | before each release; results in `docs/internal/qa/harness-runs/<version>.md` |
 | Real Safari and iOS checks | manual | before each release |
 
 A release is blocked until the manual tiers have passed for that version
-([../../release.md](../../release.md)).
+([../../internal/release.md](../../internal/release.md)).
 
 ## Related
 

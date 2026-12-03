@@ -39,7 +39,7 @@ async fn metrics_endpoint_off_is_a_plain_404() {
     assert!(!reply.text().contains("bitgauge_"), "{}", reply.text());
 }
 
-/// Go: `TestMetricsEndpoint`; the exposition is OpenMetrics (`docs/rust-port.md` row 5).
+/// Go: `TestMetricsEndpoint`; the exposition is OpenMetrics (`rust.md` row 5).
 #[tokio::test]
 async fn metrics_endpoint() {
     for base_path in ["/", "/speed/"] {
