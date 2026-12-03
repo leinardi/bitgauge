@@ -55,6 +55,7 @@ nav = [
     ] },
   ] },
   { "Research" = [{ "Browser upload limits" = "research/browser-upload-limits.md" }] },
+  { "Credits" = "credits.md" },
 ]
 
 [project.theme]

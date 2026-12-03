@@ -94,5 +94,5 @@ license of the project ([LICENSE](LICENSE)).
 Do not vendor, copy or adapt code, assets or configuration from OpenSpeedTest, LibreSpeed or any
 other speed test, whatever its license. BitGauge implements their documented behavior and wire
 protocols for compatibility, and records what it learned from them as ideas in
-[`docs/research/`](docs/internal/research/README.md). A contribution that contains such code is
-declined.
+[`docs/internal/research/`](docs/internal/research/README.md). A contribution that contains such
+code is declined.

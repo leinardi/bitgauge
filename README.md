@@ -1,117 +1,93 @@
-# BitGauge
+<h1 align="center">
+  <img alt="BitGauge logo" src="docs/assets/favicon.svg" width="96">
+  <br>BitGauge
+</h1>
 
-> A self-hosted, browser-based network speed test for LAN, homelab and VPN links.
->
-> **Status: released.** Each release attaches the static binaries and publishes the signed image;
-> how one is cut is in [docs/internal/release.md](docs/internal/release.md).
+<p align="center"><strong>Self-hosted, browser-based network speed test for LAN, homelab and VPN
+links.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/leinardi/bitgauge/actions/workflows/ci.yaml"><img alt="CI"
+  src="https://img.shields.io/github/actions/workflow/status/leinardi/bitgauge/ci.yaml?branch=main&style=flat-square"></a>
+  <a href="https://github.com/leinardi/bitgauge/releases/latest"><img alt="Release"
+  src="https://img.shields.io/github/v/release/leinardi/bitgauge?style=flat-square"></a>
+  <a href="https://github.com/leinardi/bitgauge/actions/workflows/docs.yaml"><img alt="Docs"
+  src="https://img.shields.io/github/actions/workflow/status/leinardi/bitgauge/docs.yaml?branch=main&label=docs&style=flat-square"></a>
+  <a href="LICENSE"><img alt="License"
+  src="https://img.shields.io/github/license/leinardi/bitgauge?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://leinardi.github.io/bitgauge/">Documentation</a> ·
+  <a href="#-installation">Install</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
 BitGauge measures the link between a browser and a server you run yourself: a NAS on the LAN, a
-homelab box behind Wi-Fi, or your home server reached over a VPN from a phone. It is built to give
-honest numbers across the whole range those links span, from well under 1 Mbit/s on mobile over
-VPN to multi-Gbit LAN. It ships as one container image: a stateless Rust binary with an embedded Vue
-web app. **The server never stores a result and never calls out.**
+homelab box behind Wi-Fi, or your home server reached over a VPN from a phone. It gives honest
+numbers across the whole range those links span, from well under 1 Mbit/s on mobile over VPN to
+multi-Gbit LAN. It ships as one stateless Rust binary with an embedded web app, and **the server
+never stores a result and never calls out.**
 
-One method has to hold up across that whole range: request sizes and stream counts adapt to the
-link, and upload is timed where the bytes arrive
-([why](docs/features/product.md#14-the-problem)).
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/result-dark.png">
+    <img alt="A finished test: 598 Mbit/s down and 425 Mbit/s up on a LAN, with the throughput
+    chart and the metric cards" src="docs/assets/screenshots/result-light.png" width="800">
+  </picture>
+</p>
 
-## Features
+## ✨ Features
 
-- **Adaptive request size and streams.** Requests are sized to take about 1 s at the observed
-  rate, and the stream count ramps only while it gains throughput.
-- **Server-timed upload.** The server counts the bytes it receives on a 100 ms grid, so upload is
-  never inflated by send buffers.
-- **Steady-window headline.** Bytes ÷ time after a measured warm-up; peak reported separately; no
-  hidden overhead factor; every number with its confidence and notices.
-- **Idle latency** with jitter, and **Quick, Standard and Extended** presets.
-- **One-result JSON download** from the Test screen; nothing is stored on the server.
-- **Loaded latency** during download and upload, with a **bufferbloat grade** (A+ to F).
-- **History in your browser only** (IndexedDB) with a Result detail, compare, and JSON and CSV
-  export and import.
-- **Settings** stored in the browser, with a shareable settings link; a **share image** and a
-  copied text summary.
-- **Prometheus metrics** (off by default) and operator **subnet-to-label** mapping.
-- **HTTP loaded responsiveness** (RPM), honestly labeled where the browser cannot verify it.
-- **Quality scores** for streaming, gaming and video calls.
-- **Continuous mode** for long runs in constant memory.
-- **Small and hardened:** non-root static image, read-only root filesystem, no shell, signed
-  releases with SBOM and provenance, linux/amd64 and linux/arm64.
+- **Honest numbers:** a steady-window headline after a measured warm-up, the peak reported
+  separately, no hidden overhead factor, and every number with its confidence and notices.
+- **Slow links to multi-Gbit:** requests sized to about one second at the observed rate, streams
+  added only while they gain throughput, and upload timed by the server on a 100 ms grid.
+- **Works with existing clients:** optional layers, each off by default, serve the OpenSpeedTest
+  web UI, LibreSpeed clients and Apple's `networkQuality`.
+- **Stores nothing, calls nobody:** one stateless static binary in a read-only, non-root image.
+  Results and history stay in your browser; the server never calls out.
 
-## Compatibility
+## 📦 Installation
 
-Optional layers, each off by default, let existing clients test against BitGauge
-([details](docs/features/compatibility.md)):
-
-- the **OpenSpeedTest** web UI, through its `?Host=` parameter;
-- **LibreSpeed** clients: the web UI, `librespeed-cli` and self-built Android apps;
-- Apple's **`networkQuality`** and `goresponsiveness`.
-
-## Deploy
-
-BitGauge alone on port 8080, from
-[`deployments/examples/compose-alone/compose.yaml`](deployments/examples/compose-alone/compose.yaml):
-
-```yaml
-services:
-  bitgauge:
-    image: ghcr.io/leinardi/bitgauge:0
-    ports:
-      - "8080:8080"
-    read_only: true # BitGauge writes nothing
-    user: "65532:65532" # already the image default; stated for clarity
-    cap_drop: [ALL]
-    security_opt:
-      - no-new-privileges:true
-    environment:
-      BITGAUGE_SERVER__DISPLAY_NAME: home
-      # Uncomment to serve /metrics.
-      # With no proxy to restrict it, anyone who reaches port 8080 can read /metrics.
-      # BITGAUGE_METRICS__ENABLED: "true"
-    # Optional: full configuration as a read-only file
-    # volumes:
-    #   - ./bitgauge.yaml:/etc/bitgauge/config.yaml:ro
-    healthcheck:
-      test: ["CMD", "/bitgauge", "healthcheck"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 5s
-    restart: unless-stopped
+```sh
+docker run -d -p 8080:8080 ghcr.io/leinardi/bitgauge:0
 ```
 
-Put it behind your reverse proxy for TLS and HTTP/2: runnable
-[Traefik](deployments/examples/traefik/README.md), [Caddy](deployments/examples/caddy/README.md)
-and [nginx](deployments/examples/nginx/README.md) examples sit beside it, and the proxy
-requirements are in [docs/features/deployment-example.md](docs/features/deployment-example.md).
-Verify an image before you trust it, with the commands in
-[SECURITY.md](SECURITY.md#verifying-a-release).
+The image is for `linux/amd64` and `linux/arm64`, and the tag `0` follows the latest `0.x`
+release. The [compose example](deployments/examples/compose-alone/compose.yaml) adds a read-only
+root filesystem, dropped capabilities and a health check, and each
+[release](https://github.com/leinardi/bitgauge/releases/latest) also attaches static binaries.
+[Getting started](docs/getting-started.md) covers both, and
+[Verifying releases](docs/verifying-releases.md) how to check an image or a binary before you run
+it.
 
-## Documentation
+## 🚀 Usage
 
-- [Documentation index](docs/internal/README.md): how the doc trees fit together.
+Open `http://<host>:8080/` in a browser on the device you want to test, and press Start test. Every
+setting is a key in a YAML file or a `BITGAUGE_` environment variable
+([Configuration](docs/features/configuration.md)). For TLS and HTTP/2, put BitGauge behind your
+reverse proxy: [Deployment](docs/features/deployment-example.md) has Traefik, Caddy and nginx
+setups and what each proxy must not do.
+
+## 📖 Documentation
+
+The [documentation site](https://leinardi.github.io/bitgauge/) publishes everything below.
+
+- [Getting started](docs/getting-started.md): run the container or the binary, then configure.
 - [Feature specification](docs/features/README.md): product, measurement, protocol, architecture.
 - [Measurement methodology](docs/features/measurement.md): how every number is produced.
-- [Later and open items](docs/features/README.md#later-and-open-items).
-- [Contributing](CONTRIBUTING.md) and [security policy](SECURITY.md).
+- [Compatibility layers](docs/features/compatibility.md): OpenSpeedTest, LibreSpeed and
+  `networkQuality` clients.
+- [Credits](docs/credits.md): the projects BitGauge learns from.
+- [Contributing](CONTRIBUTING.md), the [issue tracker](https://github.com/leinardi/bitgauge/issues)
+  and [how releases are cut](RELEASING.md).
 
-## Credits
+## 🔒 Security
 
-BitGauge copies no code or assets from the projects below; it learns from their documented
-behavior and implements their wire protocols for compatibility
-([research](docs/internal/research/README.md)).
+BitGauge is meant for networks whose users you trust; do not expose it to the public internet.
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes.
 
-- **OpenSpeedTest**, for its self-hosted model and its web UI, supported through a compatibility
-  layer.
-- **LibreSpeed**, for its self-hosted clients and documented overhead factors.
-- **Cloudflare**, for its open-source speed test and the AIM quality-score tables.
-- **Apple** and the **IETF IPPM working group**, for `networkQuality` and the "Responsiveness under
-  Working Conditions" draft.
-- **M-Lab**, for the ndt7 protocol, and **Waveform**, for the bufferbloat grade thresholds.
+## 📝 License
 
-BitGauge is an independent project, not affiliated with or endorsed by any of the projects or
-companies named in this repository. OpenSpeedTest™ and the other product names are trademarks of
-their owners and are used only to identify those products and describe compatibility.
-
-## License
-
-[GPL-3.0-or-later](LICENSE).
+Licensed under [GPL-3.0-or-later](LICENSE).
