@@ -448,7 +448,7 @@ and anything about networks the project does not target.
 | Real Safari and iOS checks | manual | before each release |
 
 A release is blocked until the manual tiers have passed for that version
-([../../internal/release.md](../../internal/release.md)).
+([../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md)).
 
 ## Related
 

@@ -5,7 +5,7 @@
 How BitGauge becomes one signed, multi-arch container image and two static binaries. The image,
 its tests, the end-to-end tests, the accuracy harness and the release workflow exist, and their
 gates are active. The release process itself (versioning, tags, recovery) is in
-[../../internal/release.md](../../internal/release.md).
+[../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md).
 
 ## 1. Container Image
 
@@ -29,13 +29,13 @@ image of each tag instead, and every release build is scanned before anything is
 The file starts with a `# syntax=docker/dockerfile:1.7@sha256:…` parser directive, so the BuildKit
 frontend that reads it is pinned by tag and index digest: it is not a `dhi.io` image, and a moved
 `1.7` tag could change how the file is built. Dependabot does not update that line; it is bumped
-by hand ([../../internal/release.md](../../internal/release.md#what-the-workflows-trust)).
+by hand ([../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md#what-the-workflows-trust)).
 
 The build stages use the Docker Hardened Images development variants, so every stage of the image
 comes from `dhi.io`. Pulling them needs a `dhi.io` token, which a pull request from a fork does not
 receive: on such a pull request the image build is skipped with a visible notice in the job
 summary, never silently
-([../../internal/release.md](../../internal/release.md#required-checks-and-fork-pull-requests)).
+([../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md#required-checks-and-fork-pull-requests)).
 
 Runtime image properties:
 
@@ -91,10 +91,10 @@ appears before.
 
 | Workflow | Trigger | Does |
 | --- | --- | --- |
-| `ci.yaml` | pull request, push to `main`, manual dispatch | `pre-commit-all` (every pre-commit hook on all files, fails if a hook modifies a file); `rust` (rustfmt check, clippy over every target and feature, `cargo test` over the workspace with the `meta` crate's meta-tests, rustdoc, cargo-deny and the shipped graph's bans); `repo-gates` (the meta-tests with every tool they drive); `audit` (`make audit-deps`: cargo-deny and npm audit); `conventional-commits` (pull requests only); reviewdog annotation jobs (pull requests only, not required); `credentials` (decides whether a run may pull `dhi.io`; fails a trusted run without a token); `web` (calls `web.yaml`); `e2e` (Playwright on Chromium, Firefox and WebKit); `image` (the release's packaging path: the SPA and the static binaries built with `make rust-release-binaries`, the `prebuilt` image of both platforms from them, the full image tier on amd64 and the reduced one on arm64 under QEMU, [../../internal/release.md](../../internal/release.md#what-ci-proves)); and the `ci-result` aggregate, which the release gates on. |
+| `ci.yaml` | pull request, push to `main`, manual dispatch | `pre-commit-all` (every pre-commit hook on all files, fails if a hook modifies a file); `rust` (rustfmt check, clippy over every target and feature, `cargo test` over the workspace with the `meta` crate's meta-tests, rustdoc, cargo-deny and the shipped graph's bans); `repo-gates` (the meta-tests with every tool they drive); `audit` (`make audit-deps`: cargo-deny and npm audit); `conventional-commits` (pull requests only); reviewdog annotation jobs (pull requests only, not required); `credentials` (decides whether a run may pull `dhi.io`; fails a trusted run without a token); `web` (calls `web.yaml`); `e2e` (Playwright on Chromium, Firefox and WebKit); `image` (the release's packaging path: the SPA and the static binaries built with `make rust-release-binaries`, the `prebuilt` image of both platforms from them, the full image tier on amd64 and the reduced one on arm64 under QEMU, [../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md#what-ci-proves)); and the `ci-result` aggregate, which the release gates on. |
 | `web.yaml` | called by `ci.yaml` and `web-cache-warmup.yaml` | `npm ci`, then the web steps whose inputs exist: API type drift, ESLint and `vue-tsc`, vitest, the build with its demo-free check, the dist URL allowlist and the engine chunk size. |
 | `harness.yaml` | monthly, and manual dispatch (by hand before a release) | The accuracy harness's CI tier on the three browsers; a dispatch can name a subset of the profiles and browsers. |
-| `release.yaml` | manual dispatch on `main` (`version`, `dry_run`) | Requires `ci-result` green on the commit's push run and audits alongside the build; builds once: the web app, the two static binaries that embed it and `checksums.txt`, and the multi-arch `prebuilt` image from exactly those binaries, pushed by digest to a job-local registry. Smoke-tests and scans both platform images with Trivy, records the base digests they were built on, and only then pushes the git tag, copies the image to GHCR, attests and signs it, attests the binaries and creates the GitHub release ([../../internal/release.md](../../internal/release.md#why-the-build-happens-before-the-tag)). |
+| `release.yaml` | manual dispatch on `main` (`version`, `dry_run`) | Requires `ci-result` green on the commit's push run and audits alongside the build; builds once: the web app, the two static binaries that embed it and `checksums.txt`, and the multi-arch `prebuilt` image from exactly those binaries, pushed by digest to a job-local registry. Smoke-tests and scans both platform images with Trivy, records the base digests they were built on, and only then pushes the git tag, copies the image to GHCR, attests and signs it, attests the binaries and creates the GitHub release ([../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md#why-the-build-happens-before-the-tag)). |
 | `scheduled-scan.yaml` | weekly, and manual dispatch | `make audit-deps` over `main`, and Trivy over each platform image of `:latest` once releases exist. |
 | `web-cache-warmup.yaml`, `pre-commit-warmup.yaml` | push to `main` on their inputs, weekly, and manual dispatch | Refresh the `main` caches the other workflows restore, keeping the newest two entries; the only writers of those caches. |
 | `dependabot.yml` | monthly | Update PRs for `cargo`, `npm` (`web/`), `docker` (base image tags), `github-actions` and `pre-commit`. |
@@ -103,8 +103,8 @@ appears before.
 the built `web/dist`, binary files included, and fails on any `http://`, `https://`, `ws://` or
 `wss://` URL, its scheme in any case, that is not on the allowlist; a URL with characters outside
 ASCII fails as it is. The allowlist, with the reason for each entry, is
-[`.dist-url-allowlist`](../../../.dist-url-allowlist); a new entry is argued in review
-([../security.md §3](../security.md#3-no-outbound-calls)).
+[`.dist-url-allowlist`](https://github.com/leinardi/bitgauge/blob/main/.dist-url-allowlist);
+a new entry is argued in review ([../security.md §3](../security.md#3-no-outbound-calls)).
 
 **Demo-free dist.** The `build` step runs `scripts/check-dist-demo-free.sh` on `web/dist` after
 `vite build`, inside the step, since a step of its own would belong to no gate. It fails when any
@@ -121,7 +121,7 @@ pushed.
 
 There is no scheduled rebuild of a published image: a version tag never moves, and a base-image
 fix, whether `dhi.io` republishes it under the same tag or Dependabot moves a tag, ships as a new
-release ([../../internal/release.md](../../internal/release.md#versioning)).
+release ([../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md#versioning)).
 
 ## 5. Signing, SBOM and Provenance
 
@@ -130,10 +130,11 @@ release ([../../internal/release.md](../../internal/release.md#versioning)).
 - The pushed manifest is signed by digest with `cosign sign` using GitHub's OIDC identity (keyless,
   no stored keys). Verification checks the certificate identity of `release.yaml` in
   `leinardi/bitgauge` on `main` and the GitHub OIDC issuer; the command shape is in
-  [SECURITY.md](../../../SECURITY.md).
+  [SECURITY.md](https://github.com/leinardi/bitgauge/blob/main/SECURITY.md).
 - Release binaries are listed in a `checksums.txt` file attached to the release, and each binary
   has a GitHub build provenance attestation made by `release.yaml`, verified with
-  `gh attestation verify` ([SECURITY.md](../../../SECURITY.md)). A release recovery rebuilds them
+  `gh attestation verify` ([SECURITY.md](https://github.com/leinardi/bitgauge/blob/main/SECURITY.md)).
+  A release recovery rebuilds them
   with the toolchains recorded in the tag and checks them against the release assets;
   gh-composite-actions' `binary-attestation-status` then reuses the attestation an earlier run
   made instead of making a second one.
@@ -152,7 +153,7 @@ Hub is not ([decisions.md](decisions.md)).
 
 ## Related
 
-- [Release process](../../internal/release.md)
+- [Release process](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md)
 - [Testing](testing.md)
 - [Backend design](backend.md)
 - [Example deployment](../deployment-example.md)

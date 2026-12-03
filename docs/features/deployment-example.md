@@ -10,7 +10,7 @@ accurate numbers. Image tags, signing and platforms are described in
 ## 1. Compose, BitGauge Alone
 
 For a LAN-only test endpoint without a proxy (plain HTTP; the SPA works, networkQuality does not),
-shipped as [`deployments/examples/compose-alone/compose.yaml`](../../deployments/examples/compose-alone/compose.yaml).
+shipped as [`deployments/examples/compose-alone/compose.yaml`](https://github.com/leinardi/bitgauge/blob/main/deployments/examples/compose-alone/compose.yaml).
 
 - **Read-only root filesystem** (`read_only: true`) and no volume: BitGauge never writes a file
   ([configuration.md §5](configuration.md#5-read-only-configuration-and-the-no-write-guarantee)).
@@ -33,9 +33,9 @@ shipped as [`deployments/examples/compose-alone/compose.yaml`](../../deployments
 ## 2. Compose With Traefik
 
 Traefik v3 terminating TLS, with BitGauge on a dedicated network so the trusted proxy address is
-known, shipped as [`deployments/examples/traefik/compose.yaml`](../../deployments/examples/traefik/compose.yaml),
+known, shipped as [`deployments/examples/traefik/compose.yaml`](https://github.com/leinardi/bitgauge/blob/main/deployments/examples/traefik/compose.yaml),
 with its TLS options in
-[`deployments/examples/traefik/traefik-dynamic.yaml`](../../deployments/examples/traefik/traefik-dynamic.yaml).
+[`deployments/examples/traefik/traefik-dynamic.yaml`](https://github.com/leinardi/bitgauge/blob/main/deployments/examples/traefik/traefik-dynamic.yaml).
 
 - **Buffering off.** Traefik streams request and response bodies unless a `buffering` middleware is
   attached; do not attach one. If one is needed for other routes, keep it off this router.
@@ -58,7 +58,7 @@ with its TLS options in
 
 ## 3. Caddy
 
-Shipped as [`deployments/examples/caddy/Caddyfile`](../../deployments/examples/caddy/Caddyfile).
+Shipped as [`deployments/examples/caddy/Caddyfile`](https://github.com/leinardi/bitgauge/blob/main/deployments/examples/caddy/Caddyfile).
 
 - Caddy streams request bodies by default (no request buffering) and proxies WebSockets
   automatically; it negotiates HTTP/2 and HTTP/3 by default.
@@ -68,11 +68,11 @@ Shipped as [`deployments/examples/caddy/Caddyfile`](../../deployments/examples/c
   server's (`192.168.1.20` here; use yours); `respond` runs before `reverse_proxy` in Caddy's
   directive order. The metrics toggle is commented out (§1).
 - The shipped compose file runs it with BitGauge in the shape of §2:
-  [`deployments/examples/caddy/compose.yaml`](../../deployments/examples/caddy/compose.yaml).
+  [`deployments/examples/caddy/compose.yaml`](https://github.com/leinardi/bitgauge/blob/main/deployments/examples/caddy/compose.yaml).
 
 ## 4. nginx
 
-Shipped as [`deployments/examples/nginx/bitgauge.conf`](../../deployments/examples/nginx/bitgauge.conf).
+Shipped as [`deployments/examples/nginx/bitgauge.conf`](https://github.com/leinardi/bitgauge/blob/main/deployments/examples/nginx/bitgauge.conf).
 
 nginx buffers request bodies by default, which is the most common cause of distorted upload
 numbers ([edge-cases.md §4](edge-cases.md#4-proxy-buffering-that-distorts-upload)); the shipped
@@ -81,7 +81,7 @@ The exact `location = /metrics` takes precedence over `location /` and lets only
 server (`192.168.1.20` here; use yours) read the metrics; every other address gets `403`. The
 metrics toggle is commented out (§1).
 The shipped compose file runs it with BitGauge in the shape of §2:
-[`deployments/examples/nginx/compose.yaml`](../../deployments/examples/nginx/compose.yaml).
+[`deployments/examples/nginx/compose.yaml`](https://github.com/leinardi/bitgauge/blob/main/deployments/examples/nginx/compose.yaml).
 
 ## 5. Proxy Requirements Checklist
 

@@ -38,6 +38,10 @@ node_modules/
 .cache/
 .fallow/
 
+# The documentation site: the docs project's virtualenv and a local zensical build
+tools/docs/.venv/
+/site/
+
 # Demo parity harness: the canvas runtime, the run records and the HTML report
 web/parity/.cache/
 web/parity/.run/

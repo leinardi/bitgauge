@@ -83,7 +83,7 @@ lookup, DNS-based service discovery, NTP, CDN, or webhook. The SPA's Content Sec
 fonts, icons and scripts are embedded in the binary.
 
 - **Enforced in review:** a change that adds a network client to the server or an external URL to
-  the SPA is rejected ([AGENTS.md](../../AGENTS.md)).
+  the SPA is rejected ([AGENTS.md](https://github.com/leinardi/bitgauge/blob/main/AGENTS.md)).
 - **Enforced by lint** on the shipped code: the root `clippy.toml` disallows the `std::fs` writes,
   TCP and UDP connects and binds outside the listener, name lookups, wall-clock reads and the print
   macros in the `bitgauge` package, outside a few pinned exemptions (the healthcheck's one
@@ -241,7 +241,7 @@ exactly what each includes before anything is downloaded, copied or shared.
   tag, never `latest`, and not by digest, because `dhi.io` republishes its tags with security fixes
   ([build-packaging.md §1](technical-stack/build-packaging.md#1-container-image)).
 - **Signed images:** release images are signed keylessly with cosign through the release
-  workflow's OIDC identity; verification instructions are in [SECURITY.md](../../SECURITY.md).
+  workflow's OIDC identity; verification instructions are in [SECURITY.md](https://github.com/leinardi/bitgauge/blob/main/SECURITY.md).
 - **SBOM and provenance:** each image ships an SBOM and a provenance attestation; each release
   binary carries a build provenance attestation.
 - **Image scanning:** Trivy scans both platform images in `release.yaml` before anything is
@@ -289,4 +289,4 @@ exactly what each includes before anything is downloaded, copied or shared.
 - [Compatibility layers](compatibility.md)
 - [Edge cases](edge-cases.md)
 - [Configuration and security internals](technical-stack/configuration-security.md)
-- [Security policy](../../SECURITY.md)
+- [Security policy](https://github.com/leinardi/bitgauge/blob/main/SECURITY.md)
