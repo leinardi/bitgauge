@@ -61,9 +61,10 @@ docker run -d -p 8080:8080 ghcr.io/leinardi/bitgauge:0
 
 ## Screenshots
 
-The screenshots come from the web app's demo build, on a simulated link.
+The screenshots come from the web app's demo build, on a simulated link. Open one to see the whole
+page.
 
-<div class="grid" markdown>
+<div class="grid screenshots" markdown>
 
 [![Download in progress, with the throughput and the latency under load](assets/screenshots/download-light.png#only-light)](assets/screenshots/download-light.png)
 [![Download in progress, with the throughput and the latency under load](assets/screenshots/download-dark.png#only-dark)](assets/screenshots/download-dark.png)

@@ -41,30 +41,13 @@ async function open(page: Page, scheme: Scheme, choice: Record<string, unknown>,
   await page.addStyleTag({ content: HIDE_PANEL })
 }
 
-// The page's width at the config's viewport, and the height of the three shots the homepage shows
-// side by side, so that they line up: the Test screen down to its row of four metric cards.
-const WIDTH = 1280
-const GRID_HEIGHT = 806
-// The space kept below the metric cards: less than the gap to the next row of cards.
-const MARGIN = 12
-
-/** The bottom of the Test screen's row of metric cards, in page pixels: the card that holds "Jitter". */
-async function cardsBottom(page: Page): Promise<number> {
-  return page.evaluate(() => {
-    const label = [...document.querySelectorAll('body *')].find((el) => el.childElementCount === 0 && el.textContent?.trim() === 'Jitter')
-    let card = label instanceof HTMLElement ? label : null
-    while (card !== null && card.getBoundingClientRect().height < 120) card = card.parentElement
-    if (card === null) throw new Error('no Jitter card on the page')
-    return card.getBoundingClientRect().bottom + window.scrollY
-  })
-}
-
-async function shoot(page: Page, name: string, scheme: Scheme, height: number): Promise<void> {
+/** The whole page, however long: the app scrolls the document, never an inner container. */
+async function shoot(page: Page, name: string, scheme: Scheme): Promise<void> {
   await page.mouse.move(0, 0)
   await page.screenshot({
     path: join(SCREENSHOTS_DIR, `${name}-${scheme}.png`),
     animations: 'disabled',
-    clip: { x: 0, y: 0, width: WIDTH, height },
+    fullPage: true,
   })
 }
 
@@ -72,8 +55,7 @@ for (const scheme of SCHEMES) {
   test(`result ${scheme}`, async ({ page }) => {
     await open(page, scheme, { scenario: 'complete', speed: 4 })
     await expect(page.getByRole('button', { name: /Run again/ }).first()).toBeVisible({ timeout: 60_000 })
-    // The hero's shot: the whole Test screen down to the metric cards.
-    await shoot(page, 'result', scheme, Math.ceil((await cardsBottom(page)) + MARGIN))
+    await shoot(page, 'result', scheme)
   })
 
   test(`download ${scheme}`, async ({ page }) => {
@@ -81,18 +63,14 @@ for (const scheme of SCHEMES) {
     await open(page, scheme, { scenario: 'download' })
     await expect(page.getByText(/s left/).first()).toBeVisible({ timeout: 30_000 })
     await page.waitForTimeout(8_000)
-    // GRID_HEIGHT is this page's cards plus the margin; a layout change that moves them fails here.
-    const bottom = await cardsBottom(page)
-    expect(bottom, 'the Test screen moved: set GRID_HEIGHT to its cards bottom plus MARGIN').toBeGreaterThan(GRID_HEIGHT - MARGIN - 4)
-    expect(bottom, 'the Test screen moved: set GRID_HEIGHT to its cards bottom plus MARGIN').toBeLessThanOrEqual(GRID_HEIGHT - MARGIN)
-    await shoot(page, 'download', scheme, GRID_HEIGHT)
+    await shoot(page, 'download', scheme)
   })
 
   test(`detail ${scheme}`, async ({ page }) => {
     await open(page, scheme, { scenario: 'complete', speed: 4 })
     await page.getByRole('link', { name: 'Details' }).or(page.getByRole('button', { name: 'Details' })).first().click({ timeout: 60_000 })
     await expect(page.getByText('Bufferbloat', { exact: false }).first()).toBeVisible()
-    await shoot(page, 'detail', scheme, GRID_HEIGHT)
+    await shoot(page, 'detail', scheme)
   })
 
   test(`history ${scheme}`, async ({ page }) => {
@@ -100,6 +78,6 @@ for (const scheme of SCHEMES) {
     await expect(page.getByRole('heading', { name: 'History' })).toBeVisible()
     // The heading renders before the stored results load; wait for the rows.
     await expect(page.getByTestId('history-row').first()).toBeVisible()
-    await shoot(page, 'history', scheme, GRID_HEIGHT)
+    await shoot(page, 'history', scheme)
   })
 }
