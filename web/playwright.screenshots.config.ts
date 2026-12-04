@@ -38,8 +38,9 @@ export default defineConfig({
   use: {
     baseURL: `${SCREENSHOTS_ORIGIN}/`,
     browserName: 'chromium',
-    // Taller than any shot, which docs.shots.ts clips to its own height.
-    viewport: { width: 1280, height: 1200 },
+    // docs.shots.ts takes the whole page, and a page is never shorter than the viewport (min-h-dvh):
+    // keep the height below the shortest page's, so that no shot ends in blank space.
+    viewport: { width: 1280, height: 720 },
     deviceScaleFactor: 2,
     locale: 'en-US',
     timezoneId: 'UTC',
