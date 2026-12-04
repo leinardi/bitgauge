@@ -33,7 +33,8 @@ never stores a result and never calls out.**
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/result-dark.png">
     <img alt="A finished test: 598 Mbit/s down and 425 Mbit/s up on a LAN, with the throughput
-    chart and the metric cards" src="docs/assets/screenshots/result-light.png" width="800">
+    chart, the metric cards and the bufferbloat grade"
+    src="docs/assets/screenshots/result-light.png" width="800">
   </picture>
 </p>
 
