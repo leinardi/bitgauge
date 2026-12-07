@@ -135,7 +135,7 @@ prometheus-client = { version = "0.25.2", default-features = false }
 regex = { version = "1.13.1", default-features = false, features = ["std"] }
 serde = { version = "1.0.228", default-features = false, features = ["derive", "std"] }
 # The JSON bodies, written through a formatter that matches encoding/json.
-serde_json = { version = "1.0.154", default-features = false, features = ["raw_value", "std"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["raw_value", "std"] }
 thiserror = "2.0.18"
 # The WebSocket echo on hyper's upgraded connection; the handshake is checked by hand.
 tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["handshake"] }

@@ -44,7 +44,7 @@ testenv-core = { workspace = true, features = ["sync"] }
 jiff = { version = "1.0.3", default-features = false, features = ["std"] }
 regex = "1.13.1"
 serde = { version = "1.0.229", default-features = false, features = ["derive", "std"] }
-serde_json = { version = "1.0.154", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 sha2 = { version = "0.10.9", default-features = false, features = ["std"] }
 tar = { version = "0.4.46", default-features = false }
 flate2 = { version = "1.1.10", default-features = false, features = ["rust_backend"] }
