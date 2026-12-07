@@ -38,7 +38,7 @@ workspace = true
 regex = "1.13.1"
 repo-meta.workspace = true
 serde = { version = "1.0.228", default-features = false, features = ["derive", "std"] }
-serde_json = { version = "1.0.154", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 toml = "1.1.8"
 
 # The scratch crates and workspaces of the negative controls, and the tool gate the gated tests
