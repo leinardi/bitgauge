@@ -169,7 +169,8 @@ behavior are re-checked manually on real Safari (macOS) and iOS Safari before ea
 ### 4.1 Implementation
 
 - **Runner.** `make e2e` builds the binary with the SPA on the host and runs `web/e2e/` against it
-  in all three browsers, the specs in parallel. They all reach the server from one address, which
+  in all three browsers, the specs in parallel; CI runs one job per browser
+  (`make e2e E2E_ARGS=--project=<browser>`). They all reach the server from one address, which
   its per-client stream limit counts as one client ([../measurement.md
   §4](../measurement.md#4-adaptive-stream-count)), so that server runs with `max_streams_per_client`
   raised to 64, room for the ten workers the Playwright configuration allows at most. Its four
