@@ -24,12 +24,13 @@
 // a focus-trapped dialog that warns they are not directly comparable, the comparison copied as
 // text, and another pair compared after deselecting one; a row and then the selected rows deleted
 // with their undo; and Clear all after its confirmation. axe checks each screen once its
-// transitions have settled.
+// transitions have settled. A hostile import rejects each bad record and keeps the valid one whole
+// (QA-120), and a far-future date keeps the phone's trend within the screen (QA-123).
 
 import type { Page } from '@playwright/test'
 
 import { expectAccessible } from './fixtures/axe'
-import { DEMO_RESULTS, importHistory } from './fixtures/history'
+import { DEMO_RESULTS, historyExport, importHistory } from './fixtures/history'
 import { expect, test } from './fixtures/test'
 
 /** The first trend chart, whose accessible name counts the results it draws. */
@@ -273,4 +274,27 @@ test('hands the focus to the row in place of a deleted one, and to the row put b
   await expect(rows.nth(2)).toBeFocused()
   await page.waitForTimeout(500)
   await expect(rows.nth(2)).toBeFocused()
+})
+
+test('hostile import records reject individually without blanking valid details (QA-120)', async ({ page }) => {
+  const valid = DEMO_RESULTS[0]!
+  await page.goto('/history')
+  const bad = { ...valid, notices: [{ code: 'constructor' }] }
+  const extent = structuredClone(valid)
+  extent.download!.series!.endMs = Number.MAX_SAFE_INTEGER
+  const confidence = structuredClone(valid)
+  confidence.download!.confidence = { level: 'normal', reasons: ['unstable'] }
+  const skipped = structuredClone(valid)
+  skipped.upload = { status: 'skipped', streams: 0, bytes: 0, events: [], confirmedRequests: 12, responsiveness: { state: 'measured', protocol: 'h2', samples: 20, rpm: 1200, tm95Ms: 50, trimmed: 1, totalMedianMs: 50 } }
+  await page.getByTestId('import-input').setInputFiles({ name: 'hostile.json', mimeType: 'application/json', buffer: Buffer.from(historyExport([bad, extent, confidence, skipped, valid])) })
+  await expect(page.getByTestId('history-count')).toContainText('1 of 1 matching')
+  await page.goto(`/result/${valid.id}`)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(valid.label)
+})
+
+test('a valid far-future date cannot project a trend label outside the phone (QA-123)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await importHistory(page, [{ ...DEMO_RESULTS[0]!, startedAt: '9999-12-31T23:59:59.999Z' }])
+  await expect(page.getByTestId('history-card')).toHaveCount(1)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
