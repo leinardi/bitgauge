@@ -23,9 +23,44 @@ permissions:
   contents: read
 
 jobs:
-  # The authoritative lint gate: every pre-commit hook over every file. The meta-tests hook is
-  # skipped because repo-gates runs the meta-tests with every tool installed; cargo-test and
-  # cargo-deny (which needs the network and is not installed here) because the rust job runs them.
+  # Decides which jobs a run needs (AGENTS.md, No gate passes on nothing): on a pull request,
+  # scripts/ci-changes.sh classifies the paths the merge ref changes against its base, so a pull
+  # request that changes only documentation skips rust, web, credentials, image and e2e, and one
+  # that changes no dependency file skips audit. --no-renames lists both ends of a move, so moving
+  # code into docs/ is a code change. A push or a dispatch runs everything but audit, which the
+  # weekly scheduled-scan.yaml and the release's own audit job run. ci-result accepts a skip only
+  # when this job asked for it.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+      deps: ${{ steps.classify.outputs.deps }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Classify the changed paths
+        id: classify
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ "${EVENT}" == "pull_request" ]]; then
+            git diff --no-renames --name-only HEAD^1 HEAD | scripts/ci-changes.sh | tee -a "${GITHUB_OUTPUT}"
+          else
+            printf 'code=true\ndeps=false\n' | tee -a "${GITHUB_OUTPUT}"
+          fi
+
+  # The authoritative lint gate: every pre-commit hook over every file, on every run. The
+  # meta-tests hook is skipped because repo-gates runs the meta-tests with every tool installed;
+  # cargo-test and cargo-deny (which needs the network and is not installed here) because the rust
+  # job runs them; audit-deps-web (npm audit, network) because the audit job is its gate, so an
+  # advisory published for an untouched dependency does not fail every pull request.
   pre-commit-all:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -92,7 +127,7 @@ jobs:
 
       - name: Run every pre-commit hook on every file
         env:
-          SKIP: meta-tests,cargo-test,cargo-deny,cargo-deny-shipped
+          SKIP: meta-tests,cargo-test,cargo-deny,cargo-deny-shipped,audit-deps-web
         run: pre-commit run --all-files --show-diff-on-failure
 
       # pre-commit fails a hook that modifies a tracked file, which covers the auto-fixing hooks
@@ -301,11 +336,13 @@ jobs:
         run: cargo test --locked -p meta
 
   # The workspace: format, clippy over every target and feature, the tests (the meta-tests
-  # included), the documentation, cargo-deny over the workspace (advisories, licences, bans and
-  # sources; the advisory database needs the network) and the bans of the shipped graph alone. The
+  # included), the documentation, cargo-deny over the workspace without advisories (licences, bans
+  # and sources; the audit job checks advisories) and the bans of the shipped graph alone. The
   # cache is saved only on main, the one ref whose caches every pull request can restore, under
   # shared-key ci, which pre-commit-all and repo-gates restore too.
   rust:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -356,8 +393,10 @@ jobs:
 
       # --workspace (in the make target): the root is a package as well as the workspace, so
       # without it cargo-deny would check the server's graph only, not the meta and testenv crates.
+      # No advisories, so no network and no failure from an advisory on an untouched dependency:
+      # the audit job runs the full rust-deny.
       - name: Check dependencies with cargo-deny
-        run: make rust-deny
+        run: make rust-deny-static
 
       # The shipped binary's graph alone: no test crate, no shared crate it does not ship, no
       # client, filesystem or process feature (deny-shipped.toml, through the Makefile's
@@ -368,13 +407,19 @@ jobs:
   # Defined in web.yaml so web-cache-warmup runs the identical job on main and saves the cache that
   # pull requests restore.
   web:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     uses: ./.github/workflows/web.yaml
     permissions:
       contents: read
 
   # cargo deny over the workspace's graph and npm audit of web/ (build-packaging.md section 4), at
-  # the release the release's audit job runs.
+  # the release the release's audit job runs. Only on a pull request that changes a dependency file
+  # or this audit (changes, deps): an advisory published for an untouched dependency is found by
+  # the weekly scheduled-scan.yaml and the release's own audit, not by an unrelated pull request.
   audit:
+    needs: changes
+    if: needs.changes.outputs.deps == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -405,6 +450,8 @@ jobs:
   # fails with the reason, rather than a gate passing on nothing. Any other run is trusted, and one
   # without the token is a setup error, so it fails.
   credentials:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -446,12 +493,13 @@ jobs:
   # The release builds the same target from the same make target on the same base tag, and runs
   # only the short smoke tier of the same script (docs/internal/release.md, What CI Proves).
   #
-  # Never skipped on a trusted run: release.yaml gates on ci-result of the exact commit it
-  # releases, and only this job on that commit proves its packaging. The prebuilt target never
+  # Skipped only on a pull request that changes no code (changes); never on a push to main:
+  # release.yaml gates on ci-result of the exact commit it releases, and only this job on that
+  # commit proves its packaging. The prebuilt target never
   # touches dhi.io/rust or dhi.io/node, but its base, dhi.io/static, needs a dhi.io login.
   image:
-    needs: credentials
-    if: needs.credentials.outputs.pull == 'true'
+    needs: [changes, credentials]
+    if: needs.changes.outputs.code == 'true' && needs.credentials.outputs.pull == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -568,6 +616,8 @@ jobs:
   # releases share a revision directory but link against different system libraries, so runner.os
   # alone cannot identify their cache.
   e2e:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -650,13 +700,15 @@ jobs:
 
   # The one check that stands for the rest, for the branch ruleset to require and for release.yaml
   # to gate on: GitHub counts a skipped required job as passing, so this job runs always and
-  # decides. On a pull request every needed job must succeed; on a push or a dispatch the
-  # pull-request-only conventional-commits job is skipped and the others must succeed. The
-  # reviewdog jobs only annotate pull requests and are not needed: pre-commit-all is the gate they
-  # annotate for.
+  # decides, in scripts/ci-result.sh. Every needed job must succeed, except the skips the run
+  # allows: conventional-commits on a push or a dispatch (pull requests only), the code jobs on a
+  # pull request the changes job found to change only documentation, and audit when it found no
+  # dependency change. The reviewdog jobs only annotate pull requests and are not needed:
+  # pre-commit-all is the gate they annotate for.
   ci-result:
     if: always()
     needs:
+      - changes
       - pre-commit-all
       - conventional-commits
       - repo-gates
@@ -670,33 +722,13 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Check the needed jobs
         env:
           NEEDS: ${{ toJSON(needs) }}
           EVENT: ${{ github.event_name }}
-        run: |
-          set -euo pipefail
-          # A fork pull request cannot pull dhi.io: its skipped image job fails with the documented
-          # reason and the merge path, not as a generic skip.
-          if [[ "$(jq -r '.credentials.outputs.pull // ""' <<<"${NEEDS}")" == "false" ]]; then
-            echo "::error title=Fork pull request::The image job was skipped because a pull request from a fork gets no dhi.io credentials. Merge it through a replacement pull request (docs/internal/release.md, Required Checks and Fork Pull Requests)."
-            exit 1
-          fi
-          failed="$(jq -r --arg event "${EVENT}" '
-            to_entries[]
-            | select(.value.result != "success")
-            | select(
-                (
-                  $event != "pull_request"
-                  and .key == "conventional-commits"
-                  and .value.result == "skipped"
-                ) | not
-              )
-            | "\(.key): \(.value.result)"
-          ' <<<"${NEEDS}")"
-          if [[ -n "${failed}" ]]; then
-            echo "::error::Needed jobs did not succeed:"
-            echo "${failed}"
-            exit 1
-          fi
-          echo "Every needed job succeeded."
+        run: scripts/ci-result.sh
