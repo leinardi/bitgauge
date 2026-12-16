@@ -24,9 +24,12 @@
 // 4); Continuous takes its direction and run length, which the link carries; a single setting
 // resets to its default, and Reset all asks first. The stored settings outlive
 // a reload, and the next run uses them unless the URL of a page load overrides them for that load.
-// axe checks each state once its transitions have settled.
+// axe checks each state once its transitions have settled. The Settings link carries URL
+// overrides without storing them (QA-136), and Reset all clears the overrides with the stored
+// edits, on a phone in light and a desktop in dark (QA-139).
 
 import { expectAccessible } from './fixtures/axe'
+import { startServer } from './fixtures/server'
 import { expect, test } from './fixtures/test'
 
 // Additional locales get smoke coverage only; testing.md section 4 keeps the full matrices English-only.
@@ -184,5 +187,55 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     expect(name?.width).toBeGreaterThan(40)
     const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }))
     expect(scroll).toBeLessThanOrEqual(client)
+  })
+}
+
+test('the Settings link carries active overrides without persisting them (QA-136)', async ({ page }) => {
+  await page.goto('/settings?preset=extended&streams=2&cap=200MB&units=bytes&label=FromURL')
+  const link = page.getByTestId('share-url')
+  await expect(link).toHaveValue(/label=FromURL/)
+  const url = new URL(await link.inputValue())
+  expect(Object.fromEntries(url.searchParams)).toMatchObject({ preset: 'extended', streams: '2', cap: '200MB', units: 'bytes', label: 'FromURL' })
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bitgauge.settings.v1') ?? '{}'))).not.toMatchObject({ label: 'FromURL' })
+})
+
+for (const view of [{ width: 390, height: 844, theme: 'light' }, { width: 1440, height: 900, theme: 'dark' }]) {
+  test(`effective linked settings reset at ${view.width}px in ${view.theme} (QA-139)`, async ({ page }) => {
+    const server = await startServer({ BITGAUGE_TEST_DEFAULTS__PRESET: 'quick', BITGAUGE_TEST_DEFAULTS__UNITS: 'bytes' })
+    try {
+      await page.setViewportSize({ width: view.width, height: view.height })
+      await page.goto(`${server.url}/settings?preset=extended&streams=2&cap=200MB&units=bits&label=FromURL&theme=${view.theme}`)
+      const changed = page.locator('section[aria-labelledby="settings-changed"]')
+      await expect(changed.getByTestId('changed-preset')).toContainText('Extended')
+      await expect(changed.getByTestId('changed-label')).toContainText('FromURL')
+      await expect(changed.getByTestId('changed-download')).toHaveCount(0)
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bitgauge.settings.v1') ?? '{}'))).toEqual({})
+      await page.getByTestId('changed-dataCapBytes').getByRole('button').click()
+      await expect(page.getByTestId('changed-dataCapBytes')).toHaveCount(0)
+      await expect(page.getByTestId('changed-units').getByRole('button')).toBeFocused()
+      await expect(page.getByTestId('share-url')).not.toHaveValue(/cap=/)
+      await expect(page.getByTestId('share-url')).toHaveValue(/label=FromURL/)
+      await page.getByRole('button', { name: 'Reset all to defaults' }).click()
+      await expect(page.getByRole('alertdialog')).toContainText('Result label')
+      await page.getByRole('button', { name: 'Cancel', exact: true }).click()
+      await expect(page.getByTestId('changed-label')).toBeVisible()
+      // A stored edit alongside remaining URL overrides must appear in the same reset scope.
+      await page.getByLabel('Result label', { exact: true }).fill('Stored')
+      await page.getByLabel('Result label', { exact: true }).blur()
+      await expect(page.getByTestId('changed-label')).toContainText('Stored')
+      await page.reload()
+      await expect(page.getByTestId('changed-label')).toContainText('Stored')
+      await page.getByRole('button', { name: 'Reset all to defaults' }).click()
+      await page.getByRole('button', { name: 'Reset all', exact: true }).click()
+      await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+      await expect(page.getByTestId('preset-quick')).toHaveAttribute('aria-checked', 'true')
+      await expect(changed).toContainText('Everything is at its default')
+      expect(new URL(page.url()).search).toBe('')
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bitgauge.settings.v1') ?? '{}'))).toEqual({})
+      await page.reload()
+      await expect(changed).toContainText('Everything is at its default')
+    } finally {
+      await server.kill()
+    }
   })
 }

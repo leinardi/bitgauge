@@ -25,11 +25,12 @@
 // the other specs. The stopped run goes through a 100 Mbit/s link: over loopback, WebKit on a
 // two-CPU runner spends its main thread on a multi-Gbit download, so the page shows the 3 s before
 // the first rate only between updates seconds apart; the page itself presses Stop as that wait
-// appears, since a Playwright click can land after it.
+// appears, since a Playwright click can land after it. A Continuous run in either direction that
+// ends at its data cap is partial with Data cap reached, not an idle cancellation (QA-137).
 
 import { readFile } from 'node:fs/promises'
 
-import { validateResult } from '@/engine/messages'
+import { type Result, validateResult } from '@/engine/messages'
 
 import { expectAccessible } from './fixtures/axe'
 import { type Server, startServer } from './fixtures/server'
@@ -116,3 +117,36 @@ test('stops a Continuous download right after warm-up: partial, insufficient dat
   expect(result).toMatchObject({ status: 'partial', settings: { preset: 'continuous' }, download: { status: 'insufficient-data' }, upload: { status: 'skipped' } })
   expect(result).not.toHaveProperty('idle')
 })
+
+for (const direction of ['download', 'upload'] as const) {
+  test(`a cap-ended Continuous ${direction} is not an idle cancellation (QA-137)`, async ({ page }) => {
+    const server = await startServer()
+    try {
+      await page.goto(`${server.url}/?preset=continuous&test=${direction}&cap=50MB`)
+      await page.getByRole('button', { name: 'Start test' }).click()
+      await expect(page.getByTestId('keep-in-history')).toBeVisible({ timeout: 30_000 })
+      await expect(page.getByTestId('result-bar')).toContainText('Partial results are not saved')
+      await expect(page.getByTestId('result-summary')).toContainText('Data cap reached')
+      await expect(page.getByText('Data cap reached', { exact: true })).toBeVisible()
+      await expect(page.getByText('Test cancelled during latency', { exact: true })).toHaveCount(0)
+      await expect(page.getByTestId('result-summary')).not.toContainText('cancelled during latency')
+      const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download JSON' }).click()])
+      const result = (JSON.parse(await readFile(await file.path(), 'utf8')) as { results: Result[] }).results[0]!
+      expect(result.status).toBe('partial')
+      expect(result[direction]?.status).toBe('insufficient-data')
+      expect(result[direction]?.events).toContainEqual(expect.objectContaining({ code: 'data-cap' }))
+      expect(result.notices).toContainEqual({ code: 'data-cap-reached', direction })
+      expect(result.notices.some((notice) => notice.code === 'stopped-early')).toBe(false)
+      await page.getByTestId('result-details').click()
+      await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible()
+      await expect(page.getByTestId('keep-in-history')).toBeVisible()
+      await expect(page.getByText('Data cap reached', { exact: true })).toBeVisible()
+      await page.goBack()
+      await expect(page.getByTestId('result-bar')).toBeVisible()
+      await expect(page.getByTestId('keep-in-history')).toBeVisible()
+      await expect(page.getByText('Test cancelled during latency', { exact: true })).toHaveCount(0)
+    } finally {
+      await server.kill()
+    }
+  })
+}
