@@ -59,28 +59,25 @@ The image is for `linux/amd64` and `linux/arm64`, and the tag `0` follows the la
 release. The [compose example](deployments/examples/compose-alone/compose.yaml) adds a read-only
 root filesystem, dropped capabilities and a health check, and each
 [release](https://github.com/leinardi/bitgauge/releases/latest) also attaches static binaries.
-[Getting started](docs/getting-started.md) covers both, and
-[Verifying releases](docs/verifying-releases.md) how to check an image or a binary before you run
-it.
+[Getting started][getting-started] covers both, and [Verifying releases][verifying-releases] how
+to check an image or a binary before you run it.
 
 ## 🚀 Usage
 
 Open `http://<host>:8080/` in a browser on the device you want to test, and press Start test. Every
 setting is a key in a YAML file or a `BITGAUGE_` environment variable
-([Configuration](docs/features/configuration.md)). For TLS and HTTP/2, put BitGauge behind your
-reverse proxy: [Deployment](docs/features/deployment-example.md) has Traefik, Caddy and nginx
-setups and what each proxy must not do.
+([Configuration][configuration]). For TLS and HTTP/2, put BitGauge behind your reverse proxy:
+[Deployment][deployment] has Traefik, Caddy and nginx setups and what each proxy must not do.
 
 ## 📖 Documentation
 
 The [documentation site](https://leinardi.github.io/bitgauge/) publishes everything below.
 
-- [Getting started](docs/getting-started.md): run the container or the binary, then configure.
-- [Feature specification](docs/features/README.md): product, measurement, protocol, architecture.
-- [Measurement methodology](docs/features/measurement.md): how every number is produced.
-- [Compatibility layers](docs/features/compatibility.md): OpenSpeedTest, LibreSpeed and
-  `networkQuality` clients.
-- [Credits](docs/credits.md): the projects BitGauge learns from.
+- [Getting started][getting-started]: run the container or the binary, then configure.
+- [Feature specification][spec]: product, measurement, protocol, architecture.
+- [Measurement methodology][measurement]: how every number is produced.
+- [Compatibility layers][compatibility]: OpenSpeedTest, LibreSpeed and `networkQuality` clients.
+- [Credits][credits]: the projects BitGauge learns from.
 - [Contributing](CONTRIBUTING.md), the [issue tracker](https://github.com/leinardi/bitgauge/issues)
   and [how releases are cut](RELEASING.md).
 
@@ -92,3 +89,12 @@ Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes.
 ## 📝 License
 
 Licensed under [GPL-3.0-or-later](LICENSE).
+
+[getting-started]: https://leinardi.github.io/bitgauge/getting-started/
+[verifying-releases]: https://leinardi.github.io/bitgauge/verifying-releases/
+[configuration]: https://leinardi.github.io/bitgauge/features/configuration/
+[deployment]: https://leinardi.github.io/bitgauge/features/deployment-example/
+[spec]: https://leinardi.github.io/bitgauge/features/
+[measurement]: https://leinardi.github.io/bitgauge/features/measurement/
+[compatibility]: https://leinardi.github.io/bitgauge/features/compatibility/
+[credits]: https://leinardi.github.io/bitgauge/credits/
