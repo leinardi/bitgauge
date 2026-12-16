@@ -561,12 +561,17 @@ jobs:
   # The accuracy harness is not part of CI: it takes up to two hours, so it runs by hand
   # (harness.yaml, workflow_dispatch, or make harness-ci) and before a release.
 
-  # Playwright end to end (testing.md section 4): the flows on Chromium, Firefox and WebKit
-  # against the binary built on the runner, so no image and no dhi.io. The browsers are cached per
-  # distribution version, architecture and lockfile and saved from main, where pull requests can
-  # restore them. WebKit binaries for different Ubuntu releases share a revision directory but
-  # link against different system libraries, so runner.os alone cannot identify their cache.
+  # Playwright end to end (testing.md section 4): the flows on Chromium, Firefox and WebKit, one
+  # job per browser, against the binary built on the runner, so no image and no dhi.io. Each leg
+  # installs only its browser, cached per browser, distribution version, architecture and lockfile
+  # and saved from main, where pull requests can restore it. WebKit binaries for different Ubuntu
+  # releases share a revision directory but link against different system libraries, so runner.os
+  # alone cannot identify their cache.
   e2e:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -584,13 +589,14 @@ jobs:
         run: rustup toolchain install --no-self-update
 
       # Its own key: the release-profile binary the tests start builds other units than the rust
-      # job.
+      # job. Every leg builds the same binary and restores the key; only the chromium leg saves it,
+      # so one job writes each key.
       - name: Cache the Rust build
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: ci
           key: e2e
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' && matrix.browser == 'chromium' }}
 
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -606,18 +612,20 @@ jobs:
           . /etc/os-release
           echo "id=${ID}-${VERSION_ID}" >>"${GITHUB_OUTPUT}"
 
-      - name: Restore the Playwright browsers
+      - name: Restore the Playwright browser
         id: browsers-restore
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ steps.browser-platform.outputs.id }}-${{ runner.arch }}-${{ hashFiles('web/package-lock.json') }}
+          key: playwright-${{ matrix.browser }}-${{ steps.browser-platform.outputs.id }}-${{ runner.arch }}-${{ hashFiles('web/package-lock.json') }}
 
-      # With the browsers restored, this installs only the system libraries they need.
-      - name: Install the Playwright browsers
-        run: npm --prefix web exec --no -- playwright install --with-deps chromium firefox webkit
+      # With the browser restored, this installs only the system libraries it needs.
+      - name: Install the Playwright browser
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: npm --prefix web exec --no -- playwright install --with-deps "${BROWSER}"
 
-      - name: Save the Playwright browsers
+      - name: Save the Playwright browser
         if: github.ref == 'refs/heads/main' && steps.browsers-restore.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -625,13 +633,15 @@ jobs:
           key: ${{ steps.browsers-restore.outputs.cache-primary-key }}
 
       - name: Run the end-to-end tests
-        run: make e2e
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: make e2e E2E_ARGS="--project=${BROWSER}"
 
       - name: Upload the Playwright report
         if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report-${{ github.run_attempt }}
+          name: playwright-report-${{ matrix.browser }}-${{ github.run_attempt }}
           path: |
             web/playwright-report/
             web/test-results/e2e/

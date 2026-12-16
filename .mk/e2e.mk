@@ -23,13 +23,15 @@ MK_LOCAL_E2E_INCLUDED := 1
 
 # End-to-end tests on Chromium, Firefox and WebKit (testing.md section 4), against the binary built
 # on the host -- no image, so no dhi.io credentials. With no spec the target fails and says why,
-# rather than passing on nothing.
+# rather than passing on nothing. E2E_ARGS goes to playwright test as it is, so CI runs one browser
+# per job with E2E_ARGS=--project=<browser>; empty runs all three.
 
 E2E_PORT ?= 18080
 # The specs run in parallel from one address, which the server's per-client stream limit counts as
 # one client (measurement.md section 4): room for six streams on each of the ten workers that
 # web/playwright.config.ts allows at most.
 E2E_MAX_STREAMS ?= 64
+E2E_ARGS ?=
 # make's wildcard reads ** as *, so it would miss a spec two folders down; find does not.
 E2E_SPECS := $(shell [ -d "$(REPO_ROOT)/web/e2e" ] && find "$(REPO_ROOT)/web/e2e" -name '*.spec.ts' -type f)
 # The binary under test: empty runs make build (the web app, then the release binary that embeds
@@ -50,7 +52,7 @@ else
 	  trap 'kill $$server' EXIT; \
 	  for _ in $$(seq 50); do "$(E2E_BIN)" healthcheck && break; sleep 0.2; done; \
 	  "$(E2E_BIN)" healthcheck || { echo "bitgauge did not become healthy" >&2; exit 1; }; \
-	  BITGAUGE_E2E_URL="http://127.0.0.1:$(E2E_PORT)" npm --prefix "$(REPO_ROOT)/web" run e2e
+	  BITGAUGE_E2E_URL="http://127.0.0.1:$(E2E_PORT)" npm --prefix "$(REPO_ROOT)/web" run e2e -- $(E2E_ARGS)
 endif
 
 # The browsers the end-to-end tests and `playwright cli` (the QA rounds' driver) share: both run on
