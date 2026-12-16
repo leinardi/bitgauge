@@ -24,8 +24,8 @@
 
 /// The browsers of exactly the `@playwright/test` version `web/package.json` pins; the client
 /// runs the harness driver from the mounted workspace inside it.
-pub const PLAYWRIGHT_IMAGE: &str = "mcr.microsoft.com/playwright:v1.65.1-noble\
-    @sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579";
+pub const PLAYWRIGHT_IMAGE: &str = "mcr.microsoft.com/playwright:v1.66.0-noble\
+    @sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe";
 /// The HTTP/1.1 proxy, also the one whose second entry point refuses WebSocket upgrades.
 pub const TRAEFIK_IMAGE: &str = "docker.io/library/traefik:v3.7.14\
     @sha256:575fa15b135078fe5e50aa847987d96dbddd7b093c172429618404df73f3fa7c";
