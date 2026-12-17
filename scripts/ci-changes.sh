@@ -19,7 +19,8 @@
 #
 #
 # Classifies the paths a pull request changes, for the changes job of ci.yaml (AGENTS.md, No gate
-# passes on nothing): reads one path per line on stdin and prints code=true|false and
+# passes on nothing): reads NUL-separated paths on stdin, as git diff -z --name-only prints them
+# (raw, never quoted, whatever characters they hold), and prints code=true|false and
 # deps=true|false, in the GITHUB_OUTPUT format.
 #
 # code=false only when every path is documentation that no skipped job reads: docs/ except the
@@ -37,7 +38,7 @@ set -euo pipefail
 code=false
 deps=false
 seen=false
-while IFS= read -r path || [[ -n "${path}" ]]; do
+while IFS= read -r -d '' path || [[ -n "${path}" ]]; do
   [[ -n "${path}" ]] || continue
   seen=true
   case "${path}" in

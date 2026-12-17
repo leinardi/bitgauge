@@ -63,15 +63,16 @@ gate CI runs.
 
 CI jobs that pull the `dhi.io` base images (the image build and its tests, the accuracy harness)
 need repository secrets, which a pull request from a fork never receives. Those jobs are skipped
-with a notice on every fork pull request that changes code, and the `ci-result` check fails; a
-pull request that changes only documentation needs no secrets and can pass. CI counts as code the
-documents its tests read (`README.md`, `docs/features/configuration.md` and
-`docs/features/security.md`) and the design snapshot (`docs/design_system/`), so a fork pull
-request that changes one of them takes the replacement path below. For the others, a
-maintainer pushes your commits unchanged, with their authorship preserved, to a branch of this
-repository and opens a replacement pull request that references yours; once it is green it is
-merged, and your pull request is closed with a link to it. This merge path is **unverified**: it
-has not yet been tested with a real fork from a second account. See
+with a notice on every fork pull request that changes code, and the `ci-result` check fails; a pull
+request that changes only documentation needs no secrets and can pass. Documentation, for CI
+(`scripts/ci-changes.sh`), is the Markdown at the root, `docs/`, `.agents/`, the Markdown under
+`.github/` and `LICENSE`, except the documents its tests read (`README.md`,
+`docs/features/configuration.md` and `docs/features/security.md`) and the design snapshot
+(`docs/design_system/`). Every other path, Markdown elsewhere included, counts as code. For a pull
+request that changes code, a maintainer pushes your commits unchanged, with their authorship
+preserved, to a branch of this repository and opens a replacement pull request that references
+yours; once it is green it is merged, and your pull request is closed with a link to it. This merge
+path is **unverified**: it has not yet been tested with a real fork from a second account. See
 [`docs/internal/release.md`](docs/internal/release.md#required-checks-and-fork-pull-requests).
 
 ## Commit Messages

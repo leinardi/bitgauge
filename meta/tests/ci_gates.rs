@@ -29,7 +29,8 @@ use std::process::{Command, Stdio};
 use regex::Regex;
 use serde_json::{Map, Value, json};
 
-/// What `ci-changes.sh` prints for `paths`, one per line: `(code, deps)`.
+/// What `ci-changes.sh` prints for `paths`, each ended by a NUL as `git diff -z` ends them:
+/// `(code, deps)`.
 fn classify(paths: &[&str]) -> (bool, bool) {
     let script = meta::repo().path("scripts/ci-changes.sh");
     let mut child = Command::new("bash")
@@ -44,7 +45,7 @@ fn classify(paths: &[&str]) -> (bool, bool) {
         .take()
         .unwrap_or_else(|| panic!("no stdin for {}", script.display()));
     for path in paths {
-        writeln!(stdin, "{path}").unwrap_or_else(|error| panic!("write {path}: {error}"));
+        write!(stdin, "{path}\0").unwrap_or_else(|error| panic!("write {path}: {error}"));
     }
     drop(stdin);
     let output = child
@@ -78,6 +79,12 @@ fn the_classifier_runs_code_jobs_unless_only_documentation_changed() {
                 "docs/internal/release.md",
                 "AGENTS.md",
             ][..],
+            false,
+            false,
+        ),
+        (
+            "documentation with characters git would quote",
+            &["docs/internal/qa/naïve \"notes\".md"][..],
             false,
             false,
         ),
