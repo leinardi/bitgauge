@@ -312,6 +312,16 @@ up by itself, or a newer tag, which Dependabot proposes; until it ships, a revie
 purls it was found in, with a statement saying why and an expiry date Trivy enforces. When an entry
 expires, bump what carries the fix if it is out, otherwise extend the date with a fresh reason.
 
+The [scheduled scan](#scheduled-scan) does the routine part. Once an entry expires within ten days,
+its `ignorefile` job (gh-composite-actions' `trivyignore-refresh`, weekly, on `main` only) scans
+both platform images of `:latest` and of the Dockerfile's base (`dhi.io/static`, its tag resolved
+to a digest) with the latest Trivy, without the ignore file. It then opens a pull request that drops
+the entries no image needs any more and extends the rest by 30 days; it never adds an entry or
+narrows one's paths or purls. Review it (a statement may name an outdated version) and merge it.
+The pull request also lists the findings the refreshed file leaves uncovered. It is opened with a
+GitHub App token ([One-Time Setup](#one-time-setup)), since one opened with `GITHUB_TOKEN` starts no
+`pull_request` workflow and `ci-result` would never report on it.
+
 The binary is not built with `cargo auditable`, so Trivy cannot see its crates, nor the SPA's npm
 packages; `make audit-deps` (cargo-deny and `npm audit`), in the `audit` job and CI, is the check
 for them.
@@ -473,7 +483,8 @@ A release is scanned once, when it is built, but vulnerabilities keep being publ
 scans each platform image by its own digest with the release's gate (`trivy-gate`, the latest
 Trivy, the same ignore file). Any finding fails the run. The published image is immutable, so the
 fix is a new release (for a base finding, on the base tag's newer rebuild), or a reviewed entry in
-the ignore file. It runs every Monday at 06:17 UTC, and by hand.
+the ignore file. On `main` only, the `ignorefile` job keeps those entries from lapsing
+([The Scan Gate](#the-scan-gate)). It runs every Monday at 06:17 UTC, and by hand.
 
 ## What the Workflows Trust
 
@@ -507,8 +518,10 @@ the top, and only the jobs that need more say so: the release job adds `contents
 `packages: write`, `id-token: write`, `attestations: write` and `actions: read`, in the `release`
 environment, and no build runs there: the `build` job compiles the SPA and the binaries with
 `contents: read` alone; `ci-green` adds `actions: read`; the reviewdog jobs in `ci.yaml` add
-`pull-requests: write`; the scheduled scan's image job adds `packages: read`; the warm-ups' prune
-jobs add `actions: write`. No checkout keeps credentials: the release passes the token to the git
+`pull-requests: write`; the scheduled scan's image and `ignorefile` jobs add `packages: read`; the
+warm-ups' prune jobs add `actions: write`. The `ignorefile` job writes through a GitHub App
+installation token instead, with contents and pull requests write, to push its branch and open its
+pull request. No checkout keeps credentials: the release passes the token to the git
 commands that need it, step by step.
 
 **Caches.** The release's Rust build cache is its own (`prefix-key: release`) and its npm cache is
@@ -615,8 +628,8 @@ several pieces are limited on a private one:
    `DHI_TOKEN` in three places:
    - the **release** job: an Actions secret, best **on the environment**, so only a job that passed
      the environment's rules reads it;
-   - CI's `image` job and `harness.yaml`, which run outside the environment: a repository Actions
-     secret;
+   - CI's `image` job, `harness.yaml` and the scheduled scan's `ignorefile` job, which run outside
+     the environment: a repository Actions secret;
    - **Dependabot**, which does not see Actions secrets: both to update the bases (the `dhi`
      registry in `.github/dependabot.yml`) and for CI on its pull requests.
 
@@ -639,6 +652,11 @@ several pieces are limited on a private one:
    `ghcr.io/leinardi/bitgauge`, already linked to the repository because a repository workflow
    pushed it. New packages are private, so set its visibility to public; until then nobody else can
    pull the image.
+8. **The pull request token.** The scheduled scan's `ignorefile` job opens its pull requests as a
+   GitHub App, so that CI runs on them. Install the App on this repository with contents and pull
+   requests write, and name it with the repository variable `TRIVYIGNORE_APP_CLIENT_ID` (its client
+   ID) and the repository secret `TRIVYIGNORE_APP_PRIVATE_KEY` (a private key of the App). Until
+   both are set, the job fails on every run.
 
 ### Bumping the Rust Toolchain
 
