@@ -68,6 +68,7 @@ code,deps  .dockerignore
 code,deps  .editorconfig
 code,deps  .fallowrc.json
 code,deps  .gitignore
+code,deps  .license-headers.conf
 code,deps  .markdownlint-cli2.yaml
 code,deps  .parity-baseline
 code,deps  .pre-commit-config.yaml
