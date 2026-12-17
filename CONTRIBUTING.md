@@ -37,8 +37,8 @@ The build, test and lint commands are listed by `make help`, and with what each 
 in [AGENTS.md](AGENTS.md#common-commands).
 
 They need the Rust toolchain (`rustup` installs the pinned one), Node.js 24, `pre-commit`,
-`rsync` and `jq`, which `scripts/image-test.sh` uses. `rsync` is for the Rust
-checks too: `make web-build` syncs the built SPA with it, and the meta-tests (`make rust-test`,
+`rsync` and `jq`. `jq` is for `scripts/image-test.sh`. `rsync` is for the Rust
+checks: `make web-build` syncs the built SPA with it, and the meta-tests (`make rust-test`,
 `make verify-rust` and the hooks) run that sync.
 
 `make docker-build`, `make rust-test-image`, `make image-build-prebuilt` and the accuracy harness
@@ -65,10 +65,11 @@ CI jobs that pull the `dhi.io` base images (the image build and its tests, the a
 need repository secrets, which a pull request from a fork never receives. Those jobs are skipped
 with a notice on every fork pull request that changes code, and the `ci-result` check fails; a pull
 request that changes only documentation needs no secrets and can pass. Documentation, for CI
-(`.github/ci-changes.rules`), is the Markdown at the root, `docs/`, `.agents/`, the Markdown under
-`.github/` and `LICENSE`, except the documents its tests read (`README.md`,
-`docs/features/configuration.md` and `docs/features/security.md`) and the design snapshot
-(`docs/design_system/`). Every other path, Markdown elsewhere included, counts as code. For a pull
+(`.github/ci-changes.rules`), is `AGENTS.md`, `CONTRIBUTING.md`, `RELEASING.md`, `SECURITY.md` and
+`LICENSE` at the root, `docs/`, `.agents/` and the Markdown under `.github/`, except two documents
+its tests read (`docs/features/configuration.md` and `docs/features/security.md`) and the design
+snapshot (`docs/design_system/`). Every other path counts as code, `README.md` and a new Markdown
+file at the root included. For a pull
 request that changes code, a maintainer pushes your commits unchanged, with their authorship
 preserved, to a branch of this repository and opens a replacement pull request that references
 yours; once it is green it is merged, and your pull request is closed with a link to it. This merge

@@ -418,10 +418,10 @@ jobs:
       contents: read
 
   # cargo deny over the workspace's graph and npm audit of web/ (build-packaging.md section 4), at
-  # the release the release's audit job runs. Only on a pull request that changes a dependency file
-  # or this audit (.github/ci-changes.rules, deps): an advisory published for an untouched
-  # dependency is found by the weekly scheduled-scan.yaml and the release's own audit, not by an
-  # unrelated pull request.
+  # the release the release's audit job runs. Only on a pull request whose paths set deps in
+  # .github/ci-changes.rules: the audit's inputs, and any path the rules do not know to be apart
+  # from them. An advisory published for an untouched dependency is found by the weekly
+  # scheduled-scan.yaml and the release's own audit, not by an ordinary pull request.
   audit:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.deps != 'false' }}
