@@ -17,182 +17,215 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-//! The two scripts that decide which CI jobs a run needs (AGENTS.md, No gate passes on nothing),
-//! run on tables: `scripts/ci-changes.sh`, the `changes` job's classifier, and
-//! `scripts/ci-result.sh`, `ci-result`'s decision. A skip is a gate that checks nothing, so the
-//! logic that allows one is tested like any other gate. Both scripts run under bash; the second
-//! needs jq, as on the runner.
-
-use std::io::Write as _;
-use std::process::{Command, Stdio};
+//! Which CI jobs a change may skip (AGENTS.md, No gate passes on nothing), and the gates that stand
+//! for them: the rules that decide it (`.github/ci-changes.rules`), and `ci.yaml`'s wiring to
+//! gh-composite-actions' `ci-changes` and `ci-result`. A skip is allowed only on an explicit
+//! `false`; anything that cannot be judged runs every check. The checks are `repo_meta::ci`'s, which
+//! holds their negative controls; the ones here show that each reads this repository's own files.
+//! BitGauge's own are the documents its code reads, and the reason a fork's pull request fails.
 
 use regex::Regex;
-use serde_json::{Map, Value, json};
+use repo_meta::ci::{
+    AuditSplit, ChangeRules, CiGates, CiWiring, JobSkip, Output, cache_problems, python_problems,
+};
+use repo_meta::yaml::{self, Value};
+use repo_meta::{Problem, report, strings};
 
-/// What `ci-changes.sh` prints for `paths`, each ended by a NUL as `git diff -z` ends them:
-/// `(code, deps)`.
-fn classify(paths: &[&str]) -> (bool, bool) {
-    let script = meta::repo().path("scripts/ci-changes.sh");
-    let mut child = Command::new("bash")
-        .arg(&script)
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .unwrap_or_else(|error| panic!("run {}: {error}", script.display()));
-    let mut stdin = child
-        .stdin
-        .take()
-        .unwrap_or_else(|| panic!("no stdin for {}", script.display()));
-    for path in paths {
-        write!(stdin, "{path}\0").unwrap_or_else(|error| panic!("write {path}: {error}"));
+const CI: &str = ".github/workflows/ci.yaml";
+const WARM_UP: &str = ".github/workflows/pre-commit-warmup.yaml";
+const RULES: &str = ".github/ci-changes.rules";
+const HOOKS: &str = ".pre-commit-config.yaml";
+
+/// What `make audit-deps` reads or runs beside cargo-deny's own inputs, which `ChangeRules` knows.
+const AUDIT_INPUTS: &[&str] = &[
+    CI,
+    "deny-shipped.toml",
+    "web/.npmrc",
+    "web/package-lock.json",
+    "web/package.json",
+];
+
+/// The reviewdog jobs: annotation only, not needed by ci-result.
+const ANNOTATE_ONLY: &[&str] = &[
+    "actionlint",
+    "pre-commit-hooks",
+    "markdownlint",
+    "shellcheck",
+    "yamllint",
+];
+
+const GATES: CiGates<'static> = CiGates {
+    result_job: "ci-result",
+    pre_commit_job: "pre-commit-all",
+    annotate_only: ANNOTATE_ONLY,
+    skipped_hook_runners: &[
+        ("meta-tests", "repo-gates"),
+        ("cargo-test", "rust"),
+        ("cargo-deny", "rust"),
+        ("cargo-deny-shipped", "rust"),
+        ("audit-deps-web", "audit"),
+    ],
+};
+
+const WIRING: CiWiring<'static> = CiWiring {
+    file: CI,
+    result_job: "ci-result",
+    changes_job: "changes",
+    annotate_only: ANNOTATE_ONLY,
+    skips: &[
+        JobSkip::non_pr("conventional-commits"),
+        JobSkip::unneeded("rust", Output::Code),
+        JobSkip::unneeded("web", Output::Code),
+        JobSkip::unneeded("credentials", Output::Code),
+        // A fork's pull request gets no dhi.io credentials: image is skipped and the verdict fails.
+        JobSkip::unneeded("image", Output::Code).and("needs.credentials.outputs.pull == 'true'"),
+        JobSkip::unneeded("e2e", Output::Code),
+        JobSkip::unneeded("audit", Output::Deps),
+    ],
+};
+
+const AUDIT: AuditSplit<'static> = AuditSplit {
+    file: CI,
+    offline_job: "rust",
+    audit_job: "audit",
+    audit_command: "make audit-deps",
+};
+
+fn parse(file: &str, content: &str) -> Value {
+    yaml::parse(file, content).unwrap_or_else(|problem| panic!("{problem}"))
+}
+
+/// A verdict that does not say why a fork's pull request fails: its maintainer has to merge it
+/// another way (docs/internal/release.md, Required Checks and Fork Pull Requests), which a bare
+/// `image: skipped` does not tell. The message comes before the verdict, whose failure would skip it.
+fn fork_problems(ci: &Value) -> Vec<Problem> {
+    let first = &ci["jobs"]["ci-result"]["steps"][0];
+    let explains = first["if"] == "needs.credentials.outputs.pull == 'false'"
+        && first["run"]
+            .as_str()
+            .is_some_and(|run| run.starts_with("echo \"::error title=Fork pull request::"));
+    if explains {
+        return Vec::new();
     }
-    drop(stdin);
-    let output = child
-        .wait_with_output()
-        .unwrap_or_else(|error| panic!("wait for {}: {error}", script.display()));
-    let stdout = String::from_utf8_lossy(&output.stdout);
-    assert!(
-        output.status.success(),
-        "ci-changes.sh failed on {paths:?}: {}{}",
-        stdout,
-        String::from_utf8_lossy(&output.stderr)
+    vec![Problem::at(
+        CI,
+        "ci-result does not first explain the failure of a fork's pull request",
+    )]
+}
+
+/// Every problem of the workflow, given its text, with the repository's other files.
+fn problems(ci: &str) -> Vec<Problem> {
+    let repo = meta::repo();
+    let ci = parse(CI, ci);
+    let warm_up = parse(WARM_UP, &repo.read(WARM_UP));
+    let hooks = yaml::pre_commit_hooks(HOOKS, &parse(HOOKS, &repo.read(HOOKS)))
+        .unwrap_or_else(|problem| panic!("{problem}"));
+    let mut problems = WIRING.problems(&ci);
+    problems.extend(GATES.skip_problems(&yaml::jobs(&ci), &hooks));
+    problems.extend(AUDIT.problems(&ci));
+    problems.extend(cache_problems(&[(CI, &ci)]));
+    problems.extend(python_problems(&[(CI, &ci), (WARM_UP, &warm_up)]));
+    problems.extend(fork_problems(&ci));
+    problems
+}
+
+#[test]
+fn the_workflow_skips_only_on_the_decision() {
+    let problems = problems(&meta::repo().read(CI));
+    assert!(problems.is_empty(), "{}", report(&problems));
+}
+
+/// Negative control: one alteration of the real workflow per check, each found for its own reason.
+#[test]
+fn the_checks_read_the_real_workflow() {
+    let ci = meta::repo().read(CI);
+    for (from, to, want) in [
+        (
+            "rust,web,credentials,image,e2e:code",
+            "rust,credentials,image,e2e:code",
+            "ci-result accepts the skips",
+        ),
+        (
+            " && needs.credentials.outputs.pull == 'true'",
+            "",
+            "image does not run if:",
+        ),
+        (
+            "SKIP: meta-tests,",
+            "SKIP: meta-tests,cargo-nothing,",
+            "skips cargo-nothing, which is no hook",
+        ),
+        (
+            "run: make rust-deny-offline",
+            "run: make rust-deny",
+            "rust reads the advisories, which only audit may",
+        ),
+        (
+            "shared-key: ci-static",
+            "shared-key: ci-e2e",
+            "the Rust cache ci-e2e has more than one writer",
+        ),
+        (
+            " && matrix.browser == 'chromium'",
+            "",
+            "every leg of e2e's matrix saves the Rust cache ci-e2e",
+        ),
+        (
+            "python-version: \"",
+            "python-version: \"9",
+            "Python is not one value",
+        ),
+        (
+            "needs.credentials.outputs.pull == 'false'",
+            "needs.credentials.outputs.pull == 'no'",
+            "does not first explain the failure of a fork's pull request",
+        ),
+    ] {
+        let altered = ci.replacen(from, to, 1);
+        assert_ne!(altered, ci, "{from:?} is gone");
+        let problems = strings(&problems(&altered));
+        assert!(
+            problems.iter().any(|problem| problem.contains(want)),
+            "{from:?} -> {to:?}: {problems:#?}"
+        );
+    }
+}
+
+fn parse_rules(content: &str) -> ChangeRules {
+    ChangeRules::parse(RULES, content).unwrap_or_else(|problem| panic!("{problem}"))
+}
+
+#[test]
+fn every_tracked_file_has_a_rule() {
+    let repo = meta::repo();
+    let content = repo.read(RULES);
+    let rules = parse_rules(&content);
+    let problems = rules.problems(&repo.tracked(&[]), AUDIT_INPUTS);
+    assert!(problems.is_empty(), "{}", report(&problems));
+    let (none, code, both): (&[Output], &[Output], &[Output]) =
+        (&[], &[Output::Code], &[Output::Code, Output::Deps]);
+    for (path, needed) in [
+        ("docs/features/measurement.md", Some(none)),
+        ("AGENTS.md", Some(none)),
+        (".github/PULL_REQUEST_TEMPLATE.md", Some(none)),
+        ("docs/design_system/tokens.css", Some(code)),
+        ("web/e2e/README.md", Some(code)),
+        ("web/src/App.vue", Some(code)),
+        ("deployments/docker/Dockerfile", Some(code)),
+        ("web/vite.config.ts", Some(both)),
+        ("something-new", None),
+        ("new-directory/README.md", None),
+    ] {
+        assert_eq!(rules.outputs(path), needed, "{path}");
+    }
+
+    // Negative control: an npm input that is no audit input any more.
+    let altered = content.replacen("code,deps  web/.npmrc", "code       web/.npmrc", 1);
+    assert_ne!(altered, content, "the web/.npmrc rule is gone");
+    assert_eq!(
+        strings(&parse_rules(&altered).problems(&repo.tracked(&[]), AUDIT_INPUTS)).len(),
+        1
     );
-    let flag = |name: &str| match stdout
-        .lines()
-        .find_map(|line| line.strip_prefix(&format!("{name}=")))
-    {
-        Some("true") => true,
-        Some("false") => false,
-        other => panic!("ci-changes.sh printed {name}={other:?} for {paths:?}:\n{stdout}"),
-    };
-    (flag("code"), flag("deps"))
-}
-
-#[test]
-fn the_classifier_runs_code_jobs_unless_only_documentation_changed() {
-    for (name, paths, code, deps) in [
-        (
-            "documentation only",
-            &[
-                "docs/features/measurement.md",
-                "docs/internal/release.md",
-                "AGENTS.md",
-            ][..],
-            false,
-            false,
-        ),
-        (
-            "documentation with characters git would quote",
-            &["docs/internal/qa/naïve \"notes\".md"][..],
-            false,
-            false,
-        ),
-        (
-            "the other documentation",
-            &[
-                ".agents/skills/qa-round/SKILL.md",
-                ".github/PULL_REQUEST_TEMPLATE.md",
-                "LICENSE",
-                "docs/assets/favicon.svg",
-            ][..],
-            false,
-            false,
-        ),
-        (
-            "documentation and one Rust file",
-            &["docs/features/measurement.md", "src/main.rs"][..],
-            true,
-            false,
-        ),
-        (
-            "a source file moved into docs/, both ends listed",
-            &["web/src/lib/links.ts", "docs/internal/links.ts"][..],
-            true,
-            false,
-        ),
-        ("a deletion", &["scripts/idle-measure.sh"][..], true, false),
-        ("an unknown path", &["something-new"][..], true, true),
-        (
-            "an unknown web file",
-            &["web/vite.config.ts"][..],
-            true,
-            true,
-        ),
-        (
-            "Markdown below an unknown folder",
-            &["web/e2e/README.md"][..],
-            true,
-            false,
-        ),
-        (
-            "the design snapshot",
-            &["docs/design_system/tokens.css"][..],
-            true,
-            false,
-        ),
-        (
-            "a document a Rust test reads",
-            &["docs/features/configuration.md"][..],
-            true,
-            false,
-        ),
-        ("no path at all", &[][..], true, true),
-        ("an empty line only", &[""][..], true, true),
-    ] {
-        assert_eq!(classify(paths), (code, deps), "{name}: {paths:?}");
-    }
-}
-
-#[test]
-fn the_classifier_runs_the_audit_when_its_inputs_or_an_unknown_path_change() {
-    for (name, paths, code, deps) in [
-        ("the lockfile only", &["Cargo.lock"][..], true, true),
-        (
-            "the web lockfile",
-            &["web/package-lock.json"][..],
-            true,
-            true,
-        ),
-        ("a member manifest", &["meta/Cargo.toml"][..], true, true),
-        (
-            "a cargo-deny config",
-            &["deny-shipped.toml"][..],
-            true,
-            true,
-        ),
-        ("the audit target", &[".mk/audit-deps.mk"][..], true, true),
-        ("the rust-deny target", &[".mk/rust.mk"][..], true, true),
-        ("another make fragment", &[".mk/e2e.mk"][..], true, true),
-        ("the Makefile", &["Makefile"][..], true, true),
-        (
-            "the mk-common bootstrap",
-            &["scripts/bootstrap-mk-common.sh"][..],
-            true,
-            true,
-        ),
-        ("the toolchain", &["rust-toolchain.toml"][..], true, true),
-        ("the npm configuration", &["web/.npmrc"][..], true, true),
-        (
-            "code the audit does not read",
-            &[
-                "src/main.rs",
-                "web/src/App.vue",
-                "testenv/src/lib.rs",
-                "scripts/image-test.sh",
-            ][..],
-            true,
-            false,
-        ),
-        (
-            "this workflow",
-            &[".github/workflows/ci.yaml"][..],
-            true,
-            true,
-        ),
-    ] {
-        assert_eq!(classify(paths), (code, deps), "{name}: {paths:?}");
-    }
 }
 
 /// Every Markdown path a source file that a skippable job runs quotes (a test reading a
@@ -245,208 +278,33 @@ fn documents_the_code_reads_are_code() {
     ] {
         assert!(
             documents.iter().any(|(_, document)| document == known),
-            "no source file quotes {known}; the scan finds nothing, or the classifier's list is stale"
+            "no source file quotes {known}; the scan finds nothing, or the rules are stale"
         );
     }
-    let missed: Vec<String> = documents
-        .iter()
-        .filter(|(_, document)| !classify(&[document.as_str()]).0)
-        .map(|(path, document)| format!("{path} reads {document}"))
-        .collect();
-    assert!(
-        missed.is_empty(),
-        "ci-changes.sh classifies these documents as documentation, so a change to one alone would \
-         skip the job that reads it; list them as code there:\n{}",
-        missed.join("\n")
-    );
-}
-
-/// The jobs `ci-result` needs, beside `changes`.
-const JOBS: [&str; 9] = [
-    "pre-commit-all",
-    "conventional-commits",
-    "repo-gates",
-    "rust",
-    "audit",
-    "web",
-    "credentials",
-    "image",
-    "e2e",
-];
-
-/// A needs context: every job succeeded, `changes` with `code` and `deps`, `credentials` with
-/// `pull=true`.
-fn needs(code: &str, deps: &str) -> Map<String, Value> {
-    let mut needs = Map::new();
-    needs.insert(
-        "changes".to_owned(),
-        json!({"result": "success", "outputs": {"code": code, "deps": deps}}),
-    );
-    for job in JOBS {
-        needs.insert(job.to_owned(), json!({"result": "success", "outputs": {}}));
-    }
-    needs.insert(
-        "credentials".to_owned(),
-        json!({"result": "success", "outputs": {"pull": "true"}}),
-    );
-    needs
-}
-
-/// `needs` with each of `jobs` given `result` and no outputs.
-fn with(mut needs: Map<String, Value>, jobs: &[&str], result: &str) -> Map<String, Value> {
-    for job in jobs {
-        needs.insert((*job).to_owned(), json!({"result": result, "outputs": {}}));
-    }
-    needs
-}
-
-/// Whether `ci-result.sh` passes `needs` on `event`, and what it printed.
-fn aggregate(needs: &Map<String, Value>, event: &str) -> (bool, String) {
-    let script = meta::repo().path("scripts/ci-result.sh");
-    let output = Command::new("bash")
-        .arg(&script)
-        .env("NEEDS", Value::Object(needs.clone()).to_string())
-        .env("EVENT", event)
-        .output()
-        .unwrap_or_else(|error| panic!("run {}: {error}", script.display()));
-    let printed = format!(
-        "{}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr)
-    );
-    (output.status.success(), printed)
-}
-
-const CODE_JOBS: [&str; 5] = ["rust", "web", "credentials", "image", "e2e"];
-
-/// `needs` of a fork pull request: no dhi.io credentials, so image skipped, and audit skipped.
-fn fork(code: &str) -> Map<String, Value> {
-    let skipped: &[&str] = if code == "true" {
-        &["audit", "image"]
-    } else {
-        &["audit", "rust", "web", "credentials", "image", "e2e"]
+    let missed = |content: &str| -> Vec<String> {
+        let rules = parse_rules(content);
+        documents
+            .iter()
+            .filter(|(_, document)| {
+                rules
+                    .outputs(document)
+                    .is_some_and(|outputs| !outputs.contains(&Output::Code))
+            })
+            .map(|(path, document)| format!("{path} reads {document}"))
+            .collect()
     };
-    let mut needs = with(needs(code, "false"), skipped, "skipped");
-    if code == "true" {
-        needs.insert(
-            "credentials".to_owned(),
-            json!({"result": "success", "outputs": {"pull": "false"}}),
-        );
-    }
-    needs
-}
-
-/// Asserts that `ci-result.sh` passes or fails each case.
-fn check(cases: Vec<(&str, Map<String, Value>, &str)>, expected: bool) {
-    for (name, needs, event) in cases {
-        let (passed, printed) = aggregate(&needs, event);
-        assert_eq!(passed, expected, "{name} ({event}):\n{printed}");
-    }
-}
-
-#[test]
-fn ci_result_passes_the_skips_the_run_asked_for() {
-    check(
-        vec![
-            ("every job succeeded", needs("true", "true"), "pull_request"),
-            (
-                "documentation only: the code jobs and audit skipped",
-                with(
-                    with(needs("false", "false"), &CODE_JOBS, "skipped"),
-                    &["audit"],
-                    "skipped",
-                ),
-                "pull_request",
-            ),
-            (
-                "no dependency change: audit skipped",
-                with(needs("true", "false"), &["audit"], "skipped"),
-                "pull_request",
-            ),
-            (
-                "a push: audit and conventional-commits skipped",
-                with(
-                    needs("true", "false"),
-                    &["audit", "conventional-commits"],
-                    "skipped",
-                ),
-                "push",
-            ),
-            (
-                "a fork pull request changing only documentation",
-                fork("false"),
-                "pull_request",
-            ),
-        ],
-        true,
-    );
-}
-
-#[test]
-fn ci_result_fails_every_other_skip_and_every_failure() {
-    let mut no_outputs = needs("true", "true");
-    no_outputs.insert(
-        "changes".to_owned(),
-        json!({"result": "success", "outputs": {}}),
-    );
-    check(
-        vec![
-            (
-                "a code change with the code jobs skipped",
-                with(needs("true", "false"), &CODE_JOBS, "skipped"),
-                "pull_request",
-            ),
-            (
-                "a dependency change with audit skipped",
-                with(needs("true", "true"), &["audit"], "skipped"),
-                "pull_request",
-            ),
-            (
-                "a pull request with conventional-commits skipped",
-                with(needs("true", "true"), &["conventional-commits"], "skipped"),
-                "pull_request",
-            ),
-            (
-                "pre-commit-all skipped, which no run allows",
-                with(needs("false", "false"), &["pre-commit-all"], "skipped"),
-                "pull_request",
-            ),
-            (
-                "a failure",
-                with(needs("true", "true"), &["e2e"], "failure"),
-                "pull_request",
-            ),
-            (
-                "a failure in a job a documentation change may skip",
-                with(needs("false", "false"), &["rust"], "failure"),
-                "pull_request",
-            ),
-            (
-                "a cancellation",
-                with(needs("true", "true"), &["image"], "cancelled"),
-                "push",
-            ),
-            (
-                "changes failed",
-                with(
-                    with(needs("false", "false"), &CODE_JOBS, "skipped"),
-                    &["changes"],
-                    "failure",
-                ),
-                "pull_request",
-            ),
-            ("changes left no outputs", no_outputs, "pull_request"),
-            (
-                "a fork pull request changing code",
-                fork("true"),
-                "pull_request",
-            ),
-        ],
-        false,
-    );
-    let (_, printed) = aggregate(&fork("true"), "pull_request");
+    let content = repo.read(RULES);
+    let found = missed(&content);
     assert!(
-        printed.contains("title=Fork pull request"),
-        "a fork pull request fails with its reason:\n{printed}"
+        found.is_empty(),
+        "{RULES} gives these documents no code, so a change to one alone would skip the job that \
+         reads it; give each a code rule there:\n{}",
+        found.join("\n")
     );
+
+    // Negative control: without its rule, a document a Rust test reads is documentation.
+    let rule = "code       docs/features/security.md\n";
+    let altered = content.replacen(rule, "", 1);
+    assert_ne!(altered, content, "{rule:?} is gone");
+    assert!(!missed(&altered).is_empty(), "the scan misses {rule:?}");
 }

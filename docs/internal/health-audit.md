@@ -35,12 +35,11 @@ make audit-deps
 ```
 
 That is the pinned cargo-deny (`cargo deny --workspace check`: `Cargo.lock` against the RustSec
-advisory database, plus the licenses, bans and sources of `deny.toml`), plus `npm audit
---audit-level=high` over the `web/` lockfile (`.mk/audit-deps.mk`). The commit hooks run the same
-targets only when a dependency file changes, and CI's `audit` job only on pull requests and pushes,
-so neither says anything about a CVE disclosed against a dependency nobody has touched. The
-scheduled scan does, once its schedule is restored ([going-public.md
-§3](history/going-public.md#3-restore-the-scheduled-scan)); this run is the one a person reads.
+advisory database, plus the licenses, bans and sources of `deny.toml`), plus
+`npm audit --audit-level=high` over the `web/` lockfile (`.mk/audit-deps.mk`). The commit hooks run
+the same targets only when a dependency file changes, and CI's `audit` job only on a pull request
+that changes a dependency input, so neither says anything about a CVE disclosed against a dependency
+nobody has touched. The weekly scheduled scan does; this run is the one a person reads.
 
 **Triage every finding.** Triage means one of three answers:
 

@@ -37,7 +37,7 @@ The build, test and lint commands are listed by `make help`, and with what each 
 in [AGENTS.md](AGENTS.md#common-commands).
 
 They need the Rust toolchain (`rustup` installs the pinned one), Node.js 24, `pre-commit`,
-`rsync` and `jq`, which the meta-tests use to run `scripts/ci-result.sh`. `rsync` is for the Rust
+`rsync` and `jq`, which `scripts/image-test.sh` uses. `rsync` is for the Rust
 checks too: `make web-build` syncs the built SPA with it, and the meta-tests (`make rust-test`,
 `make verify-rust` and the hooks) run that sync.
 
@@ -65,7 +65,7 @@ CI jobs that pull the `dhi.io` base images (the image build and its tests, the a
 need repository secrets, which a pull request from a fork never receives. Those jobs are skipped
 with a notice on every fork pull request that changes code, and the `ci-result` check fails; a pull
 request that changes only documentation needs no secrets and can pass. Documentation, for CI
-(`scripts/ci-changes.sh`), is the Markdown at the root, `docs/`, `.agents/`, the Markdown under
+(`.github/ci-changes.rules`), is the Markdown at the root, `docs/`, `.agents/`, the Markdown under
 `.github/` and `LICENSE`, except the documents its tests read (`README.md`,
 `docs/features/configuration.md` and `docs/features/security.md`) and the design snapshot
 (`docs/design_system/`). Every other path, Markdown elsewhere included, counts as code. For a pull

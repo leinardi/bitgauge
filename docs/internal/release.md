@@ -250,7 +250,7 @@ to the commit being released:
   vitest, the build, the dist URL allowlist and the engine chunk size), `repo-gates` (the
   meta-tests), `pre-commit-all` (every hook on every file) and `e2e` (Playwright on Chromium,
   Firefox and WebKit). A push run skips only `audit`, which runs on pull requests that change a
-  dependency file; the release runs its own `audit` job on the commit it releases, at release time.
+  dependency input; the release runs its own `audit` job on the commit it releases, at release time.
 - **The packaging was tested on that commit.** `ci-result` needs the `image` job, which runs on
   every push to `main` and every pull request that changes more than docs. It builds the SPA and
   the static binaries with `make rust-release-binaries`, the release's own make target, then the
@@ -497,14 +497,14 @@ commands that need it, step by step.
 
 **Caches.** The release's Rust build cache is its own (`prefix-key: release`) and its npm cache is
 setup-node's, both restored and saved only by this workflow, which runs on `main` only. CI's Rust
-caches (`shared-key: ci`) are saved only on `main`, by one job per key, so no pull request can seed
-a cache the release reads; the web cache (ESLint, vue-tsc and npm's download cache) is saved only by
-the main-only web warm-up, the pre-commit cache only by its warm-up, and the Playwright browsers only
-from `main`, keyed by distribution version, architecture and web lockfile so a runner OS upgrade
-cannot reuse a browser linked against the previous distribution's libraries.
-A cache only speeds the build: the binaries come from the lockfiles and the remapped,
-pinned toolchains either way, and a recovery checks them by SHA-256 against what was published. No
-image build uses a layer cache.
+caches (`shared-key: ci`, the `image` job's `ci-static` and the `e2e` job's `ci-e2e`) are saved only
+on `main`, by one job per key, so no pull request can seed a cache the release reads; the web cache
+(ESLint, vue-tsc and npm's download cache) is saved only by the main-only web warm-up, the
+pre-commit cache only by its warm-up, and the Playwright browsers only from `main`, keyed by
+distribution version, architecture and web lockfile so a runner OS upgrade cannot reuse a browser
+linked against the previous distribution's libraries. A cache only speeds the build: the binaries
+come from the lockfiles and the remapped, pinned toolchains either way, and a recovery checks them
+by SHA-256 against what was published. No image build uses a layer cache.
 
 A SHA pin fixes only the top-level ref, so the actions and reusable workflows the owner maintains
 (`leinardi/gh-composite-actions`, `leinardi/gha-pre-commit-reviewdog-actions`,
@@ -538,17 +538,19 @@ module of `stacks/github-repos/repos.tf`, never by hand or with `gh api`: the ru
 (pull requests only, no force push, no deletion) and the immutable `v*` tag ruleset. A change to
 either is a pull request there.
 
-The one required check is `ci-result`, set there as `default_branch_required_checks =
-["ci-result"]`. It needs every other job of `ci.yaml` (`changes`, `pre-commit-all`,
-`conventional-commits`, `repo-gates`, `rust`, `web`, `audit`, `credentials`, `image` and `e2e`; the
-accuracy harness is dispatched by hand) and fails unless each one succeeded or was skipped for a
-reason the run allows (`scripts/ci-result.sh`), so a new job becomes required by joining
-`ci-result`'s `needs`, not the ruleset. The `changes` job classifies a pull request's paths
-(`scripts/ci-changes.sh`): one that changes only documentation skips `rust`, `web`, `credentials`,
-`image` and `e2e`, and one that changes no dependency file skips `audit`; a path the script does not
-know runs everything. A push or a dispatch skips only `audit`. GitHub counts a skipped required job
-as passing, which is why the jobs themselves are not listed. The reviewdog annotation jobs are not
-needed by `ci-result`; they duplicate `pre-commit-all` as inline comments. The release does not
+The one required check is `ci-result`, set there as
+`default_branch_required_checks = ["ci-result"]`. It needs every other job of `ci.yaml` (`changes`,
+`pre-commit-all`, `conventional-commits`, `repo-gates`, `rust`, `web`, `audit`, `credentials`,
+`image` and `e2e`; the accuracy harness is dispatched by hand) and fails unless each one succeeded
+or was skipped for a reason the run allows (gh-composite-actions' `ci-result`), so a new job becomes
+required by joining `ci-result`'s `needs` and the `jobs` it passes the action, not the ruleset. The
+`changes` job classifies a pull request's paths with gh-composite-actions' `ci-changes` and the base
+commit's `.github/ci-changes.rules`: one that changes only documentation skips `rust`, `web`,
+`credentials`, `image` and `e2e`, and one that changes no dependency input skips `audit`; a path no
+rule matches, or a change of the rules themselves, runs everything (`meta/tests/ci_gates.rs` checks
+the rules and the wiring). A push or a dispatch skips only `audit`. GitHub counts a skipped required
+job as passing, which is why the jobs themselves are not listed. The reviewdog annotation jobs are
+not needed by `ci-result`; they duplicate `pre-commit-all` as inline comments. The release does not
 depend on the rule: it reads `ci-result` of the commit's `ci.yaml` push run itself
 (`require-ci-green`).
 
@@ -559,8 +561,8 @@ Jobs that pull `dhi.io` images (the image job, the accuracy harness, release and
 job) need a **trusted run**: a push to `main`, a schedule or dispatch, a pull request from a branch
 of this repository, or Dependabot. A pull request from a fork gets no secrets, so the image job is
 skipped with a notice, and `ci-result` fails on a fork pull request that changes code, whose image
-job was skipped: no gate passes on nothing. A documentation-only fork pull request needs no image
-job, so it can pass and be merged as it is. `pull_request_target` is never used.
+job was skipped, and says why: no gate passes on nothing. A documentation-only fork pull request
+needs no image job, so it can pass and be merged as it is. `pull_request_target` is never used.
 
 The only merge path for a fork pull request is then a **replacement pull request**: a maintainer
 pushes the fork's commits unchanged (authorship preserved) to a branch of this repository, opens a

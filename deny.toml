@@ -19,7 +19,9 @@
 # Adapted from swarm-scheduler-exporter/deny.toml at 722b8a3, MIT, Copyright (c) 2026 Roberto Leinardi
 #
 # cargo-deny: the dependency gate for the Rust workspace. `cargo deny --workspace check` runs every
-# section (the cargo-deny pre-commit hook on a manifest change, and the rust CI job).
+# section (the cargo-deny pre-commit hook on a manifest change, and make rust-deny in the audit CI
+# job, the scheduled scan and the release); the rust CI job runs every section but the advisories
+# (make rust-deny-offline).
 #
 # cargo-deny 0.20 leaves workspace members' dev-dependencies out of its graph (the rust-port-go
 # skill, section 5), so the licenses and advisories of the dev-only crates are not checked here;
@@ -31,11 +33,13 @@
 all-features = true
 
 [advisories]
-# Every vulnerability and unsound advisory fails; "unmaintained" fails for direct and transitive
-# crates alike unless ignored here by advisory ID, with a reason. An ignore written as
+# Every vulnerability fails; "unsound" and "unmaintained" advisories fail for direct and transitive
+# crates alike (cargo-deny's default for "unsound" reads only the workspace's direct dependencies)
+# unless ignored here by advisory ID, with a reason. An ignore written as
 # `{ crate = "name" }` would only ignore yanked versions, so none is.
 version = 2
 unmaintained = "all"
+unsound = "all"
 yanked = "deny"
 ignore = []
 

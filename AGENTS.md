@@ -67,8 +67,9 @@ every file. Beyond that, run what the hooks cannot:
   packaging path): `make rust-release-dist`, then `make image-build-test` (amd64, full tier)
   and, with QEMU, `make image-build-test IMAGE_PLATFORM=linux/arm64 IMAGE_TEST_TIER=reduced`. Pass
   the same `GIT_VERSION`, `GIT_COMMIT` and `BUILD_DATE` to every call.
-- `.github/workflows/**`: `make check` (actionlint) and the meta-tests; the release itself is first
-  exercised by a dry run ([`docs/internal/release.md`](docs/internal/release.md#dry-runs)).
+- `.github/workflows/**`, `.github/ci-changes.rules`: `make check` (actionlint) and the meta-tests;
+  the release itself is first exercised by a dry run
+  ([`docs/internal/release.md`](docs/internal/release.md#dry-runs)).
 - `web/e2e/**` or a flow change: `make e2e`.
 - `testenv/src/harness/**` or `testenv/tests/harness/**` runner changes:
   `make harness-ci BITGAUGE_TEST_IMPL=rust`
@@ -154,9 +155,12 @@ counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colo
 - **No gate passes on nothing:** a gate that runs must check something: no `--passWithNoTests`,
   `|| true`, `continue-on-error` or `if: false` (exceptions in `meta/tests/vacuous_flags.rs`).
   A job may be skipped when the changed paths cannot affect what it checks. The `changes` job of
-  `ci.yaml` is the one place that decides; it fails closed (a path it does not know runs
-  everything), and `ci-result` accepts a skip only when `changes` asked for it. Pushes to
-  `main` skip nothing but `audit`, which the release runs itself. Tests outside testenv's
+  `ci.yaml` is the one place that decides, with gh-composite-actions' `ci-changes` and the base
+  commit's `.github/ci-changes.rules`; it fails closed (a path no rule matches, a diff it cannot
+  establish or a change of the rules themselves runs everything), and `ci-result` accepts a skip
+  only on an explicit `false` from `changes`. A path under a `none` rule must be one no skipped job
+  reads, and a new top-level file needs a rule (`meta/tests/ci_gates.rs`). Pushes to `main` skip
+  nothing but `audit`, which the release runs itself. Tests outside testenv's
   `image` and `harness` features never need Docker.
 - **Lean release:** `release.yaml` re-runs no test. It requires `ci-result` green on the commit's
   push run (`require-ci-green`), audits alongside the build, builds the SPA and the binaries once
