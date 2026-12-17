@@ -43,7 +43,7 @@ Markdown) gets the invariants and passes below with the **same rigor**. For JS/T
 product cannot check for itself: the lint boundary (`meta/tests/test_support_boundary.rs`,
 `lint_inheritance.rs`, `compat_boundary.rs`, `deny-shipped.toml`), image and action pins, the
 no-egress layers (`testenv/src/netguard.rs`, `testenv/src/syscalltrace`), the Docker test
-environments (`testenv/src/env.rs`, `envid.rs`, `sweep.rs`), a `scripts/check-*.sh` and its driver.
+environments (`testenv/src/env.rs`, `envid.rs`, `sweep.rs`), a `scripts/check-*.sh`.
 Many of them run rust-common's `repo-meta` or `testenv-core` with BitGauge's parameters: review the
 parameters here, and a flaw in the shared check itself is fixed in rust-common first.
 Try to make the guarded thing go wrong and see whether the test still notices. A test that passes

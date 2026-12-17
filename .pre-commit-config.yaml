@@ -74,6 +74,12 @@ repos:
         name: shellcheck (json output)
         args: ["-f", "json", "-x"]
         stages: [manual]
+  # Every governed source file carries the license header .license-headers.conf asks for. The hook
+  # reads the whole tree on every commit and skips make-common's own files.
+  - repo: https://github.com/leinardi/make-common
+    rev: v1.21.0
+    hooks:
+      - id: check-license-headers
   - repo: local
     hooks:
       - id: prettier-yaml
@@ -91,19 +97,10 @@ repos:
         language: system
         files: ^deployments/examples/[^/]+/compose\.yaml$
         stages: [pre-commit]
-      # Every source file carries the GPL-3.0-or-later header (decisions.md section 32). Reads the
-      # whole tree, so it always runs; pinned to one stage because always_run makes a hook eligible
-      # at every installed stage, and commit-msg is one of them.
-      - id: check-license-headers
-        name: license headers
-        entry: scripts/check-license-headers.sh
-        language: system
-        pass_filenames: false
-        always_run: true
-        stages: [pre-commit]
       # docs/design_system and web/design hold exactly what the last import wrote: every file against
       # its hash in docs/design_system/SOURCE.json. Reads both trees whole, and pre-commit drops deleted
-      # paths, so it always runs; pinned to one stage as above.
+      # paths, so it always runs; pinned to one stage because always_run makes a hook eligible at every
+      # installed stage, and commit-msg is one of them.
       - id: design-snapshot
         name: design snapshot
         entry: node scripts/design-import.mjs --check
