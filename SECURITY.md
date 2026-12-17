@@ -65,3 +65,5 @@ Release images are signed with cosign and carry an SBOM and provenance; release 
 a checksum file and a build provenance attestation. The commands to verify both before you trust
 them are in [Verifying releases](docs/verifying-releases.md). How releases are built and signed:
 [docs/internal/release.md](docs/internal/release.md).
+
+<!-- Throwaway change for a CI check. -->
