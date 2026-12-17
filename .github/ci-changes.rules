@@ -1,0 +1,84 @@
+# What a changed path needs in CI, for gh-composite-actions' ci-changes: <outputs> <glob>, the first
+# match wins, and * matches / too. code runs the rust, web, credentials, image and e2e jobs, deps
+# the dependency audit. A path no rule matches runs everything (meta/tests/ci_gates.rs).
+
+# What make audit-deps reads or runs: both graphs, their policies, the npm configuration, the make
+# targets, the toolchain and the workflow.
+code,deps  Cargo.lock
+code,deps  Cargo.toml
+code,deps  */Cargo.toml
+code,deps  deny*.toml
+code,deps  Makefile
+code,deps  .mk/*
+code,deps  .cargo/*
+code,deps  rust-toolchain.toml
+code,deps  scripts/bootstrap-mk-common.sh
+code,deps  web/package.json
+code,deps  web/package-lock.json
+code,deps  web/.npmrc
+code,deps  .github/workflows/ci.yaml
+
+# The documents tests of the rust and web jobs read, and the design snapshot the parity tests read.
+code       README.md
+code       docs/features/configuration.md
+code       docs/features/security.md
+code       docs/design_system/*
+
+# Documentation no skipped job reads. The root files are named one by one: a *.md here would also
+# match the Markdown of every other directory, which counts as code.
+none       docs/*
+none       .agents/*
+none       .github/*.md
+none       AGENTS.md
+none       CONTRIBUTING.md
+none       LICENSE
+none       RELEASING.md
+none       SECURITY.md
+
+code       src/*
+code       tests/*
+code       build.rs
+code       api/*
+code       testenv/*
+code       meta/*
+code       test/*
+code       tools/*
+code       scripts/*
+code       deployments/*
+code       overrides/*
+code       .github/*
+code       .serena/memories/*
+code       web/src/*
+code       web/e2e/*
+code       web/parity/*
+code       web/screenshots/*
+code       web/harness/*
+code       web/design/*
+
+# The rest of web/, and the configuration of the tools: rarely changed, so they run the audit too
+# instead of each being shown to be no input of it.
+code,deps  web/*
+code,deps  .claude/*
+code,deps  .idea/*
+code,deps  .serena/*
+code,deps  .chunk-budget
+code,deps  .coderabbit.yaml
+code,deps  .dist-url-allowlist
+code,deps  .dockerignore
+code,deps  .editorconfig
+code,deps  .fallowrc.json
+code,deps  .gitignore
+code,deps  .markdownlint-cli2.yaml
+code,deps  .parity-baseline
+code,deps  .pre-commit-config.yaml
+code,deps  .prettierignore
+code,deps  .prettierrc.json
+code,deps  .trivyignore.yaml
+code,deps  .yamllint.yaml
+code,deps  checkmake.ini
+code,deps  clippy.toml
+code,deps  droast.toml
+code,deps  lychee.toml
+code,deps  rustfmt.toml
+code,deps  skills-lock.json
+code,deps  zensical.toml

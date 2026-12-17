@@ -122,6 +122,8 @@ DOCKER_BUILD_CMD ?= docker buildx build --load
 
 # The design-system page make demo-parity-servers points at.
 PARITY_PROTOTYPE_PAGE := Main.dc.html
+# The web app ships no triage helper (parity/triage/cli.ts), so there is no demo-parity-triage.
+PARITY_TRIAGE := 0
 
 # The parity servers' ports, off runhold's 5180 and 5181 so both projects can run the harness at
 # once. A single run moves them with PARITY_DEMO_PORT=... PARITY_PROTO_PORT=... on the command line.

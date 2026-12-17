@@ -30,9 +30,12 @@ MK_LOCAL_AUDIT_DEPS_INCLUDED := 1
 # question for the web app and its build tooling.
 #
 # Both need the network. The pre-commit hooks run them only when the dependency files change; this
-# target is the deliberate run, which the CI audit job, the scheduled scan and the release workflow
-# make, and which the health audit and the going-public checklist require. The cargo-deny release
-# is the one gh-composite-actions' setup-cargo-deny installs by default, by version and sha256.
+# target is the deliberate run, which the CI audit job (on a pull request that changes an input of
+# it, as .github/ci-changes.rules decides), the scheduled scan and the release workflow make, and
+# which the health audit and the going-public checklist require. CI's rust job runs make-common's
+# rust-deny-offline on every change of code instead: licenses, bans and sources, no advisories.
+# The cargo-deny release is the one gh-composite-actions' setup-cargo-deny installs by default, by
+# version and sha256.
 
 # The level at which npm audit fails. high and above is what gets acted on; a moderate advisory in
 # a build-time devDependency is not worth failing a commit over.
@@ -40,13 +43,6 @@ NPM_AUDIT_LEVEL ?= high
 
 .PHONY: audit-deps
 audit-deps: audit-deps-web rust-deny ## Scan the web and Rust dependencies for known vulnerabilities (network required)
-
-# cargo deny without the advisory database: licenses, bans and sources, so no network and no
-# failure from an advisory published for a dependency nobody touched. CI's rust job runs it on every
-# change; the advisories run in rust-deny, through audit-deps.
-.PHONY: rust-deny-static
-rust-deny-static: ## Check the Rust dependencies' licenses, bans and sources with cargo-deny (no network)
-	$(CARGO) deny $(RUST_DENY_ARGS) check bans licenses sources
 
 .PHONY: audit-deps-web
 audit-deps-web: ## Run npm audit over the web lockfile
