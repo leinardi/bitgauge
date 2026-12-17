@@ -248,12 +248,13 @@ to the commit being released:
 - **The code was tested on that commit.** `ci-result` needs `rust` (rustfmt, clippy, the tests, the
   docs, cargo-deny and the shipped graph's bans), `web` (the API type drift check, ESLint, vue-tsc,
   vitest, the build, the dist URL allowlist and the engine chunk size), `repo-gates` (the
-  meta-tests), `pre-commit-all` (every hook on every file), `audit` and `e2e` (Playwright on
-  Chromium, Firefox and WebKit).
+  meta-tests), `pre-commit-all` (every hook on every file) and `e2e` (Playwright on Chromium,
+  Firefox and WebKit). A push run skips only `audit`, which runs on pull requests that change a
+  dependency file; the release runs its own `audit` job on the commit it releases, at release time.
 - **The packaging was tested on that commit.** `ci-result` needs the `image` job, which runs on
-  every pull request and every push, with no path filter. It builds the SPA and the static binaries
-  with `make rust-release-binaries`, the release's own make target, then the `prebuilt` image
-  target from them for both platforms:
+  every push to `main` and every pull request that changes more than docs. It builds the SPA and
+  the static binaries with `make rust-release-binaries`, the release's own make target, then the
+  `prebuilt` image target from them for both platforms:
   - **linux/amd64, the full tier** (`make image-test IMAGE_TEST_TIER=full`): `scripts/image-test.sh
     --tier full` checks that the image is the platform's; its binary is the `dist/` binary just
     built, byte for byte; the container logs the stamps in its startup line and reports them on
@@ -538,13 +539,18 @@ module of `stacks/github-repos/repos.tf`, never by hand or with `gh api`: the ru
 either is a pull request there.
 
 The one required check is `ci-result`, set there as `default_branch_required_checks =
-["ci-result"]`. It needs every other job of `ci.yaml` (`pre-commit-all`, `conventional-commits`,
-`repo-gates`, `rust`, `web`, `audit`, `credentials`, `image` and `e2e`; the accuracy harness is
-dispatched by hand) and fails unless each one succeeded, so a new job becomes required by joining
-`ci-result`'s `needs`, not the ruleset. GitHub counts a skipped required job as passing, which is
-why the jobs themselves are not listed. The reviewdog annotation jobs are not needed by
-`ci-result`; they duplicate `pre-commit-all` as inline comments. The release does not depend on the
-rule: it reads `ci-result` of the commit's `ci.yaml` push run itself (`require-ci-green`).
+["ci-result"]`. It needs every other job of `ci.yaml` (`changes`, `pre-commit-all`,
+`conventional-commits`, `repo-gates`, `rust`, `web`, `audit`, `credentials`, `image` and `e2e`; the
+accuracy harness is dispatched by hand) and fails unless each one succeeded or was skipped for a
+reason the run allows (`scripts/ci-result.sh`), so a new job becomes required by joining
+`ci-result`'s `needs`, not the ruleset. The `changes` job classifies a pull request's paths
+(`scripts/ci-changes.sh`): one that changes only documentation skips `rust`, `web`, `credentials`,
+`image` and `e2e`, and one that changes no dependency file skips `audit`; a path the script does not
+know runs everything. A push or a dispatch skips only `audit`. GitHub counts a skipped required job
+as passing, which is why the jobs themselves are not listed. The reviewdog annotation jobs are not
+needed by `ci-result`; they duplicate `pre-commit-all` as inline comments. The release does not
+depend on the rule: it reads `ci-result` of the commit's `ci.yaml` push run itself
+(`require-ci-green`).
 
 Once the ruleset is applied, open one pull request and confirm the required check reports under
 exactly the name `ci-result`. A required check that never reports blocks every merge.
@@ -552,9 +558,9 @@ exactly the name `ci-result`. A required check that never reports blocks every m
 Jobs that pull `dhi.io` images (the image job, the accuracy harness, release and the scan's image
 job) need a **trusted run**: a push to `main`, a schedule or dispatch, a pull request from a branch
 of this repository, or Dependabot. A pull request from a fork gets no secrets, so the image job is
-skipped with a notice, and `ci-result` fails on a fork pull request whose image job was skipped:
-no gate passes on nothing. The image job has no path filter, so this applies to every fork pull
-request, documentation-only ones included. `pull_request_target` is never used.
+skipped with a notice, and `ci-result` fails on a fork pull request that changes code, whose image
+job was skipped: no gate passes on nothing. A documentation-only fork pull request needs no image
+job, so it can pass and be merged as it is. `pull_request_target` is never used.
 
 The only merge path for a fork pull request is then a **replacement pull request**: a maintainer
 pushes the fork's commits unchanged (authorship preserved) to a branch of this repository, opens a

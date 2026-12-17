@@ -151,10 +151,13 @@ counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colo
   - the release graph holds only `config-layer`, `service-kit` and `tracing-setup` of the shared
     crates (`deny-shipped.toml` bans the others): they would bring an HTTP stack, a logger or a
     client the binary does not use; `repo-meta` and `testenv-core` are for tests only.
-- **No gate passes on nothing:** no `--passWithNoTests`, `|| true`, `continue-on-error` or
-  `if: false`; the two reviewed exceptions in the workflows are listed in
-  `meta/tests/vacuous_flags.rs`. Tests outside testenv's `image` and `harness` features never need
-  Docker.
+- **No gate passes on nothing:** a gate that runs must check something: no `--passWithNoTests`,
+  `|| true`, `continue-on-error` or `if: false` (exceptions in `meta/tests/vacuous_flags.rs`).
+  A job may be skipped when the changed paths cannot affect what it checks. The `changes` job of
+  `ci.yaml` is the one place that decides; it fails closed (a path it does not know runs
+  everything), and `ci-result` accepts a skip only when `changes` asked for it. Pushes to
+  `main` skip nothing but `audit`, which the release runs itself. Tests outside testenv's
+  `image` and `harness` features never need Docker.
 - **Lean release:** `release.yaml` re-runs no test. It requires `ci-result` green on the commit's
   push run (`require-ci-green`), audits alongside the build, builds the SPA and the binaries once
   and the image's `prebuilt` target from exactly those binaries, and only smoke-tests and scans it.

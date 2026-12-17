@@ -36,9 +36,10 @@ one needs a pull request to that file with the reason.
 The build, test and lint commands are listed by `make help`, and with what each change has to run
 in [AGENTS.md](AGENTS.md#common-commands).
 
-They need the Rust toolchain (`rustup` installs the pinned one), Node.js 24, `pre-commit` and
-`rsync`. `rsync` is for the Rust checks too: `make web-build` syncs the built SPA with it, and the
-meta-tests (`make rust-test`, `make verify-rust` and the hooks) run that sync.
+They need the Rust toolchain (`rustup` installs the pinned one), Node.js 24, `pre-commit`,
+`rsync` and `jq`, which the meta-tests use to run `scripts/ci-result.sh`. `rsync` is for the Rust
+checks too: `make web-build` syncs the built SPA with it, and the meta-tests (`make rust-test`,
+`make verify-rust` and the hooks) run that sync.
 
 `make docker-build`, `make rust-test-image`, `make image-build-prebuilt` and the accuracy harness
 targets pull the `dhi.io` base images, which need a `dhi.io` account: run `docker login dhi.io`
@@ -62,11 +63,16 @@ gate CI runs.
 
 CI jobs that pull the `dhi.io` base images (the image build and its tests, the accuracy harness)
 need repository secrets, which a pull request from a fork never receives. Those jobs are skipped
-with a notice on every fork pull request, and the `ci-result` check fails. A
-maintainer then pushes your commits unchanged, with their authorship preserved, to a branch of this
-repository and opens a replacement pull request that references yours; once it is green it is
-merged, and your pull request is closed with a link to it. This merge path is **unverified**: it
-has not yet been tested with a real fork from a second account. See
+with a notice on every fork pull request that changes code, and the `ci-result` check fails; a pull
+request that changes only documentation needs no secrets and can pass. Documentation, for CI
+(`scripts/ci-changes.sh`), is the Markdown at the root, `docs/`, `.agents/`, the Markdown under
+`.github/` and `LICENSE`, except the documents its tests read (`README.md`,
+`docs/features/configuration.md` and `docs/features/security.md`) and the design snapshot
+(`docs/design_system/`). Every other path, Markdown elsewhere included, counts as code. For a pull
+request that changes code, a maintainer pushes your commits unchanged, with their authorship
+preserved, to a branch of this repository and opens a replacement pull request that references
+yours; once it is green it is merged, and your pull request is closed with a link to it. This merge
+path is **unverified**: it has not yet been tested with a real fork from a second account. See
 [`docs/internal/release.md`](docs/internal/release.md#required-checks-and-fork-pull-requests).
 
 ## Commit Messages

@@ -41,6 +41,13 @@ NPM_AUDIT_LEVEL ?= high
 .PHONY: audit-deps
 audit-deps: audit-deps-web rust-deny ## Scan the web and Rust dependencies for known vulnerabilities (network required)
 
+# cargo deny without the advisory database: licenses, bans and sources, so no network and no
+# failure from an advisory published for a dependency nobody touched. CI's rust job runs it on every
+# change; the advisories run in rust-deny, through audit-deps.
+.PHONY: rust-deny-static
+rust-deny-static: ## Check the Rust dependencies' licenses, bans and sources with cargo-deny (no network)
+	$(CARGO) deny $(RUST_DENY_ARGS) check bans licenses sources
+
 .PHONY: audit-deps-web
 audit-deps-web: ## Run npm audit over the web lockfile
 	npm --prefix "$(WEB_DIR)" audit --audit-level=$(NPM_AUDIT_LEVEL)
