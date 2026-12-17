@@ -165,6 +165,9 @@ counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colo
 - **Lean release:** `release.yaml` re-runs no test. It requires `ci-result` green on the commit's
   push run (`require-ci-green`), audits alongside the build, builds the SPA and the binaries once
   and the image's `prebuilt` target from exactly those binaries, and only smoke-tests and scans it.
+  The `build` job compiles with `contents: read` and no secret; the `release` job, the only one that
+  can write, takes the binaries by sha256, runs no cargo, zig, npm or make and restores no cache
+  (`meta/tests/release.rs`).
   So CI's `image` job must keep testing the release's packaging path (the same make target, the same
   Dockerfile target, both platforms), and a recovery uses "Re-run all jobs"
   ([`docs/internal/release.md`](docs/internal/release.md#what-ci-proves)). Workflows follow the

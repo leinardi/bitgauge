@@ -191,6 +191,7 @@ rust-common's `tracing-setup`, by prometheus-client and by service-kit's `http`.
 | swarm-scheduler-exporter | `88394aa` | `deployments/docker/Dockerfile`, `meta/tests/dockerfiles.rs` | The `dist`, `base`, `prebuilt` and `runtime` stages, the `web` stage kept first; the stage rules with BitGauge's `/bitgauge` binary and three dhi.io bases |
 | swarm-scheduler-exporter | `88394aa` | `.mk/image.mk`, `scripts/image-test.sh` (MIT, 2026) | `image-build-prebuilt` from `rust-release-binaries`'s `dist/`; the full tier adds the testenv image suites; the tiers check `/api/v1/info`, the healthcheck subcommand and the embedded SPA |
 | swarm-scheduler-exporter | `88394aa` | `.github/workflows/release.yaml` (MIT, 2026) | Bare `X.Y.Z` image tags, the Rust and Node toolchains, the SPA built once, `make audit-deps`, no integration gate, the token passed to each remote tag read of a private repository |
+| swarm-scheduler-exporter | `f373927` | `.github/workflows/release.yaml`, `meta/tests/release.rs` (MIT, 2026) | The unprivileged `build` job and the rules that keep a build out of the jobs that can write; here it also builds the SPA and records the Node version |
 
 Rows are added by the phase that copies a file.
 

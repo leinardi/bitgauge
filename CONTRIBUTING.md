@@ -37,8 +37,9 @@ The build, test and lint commands are listed by `make help`, and with what each 
 in [AGENTS.md](AGENTS.md#common-commands).
 
 They need the Rust toolchain (`rustup` installs the pinned one), Node.js 24, `pre-commit`,
-`rsync` and `jq`. `jq` is for `scripts/image-test.sh`. `rsync` is for the Rust
-checks: `make web-build` syncs the built SPA with it, and the meta-tests (`make rust-test`,
+`rsync` and `jq`. `jq` is for `scripts/image-test.sh` and the meta-test of the release workflow
+(`meta/tests/release.rs`). `rsync` is for the Rust checks: `make web-build` syncs the built SPA
+with it, and the meta-tests (`make rust-test`,
 `make verify-rust` and the hooks) run that sync.
 
 `make docker-build`, `make rust-test-image`, `make image-build-prebuilt` and the accuracy harness

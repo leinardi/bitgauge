@@ -237,19 +237,77 @@ const SCHEDULED_SCAN: &str = ".github/workflows/scheduled-scan.yaml";
 /// The `version` input of every gh-composite-actions setup-shellcheck step in CI.
 const SHELLCHECK_ACTION: &str =
     r"setup-shellcheck@[0-9a-f]{40}[^\n]*\n\s*with:\s*\n\s*version:\s*v(\d+\.\d+\.\d+)\s";
-/// The `zig-version` and `cargo-zigbuild-version` inputs of gh-composite-actions'
-/// setup-zigbuild, in CI and the release; its default digests are the `x86_64` ones of
-/// the Makefile.
-const ZIG_ACTION: &str = r#"(?m)^\s*zig-version:\s*"?([\d.]+)"#;
-const ZIGBUILD_ACTION: &str = r#"(?m)^\s*cargo-zigbuild-version:\s*"?([\d.]+)"#;
+/// gh-composite-actions' setup-zigbuild, whose version and digest inputs CI and the release set.
+/// It downloads the `x86_64` archives, so its digests are the Makefile's `x86_64` ones.
+const SETUP_ZIGBUILD: &str = "leinardi/gh-composite-actions/setup-zigbuild";
 /// A Trivy version written down anywhere under .github: trivy-gate's `trivy-version` input, a
 /// `TRIVY_VERSION`, or a setup-trivy step of its own.
 const TRIVY_PIN: &str = r"(?m)trivy-version:|TRIVY_VERSION|aquasecurity/setup-trivy";
 
-/// A `sha256` pin of an archive: the Dockerfile's case arm and the Makefile's variable.
-/// `arm` is the Dockerfile text that introduces the digest and `variable` the make variable.
-fn archive_pin(read: Reader<'_>, what: &str, arm: &str, variable: &str) -> Vec<Problem> {
-    toolchain::one_value(
+/// The whole `input` of every setup-zigbuild step of `file`, read from its parsed `with:`; a file
+/// with no such step, or a step without the input, is a problem.
+fn zigbuild_inputs(read: Reader<'_>, file: &str, input: &str) -> (Vec<PinValue>, Vec<Problem>) {
+    let document = match yaml::parse(file, &read(file).unwrap_or_default()) {
+        Ok(document) => document,
+        Err(problem) => return (Vec::new(), vec![problem]),
+    };
+    let steps: Vec<ActionStep> = yaml::action_steps(file, &document)
+        .into_iter()
+        .filter(|step| step.action == SETUP_ZIGBUILD)
+        .collect();
+    if steps.is_empty() {
+        return (
+            Vec::new(),
+            vec![Problem::at(file, format!("has no {SETUP_ZIGBUILD} step"))],
+        );
+    }
+    let mut values = Vec::new();
+    let mut problems = Vec::new();
+    for step in steps {
+        match step.with.get(input) {
+            Some(value) => values.push(PinValue::new(value, file)),
+            None => problems.push(Problem::at(
+                file,
+                format!("a {SETUP_ZIGBUILD} step sets no {input}"),
+            )),
+        }
+    }
+    (values, problems)
+}
+
+/// One value of `what` across `sources` and, when one is given, the setup-zigbuild `input` of CI
+/// and the release.
+fn one_value_with_input(
+    read: Reader<'_>,
+    what: &str,
+    sources: &[PinSource],
+    input: Option<&str>,
+) -> Vec<Problem> {
+    let mut values = Vec::new();
+    let mut problems = Vec::new();
+    if let Some(input) = input {
+        for file in [CI_WORKFLOW, RELEASE_WORKFLOW] {
+            let (found, missing) = zigbuild_inputs(read, file, input);
+            values.extend(found);
+            problems.extend(missing);
+        }
+    }
+    problems.extend(toolchain::one_value(what, sources, &values));
+    problems
+}
+
+/// A `sha256` pin of an archive: the Dockerfile's case arm, the Makefile's variable and, for an
+/// archive setup-zigbuild downloads, its input. `arm` is the Dockerfile text that introduces the
+/// digest and `variable` the make variable.
+fn archive_pin(
+    read: Reader<'_>,
+    what: &str,
+    arm: &str,
+    variable: &str,
+    input: Option<&str>,
+) -> Vec<Problem> {
+    one_value_with_input(
+        read,
         what,
         &[
             required(
@@ -266,7 +324,7 @@ fn archive_pin(read: Reader<'_>, what: &str, arm: &str, variable: &str) -> Vec<P
                 ),
             ),
         ],
-        &[],
+        input,
     )
 }
 
@@ -293,53 +351,56 @@ fn rust_line_problems(read: Reader<'_>) -> Vec<Problem> {
 }
 
 /// The release toolchain the shipped Dockerfile and the setup-zigbuild steps of CI and the release
-/// repeat from the Makefile: the zig and cargo-zigbuild releases, and each archive's
-/// digest.
+/// repeat from the Makefile: the zig and cargo-zigbuild releases, and each archive's digest.
 fn release_pin_problems(read: Reader<'_>) -> Vec<Problem> {
     let mut problems = Vec::new();
-    for (what, dockerfile, action, variable) in [
+    for (what, dockerfile, input, variable) in [
         (
             "zig release",
             r"(?m)^ARG ZIG_VERSION=(\S+)\s*$",
-            ZIG_ACTION,
+            "zig-version",
             "RUST_RELEASE_ZIG_VERSION",
         ),
         (
             "cargo-zigbuild release",
             r"(?m)^ARG CARGO_ZIGBUILD_VERSION=(\S+)\s*$",
-            ZIGBUILD_ACTION,
+            "cargo-zigbuild-version",
             "RUST_RELEASE_CARGO_ZIGBUILD_VERSION",
         ),
     ] {
-        problems.extend(toolchain::one_value(
+        problems.extend(one_value_with_input(
+            read,
             what,
             &[
                 required(read, SHIPPED_DOCKERFILE, dockerfile),
-                required(read, CI_WORKFLOW, action),
-                required(read, RELEASE_WORKFLOW, action),
                 required(
                     read,
                     RELEASE_MK,
                     &format!(r"(?m)^{variable}\s*:?=\s*(\S+)\s*$"),
                 ),
             ],
-            &[],
+            Some(input),
         ));
     }
-    for arch in ["x86_64", "aarch64"] {
+    for (arch, input) in [("x86_64", Some("zig-sha256")), ("aarch64", None)] {
         problems.extend(archive_pin(
             read,
             &format!("zig {arch} digest"),
             &format!("zig_arch={arch}; zig_sha256="),
             &format!("RUST_RELEASE_ZIG_SHA256_{arch}"),
+            input,
         ));
     }
-    for asset in ["x86_64-unknown-linux-musl", "aarch64-unknown-linux-gnu"] {
+    for (asset, input) in [
+        ("x86_64-unknown-linux-musl", Some("cargo-zigbuild-sha256")),
+        ("aarch64-unknown-linux-gnu", None),
+    ] {
         problems.extend(archive_pin(
             read,
             &format!("cargo-zigbuild {asset} digest"),
             &format!("zigbuild_asset={asset}; zigbuild_sha256="),
             &format!("RUST_RELEASE_CARGO_ZIGBUILD_SHA256_{asset}"),
+            input,
         ));
     }
     for triple in ["x86_64-unknown-linux-musl", "aarch64-unknown-linux-musl"] {
@@ -348,6 +409,7 @@ fn release_pin_problems(read: Reader<'_>) -> Vec<Problem> {
             &format!("rust-std {triple} digest"),
             &format!("triple={triple}; std_sha256="),
             &format!("RUST_RELEASE_RUST_STD_SHA256_{triple}"),
+            None,
         ));
     }
     problems
@@ -656,6 +718,59 @@ fn rust_release_pin_control_fails_on_a_change() {
     ];
     for (index, read) in cases.iter().enumerate() {
         assert_some(&release_pin_problems(read), &format!("case {index}"));
+    }
+}
+
+/// The setup-zigbuild control: in either workflow, another value of any input, one that only starts
+/// with the pin, or a step that no longer sets it is one problem of that input.
+#[test]
+fn setup_zigbuild_input_control_fails_on_a_change() {
+    for file in [CI_WORKFLOW, RELEASE_WORKFLOW] {
+        let content = meta::repo().read(file);
+        for (input, what) in [
+            ("zig-version", "zig release"),
+            ("zig-sha256", "zig x86_64 digest"),
+            ("cargo-zigbuild-version", "cargo-zigbuild release"),
+            (
+                "cargo-zigbuild-sha256",
+                "cargo-zigbuild x86_64-unknown-linux-musl digest",
+            ),
+        ] {
+            let lines: Vec<&str> = content
+                .lines()
+                .filter(|line| line.trim_start().starts_with(&format!("{input}: ")))
+                .collect();
+            let [line] = lines.as_slice() else {
+                panic!("{file} sets {input} {} times", lines.len())
+            };
+            let other = format!(
+                "{}{}",
+                &line[..line.len() - 1],
+                if line.ends_with('9') { '8' } else { '9' }
+            );
+            for (changed, want) in [
+                (other, what.to_owned()),
+                (format!("{line}-dev"), what.to_owned()),
+                (
+                    line.replacen(input, "another-input", 1),
+                    format!("sets no {input}"),
+                ),
+            ] {
+                let read = mutated(file, &format!("{line}\n"), &format!("{changed}\n"));
+                let problems = release_pin_problems(&read);
+                assert_eq!(
+                    problems.len(),
+                    1,
+                    "{file}: {changed}: {}",
+                    report(&problems)
+                );
+                assert!(
+                    report(&problems).contains(&want),
+                    "{file}: {changed}: {}",
+                    report(&problems)
+                );
+            }
+        }
     }
 }
 

@@ -77,7 +77,12 @@ past them:
 - **Release hardening** ([release.md](../../../docs/internal/release.md)): an action not pinned to a
   full commit SHA, an image not by digest (`dhi.io` stages by tag), a permission widened at workflow
   level, `pull_request_target`, a secret reachable from a fork, or a job reordered so a tag can
-  exist before the scan and the build.
+  exist before the scan and the build. Critical (`meta/tests/release.rs`): write access, a secret, a
+  login or the `release` environment in `release.yaml`'s `build` job, which runs third-party code;
+  or a build, a toolchain or a restored cache in its `release` job. That job takes a built binary
+  only from a `build` that succeeded, by its sha256, and only where nothing is published; its
+  condition names no result of `build`; and the audit's wait, then the remote tag check, come right
+  before the first step that publishes.
 - **Commit type matches whether it ships.** `svu` derives the release from the commits: user-facing
   work typed `chore` never ships, and a stray `!` cuts a major (`AGENTS.md` "Commit messages").
 
