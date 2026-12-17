@@ -27,8 +27,10 @@
 # a Rust or web test reads are code (meta/tests/ci_gates.rs finds them). Any other path, or no
 # path at all, is code=true: a path this script does not know runs everything.
 #
-# deps=true when a file the dependency audit reads, or the audit itself (its make targets and this
-# workflow), changed; also with no path at all.
+# deps=true when a file the dependency audit reads or runs changed: the manifests and lockfiles, the
+# cargo-deny configs, the toolchain, the make files that make audit-deps loads (the Makefile, .mk/
+# and the mk-common bootstrap) and this workflow. Also for a path this script does not know, or no
+# path at all: deps=false only when every path is one the audit is known not to read.
 
 set -euo pipefail
 
@@ -39,10 +41,16 @@ while IFS= read -r path || [[ -n "${path}" ]]; do
   [[ -n "${path}" ]] || continue
   seen=true
   case "${path}" in
-    Cargo.toml | Cargo.lock | */Cargo.toml | deny*.toml | web/package.json | web/package-lock.json | \
-      .mk/audit-deps.mk | .mk/rust.mk | .github/workflows/ci.yaml)
+    Cargo.toml | Cargo.lock | */Cargo.toml | deny*.toml | rust-toolchain.toml | Makefile | .mk/* | \
+      scripts/bootstrap-mk-common.sh | web/package.json | web/package-lock.json | web/.npmrc | \
+      .github/workflows/ci.yaml)
       deps=true
       ;;
+    # Known paths the audit does not read.
+    src/* | tests/* | build.rs | api/* | testenv/* | meta/* | test/* | tools/* | scripts/* | \
+      deployments/* | overrides/* | web/src/* | web/e2e/* | web/parity/* | web/screenshots/* | \
+      web/harness/* | web/design/* | docs/* | .agents/* | .github/* | LICENSE | *.md) ;;
+    *) deps=true ;;
   esac
   case "${path}" in
     # Read by tests in the rust and web jobs.

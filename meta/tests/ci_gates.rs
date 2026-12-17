@@ -105,7 +105,13 @@ fn the_classifier_runs_code_jobs_unless_only_documentation_changed() {
             false,
         ),
         ("a deletion", &["scripts/idle-measure.sh"][..], true, false),
-        ("an unknown path", &["something-new"][..], true, false),
+        ("an unknown path", &["something-new"][..], true, true),
+        (
+            "an unknown web file",
+            &["web/vite.config.ts"][..],
+            true,
+            true,
+        ),
         (
             "Markdown below an unknown folder",
             &["web/e2e/README.md"][..],
@@ -124,6 +130,16 @@ fn the_classifier_runs_code_jobs_unless_only_documentation_changed() {
             true,
             false,
         ),
+        ("no path at all", &[][..], true, true),
+        ("an empty line only", &[""][..], true, true),
+    ] {
+        assert_eq!(classify(paths), (code, deps), "{name}: {paths:?}");
+    }
+}
+
+#[test]
+fn the_classifier_runs_the_audit_when_its_inputs_or_an_unknown_path_change() {
+    for (name, paths, code, deps) in [
         ("the lockfile only", &["Cargo.lock"][..], true, true),
         (
             "the web lockfile",
@@ -140,14 +156,33 @@ fn the_classifier_runs_code_jobs_unless_only_documentation_changed() {
         ),
         ("the audit target", &[".mk/audit-deps.mk"][..], true, true),
         ("the rust-deny target", &[".mk/rust.mk"][..], true, true),
+        ("another make fragment", &[".mk/e2e.mk"][..], true, true),
+        ("the Makefile", &["Makefile"][..], true, true),
+        (
+            "the mk-common bootstrap",
+            &["scripts/bootstrap-mk-common.sh"][..],
+            true,
+            true,
+        ),
+        ("the toolchain", &["rust-toolchain.toml"][..], true, true),
+        ("the npm configuration", &["web/.npmrc"][..], true, true),
+        (
+            "code the audit does not read",
+            &[
+                "src/main.rs",
+                "web/src/App.vue",
+                "testenv/src/lib.rs",
+                "scripts/image-test.sh",
+            ][..],
+            true,
+            false,
+        ),
         (
             "this workflow",
             &[".github/workflows/ci.yaml"][..],
             true,
             true,
         ),
-        ("no path at all", &[][..], true, true),
-        ("an empty line only", &[""][..], true, true),
     ] {
         assert_eq!(classify(paths), (code, deps), "{name}: {paths:?}");
     }
