@@ -219,7 +219,7 @@ by release tag (`tag`, with `version` the tag's `<major>.<minor>`) in `[workspac
 its files carry rust-common's headers, not this ledger's. `make rust-pin-bump TAG=vX.Y.Z` moves
 the pin and the line below.
 
-The current pin is `v4.1.0`. <!-- rust-pin-current -->
+The current pin is `v4.2.0`. <!-- rust-pin-current -->
 
 A crate whose types cross rust-common's API comes through rust-common's re-export, never a
 declaration of BitGauge's own: tokio-util and tower-service as `service_kit::tokio_util` and
