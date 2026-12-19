@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "跳到主要内容",
+    "notifications": "通知",
+    "lessThan": "小于 {value}",
+    "live": {
+      "phase": {
+        "info": "正在连接服务器",
+        "idle": "正在测量空闲延迟",
+        "download": "正在测量下载",
+        "upload": "正在测量上传",
+        "continuousDownload": "持续下载测试正在运行。",
+        "continuousUpload": "持续上传测试正在运行。"
+      },
+      "rate": {
+        "download": "下载，{rate}",
+        "upload": "上传发送中，{rate}"
+      },
+      "headline": {
+        "download": "下载结果：{rate}",
+        "upload": "上传结果：{rate}"
+      },
+      "stoppedNothing": "测试已停止；没有测得任何结果。",
+      "noHeadline": {
+        "download": "下载已完成，但没有数值",
+        "upload": "上传已完成，但没有数值"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "测试完成。",
+        "partial": "部分结果：测试提前停止。",
+        "error": "测试失败。出错前已完成的阶段已保留。"
+      },
+      "download": {
+        "measured": "下载 {rate}。",
+        "qualified": "下载 {rate}，{qualifiers}。",
+        "insufficient": "下载：数据不足。",
+        "skipped": "已跳过下载。",
+        "error": "下载失败。"
+      },
+      "upload": {
+        "measured": "上传 {rate}。",
+        "qualified": "上传 {rate}，{qualifiers}。",
+        "insufficient": "上传：数据不足。",
+        "skipped": "已跳过上传。",
+        "error": "上传失败。"
+      },
+      "continuous": {
+        "download": "下载平均 {rate}，整个运行过程最小 {min}，最大 {max}",
+        "downloadPeak": "下载平均 {rate}，整个运行过程最小 {min}，最大 {max}，峰值 {peak}（p90，最近一小时）",
+        "upload": "上传平均 {rate}，整个运行过程最小 {min}，最大 {max}",
+        "uploadPeak": "上传平均 {rate}，整个运行过程最小 {min}，最大 {max}，峰值 {peak}（p90，最近一小时）",
+        "sentence": "{figures}。",
+        "qualified": "{figures}，{qualifiers}。",
+        "downloadNotRun": "下载未运行。",
+        "uploadNotRun": "上传未运行。"
+      },
+      "partial": "部分结果，提前停止",
+      "lowConfidence": "置信度低：{reasons}",
+      "idle": "空闲延迟 {median}。",
+      "idleJitter": "空闲延迟 {median}，抖动 {jitter}。",
+      "idleUnavailable": "空闲延迟不可用。",
+      "grade": "缓冲膨胀评级 {grade}，{words}，负载下增加 {increase}。",
+      "notGraded": "缓冲膨胀未评级：{reason}。",
+      "notGradedReasons": {
+        "noIdle": "没有空闲延迟",
+        "noLoaded": "没有负载延迟",
+        "noGradable": "没有可评级的方向",
+        "incomplete": "测试不完整"
+      },
+      "grades": {
+        "aPlus": "缓冲膨胀极低",
+        "a": "缓冲膨胀低",
+        "b": "缓冲膨胀轻微",
+        "c": "缓冲膨胀中等",
+        "d": "缓冲膨胀高",
+        "f": "缓冲膨胀严重"
+      },
+      "responsiveness": "HTTP 负载响应能力，无法验证是否共享连接，经由 {protocol}：{directions}。",
+      "responsivenessNotReported": "HTTP 负载响应能力，无法验证是否共享连接，所用协议未报告：{directions}。",
+      "rpm": {
+        "pair": "{first}；{second}",
+        "download": "下载：{state}",
+        "upload": "上传：{state}",
+        "measured": "每分钟 {rpm} 次往返，已测量",
+        "uncertain": "每分钟 {rpm} 次往返，不确定",
+        "needsH2": "不可用，反向代理需支持 HTTP/2 或 HTTP/3",
+        "treatedH1": "不可用，未报告协议——按 HTTP/1.1 处理",
+        "insufficient": "不可用，样本不足"
+      },
+      "quality": "质量评分（未测量丢包，因此为上限）：{experiences}。",
+      "qualityBasis": "质量评分，{basis}（未测量丢包，因此为上限）：{experiences}。",
+      "experience": "{name}{value}",
+      "experiences": {
+        "streaming": "流媒体",
+        "gaming": "游戏",
+        "rtc": "视频通话"
+      },
+      "bands": {
+        "great": "极佳",
+        "good": "良好",
+        "average": "一般",
+        "poor": "较差",
+        "bad": "很差"
+      },
+      "data": "已用流量 {data}。",
+      "notices": "通知：{titles}。"
+    }
+  }
+}

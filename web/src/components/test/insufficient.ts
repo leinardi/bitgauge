@@ -21,6 +21,7 @@ import type { Direction, DirectionResult, Notice, Result, TestSettings } from '@
 import { formatBytes, formatLimit } from '@/lib/format'
 
 import type { Wording } from '@/components/test/wording'
+import { punctuation } from '@/lib/punctuation'
 
 // The insufficient-data notice (ui/screens.md section 7): titled by its direction, its body names
 // the maximum the direction reached, or the data cap that ended it, the data it used and what the
@@ -66,5 +67,5 @@ export function insufficientWording(notice: InsufficientData, context: Wording &
   if (offer !== null) {
     sentences.push(offer)
   }
-  return { title: t('notices.insufficientData.title', { direction: name(direction, context) }), body: sentences.join(' ') }
+  return { title: t('notices.insufficientData.title', { direction: name(direction, context) }), body: sentences.join(punctuation(locale).sentence) }
 }

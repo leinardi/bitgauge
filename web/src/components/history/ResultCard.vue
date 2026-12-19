@@ -39,7 +39,7 @@ const DASH = '—'
 const SEPARATOR = ' · '
 // A speed's qualifiers, a muted caption under it in the tiles' qualifier type; a word wider than the
 // column breaks.
-const CAPTION = 'font-mono text-(length:--text-micro) leading-(--lh-compact) text-subtle-foreground text-pretty wrap-anywhere'
+const CAPTION = 'font-mono text-(length:--text-micro) leading-(--lh-compact) text-subtle-foreground text-pretty break-keep wrap-anywhere'
 const name = computed(() => (props.row.label === '' ? t('history.table.noLabel') : props.row.label))
 </script>
 

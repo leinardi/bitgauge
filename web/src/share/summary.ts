@@ -23,6 +23,7 @@ import { directionQualifiers, type Qualifier } from '@/components/result/qualifi
 import type { Wording } from '@/components/test/wording'
 import type { Direction } from '@/engine/messages'
 import { latencyNumber, rateParts } from '@/lib/format'
+import { punctuation } from '@/lib/punctuation'
 import type { ShareContent, ShareRate } from '@/share/content'
 
 // The share's words (ui/flows.md section 8, share-panel.md "Share image layout"): the image's parts
@@ -74,14 +75,14 @@ function block(direction: Direction, rate: ShareRate, content: ShareContent, uni
 }
 
 /** A direction's line in the summary: its name, the number and unit, then its qualifiers. */
-function rateLine(item: ShareBlock, { t }: Wording): string {
+function rateLine(item: ShareBlock, { t, locale }: Wording): string {
   const rate = item.value === DASH ? DASH : `${item.value} ${item.unit}`
-  const qualified = item.qualifiers.length === 0 ? rate : t('share.text.qualified', { value: rate, qualifier: item.qualifiers.map((q) => q.text).join('; ') })
+  const qualified = item.qualifiers.length === 0 ? rate : t('share.text.qualified', { value: rate, qualifier: item.qualifiers.map((q) => q.text).join(punctuation(locale).semicolon) })
   return item.direction === 'download' ? t('share.text.downloadRate', { rate: qualified }) : t('share.text.uploadRate', { rate: qualified })
 }
 
 /** The increase's qualifier: its direction, a source other than the WebSocket, the other idle path. */
-function loadedQualifier(loaded: NonNullable<ShareContent['loaded']>, { t }: Wording): string {
+function loadedQualifier(loaded: NonNullable<ShareContent['loaded']>, { t, locale }: Wording): string {
   const parts = [loaded.direction === 'download' ? t('share.text.download') : t('share.text.upload')]
   if (loaded.source !== 'websocket') {
     parts.push(sourceName(loaded.source, t))
@@ -90,7 +91,7 @@ function loadedQualifier(loaded: NonNullable<ShareContent['loaded']>, { t }: Wor
   if (loaded.idleSource !== null) {
     parts.push(t('share.text.vsIdle', { path: loaded.idleSource === 'websocket' ? t('result.load.paths.websocket') : t('result.load.paths.http') }))
   }
-  return parts.join(', ')
+  return parts.join(punctuation(locale).comma)
 }
 
 export function shareView(content: ShareContent, units: 'bits' | 'bytes', wording: Wording): ShareView {

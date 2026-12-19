@@ -26,6 +26,7 @@ import { settingName } from '@/components/settings/changes'
 import { useSettingsForm } from '@/components/settings/form'
 import LabeledCheckbox from '@/components/settings/LabeledCheckbox.vue'
 import SettingsCard from '@/components/settings/SettingsCard.vue'
+import { punctuation } from '@/lib/punctuation'
 import { buildSettingsUrl } from '@/lib/shareUrl'
 import { readBasePath } from '@/router/base'
 
@@ -37,7 +38,7 @@ const COPIED_MS = 1500
 // The parameter the auto-start option adds, in the mono face, as the kit sets it.
 const RUN_PARAM = 'run=1'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const form = useSettingsForm()
 const includeRun = shallowRef(false)
 const copied = shallowRef(false)
@@ -46,7 +47,7 @@ let timer: ReturnType<typeof setTimeout> | undefined
 
 const base = `${window.location.origin}${readBasePath(document)}`
 const link = computed(() => buildSettingsUrl(base, { ...form.current.value, label: String(form.valueOf('label') ?? '') }, form.defaults.value, form.stored.value, includeRun.value))
-const notInLink = computed(() => link.value.notInLink.map((key) => settingName(key, t)).join(', '))
+const notInLink = computed(() => link.value.notInLink.map((key) => settingName(key, t)).join(punctuation(locale.value).names))
 
 async function copy(): Promise<void> {
   try {

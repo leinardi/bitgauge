@@ -154,7 +154,7 @@ describe('the pair', () => {
     }
     expect(row('download')?.a).not.toContain('(')
     expect(row('idle')?.verdict).toBe('same')
-    const text = plain(comparisonText(comparison, { a: 'A side', b: 'B side' }, t))
+    const text = plain(comparisonText(comparison, { a: 'A side', b: 'B side' }, 'en', t))
     expect(text).toContain('Not directly comparable: different overhead compensation (None · 0 % vs +5.0 %)')
     expect(text).toContain('Download: 612 Mbit/s → 612 Mbit/s (+5.0 % overhead compensation) (not comparable)')
   })
@@ -172,7 +172,7 @@ describe('the pair', () => {
   })
 
   it('copies as text with the same rows', () => {
-    const text = comparisonText(compare(older, newer, 'bits', 'en', t), { a: 'A side', b: 'B side' }, t)
+    const text = comparisonText(compare(older, newer, 'bits', 'en', t), { a: 'A side', b: 'B side' }, 'en', t)
     expect(text.split('\n').slice(0, 3)).toEqual(['Compare results', 'A: A side', 'B: B side'])
     expect(text).toContain('Download: 612 Mbit/s → 612 Mbit/s (±0.0 %, same)')
     expect(text).toContain('Bufferbloat grade: Not graded · No loaded latency → Not graded · No loaded latency (not comparable)')
@@ -262,7 +262,7 @@ describe('latency and the grade with their qualifiers (D-18)', () => {
     expect(comparison.warning).toBe(
       'Idle latency measured differently (WebSocket vs HTTP); Loaded latency · download measured differently (HTTP/2 probe, idle over WebSocket vs WebSocket); Bufferbloat grade measured differently (download only vs worse of download and upload)',
     )
-    const text = plain(comparisonText(comparison, { a: 'A side', b: 'B side' }, t))
+    const text = plain(comparisonText(comparison, { a: 'A side', b: 'B side' }, 'en', t))
     expect(text).toContain(`Not directly comparable: ${comparison.warning ?? ''}`)
     expect(text).toContain('Loaded latency · download: 31 ms (HTTP/2 probe; vs idle over WebSocket) → 2.7 ms (WebSocket) (not comparable)')
     expect(text).toContain('Bufferbloat grade: C · Moderate (download only) → A+ · Minimal (worse of download and upload) (not comparable)')

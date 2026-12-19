@@ -27,6 +27,7 @@ import StatusPill from '@/components/status/StatusPill.vue'
 import NoticeBox from '@/components/test/NoticeBox.vue'
 import type { History } from '@/composables/useHistory'
 import { MAX_IMPORT_BYTES, type RejectedRecord } from '@/history/import'
+import { punctuation } from '@/lib/punctuation'
 
 // Import JSON (ui/screens.md section 3, frontend.md section 5; kit History.dc.html): the browser's
 // file dialog, then the import in progress (the records checked so far of the file's, with a
@@ -47,7 +48,7 @@ type ImportState =
 
 const REFUSALS = { 'not-json': 'notJson', 'not-history': 'notHistory', 'too-large': 'tooLarge', unavailable: 'unavailable' } as const
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const input = useTemplateRef<HTMLInputElement>('input')
 const state = shallowRef<ImportState | null>(null)
 
@@ -137,7 +138,7 @@ const summary = computed(() => {
     return ''
   }
   const counts = t('history.import.summary', { added: done.added, skipped: done.skipped, rejected: done.rejected.length })
-  return done.rejected.length === 0 ? counts : `${counts}: ${done.rejected.map(reason).join('; ')}`
+  return done.rejected.length === 0 ? counts : [counts, done.rejected.map(reason).join(punctuation(locale.value).semicolon)].join(punctuation(locale.value).colon)
 })
 
 function refusal(reason: Refusal): string {
@@ -266,7 +267,7 @@ function refusal(reason: Refusal): string {
     tone="danger"
     :icon="FileJson"
     :title="t('history.import.failedTitle', { file: state.file })"
-    :body="`${refusal(state.reason)} ${t('history.import.unchanged')}`"
+    :body="[refusal(state.reason), t('history.import.unchanged')].join(punctuation(locale).sentence)"
     data-testid="import-failed"
   >
     <template #title>

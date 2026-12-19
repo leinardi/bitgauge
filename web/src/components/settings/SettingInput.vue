@@ -22,6 +22,7 @@ import { useI18n } from 'vue-i18n'
 
 import FieldError from '@/components/settings/FieldError.vue'
 import { useSettingsForm } from '@/components/settings/form'
+import { punctuation } from '@/lib/punctuation'
 
 // The kit's Input (design_system/components/src Input.jsx, forms.css `.input`) as a setting's
 // typed value (ui/screens.md section 4): the edit is checked when the field is left or on Enter. A
@@ -51,7 +52,7 @@ const emit = defineEmits<{ commit: [text: string]; error: [message: string | nul
 // The width and the rest of the caller's attributes go to the shell, not to the column around it.
 defineOptions({ inheritAttrs: false })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const form = useSettingsForm()
 const draft = shallowRef<string | null>(null)
 const error = shallowRef<string | null>(null)
@@ -70,7 +71,7 @@ function show(message: string | null): void {
 
 function message(text: string): string | null {
   const reason = props.validate(text.trim())
-  return reason === null ? null : `${reason} ${t('settings.errors.notSaved', { value: restores.value })}`
+  return reason === null ? null : [reason, t('settings.errors.notSaved', { value: restores.value })].join(punctuation(locale.value).sentence)
 }
 
 function edit(event: Event): void {

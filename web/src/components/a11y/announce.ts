@@ -28,6 +28,7 @@ import type { Bufferbloat, Direction, DirectionResult, Experience, PhaseName, Re
 import { continuousDirection, runPhases } from '@/lib/continuous'
 import { rpmNumber, spokenBytes, spokenLatency, spokenRate } from '@/lib/format'
 import { protocolLabel } from '@/lib/protocol'
+import { punctuation } from '@/lib/punctuation'
 
 // What the screen reader hears (ui/i18n-a11y.md sections 2.1 and 2.7): the phase as it starts, a
 // direction's headline once as it finishes, the rate the gauge shows, and the result summary. Each
@@ -120,7 +121,7 @@ function downloadSentence(block: DirectionResult, units: Units, context: Wording
   }
   const rate = spokenRate(block.bitsPerSecond, units, locale)
   const list = qualifiers(block, context)
-  return list.length === 0 ? t('a11y.summary.download.measured', { rate }) : t('a11y.summary.download.qualified', { rate, qualifiers: new Intl.ListFormat(locale, { type: 'unit' }).format(list) })
+  return list.length === 0 ? t('a11y.summary.download.measured', { rate }) : t('a11y.summary.download.qualified', { rate, qualifiers: list.join(punctuation(locale).comma) })
 }
 
 function uploadSentence(block: DirectionResult, units: Units, context: Wording): string {
@@ -136,7 +137,7 @@ function uploadSentence(block: DirectionResult, units: Units, context: Wording):
   }
   const rate = spokenRate(block.bitsPerSecond, units, locale)
   const list = qualifiers(block, context)
-  return list.length === 0 ? t('a11y.summary.upload.measured', { rate }) : t('a11y.summary.upload.qualified', { rate, qualifiers: new Intl.ListFormat(locale, { type: 'unit' }).format(list) })
+  return list.length === 0 ? t('a11y.summary.upload.measured', { rate }) : t('a11y.summary.upload.qualified', { rate, qualifiers: list.join(punctuation(locale).comma) })
 }
 
 /**
@@ -158,7 +159,7 @@ function continuousSentence(direction: Direction, block: DirectionResult, units:
     figures = direction === 'download' ? t('a11y.summary.continuous.downloadPeak', peaked) : t('a11y.summary.continuous.uploadPeak', peaked)
   }
   const list = qualifiers(block, context)
-  return list.length === 0 ? t('a11y.summary.continuous.sentence', { figures }) : t('a11y.summary.continuous.qualified', { figures, qualifiers: new Intl.ListFormat(locale, { type: 'unit' }).format(list) })
+  return list.length === 0 ? t('a11y.summary.continuous.sentence', { figures }) : t('a11y.summary.continuous.qualified', { figures, qualifiers: list.join(punctuation(locale).comma) })
 }
 
 /** The directions a result says: a Continuous one's own direction, then the other as not run. */
@@ -319,7 +320,7 @@ function qualitySentence(result: Result, context: Wording): string | null {
     return null
   }
   const { t, locale } = context
-  const experiences = new Intl.ListFormat(locale, { type: 'unit' }).format(EXPERIENCES.map((name) => spokenExperience(name, scores[name], context)))
+  const experiences = EXPERIENCES.map((name) => spokenExperience(name, scores[name], context)).join(punctuation(locale).comma)
   const basis = scoreBasis(scores, context)
   return basis === null ? t('a11y.summary.quality', { experiences }) : t('a11y.summary.qualityBasis', { basis, experiences })
 }
@@ -349,5 +350,5 @@ export function resultSummary(result: Result, units: Units, context: Wording, id
     result.dataUsedBytes === 0 ? null : t('a11y.summary.data', { data: spokenBytes(result.dataUsedBytes, locale) }),
     titles.length === 0 ? null : t('a11y.summary.notices', { titles: new Intl.ListFormat(locale, { type: 'conjunction' }).format(titles) }, titles.length),
   ]
-  return sentences.filter((sentence) => sentence !== null).join(' ')
+  return sentences.filter((sentence) => sentence !== null).join(punctuation(locale).sentence)
 }

@@ -16,8 +16,8 @@
  * You should have received a copy of the GNU General Public License
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
-// The embedded fonts (i18n-a11y.md section 1.6): every letter of every translation is drawn from a bundled
-// file in all three stacks; the first page in English downloads none of the files it has no use
+// The embedded fonts (i18n-a11y.md section 1.6): every letter of every translation but Chinese,
+// which uses the system's, is drawn from a bundled file in all three stacks; the first page in English downloads none of the files it has no use
 // for; and the share image a freshly loaded page exports already has its fonts, with the letters
 // of a label and a server name that Polish and Czech add.
 
@@ -33,11 +33,11 @@ import { expect, test } from './fixtures/test'
 const LOCALES = join(import.meta.dirname, '../src/i18n/locales')
 const STACKS = ['--font-sans', '--font-cond', '--font-mono'] as const
 
-/** Every letter of a catalog, with its other case: labels are uppercased when they are drawn. */
+/** Every letter of a catalog but the Chinese ones, with its other case: labels are uppercased when they are drawn. */
 async function letters(tag: string): Promise<string[]> {
   const files = (await readdir(join(LOCALES, tag))).filter((name) => name.endsWith('.json'))
   const text = (await Promise.all(files.map((name) => readFile(join(LOCALES, tag, name), 'utf8')))).join('')
-  return [...new Set(`${text}${text.toLocaleUpperCase(tag)}${text.toLocaleLowerCase(tag)}`)].filter((char) => /\p{L}/u.test(char))
+  return [...new Set(`${text}${text.toLocaleUpperCase(tag)}${text.toLocaleLowerCase(tag)}`)].filter((char) => /\p{L}/u.test(char) && !/\p{Script=Han}/u.test(char))
 }
 
 /**
@@ -141,6 +141,7 @@ test('downloads the extended Latin files for a language that needs them only', a
 for (const { lang, hard } of [
   { lang: 'pl', hard: 'ąćęłńóśźż' },
   { lang: 'cs', hard: 'čďěňřšťůž' },
+  { lang: 'zh-CN', hard: '家庭网络👩‍🔬通过HTTP/2' },
 ]) {
   test(`exports the share image in ${lang} with its fonts from the first export`, async ({ page }) => {
     const [newest] = DEMO_RESULTS

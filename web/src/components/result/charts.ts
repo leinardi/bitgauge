@@ -27,6 +27,7 @@ import { pingGroups, windowTable } from '@/components/result/windowTable'
 import type { Wording } from '@/components/test/wording'
 import type { Direction, DirectionResult, IdleResult, Result } from '@/engine/messages'
 import { clockTime, formatDuration, formatLatency, formatLimit, formatPercent, formatRate, formatSpan, secondsNumber } from '@/lib/format'
+import { punctuation } from '@/lib/punctuation'
 
 // The Result detail's per-phase charts (ui/screens.md section 2): one card per direction that
 // stored a series, in the run's order, and one for the idle latency samples, each with its meta
@@ -60,7 +61,7 @@ function summary(title: string, meta: string, model: PhaseModel, wording: Wordin
     text += t('result.charts.latencyAxis')
   }
   if (model.marks.length > 0) {
-    text += t('result.charts.events', { marks: model.marks.map((mark) => markLabel(mark, wording, { continuous: model.continuous === true })).join(', ') })
+    text += t('result.charts.events', { marks: model.marks.map((mark) => markLabel(mark, wording, { continuous: model.continuous === true })).join(punctuation(wording.locale).comma) })
   }
   return text
 }
@@ -71,7 +72,7 @@ function gapLegend(part: DirectionResult, model: PhaseModel, wording: Wording): 
   const { t, locale } = wording
   const failures = part.events.flatMap((event) => (event.code === 'failure-gap' ? [t('result.charts.gapSpan', { from: secondsNumber(event.startMs, locale), to: secondsNumber(event.endMs, locale) })] : []))
   if (failures.length > 0) {
-    return t('result.charts.failedGap', { spans: failures.join(', ') })
+    return t('result.charts.failedGap', { spans: failures.join(punctuation(locale).names) })
   }
   return model.gaps.length === 0 ? null : t('result.charts.gap')
 }

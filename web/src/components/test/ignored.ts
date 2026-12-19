@@ -20,6 +20,7 @@
 import type { ThemeChoice } from '@/composables/useTheme'
 import type { DurationBounds, IgnoredParameter, MeasuringPhase, Notice, Preset, TestSettings } from '@/engine/messages'
 import { formatBytes } from '@/lib/format'
+import { languageName } from '@/lib/languageName'
 import { runLengthShown } from '@/lib/runLength'
 
 import type { Wording } from '@/components/test/wording'
@@ -132,7 +133,7 @@ function stays({ parameter }: Ignored, context: Wording & IgnoredContext): strin
     case 'label':
       return context.label === undefined || context.label === '' ? t('notices.urlParameterIgnored.stays.label') : t('notices.urlParameterIgnored.stays.labelStored', { value: context.label })
     case 'lang':
-      return t('notices.urlParameterIgnored.stays.lang', { value: new Intl.DisplayNames(locale, { type: 'language' }).of(locale) ?? locale })
+      return t('notices.urlParameterIgnored.stays.lang', { value: languageName(locale) })
     case 'theme':
       return context.theme === undefined ? t('notices.urlParameterIgnored.stays.default') : t('notices.urlParameterIgnored.stays.theme', { value: themeName(context.theme, context) })
     default:

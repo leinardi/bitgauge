@@ -20,6 +20,8 @@
 import type { useI18n } from 'vue-i18n'
 
 import type { DurationBounds, MeasuringPhase, Preset } from '@/engine/messages'
+import { languageName } from '@/lib/languageName'
+import { punctuation } from '@/lib/punctuation'
 import { runLengthShown } from '@/lib/runLength'
 import { MB, type StoredKey } from '@/lib/settingsStorage'
 import type { NotInLink } from '@/lib/shareUrl'
@@ -102,12 +104,12 @@ function seconds(ms: number): number {
 }
 
 /** A setting's value, or its default, as the changed list shows it. */
-export function settingValue(key: StoredKey, value: unknown, t: Translate): string {
+export function settingValue(key: StoredKey, value: unknown, t: Translate, locale: string): string {
   switch (key) {
     case 'preset':
       return presetName(value as Preset, t)
     case 'phases':
-      return (value as MeasuringPhase[]).map((phase) => phaseName(phase, t)).join(', ')
+      return (value as MeasuringPhase[]).map((phase) => phaseName(phase, t)).join(punctuation(locale).names)
     case 'streams': {
       const streams = value as { mode: string; fixed?: number }
       return streams.mode === 'auto' ? t('settings.values.auto') : streams.mode === 'single' ? t('settings.values.single') : t('settings.values.fixed', { n: streams.fixed ?? 0 })
@@ -128,7 +130,7 @@ export function settingValue(key: StoredKey, value: unknown, t: Translate): stri
     case 'theme':
       return value === 'light' ? t('settings.values.light') : value === 'dark' ? t('settings.values.dark') : t('settings.values.system')
     case 'lang':
-      return typeof value === 'string' ? (new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value) : t('settings.values.browser')
+      return typeof value === 'string' ? languageName(value) : t('settings.values.browser')
     case 'label':
       return value === '' ? t('settings.values.none') : String(value)
     case 'autoStart': {

@@ -31,6 +31,7 @@ import { compare, type CompareRow, comparisonText } from '@/components/history/c
 import { resultDate } from '@/components/history/rows'
 import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import type { Result } from '@/engine/messages'
+import { punctuation } from '@/lib/punctuation'
 
 // Compare two results (ui/screens.md section 3, ui/flows.md section 6; kit History.dc.html, Dialog
 // in design_system/components/src): a focus-trapped dialog with both parameter sets and the
@@ -62,7 +63,7 @@ const field = useTemplateRef<HTMLTextAreaElement>('field')
 
 async function copy(): Promise<void> {
   const [a, b] = sides.value
-  const text = comparisonText(comparison.value, { a: `${a?.label} · ${a?.date}`, b: `${b?.label} · ${b?.date}` }, t)
+  const text = comparisonText(comparison.value, { a: `${a?.label} · ${a?.date}`, b: `${b?.label} · ${b?.date}` }, locale.value, t)
   try {
     // No clipboard on an insecure origin: writeText is then missing, and the call throws.
     await navigator.clipboard.writeText(text)
@@ -133,7 +134,7 @@ const CELL = 'border-b border-(--border-subtle) px-3.5 py-(--density-cell-paddin
               class="mt-0.5 flex-none text-(--warn)"
             />
             <!-- An unbroken label wraps anywhere rather than run past the box. -->
-            <span class="min-w-0 wrap-anywhere"><b class="font-semibold text-(--warn-fg)">{{ t('history.compare.apart') }}</b> {{ comparison.warning }}</span>
+            <span class="min-w-0 wrap-anywhere"><b class="font-semibold text-(--warn-fg)">{{ t('history.compare.apart') }}</b>{{ punctuation(locale).sentence }}{{ comparison.warning }}</span>
           </div>
           <table class="hidden w-full table-fixed border-collapse tablet:table">
             <thead>

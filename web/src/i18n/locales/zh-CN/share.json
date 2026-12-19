@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "分享结果",
+    "open": "分享",
+    "description": "仅包含速度和延迟。绝不会包含你的 IP 地址和备注。",
+    "close": "关闭",
+    "grade": "缓冲膨胀评级 {grade} · {word}",
+    "overhead": "+{percent} 开销补偿",
+    "image": {
+      "title": "分享图片",
+      "size": "1200 × 630 PNG",
+      "preview": "分享图片：{summary}",
+      "download": "↓ 下载",
+      "upload": "↑ 上传",
+      "idle": "空闲 {ms} ms",
+      "jitter": "抖动 {ms} ms",
+      "loaded": "负载下 +{ms} ms（{qualifier}）",
+      "bufferbloat": "缓冲膨胀",
+      "save": "下载图片",
+      "saved": "图片已下载。",
+      "failed": "浏览器无法生成图片。",
+      "share": "分享",
+      "shareVia": "分享方式…",
+      "shareHint": "将图片发送到系统分享面板",
+      "shareTitle": "BitGauge 结果",
+      "basisDownload": "仅下载",
+      "basisUpload": "仅上传"
+    },
+    "text": {
+      "heading": "文本摘要",
+      "copy": "复制摘要",
+      "copyShort": "复制",
+      "copied": "摘要已复制。",
+      "denied": "剪贴板访问被拒绝",
+      "deniedBody": "下方文本已选中——按 Ctrl+C（Mac 上为 ⌘C）复制。",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "下载 {rate}",
+      "uploadRate": "上传 {rate}",
+      "qualified": "{value}（{qualifier}）",
+      "idle": "空闲延迟 {ms} ms",
+      "jitter": "抖动 {ms} ms",
+      "loaded": "负载延迟 +{ms} ms（{qualifier}）",
+      "download": "下载",
+      "upload": "上传",
+      "server": "服务器：{server}",
+      "vsIdle": "相对经由 {path} 的空闲延迟"
+    },
+    "include": {
+      "label": "包含标签",
+      "note": "将“{label}”添加到图片和文本中。绝不会分享 IP 地址和备注。",
+      "none": "未设置标签"
+    },
+    "qualifiers": {
+      "partial": "部分结果",
+      "insufficient": "数据不足",
+      "skipped": "已跳过",
+      "error": "错误",
+      "lowConfidence": "置信度低",
+      "cpuBound": "受限于本设备的 CPU",
+      "lowConfidenceReasons": "置信度低：{reasons}",
+      "reasons": {
+        "rampUnsettled": "爬升未稳定",
+        "insufficientSamples": "样本不足",
+        "unstable": "不稳定"
+      }
+    }
+  }
+}

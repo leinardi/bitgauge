@@ -23,6 +23,7 @@ import { formatDuration } from '@/lib/format'
 import { sentence } from '@/lib/midSentence'
 
 import type { Wording } from '@/components/test/wording'
+import { punctuation } from '@/lib/punctuation'
 
 // The stop notice (ui/flows.md section 4): what a stop left, worded from the stopped-early notice and
 // the result it belongs to: the phases that completed, where the stopped direction stopped and why
@@ -114,7 +115,7 @@ export function stopWording(notice: StoppedEarly, context: Wording & StopContext
     stop,
     ...(notRun.length === 0 ? [] : [sentence(t('notices.stoppedEarly.notRun', { phases: phaseList(notRun, context) }), locale)]),
   ]
-  return { title, body: sentences.join(' ') }
+  return { title, body: sentences.join(punctuation(locale).sentence) }
 }
 
 /**

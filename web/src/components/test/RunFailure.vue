@@ -26,6 +26,7 @@ import type { MeasuringPhase, PhaseName } from '@/engine/messages'
 import NoticeBox from '@/components/test/NoticeBox.vue'
 import { formatDuration } from '@/lib/format'
 import { sentence } from '@/lib/midSentence'
+import { punctuation } from '@/lib/punctuation'
 
 // What failed and in which phase (ui/screens.md section 1, Error; ui/flows.md section 5), as a
 // danger Notice at the head of the notices: the server and the cause, worded by the error's
@@ -86,10 +87,10 @@ const body = computed(() => {
   }
   const s = formatDuration(props.phases[phase].ranMs ?? 0, locale.value)
   if (finished.value.length === 0) {
-    return `${t('test.failure.stoppedDuring', { s, phase: phaseName(phase) })} ${t('test.failure.noneFinished')}`
+    return [t('test.failure.stoppedDuring', { s, phase: phaseName(phase) }), t('test.failure.noneFinished')].join(punctuation(locale.value).sentence)
   }
   const phases = new Intl.ListFormat(locale.value, { type: 'conjunction' }).format(finished.value.map(phaseName))
-  return `${sentence(t('test.failure.stopped', { phase: phaseName(phase), s }), locale.value)} ${sentence(t('test.failure.finished', { phases }), locale.value)}`
+  return [sentence(t('test.failure.stopped', { phase: phaseName(phase), s }), locale.value), sentence(t('test.failure.finished', { phases }), locale.value)].join(punctuation(locale.value).sentence)
 })
 </script>
 

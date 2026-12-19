@@ -23,6 +23,7 @@ import { useI18n } from 'vue-i18n'
 
 import BrandLogo from '@/components/brand/BrandLogo.vue'
 import type { QualifierTone, ShareView } from '@/share/summary'
+import { punctuation } from '@/lib/punctuation'
 
 // The share image's preview (design_system/components/src SharePreview.jsx, share-panel.md
 // "Share image layout"): the image's 480 × 252 reference box, always in the dark theme, scaled to
@@ -34,7 +35,7 @@ import type { QualifierTone, ShareView } from '@/share/summary'
 
 const props = defineProps<{ view: ShareView }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const TONES = {
   ok: 'border-(--ok-border) bg-(--ok-bg) text-(--grade-good)',
   warn: 'border-(--warn-border) bg-(--warn-bg) text-(--grade-fair)',
@@ -57,7 +58,7 @@ const tone = computed(() => {
   const letter = props.view.grade?.letter
   return letter === 'F' ? TONES.danger : letter === 'C' || letter === 'D' ? TONES.warn : TONES.ok
 })
-const label = computed(() => t('share.image.preview', { summary: props.view.lines.join(', ') }))
+const label = computed(() => t('share.image.preview', { summary: props.view.lines.join(punctuation(locale.value).comma) }))
 </script>
 
 <template>

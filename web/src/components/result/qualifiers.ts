@@ -20,6 +20,7 @@
 import type { Wording } from '@/components/test/wording'
 import type { Confidence, DirectionResult, DirectionStatus } from '@/engine/messages'
 import { formatPercent } from '@/lib/format'
+import { punctuation } from '@/lib/punctuation'
 
 // A direction's qualifiers wherever its speed is shown (ui/screens.md sections 3 and 6): its status
 // other than measured, its confidence other than normal and a non-zero overhead compensation, in
@@ -87,7 +88,7 @@ function confidenceQualifier(confidence: NonNullable<QualifiedRate['confidence']
     return { text: t('share.qualifiers.cpuBound'), tone: 'warn' }
   }
   const reasons = confidence.reasons.map((reason) => reasonWord(reason, wording))
-  return { text: reasons.length === 0 ? t('share.qualifiers.lowConfidence') : t('share.qualifiers.lowConfidenceReasons', { reasons: reasons.join(', ') }), tone: 'warn' }
+  return { text: reasons.length === 0 ? t('share.qualifiers.lowConfidence') : t('share.qualifiers.lowConfidenceReasons', { reasons: reasons.join(punctuation(wording.locale).names) }), tone: 'warn' }
 }
 
 /** Status, confidence, overhead compensation, in that order; the last two only with a number. */

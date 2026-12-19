@@ -43,6 +43,7 @@ const LOCALES = [
   { lang: 'pl', heading: 'Ustawienia', language: 'Język' },
   { lang: 'pt-BR', heading: 'Configurações', language: 'Idioma' },
   { lang: 'sv', heading: 'Inställningar', language: 'Språk' },
+  { lang: 'zh-CN', heading: '设置', language: '语言' },
 ]
 
 for (const { lang, heading, language } of LOCALES) {

@@ -23,6 +23,7 @@ import type { DirectionLive } from '@/composables/runLive'
 import type { ContinuousSeries } from '@/composables/useContinuousSeries'
 import type { Direction, TestSettings } from '@/engine/messages'
 import { clockTime, secondsNumber } from '@/lib/format'
+import { punctuation } from '@/lib/punctuation'
 
 // What the live chart says in words (design_system/docs/components/charts.md, Chart or table): its
 // title, its legend, the meta line of where the run stands, and the summary that labels it for
@@ -214,7 +215,7 @@ export function chartSummary(input: ChartTextInput, wording: Wording): string {
     return t('test.chart.empty', { title })
   }
   const parts = [input.readout, chartMeta(input, wording)].filter((part) => part !== null && part !== '')
-  let summary = t('test.chart.summary', { title, parts: parts.join(', ') })
+  let summary = t('test.chart.summary', { title, parts: parts.join(punctuation(wording.locale).comma) })
   if (input.model.warmup.some((span) => span.to > span.from)) {
     summary += t('test.chart.warmupShaded')
   }
@@ -223,7 +224,7 @@ export function chartSummary(input: ChartTextInput, wording: Wording): string {
   }
   if (input.model.marks.length > 0) {
     const continuous = input.continuous !== undefined && input.continuous !== null
-    summary += t('test.chart.marked', { marks: input.model.marks.map((mark) => markLabel(mark, wording, { continuous })).join(', ') })
+    summary += t('test.chart.marked', { marks: input.model.marks.map((mark) => markLabel(mark, wording, { continuous })).join(punctuation(wording.locale).comma) })
   }
   return summary
 }

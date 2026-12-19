@@ -18,6 +18,7 @@
  */
 
 import { LOGO_BOX, logoGeometry } from '@/components/brand/logo'
+import { cutText, wrapText } from '@/share/lines'
 import type { QualifierTone, ShareView } from '@/share/summary'
 import type { ShareTokens } from '@/share/tokens'
 
@@ -58,33 +59,8 @@ function baseline(context: Context, top: number, height: number): number {
   return top + (height - ascent - descent) / 2 + ascent
 }
 
-/** `text` cut to `max` with an ellipsis at the end, as text-overflow: ellipsis. */
-function ellipsize(context: Context, text: string, max: number): string {
-  if (context.measureText(text).width <= max) {
-    return text
-  }
-  let end = text.length
-  while (end > 0 && context.measureText(`${text.slice(0, end)}…`).width > max) {
-    end -= 1
-  }
-  return `${text.slice(0, end)}…`
-}
-
-/** `text` broken into lines of at most `max` at its spaces. */
-function wrap(context: Context, text: string, max: number): string[] {
-  const lines: string[] = []
-  let line = ''
-  for (const word of text.split(' ')) {
-    const next = line === '' ? word : `${line} ${word}`
-    if (line !== '' && context.measureText(next).width > max) {
-      lines.push(line)
-      line = word
-    } else {
-      line = next
-    }
-  }
-  return [...lines, line]
-}
+/** Whether a text is at most `max` wide in the context's font. */
+const within = (context: Context, max: number) => (text: string) => context.measureText(text).width <= max
 
 function paintLogo(context: Context, colors: ShareTokens['colors'], x: number, y: number, size: number): void {
   const geometry = logoGeometry(size)
@@ -130,7 +106,7 @@ function paintHeader(context: Context, view: ShareView, { sizes: s, colors, font
   setFont(context, { weight: s.regular, size: s.head, family: fonts.mono })
   context.fillStyle = colors.subtle
   context.textAlign = 'right'
-  context.fillText(ellipsize(context, view.head, s.width - s.padX - left), s.width - s.padX, baseline(context, s.padY, s.headerH))
+  context.fillText(cutText(view.head, within(context, s.width - s.padX - left)), s.width - s.padX, baseline(context, s.padY, s.headerH))
   context.textAlign = 'left'
 }
 
@@ -138,7 +114,7 @@ function paintHeader(context: Context, view: ShareView, { sizes: s, colors, font
 function paintFoot(context: Context, view: ShareView, { sizes: s, colors, fonts }: ShareTokens): number {
   setFont(context, { weight: s.regular, size: s.meta, family: fonts.mono })
   const right = s.width - s.padX
-  const where = `${ellipsize(context, view.server, s.serverMax)}\u00a0·\u00a0${view.date}`
+  const where = `${cutText(view.server, within(context, s.serverMax))}\u00a0·\u00a0${view.date}`
   const rows: string[][] = [[]]
   let used = 0
   for (const item of [...view.foot, where]) {
@@ -216,7 +192,7 @@ function paintGroup(context: Context, view: ShareView, tokens: ShareTokens, { bu
   const qualifierFont: Font = { weight: s.regular, size: s.qual, family: fonts.mono }
   const qualifierLine = s.qual * s.lhSnug
   setFont(context, qualifierFont)
-  const stacks = view.blocks.map((block) => block.qualifiers.flatMap(({ text, tone }) => wrap(context, text, s.blockW).map((line) => ({ line, tone }))))
+  const stacks = view.blocks.map((block) => block.qualifiers.flatMap(({ text, tone }) => wrapText(text, within(context, s.blockW)).map((line) => ({ line, tone }))))
   const gradeWords = view.grade === null ? [] : [view.grade.word, bufferbloat, ...(view.grade.basis === null ? [] : [view.grade.basis])]
   // The qualifier row is as tall as the tallest stack; the grade sits in the number row.
   const third = Math.max(0, ...stacks.map((stack) => (stack.length === 0 ? 0 : s.space05 + stack.length * qualifierLine)))

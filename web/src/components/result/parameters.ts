@@ -24,6 +24,7 @@ import { runPhases } from '@/lib/continuous'
 import { formatBytes, formatDuration, formatPercent, formatSpan, rateParts } from '@/lib/format'
 import { midSentence } from '@/lib/midSentence'
 import { protocolLabel } from '@/lib/protocol'
+import { punctuation } from '@/lib/punctuation'
 
 // The Result detail's test parameters (ui/screens.md section 2, kit ResultDetail.dc.html): the
 // preset, the phases in their order, the stream mode with each direction's count and plateau reason
@@ -149,7 +150,7 @@ function warmup(result: Result, wording: Wording): string {
   })
   // A direction without a series never ended its warm-up; one the user stopped says so.
   const stopped = directions(result).flatMap((direction) => (result[direction]?.series === undefined && stoppedAt(result, direction) !== undefined ? [t('result.parameters.warmupStopped', { direction: name(direction) })] : []))
-  const list = (items: string[]): string => new Intl.ListFormat(locale, { type: 'unit', style: 'short' }).format(items)
+  const list = (items: string[]): string => items.join(punctuation(locale).names)
   if (ends.length === 0) {
     return stopped.length === 0 ? mode : t('result.parameters.warmupStoppedOnly', { mode, stopped: list(stopped) })
   }

@@ -21,6 +21,7 @@ import { type ChartState, type LegendEntry } from '@/components/chart/text'
 import type { Wording } from '@/components/test/wording'
 import type { LatencyPoint } from '@/composables/useRunState'
 import { secondsNumber } from '@/lib/format'
+import { punctuation } from '@/lib/punctuation'
 
 // The latency samples chart (ui/screens.md section 1): during idle latency the live chart draws each
 // ping's round-trip time over the phase's time, a ping without one as a gap, never joined across.
@@ -75,7 +76,7 @@ export function latencySummary(input: LatencyChartInput, model: LatencyModel, wo
   const { t } = wording
   const title = t('test.chart.latencyTitle')
   const parts = [input.readout, latencyMeta(input, model, wording)].filter((part) => part !== null && part !== '')
-  const summary = t('test.chart.summary', { title, parts: parts.join(', ') })
+  const summary = t('test.chart.summary', { title, parts: parts.join(punctuation(wording.locale).comma) })
   return input.mark === null ? summary : summary + t('test.chart.marked', { marks: latencyMarkLabel(input.mark, wording) })
 }
 

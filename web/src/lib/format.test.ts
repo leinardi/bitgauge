@@ -152,6 +152,7 @@ describe('localized units', () => {
   it('writes a span with the language’s own hours and days', () => {
     expect(plain(formatSpan(788_000_000, 'nl'))).toBe('9 d 2 u 53 min')
     expect(plain(formatSpan(788_000_000, 'it'))).toBe('9 g 2 h 53 min')
+    expect(plain(formatSpan(788_000_000, 'zh-CN'))).toBe('9 天 2 h 53 min')
   })
 })
 
