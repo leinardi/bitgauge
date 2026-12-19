@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Перейти к основному содержимому",
+    "notifications": "Уведомления",
+    "lessThan": "меньше {value}",
+    "live": {
+      "phase": {
+        "info": "Подключение к серверу",
+        "idle": "Измерение задержки в покое",
+        "download": "Измерение скачивания",
+        "upload": "Измерение отдачи",
+        "continuousDownload": "Идёт непрерывное скачивание.",
+        "continuousUpload": "Идёт непрерывная отдача."
+      },
+      "rate": {
+        "download": "Скачивание, {rate}",
+        "upload": "Отдача, отправка {rate}"
+      },
+      "headline": {
+        "download": "Результат скачивания: {rate}",
+        "upload": "Результат отдачи: {rate}"
+      },
+      "stoppedNothing": "Тест остановлен; ничего не измерено.",
+      "noHeadline": {
+        "download": "Скачивание завершено без результата",
+        "upload": "Отдача завершена без результата"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Тест завершён.",
+        "partial": "Частичный результат: тест остановлен досрочно.",
+        "error": "Ошибка теста. Этапы, завершённые до ошибки, сохранены."
+      },
+      "download": {
+        "measured": "Скачивание {rate}.",
+        "qualified": "Скачивание {rate}, {qualifiers}.",
+        "insufficient": "Скачивание: недостаточно данных.",
+        "skipped": "Скачивание пропущено.",
+        "error": "Скачивание: ошибка."
+      },
+      "upload": {
+        "measured": "Отдача {rate}.",
+        "qualified": "Отдача {rate}, {qualifiers}.",
+        "insufficient": "Отдача: недостаточно данных.",
+        "skipped": "Отдача пропущена.",
+        "error": "Отдача: ошибка."
+      },
+      "continuous": {
+        "download": "Скачивание: среднее {rate}, за весь тест минимум {min}, максимум {max}",
+        "downloadPeak": "Скачивание: среднее {rate}, за весь тест минимум {min}, максимум {max}, пик {peak} p90 за последний час",
+        "upload": "Отдача: среднее {rate}, за весь тест минимум {min}, максимум {max}",
+        "uploadPeak": "Отдача: среднее {rate}, за весь тест минимум {min}, максимум {max}, пик {peak} p90 за последний час",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Скачивание не выполнялось.",
+        "uploadNotRun": "Отдача не выполнялась."
+      },
+      "partial": "частичный, остановлен досрочно",
+      "lowConfidence": "низкая надёжность: {reasons}",
+      "idle": "Задержка в покое {median}.",
+      "idleJitter": "Задержка в покое {median}, джиттер {jitter}.",
+      "idleUnavailable": "Задержка в покое недоступна.",
+      "grade": "Оценка bufferbloat {grade}, {words}, плюс {increase} под нагрузкой.",
+      "notGraded": "Нет оценки bufferbloat: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "нет задержки в покое",
+        "noLoaded": "нет задержки под нагрузкой",
+        "noGradable": "нет подходящего направления",
+        "incomplete": "тест не завершён"
+      },
+      "grades": {
+        "aPlus": "минимальный bufferbloat",
+        "a": "низкий bufferbloat",
+        "b": "слабый bufferbloat",
+        "c": "умеренный bufferbloat",
+        "d": "высокий bufferbloat",
+        "f": "очень высокий bufferbloat"
+      },
+      "responsiveness": "Отзывчивость HTTP под нагрузкой, нельзя проверить, общее ли соединение, через {protocol}: {directions}.",
+      "responsivenessNotReported": "Отзывчивость HTTP под нагрузкой, нельзя проверить, общее ли соединение, протокол неизвестен: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "скачивание {state}",
+        "upload": "отдача {state}",
+        "measured": "циклов приёма-передачи в минуту: {rpm}, измерено",
+        "uncertain": "циклов приёма-передачи в минуту: {rpm}, неточно",
+        "needsH2": "недоступно, нужен HTTP/2 или HTTP/3 на обратном прокси",
+        "treatedH1": "недоступно, протокол неизвестен — считается HTTP/1.1",
+        "insufficient": "недоступно, недостаточно замеров"
+      },
+      "quality": "Оценки качества, верхняя граница, так как потеря пакетов не измеряется: {experiences}.",
+      "qualityBasis": "Оценки качества, {basis}, верхняя граница, так как потеря пакетов не измеряется: {experiences}.",
+      "experience": "{name} {value}",
+      "experiences": {
+        "streaming": "стриминг",
+        "gaming": "игры",
+        "rtc": "видеозвонки"
+      },
+      "bands": {
+        "great": "отлично",
+        "good": "хорошо",
+        "average": "средне",
+        "poor": "плохо",
+        "bad": "очень плохо"
+      },
+      "data": "Использовано трафика: {data}.",
+      "notices": "Замечание: {titles}. | Замечания: {titles}. | Замечания: {titles}."
+    }
+  }
+}

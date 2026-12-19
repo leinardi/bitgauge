@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Поделиться результатом",
+    "open": "Поделиться",
+    "description": "Только скорость и задержка. Ваш IP-адрес и заметки никогда не передаются.",
+    "close": "Закрыть",
+    "grade": "Оценка bufferbloat {grade} · {word} bufferbloat",
+    "overhead": "поправка на накладные расходы +{percent}",
+    "image": {
+      "title": "Изображение",
+      "size": "1200 × 630 PNG",
+      "preview": "Изображение: {summary}",
+      "download": "↓ Скачивание",
+      "upload": "↑ Отдача",
+      "idle": "{ms} мс в покое",
+      "jitter": "{ms} мс джиттер",
+      "loaded": "+{ms} мс под нагрузкой ({qualifier})",
+      "bufferbloat": "bufferbloat",
+      "save": "Скачать изображение",
+      "saved": "Изображение скачано.",
+      "failed": "Браузеру не удалось создать изображение.",
+      "share": "Поделиться",
+      "shareVia": "Поделиться через…",
+      "shareHint": "Открывает системное меню «Поделиться» с изображением",
+      "shareTitle": "Результат BitGauge",
+      "basisDownload": "только скачивание",
+      "basisUpload": "только отдача"
+    },
+    "text": {
+      "heading": "Текстовая сводка",
+      "copy": "Копировать сводку",
+      "copyShort": "Копировать",
+      "copied": "Сводка скопирована.",
+      "denied": "Нет доступа к буферу обмена",
+      "deniedBody": "Текст ниже выделен — нажмите Ctrl+C (⌘C на Mac), чтобы скопировать его.",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Скачивание {rate}",
+      "uploadRate": "Отдача {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Задержка в покое {ms} мс",
+      "jitter": "Джиттер {ms} мс",
+      "loaded": "Задержка под нагрузкой +{ms} мс ({qualifier})",
+      "download": "скачивание",
+      "upload": "отдача",
+      "server": "Сервер: {server}",
+      "vsIdle": "относительно покоя через {path}"
+    },
+    "include": {
+      "label": "Добавить метку",
+      "note": "Добавляет «{label}» в изображение и текст. IP-адрес и заметка никогда не передаются.",
+      "none": "метка не задана"
+    },
+    "qualifiers": {
+      "partial": "частичный",
+      "insufficient": "мало данных",
+      "skipped": "пропущено",
+      "error": "ошибка",
+      "lowConfidence": "низкая надёжность",
+      "cpuBound": "ограничено процессором этого устройства",
+      "lowConfidenceReasons": "низкая надёжность: {reasons}",
+      "reasons": {
+        "rampUnsettled": "разгон не стабилизировался",
+        "insufficientSamples": "мало замеров",
+        "unstable": "нестабильно"
+      }
+    }
+  }
+}
