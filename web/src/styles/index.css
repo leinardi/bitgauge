@@ -99,8 +99,9 @@
   --color-term: var(--term-bg);
   --color-term-foreground: var(--term-fg);
   --radius: 7px;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  /* The design's own stacks (tokens.css), which hold the families for further alphabets too. */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
   --font-condensed: var(--font-cond);
   --leading-normal: var(--lh-normal);
   --leading-display: var(--lh-display);

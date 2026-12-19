@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Udostępnij wynik",
+    "open": "Udostępnij",
+    "description": "Tylko szybkości i opóźnienie. Twój adres IP i notatki nigdy nie są dołączane.",
+    "close": "Zamknij",
+    "grade": "Ocena {grade} · {word} bufferbloat",
+    "overhead": "+{percent} kompensacji narzutu",
+    "image": {
+      "title": "Obraz do udostępnienia",
+      "size": "PNG 1200 × 630",
+      "preview": "Obraz do udostępnienia: {summary}",
+      "download": "↓ Pobieranie",
+      "upload": "↑ Wysyłanie",
+      "idle": "{ms} ms w spoczynku",
+      "jitter": "{ms} ms jittera",
+      "loaded": "+{ms} ms pod obciążeniem ({qualifier})",
+      "bufferbloat": "bufferbloat",
+      "save": "Pobierz obraz",
+      "saved": "Pobrano obraz.",
+      "failed": "Przeglądarka nie mogła utworzyć obrazu.",
+      "share": "Udostępnij",
+      "shareVia": "Udostępnij przez…",
+      "shareHint": "Przekazuje obraz do systemowego menu udostępniania",
+      "shareTitle": "Wynik BitGauge",
+      "basisDownload": "tylko pobieranie",
+      "basisUpload": "tylko wysyłanie"
+    },
+    "text": {
+      "heading": "Podsumowanie tekstowe",
+      "copy": "Kopiuj podsumowanie",
+      "copyShort": "Kopiuj",
+      "copied": "Skopiowano podsumowanie.",
+      "denied": "Odmówiono dostępu do schowka",
+      "deniedBody": "Poniższy tekst jest zaznaczony – naciśnij Ctrl+C (⌘C na Macu), aby go skopiować.",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Pobieranie {rate}",
+      "uploadRate": "Wysyłanie {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Opóźnienie w spoczynku {ms} ms",
+      "jitter": "Jitter {ms} ms",
+      "loaded": "Opóźnienie pod obciążeniem +{ms} ms ({qualifier})",
+      "download": "pobieranie",
+      "upload": "wysyłanie",
+      "server": "Serwer: {server}",
+      "vsIdle": "względem spoczynku przez {path}"
+    },
+    "include": {
+      "label": "Dołącz etykietę",
+      "note": "Dodaje „{label}” do obrazu i tekstu. Adres IP i notatka nigdy nie są udostępniane.",
+      "none": "nie ustawiono etykiety"
+    },
+    "qualifiers": {
+      "partial": "częściowy",
+      "insufficient": "za mało danych",
+      "skipped": "pominięto",
+      "error": "błąd",
+      "lowConfidence": "niska pewność",
+      "cpuBound": "ograniczone przez procesor tego urządzenia",
+      "lowConfidenceReasons": "niska pewność: {reasons}",
+      "reasons": {
+        "rampUnsettled": "narastanie nieustabilizowane",
+        "insufficientSamples": "za mało próbek",
+        "unstable": "niestabilne"
+      }
+    }
+  }
+}

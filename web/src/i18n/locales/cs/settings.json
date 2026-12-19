@@ -1,0 +1,224 @@
+{
+  "settings": {
+    "title": "Nastavení",
+    "saved": "Uloženo",
+    "notSaved": "{n} hodnota neuložena | {n} hodnoty neuloženy | {n} hodnot neuloženo",
+    "storageRefused": "Prohlížeč změnu neuložil; platí do zavření stránky.",
+    "intro": "Změny se v tomto prohlížeči ukládají automaticky a platí od dalšího testu.",
+    "changedMark": "změněno",
+    "fromLink": "z odkazu",
+    "custom": "vlastní",
+    "loading": "Načítání výchozího nastavení serveru…",
+    "preset": {
+      "title": "Profil testu",
+      "default": "Výchozí",
+      "names": {
+        "quick": "Rychlý",
+        "standard": "Standardní",
+        "extended": "Rozšířený",
+        "continuous": "Nepřetržitý"
+      },
+      "streamsAuto": "Streamy automaticky",
+      "streamsFixed": "Pevně {n} stream | Pevně {n} streamy | Pevně {n} streamů",
+      "same": "{range} na směr",
+      "split": "stahování {download}, odesílání {upload}",
+      "pings": "{n} ping | {n} pingy | {n} pingů",
+      "line": "{streams} · {durations} · {pings}",
+      "continuous": "{streams}, náběh jako u profilu Standardní · jeden směr až do zastavení · {pings}"
+    },
+    "phases": {
+      "title": "Fáze",
+      "idle": "Latence",
+      "download": "Stahování",
+      "upload": "Odesílání",
+      "order": "Pořadí",
+      "orderLabel": "Pořadí fází",
+      "downloadFirst": "Nejdřív stahování",
+      "uploadFirst": "Nejdřív odesílání",
+      "help": "Nejprve se měří latence v klidu. Chcete-li testovat jen ostatní fáze, některou vypněte; alespoň jedna zůstává zapnutá.",
+      "helpContinuous": "Profil Nepřetržitý měří jeden směr zvolený výše. Je-li měření latence v klidu zapnuté, proběhne jako první."
+    },
+    "continuous": {
+      "direction": "Směr",
+      "directionCaption": "Profil Nepřetržitý měří jeden směr, dokud ho nezastavíte.",
+      "directionLabel": "Směr profilu Nepřetržitý",
+      "runLength": "Časový limit",
+      "runLengthCaption": "Nepovinné. Ve výchozím stavu žádný. Celý počet minut, hodin nebo dnů, od 1 minuty do 7 dnů.",
+      "switch": "Zastavit po nastavené době",
+      "unit": "Jednotka časového limitu: {unit}",
+      "units": {
+        "minutes": "minuty",
+        "hours": "hodiny",
+        "days": "dny"
+      },
+      "none": "žádný",
+      "noLimit": "Bez limitu",
+      "noRunLength": "bez časového limitu"
+    },
+    "connections": {
+      "title": "Spojení a limity"
+    },
+    "streams": {
+      "title": "Souběžné streamy",
+      "caption": "„Automaticky“ zvyšuje počet streamů ({ramp}) a skončí, když další už nepomáhají. „Pevný počet“ použije 1–{max}. „Jeden“ ukáže jediné spojení.",
+      "auto": "Automaticky",
+      "fixed": "Pevný počet",
+      "single": "Jeden",
+      "count": "Počet streamů",
+      "countInput": "Streamy",
+      "fewer": "Méně streamů",
+      "more": "Více streamů"
+    },
+    "duration": {
+      "title": "Doba trvání na směr",
+      "caption": "Směr končí po minimální době, jakmile jsou výsledky stabilní, a na pomalých nebo kolísavých linkách běží až do maxima.",
+      "downloadMin": "Minimum stahování v sekundách",
+      "downloadMax": "Maximum stahování v sekundách",
+      "uploadMin": "Minimum odesílání v sekundách",
+      "uploadMax": "Maximum odesílání v sekundách",
+      "to": "–"
+    },
+    "cap": {
+      "title": "Datový limit na test",
+      "caption": "Hodí se na mobilních linkách s omezenými daty. Po dosažení limitu směr skončí dřív a výsledek se označí.",
+      "switch": "Datový limit",
+      "input": "Datový limit v MB"
+    },
+    "display": {
+      "title": "Zobrazení a chování"
+    },
+    "units": {
+      "title": "Jednotky",
+      "bits": "Bity · Mbit/s",
+      "bytes": "Bajty · MB/s"
+    },
+    "theme": {
+      "title": "Motiv"
+    },
+    "language": {
+      "title": "Jazyk",
+      "caption": "Nabízejí se jen dodávané jazyky."
+    },
+    "autoStart": {
+      "title": "Automatický start po načtení stránky",
+      "caption": "Nejprve zobrazí odpočet, abyste mohli start zrušit. K dispozici také jako {param}.",
+      "switch": "Automatický start",
+      "countdown": "Odpočet v sekundách"
+    },
+    "label": {
+      "title": "Štítek výsledku",
+      "caption": "Nepovinné, nejvýše {max} znaků. Předvyplní štítek každého výsledku v tomto prohlížeči, stejně jako parametr odkazu label při jednom načtení stránky.",
+      "input": "Štítek výsledku",
+      "placeholder": "např. Wi-Fi v kuchyni",
+      "noLabel": "bez štítku"
+    },
+    "advanced": {
+      "title": "Pokročilé",
+      "summary": "Zahřívání, pingy, režie"
+    },
+    "warmup": {
+      "title": "Zahřívání",
+      "caption": "„Automaticky“ ukončí zahřívání, jakmile se propustnost ustálí. Vzorky ze zahřívání se zahodí.",
+      "auto": "Automaticky",
+      "fixed": "Pevné",
+      "input": "Zahřívání v sekundách"
+    },
+    "pings": {
+      "title": "Počet pingů",
+      "caption": "Pro latenci v klidu a jitter. Výchozí hodnota profilu: {n}.",
+      "captionServer": "Pro latenci v klidu a jitter. Výchozí hodnota serveru: {n}.",
+      "input": "Počet pingů",
+      "suffix": "pingů"
+    },
+    "overhead": {
+      "title": "Kompenzace režie",
+      "caption": "Přidává odhadovanou režii protokolu ke změřené propustnosti. Není-li 0 %, zobrazuje se u každé hodnoty.",
+      "none": "Žádná · 0 %",
+      "libreSpeed": "Výchozí v LibreSpeed · 6 %",
+      "ipv6": "IPv6 · 5,13 %",
+      "alternative": "Alternativní · 3,69 %",
+      "alternative2": "Alternativní 2 · 8,1 %",
+      "other": "{percent} %"
+    },
+    "share": {
+      "title": "Odkaz ke sdílení",
+      "caption": "Otevře BitGauge s nastavením, které se liší od výchozího.",
+      "url": "URL ke sdílení",
+      "copy": "Kopírovat odkaz",
+      "copied": "Odkaz zkopírován",
+      "copyFailed": "Odkaz se nepodařilo zkopírovat; vyberte ho a zkopírujte ručně.",
+      "includeRun": "Zahrnout {param} (automatické spuštění)",
+      "notInLink": "Není v odkazu: {names}"
+    },
+    "changed": {
+      "title": "Změněno oproti výchozímu",
+      "none": "Vše má výchozí hodnotu.",
+      "default": "výchozí: {value}",
+      "reset": "Obnovit výchozí: {name}",
+      "resetAll": "Obnovit vše na výchozí",
+      "confirmTitle": "Obnovit všechna nastavení?",
+      "confirmBody": "{n} nastavení se vrátí na výchozí hodnotu: {names}. Historie testů se nezmění. | {n} nastavení se vrátí na výchozí hodnoty: {names}. Historie testů se nezmění. | {n} nastavení se vrátí na výchozí hodnoty: {names}. Historie testů se nezmění.",
+      "cancel": "Zrušit",
+      "close": "Zavřít",
+      "confirm": "Obnovit vše"
+    },
+    "names": {
+      "preset": "Profil",
+      "phases": "Fáze",
+      "streams": "Souběžné streamy",
+      "download": "Doba stahování",
+      "upload": "Doba odesílání",
+      "durations": "Doby pro jednotlivé směry",
+      "continuousDirection": "Směr profilu Nepřetržitý",
+      "runLengthS": "Časový limit",
+      "dataCapBytes": "Datový limit",
+      "units": "Jednotky",
+      "theme": "Motiv",
+      "lang": "Jazyk",
+      "label": "Štítek výsledku",
+      "autoStart": "Automatický start",
+      "countdown": "Odpočet automatického startu",
+      "warmup": "Zahřívání",
+      "pingCount": "Počet pingů",
+      "overheadCompensationPercent": "Kompenzace režie"
+    },
+    "values": {
+      "none": "Žádné",
+      "off": "Vypnuto",
+      "on": "Zapnuto",
+      "browser": "Jazyk prohlížeče",
+      "system": "Systémový",
+      "light": "Světlý",
+      "dark": "Tmavý",
+      "bits": "Bity",
+      "bytes": "Bajty",
+      "auto": "Automaticky",
+      "single": "Jeden",
+      "fixed": "Pevný počet · {n}",
+      "seconds": "{n} s",
+      "secondsUnit": "s",
+      "megabytesUnit": "MB",
+      "range": "{min}–{max} s",
+      "megabytes": "{n} MB",
+      "autoStart": "{state} · {n} s",
+      "fixedWarmup": "Pevné · {n} s",
+      "overhead": "+{n} %",
+      "download": "Stahování",
+      "upload": "Odesílání",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      }
+    },
+    "errors": {
+      "duration": "Zadejte celé sekundy od 5 s do 10 min (600 s).",
+      "minAboveMax": "Nesmí být větší než maximum ({max} s).",
+      "maxBelowMin": "Nesmí být menší než minimum ({min} s).",
+      "range": "Zadejte celé číslo od {min} do {max}.",
+      "label": "Použijte nejvýše {max} znaků.",
+      "runLength": "Časový limit musí být od 1 minuty do 7 dnů.",
+      "notSaved": "Neuloženo · Esc obnoví {value}."
+    }
+  }
+}

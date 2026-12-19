@@ -270,7 +270,8 @@ screens, and TanStack Query is not used ([decisions.md](decisions.md)).
   region; announcements go through the separate region of
   [../ui/i18n-a11y.md §2.1](../ui/i18n-a11y.md#21-live-region-for-the-gauge).
 - **Share image.** Rendered client-side on a 1200 × 630 `<canvas>`, always in the dark theme, with
-  the dark palette's tokens and the embedded fonts, loaded first through `document.fonts.load`;
+  the dark palette's tokens and the embedded fonts. Painting makes the browser load the fonts the
+  text needs, so the image is painted again until none is loading, and then
   exported with `toBlob()` as PNG and downloaded through a `blob:` URL. Each number keeps its
   qualifier: a direction status other than `measured`, a confidence other than `normal`, a
   non-zero overhead compensation, a loaded-latency source other than the WebSocket and an increase

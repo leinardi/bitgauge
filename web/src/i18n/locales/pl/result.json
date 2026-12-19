@@ -1,0 +1,273 @@
+{
+  "result": {
+    "pageTitle": "Wynik",
+    "breadcrumb": "Ścieżka nawigacji",
+    "history": "Historia",
+    "loading": "Wczytywanie wyniku",
+    "header": {
+      "editLabel": "Edytuj etykietę",
+      "label": "Etykieta",
+      "noLabel": "Bez etykiety",
+      "preset": "Profil: {preset}",
+      "notSaved": "Nie zapisano"
+    },
+    "notSaved": {
+      "unavailable": "Historia niedostępna · w tym oknie nic się nie zapisuje",
+      "partial": "Wyniki częściowe nie są zapisywane",
+      "error": "Wyniki nieudanego testu nie są zapisywane",
+      "failed": "Tego wyniku nie ma w historii tej przeglądarki"
+    },
+    "unavailable": {
+      "title": "Historia niedostępna",
+      "body": "Ta przeglądarka blokuje przechowywanie danych, więc wyników nie można zapisać. Widzisz wynik tej sesji z pamięci; zniknie po zamknięciu karty. Pobierz JSON, aby go zachować."
+    },
+    "actions": {
+      "runAgain": "Uruchom ponownie",
+      "delete": "Usuń wynik",
+      "jsonWarning": "JSON zawiera IP klienta i notatki"
+    },
+    "notFound": {
+      "title": "Nie znaleziono wyniku",
+      "body": "Tego wyniku nie ma w historii tej przeglądarki. Mógł zostać usunięty lub zapisany w innej przeglądarce.",
+      "deletedTitle": "Wynik usunięty",
+      "deletedBody": "Usunięto go z historii w tej przeglądarce.",
+      "history": "Przejdź do Historii"
+    },
+    "metrics": {
+      "downloadAverage": "Pobieranie · średnia",
+      "uploadAverage": "Wysyłanie · średnia",
+      "runWide": "cały test: min. {min} · maks. {max}",
+      "lastHour": "szczyt {peak} · p90, ostatnia godzina, komórki 1 s",
+      "notRun": "nie wykonano · profil Ciągły mierzy jeden kierunek"
+    },
+    "load": {
+      "title": "Bufferbloat",
+      "words": "{word} bufferbloat",
+      "notGraded": "Bez oceny",
+      "grade": "Ocena bufferbloatu {grade}, {words}",
+      "noGrade": "Bufferbloat bez oceny",
+      "pendingGrade": "Ocena bufferbloatu oczekuje",
+      "basisBoth": "Podstawa: gorsze z pobierania i wysyłania – {worse} +{increase} ms",
+      "basisBothBrief": "Podstawa: gorsze z pobierania i wysyłania",
+      "basisDownloadBrief": "Podstawa: tylko pobieranie",
+      "basisUploadBrief": "Podstawa: tylko wysyłanie",
+      "basisBothOther": "Podstawa: gorsze z pobierania i wysyłania – {worse} +{increase} ms ({other} +{otherIncrease} ms)",
+      "basisDownload": "Podstawa: tylko pobieranie – +{increase} ms względem spoczynku",
+      "basisUpload": "Podstawa: tylko wysyłanie – +{increase} ms względem spoczynku",
+      "basisWithout": "{basis}; {direction}: {reason}",
+      "basisNotRun": "{basis}; nie wykonano: {direction} · profil Ciągły mierzy jeden kierunek",
+      "lastHour": "{sub} · ostatnia godzina",
+      "ungraded": {
+        "noIdle": "Brak opóźnienia w spoczynku",
+        "noLoaded": "Brak opóźnienia pod obciążeniem",
+        "noGradable": "Żadnego kierunku nie można ocenić",
+        "incomplete": "Test niekompletny"
+      },
+      "download": "pobieranie",
+      "upload": "wysyłanie",
+      "during": {
+        "download": "Podczas pobierania",
+        "upload": "Podczas wysyłania"
+      },
+      "row": "{direction} · {source}",
+      "increase": "p90 {p90} · +{increase} ms względem spoczynku",
+      "increaseOver": "p90 {p90} · +{increase} ms względem spoczynku przez {path}",
+      "noIdle": "p90 {p90} · brak opóźnienia w spoczynku",
+      "ms": "ms",
+      "sources": {
+        "websocket": "WebSocket",
+        "httpH1Reserved": "HTTP/1.1 z rezerwacją",
+        "httpH2": "sonda HTTP/2",
+        "httpH3": "sonda HTTP/3"
+      },
+      "paths": {
+        "websocket": "WebSocket",
+        "http": "HTTP"
+      },
+      "reasons": {
+        "noSteadyWindow": "brak stabilnego okna",
+        "insufficientSamples": "mniej niż 10 próbek",
+        "reservationBroken": "nie utrzymano rezerwacji HTTP/1.1",
+        "noProbePath": "brak sondy opóźnienia"
+      },
+      "rpm": {
+        "label": "Responsywność HTTP pod obciążeniem – nie można potwierdzić współdzielenia połączenia",
+        "unit": "RPM",
+        "download": "Pobieranie",
+        "upload": "Wysyłanie",
+        "notReported": "nie podano",
+        "needsH2": "wymaga HTTP/2 lub HTTP/3 na odwrotnym proxy",
+        "treatedH1": "nie podano protokołu – traktowany jak HTTP/1.1",
+        "noteUncertain": "obiegi na minutę · wartość niepewna",
+        "noteBoth": "obiegi na minutę, osobno dla każdego kierunku",
+        "noteDownload": "obiegi na minutę, tylko pobieranie",
+        "noteUpload": "obiegi na minutę, tylko wysyłanie",
+        "uncertain": "Niepewne",
+        "unavailable": "niedostępne",
+        "insufficient": "za mało próbek",
+        "samples": "{n} próbka | {n} próbki | {n} próbek",
+        "detailPlain": "TM95 {tm95} · {samples} · TM95 równe zwykłej średniej",
+        "detailTrimmed": "TM95 {tm95} · {samples} · odcięto: {trimmed}"
+      }
+    },
+    "quality": {
+      "title": "Nadaje się do",
+      "streaming": "Streaming",
+      "gaming": "Gry",
+      "rtc": "Wideorozmowy",
+      "bands": {
+        "great": "Świetnie",
+        "good": "Dobrze",
+        "average": "Średnio",
+        "poor": "Słabo",
+        "bad": "Źle"
+      },
+      "basisDownload": "tylko pobieranie",
+      "basisUpload": "tylko wysyłanie",
+      "needs": "wymaga: {inputs}",
+      "needsFullTest": "wymaga pełnego testu",
+      "inputs": {
+        "idleLatency": "opóźnienie w spoczynku",
+        "jitter": "jitter",
+        "loadedLatency": "opóźnienie pod obciążeniem",
+        "download": "pobieranie"
+      },
+      "upperBound": "Górna granica: utrata pakietów nie jest mierzona"
+    },
+    "confidence": {
+      "title": "Pewność i powiadomienia",
+      "group": "Pewność",
+      "notices": "Powiadomienia",
+      "level": {
+        "normal": "Pewność: normalna",
+        "low": "Pewność: niska",
+        "cpuBound": "Pewność: ograniczona przez procesor"
+      },
+      "normal": {
+        "download": "Pewność pobierania: normalna",
+        "upload": "Pewność wysyłania: normalna",
+        "body": "Rozgrzewka zakończyła się po {at}, a stabilne okno objęło {window}.",
+        "window": "Stabilne okno objęło {window}."
+      },
+      "low": {
+        "download": "Pewność pobierania: niska",
+        "upload": "Pewność wysyłania: niska",
+        "body": "Niska z powodu: {reasons}."
+      },
+      "cpuBound": {
+        "download": "Pewność pobierania: ograniczona przez procesor",
+        "upload": "Pewność wysyłania: ograniczona przez procesor",
+        "body": "Wartość może być ograniczona przez procesor tego urządzenia, a nie przez sieć."
+      },
+      "none": "Żaden kierunek nie ma wartości do oceny."
+    },
+    "charts": {
+      "download": "Pobieranie",
+      "upload": "Wysyłanie",
+      "idle": "Opóźnienie w spoczynku",
+      "view": "Widok: {title}",
+      "chart": "Wykres",
+      "table": "Tabela",
+      "latency": "Opóźnienie pod obciążeniem",
+      "warmup": "Rozgrzewka · niezapisywana (0–{end} s)",
+      "gap": "Brak znanych danych",
+      "failedGap": "Brak znanych danych · nieudane żądanie ({spans})",
+      "gapSpan": "{from}–{to} s",
+      "meta": "{duration} · {n} strumień | {duration} · {n} strumienie | {duration} · {n} strumieni",
+      "streams": "{n} strumień | {n} strumienie | {n} strumieni",
+      "cells": "komórki {size}",
+      "lastSevenDays": "zapisano ostatnie 7 dni",
+      "clockSpan": "{from}–{to}",
+      "idleMeta": "{n} ping · mediana {median} | {n} pingi · mediana {median} | {n} pingów · mediana {median}",
+      "idleCount": "{n} ping | {n} pingi | {n} pingów",
+      "summary": "Wykres: {title}, {meta}",
+      "warmupExcluded": "; bez rozgrzewki",
+      "latencyAxis": "; opóźnienie pod obciążeniem na drugiej skali",
+      "events": "; zdarzenia: {marks}",
+      "columns": {
+        "windows": "Okna 2 s",
+        "cells": "komórki {size}",
+        "known": "Znany czas",
+        "throughput": "Przepustowość",
+        "latency": "Opóźnienie (mediana)",
+        "pings": "Pingi",
+        "median": "Mediana",
+        "min": "Min.",
+        "max": "Maks."
+      },
+      "span": "{from}–{to} s",
+      "pingSpan": "{first}–{last}",
+      "foot": "Od końca rozgrzewki ({at} s). Przepustowość = bajty ÷ znany czas; „—” = brak znanego czasu w tym oknie. Pełne próbki są w eksporcie JSON.",
+      "cellsFoot": "Jeden wiersz na zapisaną komórkę {size}, od końca rozgrzewki ({at} s). Przepustowość = bajty ÷ znany czas; „—” = brak znanego czasu w tej komórce. Pełne próbki są w eksporcie JSON.",
+      "cutFoot": "Jeden wiersz na zapisaną komórkę {size}. Ten test ({span}) trwał dłużej niż 7 dni, które można zapisać, więc zachowano tylko ostatnie 7 dni (od {from}); wykres i ta tabela pokazują te 7 dni. Przepustowość = bajty ÷ znany czas; „—” = brak znanego czasu w tej komórce. Pełne próbki są w eksporcie JSON.",
+      "overhead": "Przepustowość zmierzona, bez kompensacji narzutu {percent} zawartej w głównej wartości.",
+      "idleFoot": "Grupy po 5 pingów w kolejności wysłania. Opóźnienie nie ma rozgrzewki."
+    },
+    "note": {
+      "tooLong": "Nie zapisano · użyj najwyżej {max} znaków. Ostatnio zapisana notatka pozostaje bez zmian.",
+      "label": "Notatka",
+      "placeholder": "Brak notatki",
+      "hint": "Zapisuje się automatycznie w tej przeglądarce. Nigdy nie jest dołączana przy udostępnianiu."
+    },
+    "parameters": {
+      "title": "Parametry testu",
+      "test": "Test",
+      "limits": "Limity",
+      "measurement": "Pomiar",
+      "environment": "Środowisko",
+      "preset": "Profil",
+      "phases": "Fazy i kolejność",
+      "then": " → ",
+      "idle": "Opóźnienie w spoczynku",
+      "download": "Pobieranie",
+      "upload": "Wysyłanie",
+      "streams": "Strumienie",
+      "streamsAuto": "Automatycznie",
+      "streamsFixed": "Stała liczba",
+      "streamsSingle": "Jeden",
+      "streamsValue": "{mode} · {streams}",
+      "streamsDirection": "{direction} {streams}",
+      "streamsJoin": "; ",
+      "streamCount": "{n} · plateau: {plateau}",
+      "duration": "{duration} · min. {min} · maks. {max}",
+      "durationOnly": "{duration}",
+      "durationStopped": "{duration} · zatrzymano ręcznie · min. {min} · maks. {max}",
+      "durationOnlyStopped": "{duration} · zatrzymano ręcznie",
+      "continuousPhase": "{direction} (profil Ciągły)",
+      "runLength": "Limit czasu",
+      "runLengthNone": "Brak",
+      "runLengthNoneRan": "Brak · trwał {ran}",
+      "runLengthRan": "{length} · trwał {ran}",
+      "dataCap": "Limit danych",
+      "dataCapValue": "{cap} · użyto {used}",
+      "capOff": "Wyłączone",
+      "units": "Jednostki",
+      "bits": "Bity · {unit}",
+      "bytes": "Bajty · {unit}",
+      "warmup": "Rozgrzewka",
+      "warmupAuto": "Automatycznie",
+      "warmupFixed": "Stała · {s}",
+      "warmupEnded": "{mode} · koniec po {ends}",
+      "warmupEnd": "{at} ({direction})",
+      "warmupEndedStopped": "{mode} · koniec po {ends}; {stopped}",
+      "warmupStoppedOnly": "{mode} · {stopped}",
+      "warmupStopped": "{direction}: zatrzymano w rozgrzewce",
+      "pingCount": "Liczba pingów",
+      "overhead": "Kompensacja narzutu",
+      "overheadNone": "Brak · 0 %",
+      "protocol": "Protokół",
+      "server": "Serwer",
+      "serverValue": "{name} · v{version}",
+      "browser": "Przeglądarka",
+      "browserValue": "{name} {major}",
+      "os": "System",
+      "clientIp": "IP klienta",
+      "timer": "Rozdzielczość zegara",
+      "timerValue": "{ms} ms",
+      "isolated": "Izolacja między źródłami",
+      "yes": "Tak",
+      "no": "Nie",
+      "protocolNotReported": "nie podano"
+    }
+  }
+}

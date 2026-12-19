@@ -30,9 +30,9 @@
     "Other"
   ],
   "lastChange": {
-    "at": "2026-12-02T18:03:48Z",
+    "at": "2026-12-19T16:16:17Z",
     "by": "Roberto",
-    "note": "Upstream fixes: Gauge innerNote under the dial, phase step details wrap.",
+    "note": "Extended Latin and Cyrillic font files.",
     "via": "Claude Code"
   },
   "layout": "files",

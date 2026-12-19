@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "Test wydłużony",
+      "download": "Pobieranie nie miało stabilnego okna w minimalnym czasie, więc wydłużono je, najdalej do czasu maksymalnego.",
+      "upload": "Wysyłanie nie miało stabilnego okna w minimalnym czasie, więc wydłużono je, najdalej do czasu maksymalnego.",
+      "both": "Ani pobieranie, ani wysyłanie nie miało stabilnego okna w minimalnym czasie, więc oba wydłużono, najdalej do ich czasów maksymalnych."
+    },
+    "lowConfidence": {
+      "title": "Niska pewność",
+      "download": "Pobieranie: {reasons}.",
+      "upload": "Wysyłanie: {reasons}."
+    },
+    "dataCapReached": {
+      "title": "Osiągnięto limit danych",
+      "download": "Pobieranie zatrzymało się na limicie danych; to, co zmierzono do tego momentu, zostaje zachowane.",
+      "upload": "Wysyłanie zatrzymało się na limicie danych; to, co zmierzono do tego momentu, zostaje zachowane."
+    },
+    "dataUsed": {
+      "title": "Użyte dane: {data}",
+      "body": "Ten test przekroczył {data}. Następne powiadomienie pojawi się przy {next}.",
+      "passed": "Ten test przekroczył {data}."
+    },
+    "streamLimit": {
+      "title": "Limit strumieni serwera – {n} strumień | Limit strumieni serwera – {n} strumienie | Limit strumieni serwera – {n} strumieni",
+      "download": "Serwer odmówił większej liczby równoległych strumieni; największa liczba strumieni podczas pobierania: {n}.",
+      "upload": "Serwer odmówił większej liczby równoległych strumieni; największa liczba strumieni podczas wysyłania: {n}."
+    },
+    "rateLimited": {
+      "title": "Limit żądań serwera",
+      "titleTableFull": "Serwer zajęty",
+      "rate": {
+        "download": "Limit żądań serwera odrzucił część żądań pobierania. Pobieranie odczekało tyle, ile wskazał serwer, i trwało dalej, więc jego wynik może być niższy niż możliwości łącza.",
+        "upload": "Limit żądań serwera odrzucił część żądań wysyłania. Wysyłanie odczekało tyle, ile wskazał serwer, i trwało dalej, więc jego wynik może być niższy niż możliwości łącza."
+      },
+      "tableFull": {
+        "download": "Serwer obsługiwał zbyt wielu klientów i odrzucił część żądań pobierania. Pobieranie odczekało tyle, ile wskazał serwer, i trwało dalej, więc jego wynik może być niższy niż możliwości łącza.",
+        "upload": "Serwer obsługiwał zbyt wielu klientów i odrzucił część żądań wysyłania. Wysyłanie odczekało tyle, ile wskazał serwer, i trwało dalej, więc jego wynik może być niższy niż możliwości łącza."
+      },
+      "notRetried": {
+        "download": "Część żądań pobierania została odrzucona. Nie ponowiono ich przed końcem fazy.",
+        "upload": "Część żądań wysyłania została odrzucona. Nie ponowiono ich przed końcem fazy."
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "Nieudane żądanie przerwało wysyłanie, zanim powstało potwierdzone stabilne okno wystarczająco długie, aby podać wynik.",
+      "title": "{direction}: za mało danych",
+      "directions": {
+        "download": "Pobieranie",
+        "upload": "Wysyłanie"
+      },
+      "download": "Pobieranie nie miało potwierdzonego stabilnego okna wystarczająco długiego, aby podać wynik.",
+      "upload": "Wysyłanie nie miało potwierdzonego stabilnego okna wystarczająco długiego, aby podać wynik.",
+      "downloadMax": "Pobieranie osiągnęło maksimum {max} bez potwierdzonego stabilnego okna wystarczająco długiego, aby podać wynik.",
+      "uploadMax": "Wysyłanie osiągnęło maksimum {max} bez potwierdzonego stabilnego okna wystarczająco długiego, aby podać wynik.",
+      "downloadCap": "Pobieranie zatrzymało się na limicie danych, zanim powstało potwierdzone stabilne okno wystarczająco długie, aby podać wynik.",
+      "uploadCap": "Wysyłanie zatrzymało się na limicie danych, zanim powstało potwierdzone stabilne okno wystarczająco długie, aby podać wynik.",
+      "used": "Użyto {data}.",
+      "offer": {
+        "standard": "Profil Standardowy pozwala na maksymalnie 20 s pobierania i 25 s wysyłania.",
+        "extended": "Profil Rozszerzony pozwala na maksymalnie 40 s na kierunek."
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "Zignorowano parametr URL",
+      "body": "Zignorowano {parameter}={value}; dozwolone: {allowed}. {stays}; pozostałe parametry z linku zastosowano.",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "co najmniej 1 MiB, 0 lub none",
+        "label": "najwyżej 64 znaki"
+      },
+      "stays": {
+        "run": "Test czeka na uruchomienie",
+        "test": "Fazy bez zmian: {value}",
+        "preset": "Profil bez zmian: {value}",
+        "duration": "Czasy trwania pozostają takie jak w profilu",
+        "durations": "Czasy trwania bez zmian: {range}",
+        "durationsSplit": "Czasy trwania bez zmian: pobieranie {download}, wysyłanie {upload}",
+        "runLength": "Limit czasu bez zmian: {value}",
+        "noRunLength": "Test nie ma limitu czasu",
+        "direction": "Kierunek: {value}",
+        "streams": "Strumienie bez zmian: {value}",
+        "cap": "Limit danych bez zmian: {value}",
+        "units": "Jednostki bez zmian: {value}",
+        "lang": "Język bez zmian: {value}",
+        "theme": "Motyw bez zmian: {value}",
+        "label": "Pozostaje sugerowana etykieta",
+        "labelStored": "Etykieta bez zmian: „{value}”",
+        "default": "Ustawienie zachowuje wartość domyślną"
+      },
+      "phases": {
+        "idle": "opóźnienie w spoczynku",
+        "download": "pobieranie",
+        "upload": "wysyłanie"
+      },
+      "presets": {
+        "quick": "Szybki",
+        "standard": "Standardowy",
+        "extended": "Rozszerzony",
+        "continuous": "Ciągły"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      },
+      "streams": {
+        "auto": "Automatycznie",
+        "single": "Jeden"
+      },
+      "themes": {
+        "system": "Systemowy",
+        "light": "Jasny",
+        "dark": "Ciemny"
+      },
+      "none": "wyłączony"
+    },
+    "stoppedEarly": {
+      "title": "Test anulowano (faza: {phase})",
+      "partialUpload": "Częściowe – zatrzymano przed czasem · wysyłanie na podstawie stabilnego okna {covered}",
+      "phases": {
+        "idle": "pomiar opóźnienia",
+        "download": "pobieranie",
+        "upload": "wysyłanie"
+      },
+      "completed": "Ukończono: {phases}.",
+      "notRun": "Nie wykonano: {phases}.",
+      "noProbe": "Połączenie WebSocket zostało zamknięte, a próba ponownego otwarcia pozostała bez odpowiedzi, więc w tej fazie ({phase}) nie można było wysłać żadnej sondy opóźnienia.",
+      "downloadNone": "Pobieranie zatrzymano, zanim powstało 3-sekundowe stabilne okno, więc nie ma wyniku.",
+      "downloadPartial": "Pobieranie ma stabilne okno {covered}, co wystarcza na wynik częściowy.",
+      "uploadNone": "Wysyłanie zatrzymano po {at}, zanim powstało 3-sekundowe potwierdzone stabilne okno, więc nie ma wyniku.",
+      "uploadNoneWarmup": "Wysyłanie zatrzymano po {at}, zanim powstało 3-sekundowe potwierdzone stabilne okno (jeszcze w rozgrzewce), więc nie ma wyniku.",
+      "uploadNoneUntimed": "Wysyłanie zatrzymano, zanim powstało 3-sekundowe potwierdzone stabilne okno, więc nie ma wyniku.",
+      "uploadNoneWarmupUntimed": "Wysyłanie zatrzymano, zanim powstało 3-sekundowe potwierdzone stabilne okno (jeszcze w rozgrzewce), więc nie ma wyniku.",
+      "uploadPartial": "Wysyłanie zatrzymano po {at}; trwające żądania przerwano, a {n} żądanie potwierdzone do {end} daje wynik częściowy. | Wysyłanie zatrzymano po {at}; trwające żądania przerwano, a {n} żądania potwierdzone do {end} dają wynik częściowy. | Wysyłanie zatrzymano po {at}; trwające żądania przerwano, a {n} żądań potwierdzonych do {end} daje wynik częściowy.",
+      "uploadPartialUntimed": "Wysyłanie zatrzymano; trwające żądania przerwano, a {n} potwierdzone żądanie daje wynik częściowy. | Wysyłanie zatrzymano; trwające żądania przerwano, a {n} potwierdzone żądania dają wynik częściowy. | Wysyłanie zatrzymano; trwające żądania przerwano, a {n} potwierdzonych żądań daje wynik częściowy.",
+      "latency": "Zatrzymano po {pings} z {count} pingów. Pierwszy to próbka rozgrzewkowa, więc opóźnienie w spoczynku i jitter pochodzą z pozostałych ({other}).",
+      "latencyNotRun": "Zatrzymano po {pings} z {count} pingów. Pierwszy to próbka rozgrzewkowa, więc opóźnienie w spoczynku i jitter pochodzą z pozostałych ({other}). Nie wykonano: {phases}."
+    },
+    "serverRestarted": {
+      "title": "Serwer uruchomiono ponownie",
+      "body": "Serwer uruchomił się ponownie podczas testu, więc trwająca wtedy faza nie podaje wyniku."
+    },
+    "serverUnreachable": {
+      "title": "Serwer nieosiągalny",
+      "body": "Serwer przestał odpowiadać podczas testu."
+    },
+    "proxyBufferingSuspected": {
+      "title": "Podejrzenie buforowania wysyłania",
+      "body": "Żądania wysyłania kończyły się znacznie później, niż serwer je odczytał, co sugeruje, że proxy lub przeglądarka buforuje treść żądań."
+    },
+    "browserUploadLimit": {
+      "title": "{browser} może ograniczać wysyłanie",
+      "body": "Na szybkich łączach wynik wysyłania może ograniczać sama przeglądarka {browser}, a nie sieć; pomiar pochodzi z serwera i pozostaje ważny. Porównaj z inną przeglądarką na tym urządzeniu, aby odróżnić te przypadki."
+    },
+    "uploadInterrupted": {
+      "noNumber": "Nieudane żądanie zakończyło wysyłanie, zanim mogło podać wynik. HTTP/2 na odwrotnym proxy pozwala wysyłaniu przetrwać chwilowe błędy.",
+      "title": "Wysyłanie przerwane przez nieudane żądanie",
+      "body": "Przez HTTP/1.1 jedno nieudane żądanie kończy wysyłanie, więc jego wynik obejmuje okno do momentu błędu. HTTP/2 na proxy pozwala wysyłaniu przetrwać chwilowe błędy."
+    },
+    "responseCompressionDetected": {
+      "title": "Wykryto kompresję odpowiedzi",
+      "body": "Coś na trasie skompresowało dane testowe, więc wyniki pobierania mogą nie odzwierciedlać łącza."
+    },
+    "overheadCompensation": {
+      "title": "Kompensacja narzutu +{percent}",
+      "body": "Szybkości zawierają dodatek +{percent} na narzut protokołu."
+    },
+    "timerThrottlingDetected": {
+      "title": "Wykryto spowolnienie zegarów",
+      "body": "Przeglądarka opóźniała zegary testu, gdy strona była widoczna, na przykład w trybie oszczędzania energii. Podczas testów nie wygaszaj ekranu."
+    },
+    "pageHidden": {
+      "title": "Strona była ukryta podczas testu",
+      "body": "Przeglądarka kontynuowała test, gdy strona była ukryta."
+    },
+    "networkChanged": {
+      "title": "Sieć się zmieniła",
+      "body": "Sieć zmieniła się podczas testu; ukończone fazy zostają zachowane."
+    },
+    "websocketReopened": {
+      "title": "WebSocket otwarto ponownie",
+      "body": "Połączenie do pomiaru opóźnienia zamknęło się podczas testu i otwarto je ponownie."
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket niedostępny – opóźnienie mierzone przez HTTP",
+      "body": "Serwer lub odwrotne proxy nie przyjęło połączenia WebSocket, więc opóźnienie jest mierzone żądaniami HTTP. Inne karty pod tym adresem mogą zajmować 4 połączenia WebSocket serwera.",
+      "closed": "WebSocket zamknął się po pomiarze opóźnienia w spoczynku, więc opóźnienie pod obciążeniem jest mierzone żądaniami HTTP; zmiana względem spoczynku porównuje wyniki z dwóch różnych dróg pomiaru."
+    },
+    "probeReservation": {
+      "title": "Rezerwacja HTTP/1.1 dla sondy jest aktywna – {n} strumień | Rezerwacja HTTP/1.1 dla sondy jest aktywna – {n} strumienie | Rezerwacja HTTP/1.1 dla sondy jest aktywna – {n} strumieni",
+      "body": "Jedno połączenie HTTP/1.1 pozostaje wolne dla sondy opóźnienia, więc pomiar przepustowości używa najwyżej {n} strumienia. | Jedno połączenie HTTP/1.1 pozostaje wolne dla sondy opóźnienia, więc pomiar przepustowości używa najwyżej {n} strumieni. | Jedno połączenie HTTP/1.1 pozostaje wolne dla sondy opóźnienia, więc pomiar przepustowości używa najwyżej {n} strumieni."
+    },
+    "basePathMismatch": {
+      "title": "Niezgodna ścieżka bazowa",
+      "body": "Serwer jest skonfigurowany dla innej ścieżki bazowej niż ta strona."
+    },
+    "actions": {
+      "docs": "Przewodnik wdrożenia",
+      "retry": "Ponów",
+      "tryPreset": "Wypróbuj profil {preset}",
+      "browserLimits": "Znane ograniczenia przeglądarek",
+      "dismiss": "Zamknij"
+    }
+  }
+}

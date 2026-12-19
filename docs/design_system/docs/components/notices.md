@@ -15,10 +15,7 @@ Component `Notice` (`.signal`, `components/src/Notice.jsx`) and `Toast`. shadcn-
 
 ## Anatomy
 
-Tone icon (Lucide 16 px) + title (`--text-sm` 600, `--fg`) + one-line explanation (`--text-caption`,
-`--fg-muted`) + up to two actions, right-aligned, wrapping under the text on narrow layouts: small
-Buttons ("Retry", "Change cap", "Try Extended", "Export JSON", icon-only "Dismiss") or a Link
-(docs, external).
+Tone icon (Lucide 16 px) + title (`--text-sm` 600, `--fg`) + one-line explanation (`--text-caption`, `--fg-muted`) + up to two actions, right-aligned, wrapping under the text on narrow layouts: small Buttons ("Retry", "Change cap", "Try Extended", "Export JSON", icon-only "Dismiss") or a Link (docs, external).
 
 ## Rules
 

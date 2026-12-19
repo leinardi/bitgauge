@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "Strona główna BitGauge",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "Główna nawigacja",
+      "test": "Test",
+      "history": "Historia",
+      "settings": "Ustawienia",
+      "about": "Informacje"
+    },
+    "theme": {
+      "label": "Motyw",
+      "light": "Jasny",
+      "dark": "Ciemny",
+      "system": "Zgodnie z systemem",
+      "current": "Motyw: {theme}"
+    },
+    "server": {
+      "connected": "Połączono z serwerem",
+      "unreachable": "Serwer nieosiągalny",
+      "stateConnected": ", połączono",
+      "stateUnreachable": ", nieosiągalny",
+      "unreachableTag": "Nieosiągalny",
+      "unreachableTagShort": "· Nieosiągalny"
+    },
+    "offline": {
+      "title": "Serwer nieosiągalny",
+      "body": "BitGauge nie może połączyć się z serwerem {host}. Żaden test nie ruszy, dopóki serwer nie odpowie.",
+      "retry": "Ponów"
+    },
+    "basePath": {
+      "eyebrow": "Niezgodna ścieżka bazowa",
+      "title": "Ścieżka bazowa nie pasuje do tego adresu URL",
+      "body": "BitGauge jest skonfigurowany dla {basePath}, ale ta strona została udostępniona pod {pagePath}. Jego API odpowiada pod inną ścieżką, więc stąd nie można uruchomić testu.",
+      "apiBody": "Ta strona została udostępniona dla ścieżki bazowej {basePath}, ale API serwera zgłasza {apiBasePath}. Strona i API są niezgodne, więc stąd nie można uruchomić testu.",
+      "pagePath": "Ścieżka strony",
+      "serverBasePath": "Ścieżka bazowa serwera",
+      "apiBasePath": "Ścieżka bazowa zgłoszona przez API",
+      "hintLabel": "Wskazówka dotycząca wdrożenia",
+      "hintTitle": "Jak to naprawić",
+      "hint": "Ustaw server.base_path (BITGAUGE_SERVER__BASE_PATH) na prefiks ścieżki przekazywany przez odwrotne proxy, zachowaj ten prefiks w przekazywanych żądaniach zamiast go usuwać i uruchom ponownie BitGauge.",
+      "reload": "Odśwież",
+      "docs": "Dokumentacja wdrożenia"
+    },
+    "toast": {
+      "dismiss": "Zamknij",
+      "undoWithin": "Cofnij w ciągu {n} s."
+    }
+  }
+}

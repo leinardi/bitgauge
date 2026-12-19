@@ -1,0 +1,273 @@
+{
+  "result": {
+    "pageTitle": "Výsledek",
+    "breadcrumb": "Drobečková navigace",
+    "history": "Historie",
+    "loading": "Načítání výsledku",
+    "header": {
+      "editLabel": "Upravit štítek",
+      "label": "Štítek",
+      "noLabel": "Bez štítku",
+      "preset": "Profil: {preset}",
+      "notSaved": "Neuloženo"
+    },
+    "notSaved": {
+      "unavailable": "Historie nedostupná · v tomto okně se nic neukládá",
+      "partial": "Částečné výsledky se neukládají",
+      "error": "Výsledky neúspěšného testu se neukládají",
+      "failed": "Tento výsledek není v historii tohoto prohlížeče"
+    },
+    "unavailable": {
+      "title": "Historie nedostupná",
+      "body": "Tento prohlížeč blokuje úložiště, takže výsledky nelze uložit. Vidíte výsledek této relace z paměti; po zavření karty zmizí. Chcete-li ho zachovat, stáhněte si JSON."
+    },
+    "actions": {
+      "runAgain": "Spustit znovu",
+      "delete": "Smazat výsledek",
+      "jsonWarning": "JSON obsahuje IP klienta a poznámky"
+    },
+    "notFound": {
+      "title": "Výsledek nenalezen",
+      "body": "Tento výsledek není v historii tohoto prohlížeče. Možná byl smazán nebo uložen v jiném prohlížeči.",
+      "deletedTitle": "Výsledek smazán",
+      "deletedBody": "Byl odebrán z historie v tomto prohlížeči.",
+      "history": "Přejít do Historie"
+    },
+    "metrics": {
+      "downloadAverage": "Stahování · průměr",
+      "uploadAverage": "Odesílání · průměr",
+      "runWide": "celý běh: min. {min} · max. {max}",
+      "lastHour": "špička {peak} · p90, poslední hodina, buňky 1 s",
+      "notRun": "neprovedeno · profil Nepřetržitý měří jeden směr"
+    },
+    "load": {
+      "title": "Bufferbloat",
+      "words": "{word} bufferbloat",
+      "notGraded": "Bez známky",
+      "grade": "Známka bufferbloatu {grade}, {words}",
+      "noGrade": "Bufferbloat bez známky",
+      "pendingGrade": "Známka bufferbloatu čeká",
+      "basisBoth": "Základ: horší ze stahování a odesílání – {worse} +{increase} ms",
+      "basisBothBrief": "Základ: horší ze stahování a odesílání",
+      "basisDownloadBrief": "Základ: jen stahování",
+      "basisUploadBrief": "Základ: jen odesílání",
+      "basisBothOther": "Základ: horší ze stahování a odesílání – {worse} +{increase} ms ({other} +{otherIncrease} ms)",
+      "basisDownload": "Základ: jen stahování – +{increase} ms oproti klidu",
+      "basisUpload": "Základ: jen odesílání – +{increase} ms oproti klidu",
+      "basisWithout": "{basis}; {direction}: {reason}",
+      "basisNotRun": "{basis}; neprovedeno: {direction} · profil Nepřetržitý měří jeden směr",
+      "lastHour": "{sub} · poslední hodina",
+      "ungraded": {
+        "noIdle": "Chybí latence v klidu",
+        "noLoaded": "Žádná latence při zátěži",
+        "noGradable": "Žádný směr nelze hodnotit",
+        "incomplete": "Neúplný test"
+      },
+      "download": "stahování",
+      "upload": "odesílání",
+      "during": {
+        "download": "Během stahování",
+        "upload": "Během odesílání"
+      },
+      "row": "{direction} · {source}",
+      "increase": "p90 {p90} · +{increase} ms oproti klidu",
+      "increaseOver": "p90 {p90} · +{increase} ms oproti klidu přes {path}",
+      "noIdle": "p90 {p90} · chybí latence v klidu",
+      "ms": "ms",
+      "sources": {
+        "websocket": "WebSocket",
+        "httpH1Reserved": "HTTP/1.1 s rezervací",
+        "httpH2": "sonda HTTP/2",
+        "httpH3": "sonda HTTP/3"
+      },
+      "paths": {
+        "websocket": "WebSocket",
+        "http": "HTTP"
+      },
+      "reasons": {
+        "noSteadyWindow": "žádné stabilní okno",
+        "insufficientSamples": "méně než 10 vzorků",
+        "reservationBroken": "rezervace HTTP/1.1 nebyla dodržena",
+        "noProbePath": "žádná sonda latence"
+      },
+      "rpm": {
+        "label": "Odezva HTTP při zátěži – sdílení spojení nelze ověřit",
+        "unit": "RPM",
+        "download": "Stahování",
+        "upload": "Odesílání",
+        "notReported": "neuvedeno",
+        "needsH2": "vyžaduje HTTP/2 nebo HTTP/3 na reverzní proxy",
+        "treatedH1": "protokol neuveden – považován za HTTP/1.1",
+        "noteUncertain": "zpátečních cest za minutu · nejistá hodnota",
+        "noteBoth": "zpátečních cest za minutu, jedna hodnota na směr",
+        "noteDownload": "zpátečních cest za minutu, jen stahování",
+        "noteUpload": "zpátečních cest za minutu, jen odesílání",
+        "uncertain": "Nejisté",
+        "unavailable": "nedostupné",
+        "insufficient": "málo vzorků",
+        "samples": "{n} vzorek | {n} vzorky | {n} vzorků",
+        "detailPlain": "TM95 {tm95} · {samples} · TM95 se rovná prostému průměru",
+        "detailTrimmed": "TM95 {tm95} · {samples} · oříznuto: {trimmed}"
+      }
+    },
+    "quality": {
+      "title": "Vhodné pro",
+      "streaming": "Streamování",
+      "gaming": "Hry",
+      "rtc": "Videohovory",
+      "bands": {
+        "great": "Výborné",
+        "good": "Dobré",
+        "average": "Průměrné",
+        "poor": "Slabé",
+        "bad": "Špatné"
+      },
+      "basisDownload": "jen stahování",
+      "basisUpload": "jen odesílání",
+      "needs": "vyžaduje: {inputs}",
+      "needsFullTest": "vyžaduje úplný test",
+      "inputs": {
+        "idleLatency": "latence v klidu",
+        "jitter": "jitter",
+        "loadedLatency": "latence při zátěži",
+        "download": "stahování"
+      },
+      "upperBound": "Horní mez: ztráta paketů se neměří"
+    },
+    "confidence": {
+      "title": "Spolehlivost a oznámení",
+      "group": "Spolehlivost",
+      "notices": "Oznámení",
+      "level": {
+        "normal": "Spolehlivost: normální",
+        "low": "Spolehlivost: nízká",
+        "cpuBound": "Spolehlivost: omezená procesorem"
+      },
+      "normal": {
+        "download": "Spolehlivost stahování: normální",
+        "upload": "Spolehlivost odesílání: normální",
+        "body": "Zahřívání skončilo v {at} a stabilní okno pokrylo {window}.",
+        "window": "Stabilní okno pokrylo {window}."
+      },
+      "low": {
+        "download": "Spolehlivost stahování: nízká",
+        "upload": "Spolehlivost odesílání: nízká",
+        "body": "Nízká z důvodu: {reasons}."
+      },
+      "cpuBound": {
+        "download": "Spolehlivost stahování: omezená procesorem",
+        "upload": "Spolehlivost odesílání: omezená procesorem",
+        "body": "Hodnotu možná omezuje procesor tohoto zařízení, ne síť."
+      },
+      "none": "Žádný směr nemá hodnotu k posouzení."
+    },
+    "charts": {
+      "download": "Stahování",
+      "upload": "Odesílání",
+      "idle": "Latence v klidu",
+      "view": "Zobrazení: {title}",
+      "chart": "Graf",
+      "table": "Tabulka",
+      "latency": "Latence při zátěži",
+      "warmup": "Zahřívání · neukládá se (0–{end} s)",
+      "gap": "Žádná známá data",
+      "failedGap": "Žádná známá data · neúspěšný požadavek ({spans})",
+      "gapSpan": "{from}–{to} s",
+      "meta": "{duration} · {n} stream | {duration} · {n} streamy | {duration} · {n} streamů",
+      "streams": "{n} stream | {n} streamy | {n} streamů",
+      "cells": "buňky {size}",
+      "lastSevenDays": "uloženo posledních 7 dní",
+      "clockSpan": "{from}–{to}",
+      "idleMeta": "{n} ping · medián {median} | {n} pingy · medián {median} | {n} pingů · medián {median}",
+      "idleCount": "{n} ping | {n} pingy | {n} pingů",
+      "summary": "Graf: {title}, {meta}",
+      "warmupExcluded": "; bez zahřívání",
+      "latencyAxis": "; latence při zátěži na druhé stupnici",
+      "events": "; události: {marks}",
+      "columns": {
+        "windows": "Okna 2 s",
+        "cells": "buňky {size}",
+        "known": "Známý čas",
+        "throughput": "Propustnost",
+        "latency": "Latence (medián)",
+        "pings": "Pingy",
+        "median": "Medián",
+        "min": "Min.",
+        "max": "Max."
+      },
+      "span": "{from}–{to} s",
+      "pingSpan": "{first}–{last}",
+      "foot": "Od konce zahřívání ({at} s). Propustnost = bajty ÷ známý čas; „—“ = v tomto okně žádný známý čas. Úplné vzorky jsou v exportu JSON.",
+      "cellsFoot": "Jeden řádek na uloženou buňku {size}, od konce zahřívání ({at} s). Propustnost = bajty ÷ známý čas; „—“ = v této buňce žádný známý čas. Úplné vzorky jsou v exportu JSON.",
+      "cutFoot": "Jeden řádek na uloženou buňku {size}. Tento běh ({span}) je delší než 7denní kruhová paměť, takže se uložilo jen posledních 7 dní (od {from}); graf i tato tabulka ukazují těchto 7 dní. Propustnost = bajty ÷ známý čas; „—“ = v této buňce žádný známý čas. Úplné vzorky jsou v exportu JSON.",
+      "overhead": "Propustnost tak, jak byla změřena, bez kompenzace režie {percent} zahrnuté v hlavní hodnotě.",
+      "idleFoot": "Pětice pingů v pořadí odeslání. Latence nemá zahřívání."
+    },
+    "note": {
+      "tooLong": "Neuloženo · použijte nejvýše {max} znaků. Naposledy uložená poznámka se nezměnila.",
+      "label": "Poznámka",
+      "placeholder": "Žádná poznámka",
+      "hint": "Ukládá se automaticky v tomto prohlížeči. Při sdílení se nikdy nepřikládá."
+    },
+    "parameters": {
+      "title": "Parametry testu",
+      "test": "Test",
+      "limits": "Limity",
+      "measurement": "Měření",
+      "environment": "Prostředí",
+      "preset": "Profil",
+      "phases": "Fáze a pořadí",
+      "then": " → ",
+      "idle": "Latence v klidu",
+      "download": "Stahování",
+      "upload": "Odesílání",
+      "streams": "Streamy",
+      "streamsAuto": "Automaticky",
+      "streamsFixed": "Pevný počet",
+      "streamsSingle": "Jeden",
+      "streamsValue": "{mode} · {streams}",
+      "streamsDirection": "{direction} {streams}",
+      "streamsJoin": "; ",
+      "streamCount": "{n} · plató: {plateau}",
+      "duration": "{duration} · min. {min} · max. {max}",
+      "durationOnly": "{duration}",
+      "durationStopped": "{duration} · zastaveno vámi · min. {min} · max. {max}",
+      "durationOnlyStopped": "{duration} · zastaveno vámi",
+      "continuousPhase": "{direction} (nepřetržitě)",
+      "runLength": "Časový limit",
+      "runLengthNone": "Žádný",
+      "runLengthNoneRan": "Žádný · trval {ran}",
+      "runLengthRan": "{length} · trval {ran}",
+      "dataCap": "Datový limit",
+      "dataCapValue": "{cap} · použito {used}",
+      "capOff": "Vypnuto",
+      "units": "Jednotky",
+      "bits": "Bity · {unit}",
+      "bytes": "Bajty · {unit}",
+      "warmup": "Zahřívání",
+      "warmupAuto": "Automaticky",
+      "warmupFixed": "Pevné · {s}",
+      "warmupEnded": "{mode} · skončilo v {ends}",
+      "warmupEnd": "{at} ({direction})",
+      "warmupEndedStopped": "{mode} · skončilo v {ends}; {stopped}",
+      "warmupStoppedOnly": "{mode} · {stopped}",
+      "warmupStopped": "{direction}: zastaveno při zahřívání",
+      "pingCount": "Počet pingů",
+      "overhead": "Kompenzace režie",
+      "overheadNone": "Žádná · 0 %",
+      "protocol": "Protokol",
+      "server": "Server",
+      "serverValue": "{name} · v{version}",
+      "browser": "Prohlížeč",
+      "browserValue": "{name} {major}",
+      "os": "Systém",
+      "clientIp": "IP klienta",
+      "timer": "Rozlišení časovače",
+      "timerValue": "{ms} ms",
+      "isolated": "Izolace mezi původy",
+      "yes": "Ano",
+      "no": "Ne",
+      "protocolNotReported": "neuvedeno"
+    }
+  }
+}

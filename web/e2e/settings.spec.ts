@@ -34,11 +34,13 @@ import { expect, test } from './fixtures/test'
 
 // Additional locales get smoke coverage only; testing.md section 4 keeps the full matrices English-only.
 const LOCALES = [
+  { lang: 'cs', heading: 'Nastavení', language: 'Jazyk' },
   { lang: 'de', heading: 'Einstellungen', language: 'Sprache' },
   { lang: 'es', heading: 'Ajustes', language: 'Idioma' },
   { lang: 'fr', heading: 'Paramètres', language: 'Langue' },
   { lang: 'it', heading: 'Impostazioni', language: 'Lingua' },
   { lang: 'nl', heading: 'Instellingen', language: 'Taal' },
+  { lang: 'pl', heading: 'Ustawienia', language: 'Język' },
   { lang: 'pt-BR', heading: 'Configurações', language: 'Idioma' },
   { lang: 'sv', heading: 'Inställningar', language: 'Språk' },
 ]
