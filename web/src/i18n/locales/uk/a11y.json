@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Перейти до основного вмісту",
+    "notifications": "Сповіщення",
+    "lessThan": "менше {value}",
+    "live": {
+      "phase": {
+        "info": "Підключення до сервера",
+        "idle": "Вимірювання затримки в спокої",
+        "download": "Вимірювання завантаження",
+        "upload": "Вимірювання віддачі",
+        "continuousDownload": "Триває безперервне завантаження.",
+        "continuousUpload": "Триває безперервна віддача."
+      },
+      "rate": {
+        "download": "Завантаження, {rate}",
+        "upload": "Віддача, надсилання {rate}"
+      },
+      "headline": {
+        "download": "Результат завантаження: {rate}",
+        "upload": "Результат віддачі: {rate}"
+      },
+      "stoppedNothing": "Тест зупинено; нічого не виміряно.",
+      "noHeadline": {
+        "download": "Завантаження завершено без результату",
+        "upload": "Віддачу завершено без результату"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Тест завершено.",
+        "partial": "Частковий результат: тест зупинено достроково.",
+        "error": "Помилка тесту. Етапи, завершені до помилки, збережено."
+      },
+      "download": {
+        "measured": "Завантаження {rate}.",
+        "qualified": "Завантаження {rate}, {qualifiers}.",
+        "insufficient": "Завантаження: недостатньо даних.",
+        "skipped": "Завантаження пропущено.",
+        "error": "Завантаження: помилка."
+      },
+      "upload": {
+        "measured": "Віддача {rate}.",
+        "qualified": "Віддача {rate}, {qualifiers}.",
+        "insufficient": "Віддача: недостатньо даних.",
+        "skipped": "Віддачу пропущено.",
+        "error": "Віддача: помилка."
+      },
+      "continuous": {
+        "download": "Завантаження: середнє {rate}, за весь тест мінімум {min}, максимум {max}",
+        "downloadPeak": "Завантаження: середнє {rate}, за весь тест мінімум {min}, максимум {max}, пік {peak} p90 за останню годину",
+        "upload": "Віддача: середнє {rate}, за весь тест мінімум {min}, максимум {max}",
+        "uploadPeak": "Віддача: середнє {rate}, за весь тест мінімум {min}, максимум {max}, пік {peak} p90 за останню годину",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Завантаження не виконувалося.",
+        "uploadNotRun": "Віддача не виконувалася."
+      },
+      "partial": "частковий, зупинено достроково",
+      "lowConfidence": "низька надійність: {reasons}",
+      "idle": "Затримка в спокої {median}.",
+      "idleJitter": "Затримка в спокої {median}, джитер {jitter}.",
+      "idleUnavailable": "Затримка в спокої недоступна.",
+      "grade": "Оцінка bufferbloat {grade}, {words}, плюс {increase} під навантаженням.",
+      "notGraded": "Без оцінки bufferbloat: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "немає затримки в спокої",
+        "noLoaded": "немає затримки під навантаженням",
+        "noGradable": "немає придатного напрямку",
+        "incomplete": "тест не завершено"
+      },
+      "grades": {
+        "aPlus": "мінімальний bufferbloat",
+        "a": "низький bufferbloat",
+        "b": "слабкий bufferbloat",
+        "c": "помірний bufferbloat",
+        "d": "високий bufferbloat",
+        "f": "дуже високий bufferbloat"
+      },
+      "responsiveness": "Чуйність HTTP під навантаженням, неможливо перевірити, чи з’єднання спільне, через {protocol}: {directions}.",
+      "responsivenessNotReported": "Чуйність HTTP під навантаженням, неможливо перевірити, чи з’єднання спільне, протокол невідомий: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "завантаження — {state}",
+        "upload": "віддача — {state}",
+        "measured": "циклів запит–відповідь за хвилину: {rpm}, виміряно",
+        "uncertain": "циклів запит–відповідь за хвилину: {rpm}, неточно",
+        "needsH2": "недоступно, потрібен HTTP/2 або HTTP/3 на зворотному проксі",
+        "treatedH1": "недоступно, протокол невідомий — вважається HTTP/1.1",
+        "insufficient": "недоступно, недостатньо замірів"
+      },
+      "quality": "Оцінки якості, верхня межа, оскільки втрата пакетів не вимірюється: {experiences}.",
+      "qualityBasis": "Оцінки якості, {basis}, верхня межа, оскільки втрата пакетів не вимірюється: {experiences}.",
+      "experience": "{name} {value}",
+      "experiences": {
+        "streaming": "стримінг",
+        "gaming": "ігри",
+        "rtc": "відеодзвінки"
+      },
+      "bands": {
+        "great": "відмінно",
+        "good": "добре",
+        "average": "середньо",
+        "poor": "погано",
+        "bad": "дуже погано"
+      },
+      "data": "Використано трафіку: {data}.",
+      "notices": "Зауваження: {titles}. | Зауваження: {titles}. | Зауваження: {titles}."
+    }
+  }
+}

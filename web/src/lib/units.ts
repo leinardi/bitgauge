@@ -45,22 +45,23 @@ const COMMON: UnitLabels = {
   days: 'd',
 }
 
+/** What Russian and Ukrainian share; their bits, minutes and hours differ. */
+const CYRILLIC = {
+  bytes: ['Б', 'кБ', 'МБ', 'ГБ', 'ТБ'],
+  byteRates: ['кБ/с', 'МБ/с', 'ГБ/с'],
+  prefixes: ['к', 'М', 'Г', 'Т'],
+  milliseconds: 'мс',
+  seconds: 'с',
+  days: 'д',
+}
+
 const OWN: Readonly<Record<string, Partial<UnitLabels>>> = {
   // French counts in octets and keeps the bit units.
   fr: { bytes: ['o', 'ko', 'Mo', 'Go', 'To'], byteRates: ['ko/s', 'Mo/s', 'Go/s'], days: 'j' },
   it: { days: 'g' },
   nl: { hours: 'u' },
-  ru: {
-    bytes: ['Б', 'кБ', 'МБ', 'ГБ', 'ТБ'],
-    bitRates: ['кбит/с', 'Мбит/с', 'Гбит/с'],
-    byteRates: ['кБ/с', 'МБ/с', 'ГБ/с'],
-    prefixes: ['к', 'М', 'Г', 'Т'],
-    milliseconds: 'мс',
-    seconds: 'с',
-    minutes: 'мин',
-    hours: 'ч',
-    days: 'д',
-  },
+  ru: { ...CYRILLIC, bitRates: ['кбит/с', 'Мбит/с', 'Гбит/с'], minutes: 'мин', hours: 'ч' },
+  uk: { ...CYRILLIC, bitRates: ['кбіт/с', 'Мбіт/с', 'Гбіт/с'], minutes: 'хв', hours: 'год' },
   'zh-CN': { days: '天' },
 }
 
