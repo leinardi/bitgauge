@@ -68,7 +68,7 @@
         "count": "1–{max}",
         "duration": "5–600 с",
         "runLength": "60–604800 с",
-        "cap": "от 1 МиБ, 0 или none",
+        "cap": "от 1 MiB, 0 или none",
         "label": "не более 64 символов"
       },
       "stays": {

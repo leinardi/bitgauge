@@ -14,14 +14,14 @@
         "name": "Веб-интерфейс OpenSpeedTest™",
         "tag": "Веб-интерфейс",
         "desc": "Откройте интерфейс OpenSpeedTest на своём сервере и укажите этот сервер в параметре Host.",
-        "offWhat": "Точки доступа протокола OpenSpeedTest отключены, поэтому интерфейс OpenSpeedTest не может тестировать этот сервер.",
+        "offWhat": "Конечные точки протокола OpenSpeedTest отключены, поэтому интерфейс OpenSpeedTest не может тестировать этот сервер.",
         "note": "Ссылка на результаты в интерфейсе OpenSpeedTest обращается к OpenSpeedTest, а не к этому серверу."
       },
       "librespeed": {
         "name": "librespeed-cli",
         "tag": "CLI",
         "desc": "Сохраните этот сервер в локальный список и запустите с ним CLI.",
-        "offWhat": "Точки доступа протокола LibreSpeed отключены, поэтому librespeed-cli не может тестировать этот сервер."
+        "offWhat": "Конечные точки протокола LibreSpeed отключены, поэтому librespeed-cli не может тестировать этот сервер."
       },
       "networkquality": {
         "name": "macOS networkQuality",

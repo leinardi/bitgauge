@@ -81,8 +81,8 @@
       "responsivenessNotReported": "Отзывчивость HTTP под нагрузкой, нельзя проверить, общее ли соединение, протокол неизвестен: {directions}.",
       "rpm": {
         "pair": "{first}; {second}",
-        "download": "скачивание {state}",
-        "upload": "отдача {state}",
+        "download": "скачивание — {state}",
+        "upload": "отдача — {state}",
         "measured": "циклов приёма-передачи в минуту: {rpm}, измерено",
         "uncertain": "циклов приёма-передачи в минуту: {rpm}, неточно",
         "needsH2": "недоступно, нужен HTTP/2 или HTTP/3 на обратном прокси",
