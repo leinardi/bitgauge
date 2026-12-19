@@ -26,6 +26,8 @@ import { describe, expect, it } from 'vitest'
 import { detectLocale, resolveLocale } from '@/i18n'
 
 describe('detectLocale', () => {
+  const SHIPPED = ['en', 'it']
+
   it.each([
     ['?lang=en', ['de-AT'], 'en'],
     ['?LANG=EN', [], 'en'],
@@ -39,7 +41,7 @@ describe('detectLocale', () => {
     ['', ['de'], 'en'],
     ['', [], 'en'],
   ])('reads %j with the browser languages %j as %s', (search, languages, locale) => {
-    expect(detectLocale(search, languages)).toBe(locale)
+    expect(detectLocale(search, languages, null, SHIPPED)).toBe(locale)
   })
 
   it.each([
@@ -52,7 +54,7 @@ describe('detectLocale', () => {
     ['', ['en-US'], 'xx', 'en'],
     ['', [], 'xx', 'en'],
   ])('reads %j with the browser languages %j and the stored %s as %s', (search, languages, stored, locale) => {
-    expect(detectLocale(search, languages, stored)).toBe(locale)
+    expect(detectLocale(search, languages, stored, SHIPPED)).toBe(locale)
   })
 })
 

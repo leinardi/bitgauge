@@ -27,6 +27,7 @@ import { type RowRate, rowView } from '@/components/history/rows'
 import type { Result } from '@/engine/messages'
 import { continuousDirection } from '@/lib/continuous'
 import { formatAgo } from '@/lib/format'
+import { unitLabels } from '@/lib/units'
 
 // The last result line in the idle state (ui/screens.md section 1; design_system/components
 // measurement LastResult): when the latest saved result ran, its headline numbers and its label,
@@ -58,7 +59,7 @@ function shown(rate: RowRate, unit: boolean): string {
 
 const values = computed(() => {
   const row = rowView(props.result, props.units, { t, locale: locale.value })
-  const latency = row.latency === null ? [] : [`${row.latency} ms`]
+  const latency = row.latency === null ? [] : [`${row.latency} ${unitLabels(locale.value).milliseconds}`]
   // A Continuous result ran one direction: its run-wide average alone, named as Continuous.
   const ran = continuousDirection(props.result.settings)
   if (ran !== null) {

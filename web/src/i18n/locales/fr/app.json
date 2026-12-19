@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "Accueil de BitGauge",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "Navigation principale",
+      "test": "Test",
+      "history": "Historique",
+      "settings": "Paramètres",
+      "about": "À propos"
+    },
+    "theme": {
+      "label": "Thème",
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Suivre le système",
+      "current": "Thème : {theme}"
+    },
+    "server": {
+      "connected": "Serveur connecté",
+      "unreachable": "Serveur injoignable",
+      "stateConnected": ", connecté",
+      "stateUnreachable": ", injoignable",
+      "unreachableTag": "Injoignable",
+      "unreachableTagShort": "· Injoignable"
+    },
+    "offline": {
+      "title": "Serveur injoignable",
+      "body": "BitGauge n’a pas pu joindre le serveur à l’adresse {host}. Aucun test ne peut démarrer tant qu’il ne répond pas.",
+      "retry": "Réessayer"
+    },
+    "basePath": {
+      "eyebrow": "Chemin de base différent",
+      "title": "Le chemin de base ne correspond pas à cette URL",
+      "body": "BitGauge est configuré pour {basePath}, mais cette page a été servie à {pagePath}. Son API répond à un autre chemin, donc aucun test ne peut être lancé d’ici.",
+      "apiBody": "Cette page a été servie pour le chemin de base {basePath}, mais l’API du serveur indique {apiBasePath}. La page et l’API ne concordent pas, donc aucun test ne peut être lancé d’ici.",
+      "pagePath": "Chemin de la page",
+      "serverBasePath": "Chemin de base du serveur",
+      "apiBasePath": "Chemin de base indiqué par l’API",
+      "hintLabel": "Conseil de déploiement",
+      "hintTitle": "Comment corriger",
+      "hint": "Définissez server.base_path (BITGAUGE_SERVER__BASE_PATH) sur le préfixe de chemin transmis par le proxy inverse, conservez ce préfixe dans les requêtes transmises au lieu de le retirer, puis redémarrez BitGauge.",
+      "reload": "Recharger",
+      "docs": "Documentation de déploiement"
+    },
+    "toast": {
+      "dismiss": "Fermer",
+      "undoWithin": "Annulation possible pendant {n} s."
+    }
+  }
+}

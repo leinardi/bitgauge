@@ -33,7 +33,7 @@ export default defineConfig({
   retries: 0,
   forbidOnly: true,
   // One page at a time: the demo's simulated run follows the page's clock, and a busy machine would
-  // change where a held state lands.
+  // change where a held state lands. The locale shots, which only need the words, run four at a time.
   workers: 1,
   timeout: 120_000,
   reporter: [['list']],

@@ -1,0 +1,273 @@
+{
+  "result": {
+    "pageTitle": "Resultaat",
+    "breadcrumb": "Kruimelpad",
+    "history": "Geschiedenis",
+    "loading": "Resultaat laden",
+    "header": {
+      "editLabel": "Label bewerken",
+      "label": "Label",
+      "noLabel": "Geen label",
+      "preset": "Profiel {preset}",
+      "notSaved": "Niet opgeslagen"
+    },
+    "notSaved": {
+      "unavailable": "Geschiedenis niet beschikbaar · in dit venster wordt niets opgeslagen",
+      "partial": "Gedeeltelijke resultaten worden niet opgeslagen",
+      "error": "Resultaten van een mislukte test worden niet opgeslagen",
+      "failed": "Dit resultaat staat niet in de geschiedenis van deze browser"
+    },
+    "unavailable": {
+      "title": "Geschiedenis niet beschikbaar",
+      "body": "Deze browser blokkeert opslag, dus resultaten kunnen niet worden opgeslagen. Je ziet het resultaat van deze sessie uit het geheugen; het verdwijnt als je het tabblad sluit. Download de JSON om het te bewaren."
+    },
+    "actions": {
+      "runAgain": "Opnieuw testen",
+      "delete": "Resultaat verwijderen",
+      "jsonWarning": "JSON bevat client-IP en notities"
+    },
+    "notFound": {
+      "title": "Resultaat niet gevonden",
+      "body": "Dit resultaat staat niet in de geschiedenis van deze browser. Misschien is het verwijderd of in een andere browser opgeslagen.",
+      "deletedTitle": "Resultaat verwijderd",
+      "deletedBody": "Het is verwijderd uit de geschiedenis van deze browser.",
+      "history": "Naar de geschiedenis"
+    },
+    "metrics": {
+      "downloadAverage": "Download · gemiddelde",
+      "uploadAverage": "Upload · gemiddelde",
+      "runWide": "hele run: min. {min} · max. {max}",
+      "lastHour": "piek {peak} · p90, laatste uur, cellen van 1 s",
+      "notRun": "niet uitgevoerd · Continu test één richting"
+    },
+    "load": {
+      "title": "Bufferbloat",
+      "words": "Bufferbloat: {word}",
+      "notGraded": "Niet beoordeeld",
+      "grade": "Bufferbloat-cijfer {grade}, {words}",
+      "noGrade": "Bufferbloat niet beoordeeld",
+      "pendingGrade": "Bufferbloat-cijfer in afwachting",
+      "basisBoth": "Basis: slechtste van download en upload — {worse} +{increase} ms",
+      "basisBothBrief": "Basis: slechtste van download en upload",
+      "basisDownloadBrief": "Basis: alleen download",
+      "basisUploadBrief": "Basis: alleen upload",
+      "basisBothOther": "Basis: slechtste van download en upload — {worse} +{increase} ms ({other} +{otherIncrease} ms)",
+      "basisDownload": "Basis: alleen download — +{increase} ms ten opzichte van rust",
+      "basisUpload": "Basis: alleen upload — +{increase} ms ten opzichte van rust",
+      "basisWithout": "{basis}; {direction}: {reason}",
+      "basisNotRun": "{basis}; {direction} niet uitgevoerd · Continu test één richting",
+      "lastHour": "{sub} · laatste uur",
+      "ungraded": {
+        "noIdle": "Geen latentie in rust",
+        "noLoaded": "Geen latentie onder belasting",
+        "noGradable": "Geen richting te beoordelen",
+        "incomplete": "Test onvolledig"
+      },
+      "download": "download",
+      "upload": "upload",
+      "during": {
+        "download": "Tijdens de download",
+        "upload": "Tijdens de upload"
+      },
+      "row": "{direction} · {source}",
+      "increase": "p90 {p90} · +{increase} ms ten opzichte van rust",
+      "increaseOver": "p90 {p90} · +{increase} ms ten opzichte van rust via {path}",
+      "noIdle": "p90 {p90} · geen latentie in rust",
+      "ms": "ms",
+      "sources": {
+        "websocket": "WebSocket",
+        "httpH1Reserved": "HTTP/1.1 gereserveerd",
+        "httpH2": "HTTP/2-meting",
+        "httpH3": "HTTP/3-meting"
+      },
+      "paths": {
+        "websocket": "WebSocket",
+        "http": "HTTP"
+      },
+      "reasons": {
+        "noSteadyWindow": "geen stabiel venster",
+        "insufficientSamples": "minder dan 10 metingen",
+        "reservationBroken": "HTTP/1.1-reservering niet behouden",
+        "noProbePath": "geen latentiemeting"
+      },
+      "rpm": {
+        "label": "HTTP-responsiviteit onder belasting — gedeeld gebruik van verbindingen niet te verifiëren",
+        "unit": "RPM",
+        "download": "Download",
+        "upload": "Upload",
+        "notReported": "niet gemeld",
+        "needsH2": "vereist HTTP/2 of HTTP/3 op de reverse proxy",
+        "treatedH1": "protocol niet gemeld — behandeld als HTTP/1.1",
+        "noteUncertain": "retouren per minuut · onzeker",
+        "noteBoth": "retouren per minuut, één waarde per richting",
+        "noteDownload": "retouren per minuut, alleen download",
+        "noteUpload": "retouren per minuut, alleen upload",
+        "uncertain": "Onzeker",
+        "unavailable": "niet beschikbaar",
+        "insufficient": "te weinig metingen",
+        "samples": "{n} meting | {n} metingen",
+        "detailPlain": "TM95 {tm95} · {samples} · TM95 is gelijk aan het gewone gemiddelde",
+        "detailTrimmed": "TM95 {tm95} · {samples} · {trimmed} weggelaten"
+      }
+    },
+    "quality": {
+      "title": "Geschikt voor",
+      "streaming": "Streaming",
+      "gaming": "Gaming",
+      "rtc": "Videobellen",
+      "bands": {
+        "great": "Uitstekend",
+        "good": "Goed",
+        "average": "Gemiddeld",
+        "poor": "Matig",
+        "bad": "Slecht"
+      },
+      "basisDownload": "alleen download",
+      "basisUpload": "alleen upload",
+      "needs": "vereist {inputs}",
+      "needsFullTest": "vereist een volledige test",
+      "inputs": {
+        "idleLatency": "latentie in rust",
+        "jitter": "jitter",
+        "loadedLatency": "latentie onder belasting",
+        "download": "download"
+      },
+      "upperBound": "Bovengrens: pakketverlies wordt niet gemeten"
+    },
+    "confidence": {
+      "title": "Betrouwbaarheid en meldingen",
+      "group": "Betrouwbaarheid",
+      "notices": "Meldingen",
+      "level": {
+        "normal": "Betrouwbaarheid: normaal",
+        "low": "Betrouwbaarheid: laag",
+        "cpuBound": "Betrouwbaarheid: door CPU beperkt"
+      },
+      "normal": {
+        "download": "Betrouwbaarheid download: normaal",
+        "upload": "Betrouwbaarheid upload: normaal",
+        "body": "Het opwarmen eindigde bij {at} en het stabiele venster besloeg {window}.",
+        "window": "Het stabiele venster besloeg {window}."
+      },
+      "low": {
+        "download": "Betrouwbaarheid download: laag",
+        "upload": "Betrouwbaarheid upload: laag",
+        "body": "Laag vanwege: {reasons}."
+      },
+      "cpuBound": {
+        "download": "Betrouwbaarheid download: door CPU beperkt",
+        "upload": "Betrouwbaarheid upload: door CPU beperkt",
+        "body": "De waarde wordt mogelijk beperkt door de CPU van dit apparaat, niet door het netwerk."
+      },
+      "none": "Geen enkele richting heeft een waarde om te beoordelen."
+    },
+    "charts": {
+      "download": "Download",
+      "upload": "Upload",
+      "idle": "Latentie in rust",
+      "view": "Weergave van {title}",
+      "chart": "Grafiek",
+      "table": "Tabel",
+      "latency": "Latentie onder belasting",
+      "warmup": "Opwarmen · niet opgeslagen (0–{end} s)",
+      "gap": "Geen bekende gegevens",
+      "failedGap": "Geen bekende gegevens · mislukt verzoek ({spans})",
+      "gapSpan": "{from}–{to} s",
+      "meta": "{duration} · {n} stream | {duration} · {n} streams",
+      "streams": "{n} stream | {n} streams",
+      "cells": "cellen van {size}",
+      "lastSevenDays": "laatste 7 dagen opgeslagen",
+      "clockSpan": "{from}–{to}",
+      "idleMeta": "{n} ping · mediaan {median} | {n} pings · mediaan {median}",
+      "idleCount": "{n} ping | {n} pings",
+      "summary": "Grafiek {title}: {meta}",
+      "warmupExcluded": "; opwarmen niet meegenomen",
+      "latencyAxis": "; latentie onder belasting op een tweede schaal",
+      "events": "; gebeurtenissen: {marks}",
+      "columns": {
+        "windows": "Vensters van 2 s",
+        "cells": "cellen van {size}",
+        "known": "Bekend",
+        "throughput": "Doorvoer",
+        "latency": "Latentie (mediaan)",
+        "pings": "Pings",
+        "median": "Mediaan",
+        "min": "Min.",
+        "max": "Max."
+      },
+      "span": "{from}–{to} s",
+      "pingSpan": "{first}–{last}",
+      "foot": "Vanaf het einde van het opwarmen ({at} s). Doorvoer = bytes ÷ bekende tijd; ‘—’ = geen bekende tijd in dat venster. Alle metingen staan in de JSON-export.",
+      "cellsFoot": "Eén rij per opgeslagen cel van {size}, vanaf het einde van het opwarmen ({at} s). Doorvoer = bytes ÷ bekende tijd; ‘—’ = geen bekende tijd in die cel. Alle metingen staan in de JSON-export.",
+      "cutFoot": "Eén rij per opgeslagen cel van {size}. Deze run van {span} is langer dan de 7 dagen die worden bewaard, dus alleen de laatste 7 dagen zijn opgeslagen (vanaf {from}); de grafiek en deze tabel tonen die 7 dagen. Doorvoer = bytes ÷ bekende tijd; ‘—’ = geen bekende tijd in die cel. Alle metingen staan in de JSON-export.",
+      "overhead": "Doorvoer zoals gemeten, zonder de overheadcompensatie van {percent} in de hoofdwaarde.",
+      "idleFoot": "Groepen van 5 pings in verzendvolgorde. Geen opwarming bij latentie."
+    },
+    "note": {
+      "tooLong": "Niet opgeslagen · gebruik maximaal {max} tekens. Je laatst opgeslagen notitie is ongewijzigd.",
+      "label": "Notitie",
+      "placeholder": "Geen notitie",
+      "hint": "Automatisch opgeslagen in deze browser. Wordt nooit meegestuurd als je deelt."
+    },
+    "parameters": {
+      "title": "Testparameters",
+      "test": "Test",
+      "limits": "Limieten",
+      "measurement": "Meting",
+      "environment": "Omgeving",
+      "preset": "Profiel",
+      "phases": "Fasen en volgorde",
+      "then": " → ",
+      "idle": "Latentie in rust",
+      "download": "Download",
+      "upload": "Upload",
+      "streams": "Streams",
+      "streamsAuto": "Automatisch",
+      "streamsFixed": "Vast",
+      "streamsSingle": "Eén stream",
+      "streamsValue": "{mode} · {streams}",
+      "streamsDirection": "{direction} {streams}",
+      "streamsJoin": "; ",
+      "streamCount": "{n} · plateau: {plateau}",
+      "duration": "{duration} · min. {min} · max. {max}",
+      "durationOnly": "{duration}",
+      "durationStopped": "{duration} · door jou gestopt · min. {min} · max. {max}",
+      "durationOnlyStopped": "{duration} · door jou gestopt",
+      "continuousPhase": "{direction} (continu)",
+      "runLength": "Looptijd",
+      "runLengthNone": "Geen",
+      "runLengthNoneRan": "Geen · liep {ran}",
+      "runLengthRan": "{length} · liep {ran}",
+      "dataCap": "Datalimiet",
+      "dataCapValue": "{cap} · {used} verbruikt",
+      "capOff": "Uit",
+      "units": "Eenheden",
+      "bits": "Bits · {unit}",
+      "bytes": "Bytes · {unit}",
+      "warmup": "Opwarmen",
+      "warmupAuto": "Automatisch",
+      "warmupFixed": "Vast · {s}",
+      "warmupEnded": "{mode} · geëindigd bij {ends}",
+      "warmupEnd": "{at} ({direction})",
+      "warmupEndedStopped": "{mode} · geëindigd bij {ends}; {stopped}",
+      "warmupStoppedOnly": "{mode} · {stopped}",
+      "warmupStopped": "{direction} gestopt tijdens het opwarmen",
+      "pingCount": "Aantal pings",
+      "overhead": "Overheadcompensatie",
+      "overheadNone": "Geen · 0 %",
+      "protocol": "Protocol",
+      "server": "Server",
+      "serverValue": "{name} · v{version}",
+      "browser": "Browser",
+      "browserValue": "{name} {major}",
+      "os": "Besturingssysteem",
+      "clientIp": "Client-IP",
+      "timer": "Timerresolutie",
+      "timerValue": "{ms} ms",
+      "isolated": "Cross-origin geïsoleerd",
+      "yes": "Ja",
+      "no": "Nee",
+      "protocolNotReported": "niet gemeld"
+    }
+  }
+}

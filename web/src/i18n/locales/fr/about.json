@@ -1,0 +1,83 @@
+{
+  "about": {
+    "tagline": "Test de débit réseau auto-hébergé",
+    "clients": {
+      "title": "Utiliser avec d’autres clients",
+      "intro": "Ce serveur peut répondre aux protocoles de LibreSpeed et d’OpenSpeedTest et servir une configuration pour networkQuality d’Apple ; vous pouvez donc le tester depuis un terminal ou une autre interface. L’opérateur choisit ce qui est activé."
+    },
+    "unreachable": "Les commandes ci-dessous sont construites à partir de l’adresse de cette page, {origin}. BitGauge ne peut vérifier ni les clients activés par l’opérateur ni le nom du serveur tant que celui-ci ne répond pas.",
+    "layers": {
+      "off": "Désactivé",
+      "notConfirmed": "Non confirmé",
+      "offTitle": "Non activé sur ce serveur — l’opérateur peut l’activer.",
+      "openspeedtest": {
+        "name": "Interface web d’OpenSpeedTest™",
+        "tag": "Interface web",
+        "desc": "Ouvrez votre propre interface OpenSpeedTest auto-hébergée et dirigez-la vers ce serveur avec le paramètre Host.",
+        "offWhat": "Les points d’accès du protocole OpenSpeedTest sont désactivés, une interface OpenSpeedTest ne peut donc pas tester ce serveur.",
+        "note": "Le lien des résultats dans l’interface d’OpenSpeedTest contacte OpenSpeedTest, pas ce serveur."
+      },
+      "librespeed": {
+        "name": "librespeed-cli",
+        "tag": "CLI",
+        "desc": "Enregistrez ce serveur dans une liste locale, puis lancez la CLI avec cette liste.",
+        "offWhat": "Les points d’accès du protocole LibreSpeed sont désactivés, librespeed-cli ne peut donc pas tester ce serveur."
+      },
+      "networkquality": {
+        "name": "macOS networkQuality",
+        "tag": "macOS 12+",
+        "desc": "L’outil intégré d’Apple indique le débit et la réactivité (RPM). Dirigez-le vers la configuration de ce serveur.",
+        "offWhat": "La configuration de networkQuality n’est pas servie, networkQuality -C ne peut donc pas utiliser ce serveur.",
+        "https": "Cette page n’est pas servie en HTTPS. networkQuality a besoin de HTTPS via le proxy inverse (ou de server.public_url), l’URL affichée n’est donc peut-être pas la bonne.",
+        "note": "networkQuality a besoin de TLS 1.3 et de HTTP/2 sur le proxy inverse. En HTTP/1.1 ou en HTTP non chiffré, il ne fonctionne pas."
+      }
+    },
+    "snippets": {
+      "ostUrl": {
+        "copy": "Copier l’URL OpenSpeedTest"
+      },
+      "serverList": {
+        "caption": "bitgauge.json",
+        "copy": "Copier bitgauge.json"
+      },
+      "localJson": {
+        "copy": "Copier la commande librespeed-cli"
+      },
+      "serverJson": {
+        "caption": "Ou laissez la CLI récupérer la liste depuis ce serveur",
+        "copy": "Copier la commande librespeed-cli avec l’URL de la liste de serveurs"
+      },
+      "nqConfig": {
+        "copy": "Copier la commande networkQuality"
+      },
+      "nqVerbose": {
+        "caption": "Détaillé",
+        "copy": "Copier la commande networkQuality détaillée"
+      }
+    },
+    "snippet": {
+      "copied": "Copié",
+      "copyFailed": "Copie impossible ; sélectionnez le texte et copiez-le à la main."
+    },
+    "facts": {
+      "version": "Version",
+      "build": "{version} · {commit} · {date}",
+      "license": "Licence",
+      "licenseValue": "GPL-3.0-or-later",
+      "serverName": "Nom du serveur",
+      "unknown": "—",
+      "versionUnreachable": "— · serveur injoignable"
+    },
+    "source": "Dépôt du code source",
+    "licenseFile": "Fichier LICENSE du dépôt",
+    "methodology": {
+      "title": "Méthode de mesure",
+      "summary": "Le téléchargement et l’envoi utilisent un ou plusieurs flux HTTP ; la mise en route est écartée avant le calcul du débit. La latence est mesurée au repos via WebSocket (HTTP s’il est indisponible), puis à nouveau en charge — l’augmentation détermine la note de bufferbloat. Les évaluations de qualité pour le streaming, le jeu et les appels vidéo découlent de ces valeurs.",
+      "link": "Méthodologie dans la documentation de BitGauge"
+    },
+    "privacy": {
+      "title": "Confidentialité",
+      "body": "Pas de compte, pas de pistage, pas de publicité. Le serveur ne conserve aucun résultat — l’historique n’existe que dans votre navigateur."
+    }
+  }
+}

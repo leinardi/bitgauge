@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "BitGauge-Startseite",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "Hauptnavigation",
+      "test": "Test",
+      "history": "Verlauf",
+      "settings": "Einstellungen",
+      "about": "Info"
+    },
+    "theme": {
+      "label": "Design",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "Systemeinstellung",
+      "current": "Design: {theme}"
+    },
+    "server": {
+      "connected": "Server verbunden",
+      "unreachable": "Server nicht erreichbar",
+      "stateConnected": ", verbunden",
+      "stateUnreachable": ", nicht erreichbar",
+      "unreachableTag": "Nicht erreichbar",
+      "unreachableTagShort": "· Nicht erreichbar"
+    },
+    "offline": {
+      "title": "Server nicht erreichbar",
+      "body": "BitGauge konnte den Server unter {host} nicht erreichen. Solange er nicht antwortet, kann kein Test starten.",
+      "retry": "Erneut versuchen"
+    },
+    "basePath": {
+      "eyebrow": "Basispfad stimmt nicht überein",
+      "title": "Der Basispfad passt nicht zu dieser URL",
+      "body": "BitGauge ist für {basePath} konfiguriert, diese Seite wurde aber unter {pagePath} ausgeliefert. Die API antwortet unter einem anderen Pfad, deshalb kann von hier kein Test laufen.",
+      "apiBody": "Diese Seite wurde für den Basispfad {basePath} ausgeliefert, die API des Servers meldet aber {apiBasePath}. Seite und API widersprechen sich, deshalb kann von hier kein Test laufen.",
+      "pagePath": "Pfad der Seite",
+      "serverBasePath": "Basispfad des Servers",
+      "apiBasePath": "Von der API gemeldeter Basispfad",
+      "hintLabel": "Hinweis zur Bereitstellung",
+      "hintTitle": "So behebst du es",
+      "hint": "Setze server.base_path (BITGAUGE_SERVER__BASE_PATH) auf das Pfadpräfix, das der Reverse-Proxy weiterleitet, behalte das Präfix in weitergeleiteten Anfragen bei, statt es zu entfernen, und starte BitGauge neu.",
+      "reload": "Neu laden",
+      "docs": "Doku zur Bereitstellung"
+    },
+    "toast": {
+      "dismiss": "Schließen",
+      "undoWithin": "Innerhalb von {n} s rückgängig machen."
+    }
+  }
+}

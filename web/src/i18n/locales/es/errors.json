@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "los ajustes de la prueba no son válidos",
+    "requests-failed": "han fallado 3 solicitudes seguidas",
+    "rate-limited": "{server} ha rechazado una solicitud por superar su límite de solicitudes durante la {phase}; la prueba se ha detenido tras 3 solicitudes fallidas consecutivas.",
+    "server-busy": "{server} estaba ocupado y ha rechazado una solicitud durante la {phase}; la prueba se ha detenido tras 3 solicitudes fallidas consecutivas.",
+    "network-changed": "la red ha cambiado",
+    "server-restarted": "el servidor se ha reiniciado",
+    "server-unreachable": "el servidor ha dejado de responder"
+  }
+}

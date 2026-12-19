@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Ir al contenido principal",
+    "notifications": "Notificaciones",
+    "lessThan": "menos de {value}",
+    "live": {
+      "phase": {
+        "info": "Conectando con el servidor",
+        "idle": "Midiendo la latencia en reposo",
+        "download": "Midiendo la descarga",
+        "upload": "Midiendo la subida",
+        "continuousDownload": "Descarga continua en curso.",
+        "continuousUpload": "Subida continua en curso."
+      },
+      "rate": {
+        "download": "Descarga, {rate}",
+        "upload": "Subida, envío, {rate}"
+      },
+      "headline": {
+        "download": "Resultado de descarga: {rate}",
+        "upload": "Resultado de subida: {rate}"
+      },
+      "stoppedNothing": "Prueba detenida; no se ha medido nada.",
+      "noHeadline": {
+        "download": "La descarga ha terminado sin una cifra",
+        "upload": "La subida ha terminado sin una cifra"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Prueba completada.",
+        "partial": "Resultado parcial: la prueba se ha detenido antes de tiempo.",
+        "error": "Prueba fallida. Se conservan las fases terminadas antes del error."
+      },
+      "download": {
+        "measured": "Descarga {rate}.",
+        "qualified": "Descarga {rate}, {qualifiers}.",
+        "insufficient": "Descarga: datos insuficientes.",
+        "skipped": "Descarga omitida.",
+        "error": "Descarga fallida."
+      },
+      "upload": {
+        "measured": "Subida {rate}.",
+        "qualified": "Subida {rate}, {qualifiers}.",
+        "insufficient": "Subida: datos insuficientes.",
+        "skipped": "Subida omitida.",
+        "error": "Subida fallida."
+      },
+      "continuous": {
+        "download": "Descarga: media {rate}, mínimo de toda la ejecución {min}, máximo {max}",
+        "downloadPeak": "Descarga: media {rate}, mínimo de toda la ejecución {min}, máximo {max}, pico {peak} p90, última hora",
+        "upload": "Subida: media {rate}, mínimo de toda la ejecución {min}, máximo {max}",
+        "uploadPeak": "Subida: media {rate}, mínimo de toda la ejecución {min}, máximo {max}, pico {peak} p90, última hora",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Descarga no ejecutada.",
+        "uploadNotRun": "Subida no ejecutada."
+      },
+      "partial": "parcial, detenida antes de tiempo",
+      "lowConfidence": "confianza baja: {reasons}",
+      "idle": "Latencia en reposo {median}.",
+      "idleJitter": "Latencia en reposo {median}, jitter {jitter}.",
+      "idleUnavailable": "Latencia en reposo no disponible.",
+      "grade": "Calificación {grade}, {words}, más {increase} bajo carga.",
+      "notGraded": "Bufferbloat sin calificar: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "sin latencia en reposo",
+        "noLoaded": "sin latencia bajo carga",
+        "noGradable": "ningún sentido calificable",
+        "incomplete": "prueba incompleta"
+      },
+      "grades": {
+        "aPlus": "bufferbloat mínimo",
+        "a": "bufferbloat bajo",
+        "b": "bufferbloat leve",
+        "c": "bufferbloat moderado",
+        "d": "bufferbloat alto",
+        "f": "bufferbloat grave"
+      },
+      "responsiveness": "Capacidad de respuesta HTTP bajo carga, uso compartido de la conexión no verificable, por {protocol}: {directions}.",
+      "responsivenessNotReported": "Capacidad de respuesta HTTP bajo carga, uso compartido de la conexión no verificable, por un protocolo no indicado: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "descarga {state}",
+        "upload": "subida {state}",
+        "measured": "{rpm} idas y vueltas por minuto, valor medido",
+        "uncertain": "{rpm} idas y vueltas por minuto, valor incierto",
+        "needsH2": "no disponible, requiere HTTP/2 o HTTP/3 en el proxy inverso",
+        "treatedH1": "no disponible, protocolo no indicado: tratado como HTTP/1.1",
+        "insufficient": "no disponible, muestras insuficientes"
+      },
+      "quality": "Valoraciones de calidad, un límite superior porque no se mide la pérdida de paquetes: {experiences}.",
+      "qualityBasis": "Valoraciones de calidad, {basis}, un límite superior porque no se mide la pérdida de paquetes: {experiences}.",
+      "experience": "{name}: calidad {value}",
+      "experiences": {
+        "streaming": "streaming",
+        "gaming": "juegos",
+        "rtc": "videollamadas"
+      },
+      "bands": {
+        "great": "excelente",
+        "good": "buena",
+        "average": "media",
+        "poor": "regular",
+        "bad": "mala"
+      },
+      "data": "Datos usados: {data}.",
+      "notices": "Aviso: {titles}. | Avisos: {titles}."
+    }
+  }
+}

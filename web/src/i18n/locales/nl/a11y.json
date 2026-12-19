@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Naar de hoofdinhoud",
+    "notifications": "Meldingen",
+    "lessThan": "minder dan {value}",
+    "live": {
+      "phase": {
+        "info": "Verbinding maken met de server",
+        "idle": "Latentie in rust meten",
+        "download": "Download meten",
+        "upload": "Upload meten",
+        "continuousDownload": "Continue download bezig.",
+        "continuousUpload": "Continue upload bezig."
+      },
+      "rate": {
+        "download": "Download, {rate}",
+        "upload": "Upload verzenden, {rate}"
+      },
+      "headline": {
+        "download": "Downloadresultaat: {rate}",
+        "upload": "Uploadresultaat: {rate}"
+      },
+      "stoppedNothing": "Test gestopt; er is niets gemeten.",
+      "noHeadline": {
+        "download": "Download voltooid zonder waarde",
+        "upload": "Upload voltooid zonder waarde"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Test voltooid.",
+        "partial": "Gedeeltelijk resultaat: de test is vroegtijdig gestopt.",
+        "error": "Test mislukt. De fasen die vóór de fout zijn voltooid, blijven bewaard."
+      },
+      "download": {
+        "measured": "Download {rate}.",
+        "qualified": "Download {rate}, {qualifiers}.",
+        "insufficient": "Download: onvoldoende gegevens.",
+        "skipped": "Download overgeslagen.",
+        "error": "Download mislukt."
+      },
+      "upload": {
+        "measured": "Upload {rate}.",
+        "qualified": "Upload {rate}, {qualifiers}.",
+        "insufficient": "Upload: onvoldoende gegevens.",
+        "skipped": "Upload overgeslagen.",
+        "error": "Upload mislukt."
+      },
+      "continuous": {
+        "download": "Download gemiddeld {rate}, over de hele run minimum {min}, maximum {max}",
+        "downloadPeak": "Download gemiddeld {rate}, over de hele run minimum {min}, maximum {max}, piek {peak} p90, laatste uur",
+        "upload": "Upload gemiddeld {rate}, over de hele run minimum {min}, maximum {max}",
+        "uploadPeak": "Upload gemiddeld {rate}, over de hele run minimum {min}, maximum {max}, piek {peak} p90, laatste uur",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Download niet uitgevoerd.",
+        "uploadNotRun": "Upload niet uitgevoerd."
+      },
+      "partial": "gedeeltelijk, vroegtijdig gestopt",
+      "lowConfidence": "weinig betrouwbaar ({reasons})",
+      "idle": "Latentie in rust {median}.",
+      "idleJitter": "Latentie in rust {median}, jitter {jitter}.",
+      "idleUnavailable": "Latentie in rust niet beschikbaar.",
+      "grade": "Bufferbloat-cijfer {grade}, {words}, plus {increase} onder belasting.",
+      "notGraded": "Bufferbloat niet beoordeeld: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "geen latentie in rust",
+        "noLoaded": "geen latentie onder belasting",
+        "noGradable": "geen richting te beoordelen",
+        "incomplete": "test onvolledig"
+      },
+      "grades": {
+        "aPlus": "minimale bufferbloat",
+        "a": "lage bufferbloat",
+        "b": "lichte bufferbloat",
+        "c": "matige bufferbloat",
+        "d": "hoge bufferbloat",
+        "f": "ernstige bufferbloat"
+      },
+      "responsiveness": "HTTP-responsiviteit onder belasting, gedeeld gebruik van verbindingen niet te verifiëren, via {protocol}: {directions}.",
+      "responsivenessNotReported": "HTTP-responsiviteit onder belasting, gedeeld gebruik van verbindingen niet te verifiëren, via een niet gemeld protocol: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "download {state}",
+        "upload": "upload {state}",
+        "measured": "{rpm} retouren per minuut, gemeten",
+        "uncertain": "{rpm} retouren per minuut, onzeker",
+        "needsH2": "niet beschikbaar, vereist HTTP/2 of HTTP/3 op de reverse proxy",
+        "treatedH1": "niet beschikbaar, protocol niet gemeld — behandeld als HTTP/1.1",
+        "insufficient": "niet beschikbaar, te weinig metingen"
+      },
+      "quality": "Kwaliteitsscores, een bovengrens omdat pakketverlies niet wordt gemeten: {experiences}.",
+      "qualityBasis": "Kwaliteitsscores, {basis}, een bovengrens omdat pakketverlies niet wordt gemeten: {experiences}.",
+      "experience": "{name} {value}",
+      "experiences": {
+        "streaming": "streaming",
+        "gaming": "gaming",
+        "rtc": "videobellen"
+      },
+      "bands": {
+        "great": "uitstekend",
+        "good": "goed",
+        "average": "gemiddeld",
+        "poor": "matig",
+        "bad": "slecht"
+      },
+      "data": "Dataverbruik {data}.",
+      "notices": "Melding: {titles}. | Meldingen: {titles}."
+    }
+  }
+}

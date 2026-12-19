@@ -33,7 +33,13 @@ import { startServer } from './fixtures/server'
 import { expect, test } from './fixtures/test'
 
 // Additional locales get smoke coverage only; testing.md section 4 keeps the full matrices English-only.
-const LOCALES = [{ lang: 'it', heading: 'Impostazioni', language: 'Lingua' }]
+const LOCALES = [
+  { lang: 'de', heading: 'Einstellungen', language: 'Sprache' },
+  { lang: 'es', heading: 'Ajustes', language: 'Idioma' },
+  { lang: 'fr', heading: 'Paramètres', language: 'Langue' },
+  { lang: 'it', heading: 'Impostazioni', language: 'Lingua' },
+  { lang: 'nl', heading: 'Instellingen', language: 'Taal' },
+]
 
 for (const { lang, heading, language } of LOCALES) {
   test(`smoke: loads ${lang} and switches back to English`, async ({ page }) => {

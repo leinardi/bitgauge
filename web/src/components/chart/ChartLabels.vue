@@ -77,6 +77,12 @@ onMounted(measure)
 onUpdated(measure)
 
 const at = (label: { x: number; y: number }) => ({ left: `${label.x}px`, top: `${label.y}px` })
+
+/** A phase's name ends where the next phase starts: a longer one is cut, and the legend has it whole. */
+function phaseRoom(index: number): { maxWidth?: string } {
+  const [phase, next] = placed.value.phases.slice(index)
+  return phase === undefined || next === undefined ? {} : { maxWidth: `${Math.max(0, next.x - phase.x - metrics.value.gap)}px` }
+}
 </script>
 
 <template>
@@ -107,8 +113,8 @@ const at = (label: { x: number; y: number }) => ({ left: `${label.x}px`, top: `$
       v-for="(phase, index) in placed.phases"
       :key="`p${index}`"
       data-label-kind="phase"
-      class="absolute translate-y-(--chart-label-anchor) font-condensed font-semibold tracking-(--tracking-caps) whitespace-nowrap uppercase"
-      :style="at(phase)"
+      class="absolute translate-y-(--chart-label-anchor) truncate font-condensed font-semibold tracking-(--tracking-caps) uppercase"
+      :style="{ ...at(phase), ...phaseRoom(index) }"
     >{{ phase.text }}</span>
     <span
       v-for="(mark, index) in placed.marks"

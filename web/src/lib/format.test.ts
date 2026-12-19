@@ -148,6 +148,11 @@ describe('localized units', () => {
     expect(rateAxisLabels(8e9, 'bytes', 'fr').map(plain).at(-1)).toBe('1,00 Go/s')
     expect(plain(formatSpan(788_000_000, 'fr'))).toBe('9 j 2 h 53 min')
   })
+
+  it('writes a span with the language’s own hours and days', () => {
+    expect(plain(formatSpan(788_000_000, 'nl'))).toBe('9 d 2 u 53 min')
+    expect(plain(formatSpan(788_000_000, 'it'))).toBe('9 g 2 h 53 min')
+  })
 })
 
 describe('the spoken forms', () => {

@@ -106,6 +106,14 @@ describe('renderShareImage', () => {
     expect(texts).not.toContain(head)
     expect(view.head).toBe(head)
   })
+  it('uppercases the labels in the page’s language', async () => {
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { load: vi.fn().mockResolvedValue([]) } })
+    const { texts } = recordCanvas()
+    const view = { ...VIEW, blocks: VIEW.blocks.map((block) => ({ ...block, label: 'indirme' })) }
+    await renderShareImage(view, { wordmark: ['bit', 'gauge'], bufferbloat: 'bufferbloat', locale: 'tr' })
+    expect(texts).toContain('İNDİRME')
+  })
+
   it('draws the view on the reference box at 2.5× on a 1200 × 630 canvas in the dark palette, its fonts loaded first, and exports a PNG', async () => {
     const style = document.createElement('style')
     style.textContent = tokens

@@ -17,12 +17,15 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+// @vitest-environment jsdom
+
 // Each locale's plural forms (ui/i18n-a11y.md section 1.5), through vue-i18n as the application sets
 // it up; the locales include some that ship no catalog yet.
 
 import { describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
 
+import { createAppI18n, SUPPORTED_LOCALES } from '@/i18n'
 import { pluralForms, pluralRules } from '@/i18n/plurals'
 
 const COUNTS = [0, 1, 2, 5, 11, 12, 21, 22, 25, 1_000_000]
@@ -58,8 +61,14 @@ describe('pluralRules', () => {
   })
 
   it('takes the last form for a fraction, and never one the message lacks', () => {
-    const { pl, cs } = pluralRules(['pl', 'cs'])
-    expect([pl?.(1.5, 3), cs?.(1.5, 3)]).toEqual([2, 2])
+    const { pl, cs, fr } = pluralRules(['pl', 'cs', 'fr'])
+    expect([pl?.(1.5, 3), cs?.(1.5, 3), fr?.(1.5, 2)]).toEqual([2, 2, 1])
     expect([pl?.(1, 2), pl?.(2, 2), pl?.(5, 2), pl?.(2, 1)]).toEqual([0, 1, 1, 0])
+  })
+
+  it('are the application’s, for every shipped locale', () => {
+    const { pluralRules: rules } = createAppI18n('', ['en']).global
+    expect(Object.keys(rules)).toEqual([...SUPPORTED_LOCALES])
+    expect(rules.fr?.(0, 2)).toBe(0)
   })
 })

@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "Startpagina van BitGauge",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "Hoofdnavigatie",
+      "test": "Test",
+      "history": "Geschiedenis",
+      "settings": "Instellingen",
+      "about": "Info"
+    },
+    "theme": {
+      "label": "Thema",
+      "light": "Licht",
+      "dark": "Donker",
+      "system": "Systeem volgen",
+      "current": "Thema: {theme}"
+    },
+    "server": {
+      "connected": "Server verbonden",
+      "unreachable": "Server onbereikbaar",
+      "stateConnected": ", verbonden",
+      "stateUnreachable": ", onbereikbaar",
+      "unreachableTag": "Onbereikbaar",
+      "unreachableTagShort": "· Onbereikbaar"
+    },
+    "offline": {
+      "title": "Server onbereikbaar",
+      "body": "BitGauge kon de server op {host} niet bereiken. Er kan geen test starten totdat hij antwoordt.",
+      "retry": "Opnieuw proberen"
+    },
+    "basePath": {
+      "eyebrow": "Basispad komt niet overeen",
+      "title": "Het basispad past niet bij deze URL",
+      "body": "BitGauge is ingesteld voor {basePath}, maar deze pagina is aangeboden via {pagePath}. De API antwoordt op een ander pad, dus vanaf hier kan geen test draaien.",
+      "apiBody": "Deze pagina is aangeboden voor het basispad {basePath}, maar de API van de server meldt {apiBasePath}. De pagina en de API spreken elkaar tegen, dus vanaf hier kan geen test draaien.",
+      "pagePath": "Pad van de pagina",
+      "serverBasePath": "Basispad van de server",
+      "apiBasePath": "Door de API gemeld basispad",
+      "hintLabel": "Tip voor de installatie",
+      "hintTitle": "Zo los je het op",
+      "hint": "Stel server.base_path (BITGAUGE_SERVER__BASE_PATH) in op het padvoorvoegsel dat de reverse proxy doorstuurt, behoud het voorvoegsel in doorgestuurde verzoeken in plaats van het te verwijderen en herstart BitGauge.",
+      "reload": "Opnieuw laden",
+      "docs": "Installatiedocumentatie"
+    },
+    "toast": {
+      "dismiss": "Sluiten",
+      "undoWithin": "Ongedaan maken kan nog {n} s."
+    }
+  }
+}

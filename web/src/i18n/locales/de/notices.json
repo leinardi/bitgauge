@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "Test verlängert",
+      "download": "Der Download hatte bei seiner Mindestdauer kein stabiles Messfenster und wurde deshalb bis höchstens zu seiner Maximaldauer verlängert.",
+      "upload": "Der Upload hatte bei seiner Mindestdauer kein stabiles Messfenster und wurde deshalb bis höchstens zu seiner Maximaldauer verlängert.",
+      "both": "Weder Download noch Upload hatten bei ihrer Mindestdauer ein stabiles Messfenster, deshalb wurden beide bis höchstens zu ihrer Maximaldauer verlängert."
+    },
+    "lowConfidence": {
+      "title": "Geringe Konfidenz",
+      "download": "Download: {reasons}.",
+      "upload": "Upload: {reasons}."
+    },
+    "dataCapReached": {
+      "title": "Datenlimit erreicht",
+      "download": "Der Download wurde am Datenlimit gestoppt; was bis dahin gemessen wurde, bleibt erhalten.",
+      "upload": "Der Upload wurde am Datenlimit gestoppt; was bis dahin gemessen wurde, bleibt erhalten."
+    },
+    "dataUsed": {
+      "title": "Datenverbrauch: {data}",
+      "body": "Dieser Lauf hat {data} überschritten. Der nächste Hinweis erscheint bei {next}.",
+      "passed": "Dieser Lauf hat {data} überschritten."
+    },
+    "streamLimit": {
+      "title": "Stream-Limit des Servers – {n} Stream | Stream-Limit des Servers – {n} Streams",
+      "download": "Der Server hat weitere parallele Streams abgelehnt, deshalb lief der Download mit höchstens {n}.",
+      "upload": "Der Server hat weitere parallele Streams abgelehnt, deshalb lief der Upload mit höchstens {n}."
+    },
+    "rateLimited": {
+      "title": "Anfragelimit des Servers",
+      "titleTableFull": "Server ausgelastet",
+      "rate": {
+        "download": "Das Anfragelimit des Servers hat einige Download-Anfragen abgelehnt. Der Download hat wie vom Server verlangt gewartet und lief dann weiter; sein Wert kann deshalb unter dem liegen, was die Verbindung leisten kann.",
+        "upload": "Das Anfragelimit des Servers hat einige Upload-Anfragen abgelehnt. Der Upload hat wie vom Server verlangt gewartet und lief dann weiter; sein Wert kann deshalb unter dem liegen, was die Verbindung leisten kann."
+      },
+      "tableFull": {
+        "download": "Der Server verwaltete zu viele Clients und hat einige Download-Anfragen abgelehnt. Der Download hat wie vom Server verlangt gewartet und lief dann weiter; sein Wert kann deshalb unter dem liegen, was die Verbindung leisten kann.",
+        "upload": "Der Server verwaltete zu viele Clients und hat einige Upload-Anfragen abgelehnt. Der Upload hat wie vom Server verlangt gewartet und lief dann weiter; sein Wert kann deshalb unter dem liegen, was die Verbindung leisten kann."
+      },
+      "notRetried": {
+        "download": "Einige Download-Anfragen wurden abgelehnt. Der Download hat sie vor dem Ende der Phase nicht wiederholt.",
+        "upload": "Einige Upload-Anfragen wurden abgelehnt. Der Upload hat sie vor dem Ende der Phase nicht wiederholt."
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "Der Upload wurde durch eine fehlgeschlagene Anfrage unterbrochen, bevor ein bestätigtes stabiles Messfenster lang genug für einen Wert war.",
+      "title": "{direction}: zu wenig Daten",
+      "directions": {
+        "download": "Download",
+        "upload": "Upload"
+      },
+      "download": "Der Download hatte kein bestätigtes stabiles Messfenster, das lang genug für einen Wert war.",
+      "upload": "Der Upload hatte kein bestätigtes stabiles Messfenster, das lang genug für einen Wert war.",
+      "downloadMax": "Der Download hat sein Maximum von {max} erreicht, ohne dass ein bestätigtes stabiles Messfenster lang genug für einen Wert war.",
+      "uploadMax": "Der Upload hat sein Maximum von {max} erreicht, ohne dass ein bestätigtes stabiles Messfenster lang genug für einen Wert war.",
+      "downloadCap": "Der Download wurde am Datenlimit gestoppt, bevor ein bestätigtes stabiles Messfenster lang genug für einen Wert war.",
+      "uploadCap": "Der Upload wurde am Datenlimit gestoppt, bevor ein bestätigtes stabiles Messfenster lang genug für einen Wert war.",
+      "used": "{data} verbraucht.",
+      "offer": {
+        "standard": "„Standard“ erlaubt bis zu 20 s für den Download und 25 s für den Upload.",
+        "extended": "„Erweitert“ erlaubt bis zu 40 s pro Richtung."
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "URL-Parameter ignoriert",
+      "body": "{parameter}={value} ignoriert, erlaubt: {allowed}. {stays}; die anderen Parameter aus dem Link wurden übernommen.",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "mindestens 1 MiB, 0 oder none",
+        "label": "höchstens 64 Zeichen"
+      },
+      "stays": {
+        "run": "Der Test wartet auf den Start",
+        "test": "Phasen bleiben: {value}",
+        "preset": "Das Profil bleibt {value}",
+        "duration": "Die Dauern bleiben die des Profils",
+        "durations": "Die Dauern bleiben {range}",
+        "durationsSplit": "Die Dauern bleiben {download} für den Download und {upload} für den Upload",
+        "runLength": "Die Laufzeit bleibt {value}",
+        "noRunLength": "Der Lauf hat keine feste Laufzeit",
+        "direction": "Die Richtung ist {value}",
+        "streams": "Streams bleiben: {value}",
+        "cap": "Datenlimit bleibt: {value}",
+        "units": "Einheiten bleiben: {value}",
+        "lang": "Die Sprache bleibt {value}",
+        "theme": "Das Design bleibt: {value}",
+        "label": "Das vorgeschlagene Label bleibt",
+        "labelStored": "Das Label bleibt „{value}“",
+        "default": "Die Einstellung behält ihren Standardwert"
+      },
+      "phases": {
+        "idle": "Leerlauflatenz",
+        "download": "Download",
+        "upload": "Upload"
+      },
+      "presets": {
+        "quick": "Schnell",
+        "standard": "Standard",
+        "extended": "Erweitert",
+        "continuous": "Dauertest"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      },
+      "streams": {
+        "auto": "Automatisch",
+        "single": "Einzeln"
+      },
+      "themes": {
+        "system": "System",
+        "light": "Hell",
+        "dark": "Dunkel"
+      },
+      "none": "keine"
+    },
+    "stoppedEarly": {
+      "title": "Test in der Phase {phase} abgebrochen",
+      "partialUpload": "Teilergebnis – vorzeitig gestoppt · Upload aus einem stabilen Messfenster von {covered}",
+      "phases": {
+        "idle": "Latenz",
+        "download": "Download",
+        "upload": "Upload"
+      },
+      "completed": "Abgeschlossen: {phases}.",
+      "notRun": "Nicht ausgeführt: {phases}.",
+      "noProbe": "Die WebSocket-Verbindung wurde geschlossen, und der Versuch, sie erneut zu öffnen, blieb unbeantwortet. Deshalb konnte in der Phase {phase} keine Latenzprobe gesendet werden.",
+      "downloadNone": "Der Download wurde vor einem stabilen Messfenster von 3 s gestoppt und hat deshalb keinen Wert.",
+      "downloadPartial": "Der Download hat ein stabiles Messfenster von {covered}, genug für einen Teilwert.",
+      "uploadNone": "Der Upload wurde bei {at} gestoppt, vor einem bestätigten stabilen Messfenster von 3 s, und hat deshalb keinen Wert.",
+      "uploadNoneWarmup": "Der Upload wurde bei {at} gestoppt, vor einem bestätigten stabilen Messfenster von 3 s (noch in der Aufwärmphase), und hat deshalb keinen Wert.",
+      "uploadNoneUntimed": "Der Upload wurde vor einem bestätigten stabilen Messfenster von 3 s gestoppt und hat deshalb keinen Wert.",
+      "uploadNoneWarmupUntimed": "Der Upload wurde vor einem bestätigten stabilen Messfenster von 3 s (noch in der Aufwärmphase) gestoppt und hat deshalb keinen Wert.",
+      "uploadPartial": "Der Upload wurde bei {at} gestoppt; laufende Anfragen wurden abgebrochen, und die bis {end} bestätigten Anfragen ({n}) ergeben den Teilwert.",
+      "uploadPartialUntimed": "Der Upload wurde gestoppt; laufende Anfragen wurden abgebrochen, und die bestätigten Anfragen ({n}) ergeben den Teilwert.",
+      "latency": "Nach {pings} von {count} Pings gestoppt. Der erste dient nur zum Aufwärmen, Leerlauflatenz und Jitter stammen deshalb aus den übrigen {other}.",
+      "latencyNotRun": "Nach {pings} von {count} Pings gestoppt. Der erste dient nur zum Aufwärmen, Leerlauflatenz und Jitter stammen deshalb aus den übrigen {other}; nicht ausgeführt: {phases}."
+    },
+    "serverRestarted": {
+      "title": "Server neu gestartet",
+      "body": "Der Server wurde während des Tests neu gestartet, deshalb meldet die laufende Phase nichts."
+    },
+    "serverUnreachable": {
+      "title": "Server nicht erreichbar",
+      "body": "Der Server hat während des Tests nicht mehr geantwortet."
+    },
+    "proxyBufferingSuspected": {
+      "title": "Upload-Pufferung vermutet",
+      "body": "Upload-Anfragen endeten viel später, als der Server sie gelesen hat. Das deutet darauf hin, dass ein Proxy oder der Browser Anfrageinhalte puffert."
+    },
+    "browserUploadLimit": {
+      "title": "{browser} begrenzt möglicherweise den Upload",
+      "body": "Bei schnellen Verbindungen kann der Upload-Pfad von {browser} selbst, nicht das Netzwerk, den Upload-Wert begrenzen; die Messung stammt vom Server und gilt. Vergleiche mit einem anderen Browser auf diesem Gerät, um beides zu unterscheiden."
+    },
+    "uploadInterrupted": {
+      "noNumber": "Eine fehlgeschlagene Anfrage hat den Upload beendet, bevor er einen Wert melden konnte. Mit HTTP/2 am Reverse-Proxy überstehen Uploads vorübergehende Fehler.",
+      "title": "Upload durch fehlgeschlagene Anfrage unterbrochen",
+      "body": "Über HTTP/1.1 beendet eine fehlgeschlagene Anfrage den Upload, sein Wert umfasst deshalb das Messfenster bis zum Fehler. Mit HTTP/2 am Proxy überstehen Uploads vorübergehende Fehler."
+    },
+    "responseCompressionDetected": {
+      "title": "Komprimierung der Antworten erkannt",
+      "body": "Etwas auf der Strecke hat die Testdaten komprimiert, deshalb geben die Download-Werte die Verbindung möglicherweise nicht richtig wieder."
+    },
+    "overheadCompensation": {
+      "title": "Overhead-Ausgleich +{percent}",
+      "body": "Die Raten enthalten einen Zuschlag von +{percent} für Protokoll-Overhead."
+    },
+    "timerThrottlingDetected": {
+      "title": "Drosselung der Timer erkannt",
+      "body": "Der Browser hat die Timer des Tests verzögert, obwohl die Seite sichtbar war, zum Beispiel in einem Energiesparmodus. Lass den Bildschirm während der Tests an."
+    },
+    "pageHidden": {
+      "title": "Seite war während des Tests verborgen",
+      "body": "Der Browser hat den Test weiter ausgeführt, während die Seite verborgen war."
+    },
+    "networkChanged": {
+      "title": "Netzwerk gewechselt",
+      "body": "Das Netzwerk hat während des Tests gewechselt; die abgeschlossenen Phasen bleiben erhalten."
+    },
+    "websocketReopened": {
+      "title": "WebSocket erneut geöffnet",
+      "body": "Die Latenzverbindung wurde während des Tests geschlossen und wieder geöffnet."
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket nicht verfügbar – Latenz ersatzweise über HTTP",
+      "body": "Der Server oder ein Reverse-Proxy hat keinen WebSocket angenommen, deshalb wird die Latenz mit HTTP-Anfragen gemessen. Möglicherweise belegen andere Tabs unter dieser Adresse die 4 WebSocket-Verbindungen des Servers.",
+      "closed": "Der WebSocket wurde nach der Leerlauflatenz geschlossen, deshalb wird die Latenz unter Last mit HTTP-Anfragen gemessen; die Änderung gegenüber dem Leerlauf vergleicht die beiden Pfade."
+    },
+    "probeReservation": {
+      "title": "HTTP/1.1-Reservierung für Latenzproben aktiv – {n} Stream | HTTP/1.1-Reservierung für Latenzproben aktiv – {n} Streams",
+      "body": "Eine HTTP/1.1-Verbindung bleibt für die Latenzprobe frei, deshalb nutzt der Durchsatz höchstens {n} Stream. | Eine HTTP/1.1-Verbindung bleibt für die Latenzprobe frei, deshalb nutzt der Durchsatz höchstens {n} Streams."
+    },
+    "basePathMismatch": {
+      "title": "Basispfad stimmt nicht überein",
+      "body": "Der Server ist für einen anderen Basispfad konfiguriert als diese Seite."
+    },
+    "actions": {
+      "docs": "Anleitung zur Bereitstellung",
+      "retry": "Erneut versuchen",
+      "tryPreset": "{preset} ausprobieren",
+      "browserLimits": "Bekannte Browsergrenzen",
+      "dismiss": "Schließen"
+    }
+  }
+}

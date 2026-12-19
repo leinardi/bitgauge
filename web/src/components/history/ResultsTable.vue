@@ -84,8 +84,8 @@ const CELL = 'px-3.5 py-(--density-cell-padding-y) text-(length:--text-sm)'
 const NUMBER = 'text-right font-mono tabular-nums whitespace-nowrap'
 const UNIT = 'text-(length:--text-micro) text-subtle-foreground'
 // A speed's qualifiers, a muted caption under it in the tiles' qualifier type, sized to the column
-// the number sets so a long caption wraps rather than widening it.
-const CAPTION = 'block w-0 min-w-full font-mono text-(length:--text-micro) leading-(--lh-compact) whitespace-normal text-subtle-foreground text-pretty'
+// the number sets so a long caption wraps rather than widening it, and breaks a word too long for it.
+const CAPTION = 'block w-0 min-w-full font-mono text-(length:--text-micro) leading-(--lh-compact) whitespace-normal text-subtle-foreground text-pretty wrap-anywhere'
 const SEPARATOR = ' · '
 // The kit's context pill (History.dc.html, a neutral .pill at the small pill height): its icon and
 // name.

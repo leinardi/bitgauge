@@ -1,0 +1,273 @@
+{
+  "result": {
+    "pageTitle": "Resultado",
+    "breadcrumb": "Ruta de navegación",
+    "history": "Historial",
+    "loading": "Cargando el resultado",
+    "header": {
+      "editLabel": "Editar etiqueta",
+      "label": "Etiqueta",
+      "noLabel": "Sin etiqueta",
+      "preset": "Perfil {preset}",
+      "notSaved": "Sin guardar"
+    },
+    "notSaved": {
+      "unavailable": "Historial no disponible · no se guarda nada en esta ventana",
+      "partial": "Los resultados parciales no se guardan",
+      "error": "Los resultados de una prueba fallida no se guardan",
+      "failed": "Este resultado no está en el historial de este navegador"
+    },
+    "unavailable": {
+      "title": "Historial no disponible",
+      "body": "Este navegador bloquea el almacenamiento, así que los resultados no se pueden guardar. Estás viendo el resultado de esta sesión desde la memoria; desaparecerá al cerrar la pestaña. Descarga el JSON para conservarlo."
+    },
+    "actions": {
+      "runAgain": "Repetir prueba",
+      "delete": "Eliminar resultado",
+      "jsonWarning": "El JSON contiene la IP del cliente y las notas"
+    },
+    "notFound": {
+      "title": "Resultado no encontrado",
+      "body": "Este resultado no está en el historial de este navegador. Puede que se haya eliminado o que se guardara en otro navegador.",
+      "deletedTitle": "Resultado eliminado",
+      "deletedBody": "Se ha eliminado del historial de este navegador.",
+      "history": "Ir al historial"
+    },
+    "metrics": {
+      "downloadAverage": "Descarga · media",
+      "uploadAverage": "Subida · media",
+      "runWide": "toda la ejecución: mín. {min} · máx. {max}",
+      "lastHour": "pico {peak} · p90, última hora, celdas de 1 s",
+      "notRun": "no ejecutada · la prueba continua mide un solo sentido"
+    },
+    "load": {
+      "title": "Bufferbloat",
+      "words": "Bufferbloat: {word}",
+      "notGraded": "Sin calificar",
+      "grade": "Calificación {grade}, {words}",
+      "noGrade": "Bufferbloat sin calificar",
+      "pendingGrade": "Calificación de bufferbloat pendiente",
+      "basisBoth": "Base: el peor entre descarga y subida: {worse} +{increase} ms",
+      "basisBothBrief": "Base: el peor entre descarga y subida",
+      "basisDownloadBrief": "Base: solo descarga",
+      "basisUploadBrief": "Base: solo subida",
+      "basisBothOther": "Base: el peor entre descarga y subida: {worse} +{increase} ms ({other} +{otherIncrease} ms)",
+      "basisDownload": "Base: solo descarga: +{increase} ms respecto al reposo",
+      "basisUpload": "Base: solo subida: +{increase} ms respecto al reposo",
+      "basisWithout": "{basis}; {direction}: {reason}",
+      "basisNotRun": "{basis}; {direction} no ejecutada · la prueba continua mide un solo sentido",
+      "lastHour": "{sub} · última hora",
+      "ungraded": {
+        "noIdle": "Sin latencia en reposo",
+        "noLoaded": "Sin latencia bajo carga",
+        "noGradable": "Ningún sentido calificable",
+        "incomplete": "Prueba incompleta"
+      },
+      "download": "descarga",
+      "upload": "subida",
+      "during": {
+        "download": "Durante la descarga",
+        "upload": "Durante la subida"
+      },
+      "row": "{direction} · {source}",
+      "increase": "p90 {p90} · +{increase} ms respecto al reposo",
+      "increaseOver": "p90 {p90} · +{increase} ms respecto al reposo por {path}",
+      "noIdle": "p90 {p90} · sin latencia en reposo",
+      "ms": "ms",
+      "sources": {
+        "websocket": "WebSocket",
+        "httpH1Reserved": "HTTP/1.1 reservado",
+        "httpH2": "sonda HTTP/2",
+        "httpH3": "sonda HTTP/3"
+      },
+      "paths": {
+        "websocket": "WebSocket",
+        "http": "HTTP"
+      },
+      "reasons": {
+        "noSteadyWindow": "sin ventana estable",
+        "insufficientSamples": "menos de 10 muestras",
+        "reservationBroken": "reserva de HTTP/1.1 no mantenida",
+        "noProbePath": "sin sonda de latencia"
+      },
+      "rpm": {
+        "label": "Capacidad de respuesta HTTP bajo carga: uso compartido de la conexión no verificable",
+        "unit": "RPM",
+        "download": "Descarga",
+        "upload": "Subida",
+        "notReported": "no indicado",
+        "needsH2": "requiere HTTP/2 o HTTP/3 en el proxy inverso",
+        "treatedH1": "protocolo no indicado: tratado como HTTP/1.1",
+        "noteUncertain": "idas y vueltas por minuto · valor incierto",
+        "noteBoth": "idas y vueltas por minuto, una cifra por sentido",
+        "noteDownload": "idas y vueltas por minuto, solo descarga",
+        "noteUpload": "idas y vueltas por minuto, solo subida",
+        "uncertain": "Incierta",
+        "unavailable": "no disponible",
+        "insufficient": "muestras insuficientes",
+        "samples": "{n} muestra | {n} muestras",
+        "detailPlain": "TM95 {tm95} · {samples} · TM95 equivale a la media simple",
+        "detailTrimmed": "TM95 {tm95} · {samples} · {trimmed} recortadas"
+      }
+    },
+    "quality": {
+      "title": "Apta para",
+      "streaming": "Streaming",
+      "gaming": "Juegos",
+      "rtc": "Videollamadas",
+      "bands": {
+        "great": "Excelente",
+        "good": "Buena",
+        "average": "Media",
+        "poor": "Regular",
+        "bad": "Mala"
+      },
+      "basisDownload": "solo descarga",
+      "basisUpload": "solo subida",
+      "needs": "requiere {inputs}",
+      "needsFullTest": "requiere una prueba completa",
+      "inputs": {
+        "idleLatency": "latencia en reposo",
+        "jitter": "jitter",
+        "loadedLatency": "latencia bajo carga",
+        "download": "descarga"
+      },
+      "upperBound": "Límite superior: no se mide la pérdida de paquetes"
+    },
+    "confidence": {
+      "title": "Confianza y avisos",
+      "group": "Confianza",
+      "notices": "Avisos",
+      "level": {
+        "normal": "Confianza: normal",
+        "low": "Confianza: baja",
+        "cpuBound": "Confianza: limitada por la CPU"
+      },
+      "normal": {
+        "download": "Confianza de la descarga: normal",
+        "upload": "Confianza de la subida: normal",
+        "body": "El calentamiento terminó a los {at} y la ventana estable abarcó {window}.",
+        "window": "La ventana estable abarcó {window}."
+      },
+      "low": {
+        "download": "Confianza de la descarga: baja",
+        "upload": "Confianza de la subida: baja",
+        "body": "Baja por: {reasons}."
+      },
+      "cpuBound": {
+        "download": "Confianza de la descarga: limitada por la CPU",
+        "upload": "Confianza de la subida: limitada por la CPU",
+        "body": "La cifra puede estar limitada por la CPU de este dispositivo, no por la red."
+      },
+      "none": "Ningún sentido tiene una cifra que valorar."
+    },
+    "charts": {
+      "download": "Descarga",
+      "upload": "Subida",
+      "idle": "Latencia en reposo",
+      "view": "Vista de {title}",
+      "chart": "Gráfico",
+      "table": "Tabla",
+      "latency": "Latencia bajo carga",
+      "warmup": "Calentamiento · no guardado (0–{end} s)",
+      "gap": "Sin datos conocidos",
+      "failedGap": "Sin datos conocidos · solicitud fallida ({spans})",
+      "gapSpan": "{from}–{to} s",
+      "meta": "{duration} · {n} flujo | {duration} · {n} flujos",
+      "streams": "{n} flujo | {n} flujos",
+      "cells": "celdas de {size}",
+      "lastSevenDays": "últimos 7 días guardados",
+      "clockSpan": "{from}–{to}",
+      "idleMeta": "{n} ping · mediana {median} | {n} pings · mediana {median}",
+      "idleCount": "{n} ping | {n} pings",
+      "summary": "Gráfico de {title}: {meta}",
+      "warmupExcluded": "; calentamiento excluido",
+      "latencyAxis": "; latencia bajo carga en una segunda escala",
+      "events": "; eventos: {marks}",
+      "columns": {
+        "windows": "Ventanas de 2 s",
+        "cells": "celdas de {size}",
+        "known": "Conocido",
+        "throughput": "Velocidad",
+        "latency": "Latencia (mediana)",
+        "pings": "Pings",
+        "median": "Mediana",
+        "min": "Mín.",
+        "max": "Máx."
+      },
+      "span": "{from}–{to} s",
+      "pingSpan": "{first}–{last}",
+      "foot": "Desde el fin del calentamiento ({at} s). Velocidad = bytes ÷ tiempo conocido; «—» = sin tiempo conocido en esa ventana. Las muestras completas están en la exportación JSON.",
+      "cellsFoot": "Una fila por cada celda de {size} guardada, desde el fin del calentamiento ({at} s). Velocidad = bytes ÷ tiempo conocido; «—» = sin tiempo conocido en esa celda. Las muestras completas están en la exportación JSON.",
+      "cutFoot": "Una fila por cada celda de {size} guardada. Esta ejecución de {span} supera los 7 días que se conservan, así que solo se han guardado sus últimos 7 días (desde {from}); el gráfico y esta tabla muestran esos 7 días. Velocidad = bytes ÷ tiempo conocido; «—» = sin tiempo conocido en esa celda. Las muestras completas están en la exportación JSON.",
+      "overhead": "Velocidad tal como se ha medido, sin la compensación de sobrecarga de {percent} de la cifra principal.",
+      "idleFoot": "Grupos de 5 pings en orden de envío. La latencia no tiene calentamiento."
+    },
+    "note": {
+      "tooLong": "No guardada · usa {max} caracteres como máximo. Tu última nota guardada no ha cambiado.",
+      "label": "Nota",
+      "placeholder": "Sin nota",
+      "hint": "Se guarda automáticamente en este navegador. Nunca se incluye al compartir."
+    },
+    "parameters": {
+      "title": "Parámetros de la prueba",
+      "test": "Prueba",
+      "limits": "Límites",
+      "measurement": "Medición",
+      "environment": "Entorno",
+      "preset": "Perfil",
+      "phases": "Fases y orden",
+      "then": " → ",
+      "idle": "Latencia en reposo",
+      "download": "Descarga",
+      "upload": "Subida",
+      "streams": "Flujos",
+      "streamsAuto": "Automático",
+      "streamsFixed": "Fijo",
+      "streamsSingle": "Único",
+      "streamsValue": "{mode} · {streams}",
+      "streamsDirection": "{direction} {streams}",
+      "streamsJoin": "; ",
+      "streamCount": "{n} · meseta: {plateau}",
+      "duration": "{duration} · mín. {min} · máx. {max}",
+      "durationOnly": "{duration}",
+      "durationStopped": "{duration} · detenida por ti · mín. {min} · máx. {max}",
+      "durationOnlyStopped": "{duration} · detenida por ti",
+      "continuousPhase": "{direction} (continua)",
+      "runLength": "Duración fijada",
+      "runLengthNone": "Ninguna",
+      "runLengthNoneRan": "Ninguna · duró {ran}",
+      "runLengthRan": "{length} · duró {ran}",
+      "dataCap": "Límite de datos",
+      "dataCapValue": "{cap} · {used} usados",
+      "capOff": "Desactivado",
+      "units": "Unidades",
+      "bits": "Bits · {unit}",
+      "bytes": "Bytes · {unit}",
+      "warmup": "Calentamiento",
+      "warmupAuto": "Automático",
+      "warmupFixed": "Fijo · {s}",
+      "warmupEnded": "{mode} · terminó a los {ends}",
+      "warmupEnd": "{at} ({direction})",
+      "warmupEndedStopped": "{mode} · terminó a los {ends}; {stopped}",
+      "warmupStoppedOnly": "{mode} · {stopped}",
+      "warmupStopped": "{direction} detenida en el calentamiento",
+      "pingCount": "Número de pings",
+      "overhead": "Compensación de sobrecarga",
+      "overheadNone": "Ninguna · 0 %",
+      "protocol": "Protocolo",
+      "server": "Servidor",
+      "serverValue": "{name} · v{version}",
+      "browser": "Navegador",
+      "browserValue": "{name} {major}",
+      "os": "Sistema operativo",
+      "clientIp": "IP del cliente",
+      "timer": "Resolución del temporizador",
+      "timerValue": "{ms} ms",
+      "isolated": "Aislamiento de origen cruzado",
+      "yes": "Sí",
+      "no": "No",
+      "protocolNotReported": "no indicado"
+    }
+  }
+}

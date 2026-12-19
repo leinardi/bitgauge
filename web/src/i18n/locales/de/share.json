@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Ergebnis teilen",
+    "open": "Teilen",
+    "description": "Nur Geschwindigkeiten und Latenz. Deine IP-Adresse und Notizen sind nie enthalten.",
+    "close": "Schließen",
+    "grade": "Bufferbloat-Note {grade} · Bufferbloat: {word}",
+    "overhead": "+{percent} Overhead-Ausgleich",
+    "image": {
+      "title": "Bild teilen",
+      "size": "1200 × 630 PNG",
+      "preview": "Bild zum Teilen: {summary}",
+      "download": "↓ Download",
+      "upload": "↑ Upload",
+      "idle": "{ms} ms Leerlauf",
+      "jitter": "{ms} ms Jitter",
+      "loaded": "+{ms} ms unter Last ({qualifier})",
+      "bufferbloat": "Bufferbloat",
+      "save": "Bild herunterladen",
+      "saved": "Bild heruntergeladen.",
+      "failed": "Der Browser konnte das Bild nicht erstellen.",
+      "share": "Teilen",
+      "shareVia": "Teilen über…",
+      "shareHint": "Übergibt das Bild an das Teilen-Menü des Systems",
+      "shareTitle": "BitGauge-Ergebnis",
+      "basisDownload": "nur Download",
+      "basisUpload": "nur Upload"
+    },
+    "text": {
+      "heading": "Textzusammenfassung",
+      "copy": "Zusammenfassung kopieren",
+      "copyShort": "Kopieren",
+      "copied": "Zusammenfassung kopiert.",
+      "denied": "Zugriff auf die Zwischenablage verweigert",
+      "deniedBody": "Der Text unten ist markiert – drücke Strg+C (⌘C am Mac), um ihn zu kopieren.",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Download {rate}",
+      "uploadRate": "Upload {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Leerlauflatenz {ms} ms",
+      "jitter": "Jitter {ms} ms",
+      "loaded": "Latenz unter Last +{ms} ms ({qualifier})",
+      "download": "Download",
+      "upload": "Upload",
+      "server": "Server: {server}",
+      "vsIdle": "gegenüber Leerlauf über {path}"
+    },
+    "include": {
+      "label": "Label einschließen",
+      "note": "Fügt „{label}“ zum Bild und zum Text hinzu. IP-Adresse und Notiz werden nie geteilt.",
+      "none": "kein Label festgelegt"
+    },
+    "qualifiers": {
+      "partial": "Teilergebnis",
+      "insufficient": "zu wenig Daten",
+      "skipped": "übersprungen",
+      "error": "Fehler",
+      "lowConfidence": "geringe Konfidenz",
+      "cpuBound": "durch die CPU dieses Geräts begrenzt",
+      "lowConfidenceReasons": "geringe Konfidenz: {reasons}",
+      "reasons": {
+        "rampUnsettled": "Hochlauf nicht stabilisiert",
+        "insufficientSamples": "zu wenige Messwerte",
+        "unstable": "instabil"
+      }
+    }
+  }
+}

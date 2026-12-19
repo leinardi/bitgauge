@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "les paramètres du test ne sont pas valides",
+    "requests-failed": "3 requêtes de suite ont échoué",
+    "rate-limited": "{server} a refusé une requête (limite de requêtes atteinte) pendant la phase {phase} ; le test s’est arrêté après 3 échecs de requête consécutifs.",
+    "server-busy": "{server} était occupé et a refusé une requête pendant la phase {phase} ; le test s’est arrêté après 3 échecs de requête consécutifs.",
+    "network-changed": "le réseau a changé",
+    "server-restarted": "le serveur a redémarré",
+    "server-unreachable": "le serveur ne répond plus"
+  }
+}
