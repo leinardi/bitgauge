@@ -14,7 +14,7 @@
       "file": "BitGauge-JSON-Export auswählen",
       "progressTitle": "{file} wird importiert",
       "progressBody": "Ergebnisse werden geprüft…",
-      "progressCount": "{n} von {total} Ergebnis wird geprüft… | {n} von {total} Ergebnissen werden geprüft…",
+      "progressCount": "Ergebnisse werden geprüft: {n} von {total}… | Ergebnisse werden geprüft: {n} von {total}…",
       "progressLabel": "Importfortschritt",
       "cancel": "Abbrechen",
       "doneTitle": "{file} importiert",

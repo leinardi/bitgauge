@@ -53,6 +53,15 @@ for (const { lang, heading, language } of LOCALES) {
   })
 }
 
+test('opens in English when the catalog of the chosen language cannot be loaded', async ({ page }) => {
+  await page.route(/\/assets\/de-[^/]*\.js$/, (route) => route.abort())
+  const refused = page.waitForEvent('requestfailed', (request) => /\/de-[^/]*\.js$/.test(request.url()))
+  await page.goto('/settings?lang=de')
+  await refused
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+})
+
 test('stores a change at once, which the Test screen and the shareable link follow', async ({ page }) => {
   await page.goto('/settings')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')

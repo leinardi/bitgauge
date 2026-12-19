@@ -68,7 +68,7 @@
         "count": "1–{max}",
         "duration": "5–600 s",
         "runLength": "60–604800 s",
-        "cap": "1 Mio ou plus, 0 ou none",
+        "cap": "1 MiB ou plus, 0 ou none",
         "label": "64 caractères au plus"
       },
       "stays": {

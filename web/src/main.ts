@@ -41,7 +41,13 @@ function storedLanguage(): string | null {
 
 async function mount(): Promise<void> {
   const i18n = createAppI18n(window.location.search, navigator.languages, storedLanguage())
-  await loadLocaleMessages(i18n, i18n.global.locale.value)
+  try {
+    await loadLocaleMessages(i18n, i18n.global.locale.value)
+  } catch {
+    // The catalog did not arrive: English is in the bundle, and a page in English beats none.
+    i18n.global.locale.value = 'en'
+    document.documentElement.lang = 'en'
+  }
   createApp(App, { pagePath })
     .use(createAppRouter(appHistory(document)))
     .use(i18n)

@@ -14,7 +14,7 @@
       "file": "Choisir un export JSON de BitGauge",
       "progressTitle": "Importation de {file}",
       "progressBody": "Vérification des résultats…",
-      "progressCount": "Vérification de {n} résultat sur {total}… | Vérification de {n} résultats sur {total}…",
+      "progressCount": "Vérification des résultats : {n} sur {total}… | Vérification des résultats : {n} sur {total}…",
       "progressLabel": "Progression de l’importation",
       "cancel": "Annuler",
       "doneTitle": "{file} importé",
