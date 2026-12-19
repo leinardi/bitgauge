@@ -25,6 +25,7 @@ import type { PhaseView, RunError } from '@/composables/useRunState'
 import type { MeasuringPhase, PhaseName } from '@/engine/messages'
 import NoticeBox from '@/components/test/NoticeBox.vue'
 import { formatDuration } from '@/lib/format'
+import { sentence } from '@/lib/midSentence'
 
 // What failed and in which phase (ui/screens.md section 1, Error; ui/flows.md section 5), as a
 // danger Notice at the head of the notices: the server and the cause, worded by the error's
@@ -46,8 +47,6 @@ const CAUSES: Record<Exclude<RunError['code'], 'internal' | 'rate-limited' | 'se
 function phaseName(phase: MeasuringPhase): string {
   return phase === 'idle' ? t('test.failure.phases.idle') : phase === 'download' ? t('test.failure.phases.download') : t('test.failure.phases.upload')
 }
-
-const capitalized = (text: string) => text.charAt(0).toLocaleUpperCase(locale.value) + text.slice(1)
 
 const finished = computed(() => props.order.filter((phase) => props.phases[phase].state === 'finished'))
 
@@ -89,8 +88,8 @@ const body = computed(() => {
   if (finished.value.length === 0) {
     return `${t('test.failure.stoppedDuring', { s, phase: phaseName(phase) })} ${t('test.failure.noneFinished')}`
   }
-  const phases = capitalized(new Intl.ListFormat(locale.value, { type: 'conjunction' }).format(finished.value.map(phaseName)))
-  return `${t('test.failure.stopped', { phase: capitalized(phaseName(phase)), s })} ${t('test.failure.finished', { phases })}`
+  const phases = new Intl.ListFormat(locale.value, { type: 'conjunction' }).format(finished.value.map(phaseName))
+  return `${sentence(t('test.failure.stopped', { phase: phaseName(phase), s }), locale.value)} ${sentence(t('test.failure.finished', { phases }), locale.value)}`
 })
 </script>
 

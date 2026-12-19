@@ -28,7 +28,7 @@ import { latencyStopView } from '@/components/test/notices'
 import { stopWording } from '@/components/test/stop'
 import type { Wording } from '@/components/test/wording'
 import type { Direction, Result } from '@/engine/messages'
-import { createAppI18n } from '@/i18n'
+import { createAppI18n, loadLocaleMessages } from '@/i18n'
 import { continuousResultSettings } from '@/test/continuous'
 import { resultFixture } from '@/test/fixtures'
 
@@ -87,6 +87,15 @@ describe('the stop notice', () => {
       { ...wording, result: { ...withoutIdle, status: 'partial', settings: { ...base.settings, phases: ['upload', 'download'] }, upload: { ...cut, status: 'partial', windowMs: 1000, events: [{ code: 'cancelled', atMs: 4200 }] }, download: SKIPPED } },
     )
     expect(shown.body.replace(/\u00a0/gu, ' ')).toBe('Upload stopped at 4.2 s, before a 3 s confirmed steady window, so it has no value. Download did not run.')
+  })
+
+  it('capitalizes the sentence, not the phases inside it, in a language whose sentence does not start with them', async () => {
+    const i18n = createAppI18n('?lang=fr', ['en'])
+    await loadLocaleMessages(i18n, 'fr')
+    const { bitsPerSecond: _b, peakBitsPerSecond: _p, ...cut } = download
+    const result: Result = { ...base, status: 'partial', download: { ...cut, status: 'partial', events: [{ code: 'cancelled', atMs: 5200 }] }, upload: { ...SKIPPED, confirmedRequests: 0 } }
+    const { body } = stopWording({ code: 'stopped-early', direction: 'download', coveredMs: 0 }, { t: i18n.global.t as unknown as Wording['t'], locale: 'fr', result })
+    expect(body).toMatch(/^Terminé\s: latence\. .*Non exécuté\s: envoi\.$/u)
   })
 
   it('names no other direction as not run for a Continuous run, which runs one', () => {

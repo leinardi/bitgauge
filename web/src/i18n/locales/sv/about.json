@@ -1,0 +1,83 @@
+{
+  "about": {
+    "tagline": "Självhostat hastighetstest för nätverk",
+    "clients": {
+      "title": "Använd med andra klienter",
+      "intro": "Den här servern kan svara på LibreSpeeds och OpenSpeedTests protokoll och leverera en konfiguration för Apples networkQuality, så att du kan testa mot den från en terminal eller ett annat gränssnitt. Operatören väljer vilka som är på."
+    },
+    "unreachable": "Kommandona nedan bygger på den här sidans adress, {origin}. BitGauge kan inte kontrollera vilka klienter operatören har aktiverat, eller serverns namn, förrän servern svarar.",
+    "layers": {
+      "off": "Av",
+      "notConfirmed": "Ej bekräftat",
+      "offTitle": "Inte aktiverat på den här servern – operatören kan aktivera det.",
+      "openspeedtest": {
+        "name": "Webbgränssnittet OpenSpeedTest™",
+        "tag": "Webbgränssnitt",
+        "desc": "Öppna ditt eget självhostade OpenSpeedTest-gränssnitt och rikta det mot den här servern med parametern Host.",
+        "offWhat": "Ändpunkterna för OpenSpeedTests protokoll är avstängda, så ett OpenSpeedTest-gränssnitt kan inte testa mot den här servern.",
+        "note": "Resultatlänken i OpenSpeedTests gränssnitt kontaktar OpenSpeedTest, inte den här servern."
+      },
+      "librespeed": {
+        "name": "librespeed-cli",
+        "tag": "CLI",
+        "desc": "Spara den här servern i en lokal lista och kör sedan CLI:t med den.",
+        "offWhat": "Ändpunkterna för LibreSpeeds protokoll är avstängda, så librespeed-cli kan inte testa mot den här servern."
+      },
+      "networkquality": {
+        "name": "networkQuality i macOS",
+        "tag": "macOS 12+",
+        "desc": "Apples inbyggda verktyg rapporterar genomströmning och responsivitet (RPM). Rikta det mot den här serverns konfiguration.",
+        "offWhat": "Konfigurationen för networkQuality levereras inte, så networkQuality -C kan inte använda den här servern.",
+        "https": "Den här sidan levereras inte över HTTPS. networkQuality kräver HTTPS via den omvända proxyn (eller server.public_url), så URL:en som visas är kanske inte den rätta.",
+        "note": "networkQuality kräver TLS 1.3 och HTTP/2 i den omvända proxyn. Över HTTP/1.1 eller okrypterad HTTP fungerar det inte."
+      }
+    },
+    "snippets": {
+      "ostUrl": {
+        "copy": "Kopiera OpenSpeedTest-URL:en"
+      },
+      "serverList": {
+        "caption": "bitgauge.json",
+        "copy": "Kopiera bitgauge.json"
+      },
+      "localJson": {
+        "copy": "Kopiera librespeed-cli-kommandot"
+      },
+      "serverJson": {
+        "caption": "Eller låt CLI:t hämta listan från den här servern",
+        "copy": "Kopiera librespeed-cli-kommandot med serverlistans URL"
+      },
+      "nqConfig": {
+        "copy": "Kopiera networkQuality-kommandot"
+      },
+      "nqVerbose": {
+        "caption": "Utförligt",
+        "copy": "Kopiera det utförliga networkQuality-kommandot"
+      }
+    },
+    "snippet": {
+      "copied": "Kopierat",
+      "copyFailed": "Det gick inte att kopiera; markera texten och kopiera den för hand."
+    },
+    "facts": {
+      "version": "Version",
+      "build": "{version} · {commit} · {date}",
+      "license": "Licens",
+      "licenseValue": "GPL-3.0-or-later",
+      "serverName": "Servernamn",
+      "unknown": "—",
+      "versionUnreachable": "— · servern kan inte nås"
+    },
+    "source": "Källkodsförråd",
+    "licenseFile": "LICENSE-filen i förrådet",
+    "methodology": {
+      "title": "Så mäter BitGauge",
+      "summary": "Nedladdning och uppladdning körs över en eller flera HTTP-strömmar; uppvärmningen kasseras innan hastigheten beräknas. Latensen mäts i vila via WebSocket (HTTP om det inte är tillgängligt) och sedan igen under belastning – ökningen avgör bufferbloat-betyget. Kvalitetsbedömningarna för streaming, spel och videosamtal härleds ur dessa värden.",
+      "link": "Metodiken i BitGauges dokumentation"
+    },
+    "privacy": {
+      "title": "Integritet",
+      "body": "Inga konton, ingen spårning, inga annonser. Servern sparar inga resultat – historiken finns bara i din webbläsare."
+    }
+  }
+}

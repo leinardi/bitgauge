@@ -1,0 +1,224 @@
+{
+  "settings": {
+    "title": "Configurações",
+    "saved": "Salvo",
+    "notSaved": "{n} valor não salvo | {n} valores não salvos",
+    "storageRefused": "Este navegador não armazenou a alteração; ela vale até a página ser fechada.",
+    "intro": "As alterações são salvas automaticamente neste navegador e valem para o próximo teste.",
+    "changedMark": "alterado",
+    "fromLink": "do link",
+    "custom": "personalizada",
+    "loading": "Carregando os padrões do servidor…",
+    "preset": {
+      "title": "Perfil de teste",
+      "default": "Predefinição",
+      "names": {
+        "quick": "Rápido",
+        "standard": "Padrão",
+        "extended": "Estendido",
+        "continuous": "Contínuo"
+      },
+      "streamsAuto": "Fluxos automáticos",
+      "streamsFixed": "{n} fluxo fixo | {n} fluxos fixos",
+      "same": "{range} por direção",
+      "split": "{download} de download, {upload} de upload",
+      "pings": "{n} ping | {n} pings",
+      "line": "{streams} · {durations} · {pings}",
+      "continuous": "{streams}, rampa do perfil Padrão · uma direção até você parar · {pings}"
+    },
+    "phases": {
+      "title": "Fases",
+      "idle": "Latência",
+      "download": "Download",
+      "upload": "Upload",
+      "order": "Ordem",
+      "orderLabel": "Ordem das fases",
+      "downloadFirst": "Download antes",
+      "uploadFirst": "Upload antes",
+      "help": "A latência em repouso vem primeiro. Desative uma fase para testar as outras; pelo menos uma fica ativa.",
+      "helpContinuous": "O perfil Contínuo executa a direção escolhida acima. A latência em repouso vem primeiro quando está ativada."
+    },
+    "continuous": {
+      "direction": "Direção",
+      "directionCaption": "O perfil Contínuo mede uma direção até você parar.",
+      "directionLabel": "Direção do perfil Contínuo",
+      "runLength": "Duração definida",
+      "runLengthCaption": "Opcional. Nenhuma por padrão. Um número inteiro de minutos, horas ou dias, de 1 minuto a 7 dias.",
+      "switch": "Parar após um tempo definido",
+      "unit": "Unidade da duração definida: {unit}",
+      "units": {
+        "minutes": "minutos",
+        "hours": "horas",
+        "days": "dias"
+      },
+      "none": "nenhuma",
+      "noLimit": "Sem limite",
+      "noRunLength": "sem duração definida"
+    },
+    "connections": {
+      "title": "Conexões e limites"
+    },
+    "streams": {
+      "title": "Fluxos paralelos",
+      "caption": "“Automático” aumenta os fluxos ({ramp}) e para quando adicionar mais não ajuda. “Fixo” usa de 1 a {max}. “Único” mostra uma só conexão.",
+      "auto": "Automático",
+      "fixed": "Fixo",
+      "single": "Único",
+      "count": "Número de fluxos",
+      "countInput": "Fluxos",
+      "fewer": "Menos fluxos",
+      "more": "Mais fluxos"
+    },
+    "duration": {
+      "title": "Duração por direção",
+      "caption": "Uma direção termina após o mínimo quando os resultados ficam estáveis e vai até o máximo em conexões lentas ou ruidosas.",
+      "downloadMin": "Segundos mínimos de download",
+      "downloadMax": "Segundos máximos de download",
+      "uploadMin": "Segundos mínimos de upload",
+      "uploadMax": "Segundos máximos de upload",
+      "to": "–"
+    },
+    "cap": {
+      "title": "Limite de dados por teste",
+      "caption": "Útil em conexões móveis com franquia de dados. Uma direção é encerrada antes do tempo quando o limite é atingido, e o resultado é marcado.",
+      "switch": "Limite de dados",
+      "input": "Limite de dados em MB"
+    },
+    "display": {
+      "title": "Exibição e comportamento"
+    },
+    "units": {
+      "title": "Unidades",
+      "bits": "Bits · Mbit/s",
+      "bytes": "Bytes · MB/s"
+    },
+    "theme": {
+      "title": "Tema"
+    },
+    "language": {
+      "title": "Idioma",
+      "caption": "Somente os idiomas incluídos são listados."
+    },
+    "autoStart": {
+      "title": "Início automático ao carregar a página",
+      "caption": "Mostra antes uma contagem regressiva para você poder cancelar. Também disponível como {param}.",
+      "switch": "Início automático",
+      "countdown": "Segundos da contagem regressiva"
+    },
+    "label": {
+      "title": "Rótulo do resultado",
+      "caption": "Opcional, até {max} caracteres. Preenche o rótulo de cada resultado neste navegador, como o parâmetro de link label faz para um carregamento da página.",
+      "input": "Rótulo do resultado",
+      "placeholder": "p. ex., Wi-Fi da cozinha",
+      "noLabel": "sem rótulo"
+    },
+    "advanced": {
+      "title": "Avançado",
+      "summary": "Aquecimento, pings, overhead"
+    },
+    "warmup": {
+      "title": "Aquecimento",
+      "caption": "“Automático” encerra o aquecimento quando a taxa de transferência se estabiliza. As amostras do aquecimento são descartadas.",
+      "auto": "Automático",
+      "fixed": "Fixo",
+      "input": "Segundos de aquecimento"
+    },
+    "pings": {
+      "title": "Número de pings",
+      "caption": "Usado para a latência em repouso e o jitter. Padrão do perfil: {n}.",
+      "captionServer": "Usado para a latência em repouso e o jitter. Padrão do servidor: {n}.",
+      "input": "Número de pings",
+      "suffix": "pings"
+    },
+    "overhead": {
+      "title": "Compensação de overhead",
+      "caption": "Soma o overhead estimado do protocolo à taxa de transferência medida. Mostrada ao lado de cada valor quando não é 0 %.",
+      "none": "Nenhuma · 0 %",
+      "libreSpeed": "Padrão do LibreSpeed · 6 %",
+      "ipv6": "IPv6 · 5,13 %",
+      "alternative": "Alternativa · 3,69 %",
+      "alternative2": "Alternativa 2 · 8,1 %",
+      "other": "{percent} %"
+    },
+    "share": {
+      "title": "Link compartilhável",
+      "caption": "Abre o BitGauge com as configurações que diferem dos padrões.",
+      "url": "URL compartilhável",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "copyFailed": "Não foi possível copiar o link; selecione-o e copie manualmente.",
+      "includeRun": "Incluir {param} (iniciar automaticamente)",
+      "notInLink": "Fora do link: {names}"
+    },
+    "changed": {
+      "title": "Alterações em relação aos padrões",
+      "none": "Tudo está no valor padrão.",
+      "default": "padrão: {value}",
+      "reset": "Redefinir {name}",
+      "resetAll": "Redefinir tudo",
+      "confirmTitle": "Redefinir todas as configurações?",
+      "confirmBody": "{n} configuração volta ao padrão: {names}. Seu histórico de testes não é afetado. | {n} configurações voltam ao padrão: {names}. Seu histórico de testes não é afetado.",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "confirm": "Redefinir tudo"
+    },
+    "names": {
+      "preset": "Perfil",
+      "phases": "Fases",
+      "streams": "Fluxos paralelos",
+      "download": "Duração do download",
+      "upload": "Duração do upload",
+      "durations": "Durações por direção",
+      "continuousDirection": "Direção do perfil Contínuo",
+      "runLengthS": "Duração definida",
+      "dataCapBytes": "Limite de dados",
+      "units": "Unidades",
+      "theme": "Tema",
+      "lang": "Idioma",
+      "label": "Rótulo do resultado",
+      "autoStart": "Início automático",
+      "countdown": "Contagem do início automático",
+      "warmup": "Aquecimento",
+      "pingCount": "Número de pings",
+      "overheadCompensationPercent": "Compensação de overhead"
+    },
+    "values": {
+      "none": "Nenhum",
+      "off": "Desativado",
+      "on": "Ativado",
+      "browser": "Idioma do navegador",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Escuro",
+      "bits": "Bits",
+      "bytes": "Bytes",
+      "auto": "Automático",
+      "single": "Único",
+      "fixed": "Fixo · {n}",
+      "seconds": "{n} s",
+      "secondsUnit": "s",
+      "megabytesUnit": "MB",
+      "range": "{min}–{max} s",
+      "megabytes": "{n} MB",
+      "autoStart": "{state} · {n} s",
+      "fixedWarmup": "Fixo · {n} s",
+      "overhead": "+{n} %",
+      "download": "Download",
+      "upload": "Upload",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      }
+    },
+    "errors": {
+      "duration": "Digite segundos inteiros, de 5 s a 10 min (600 s).",
+      "minAboveMax": "Não pode ser maior que o máximo ({max} s).",
+      "maxBelowMin": "Não pode ser menor que o mínimo ({min} s).",
+      "range": "Digite um número inteiro de {min} a {max}.",
+      "label": "Use no máximo {max} caracteres.",
+      "runLength": "A duração definida deve ser de 1 minuto a 7 dias.",
+      "notSaved": "Não salvo · Esc restaura {value}."
+    }
+  }
+}

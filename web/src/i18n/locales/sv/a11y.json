@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Hoppa till huvudinnehållet",
+    "notifications": "Aviseringar",
+    "lessThan": "mindre än {value}",
+    "live": {
+      "phase": {
+        "info": "Ansluter till servern",
+        "idle": "Mäter latens i vila",
+        "download": "Mäter nedladdning",
+        "upload": "Mäter uppladdning",
+        "continuousDownload": "Kontinuerlig nedladdning pågår.",
+        "continuousUpload": "Kontinuerlig uppladdning pågår."
+      },
+      "rate": {
+        "download": "Nedladdning, {rate}",
+        "upload": "Uppladdning, skickas, {rate}"
+      },
+      "headline": {
+        "download": "Nedladdningsresultat: {rate}",
+        "upload": "Uppladdningsresultat: {rate}"
+      },
+      "stoppedNothing": "Testet stoppades; inget mättes.",
+      "noHeadline": {
+        "download": "Nedladdningen slutade utan ett värde",
+        "upload": "Uppladdningen slutade utan ett värde"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Testet är klart.",
+        "partial": "Ofullständigt resultat: testet stoppades i förtid.",
+        "error": "Testet misslyckades. Faserna som blev klara före felet behålls."
+      },
+      "download": {
+        "measured": "Nedladdning {rate}.",
+        "qualified": "Nedladdning {rate}, {qualifiers}.",
+        "insufficient": "Nedladdning: för lite data.",
+        "skipped": "Nedladdningen hoppades över.",
+        "error": "Nedladdningen misslyckades."
+      },
+      "upload": {
+        "measured": "Uppladdning {rate}.",
+        "qualified": "Uppladdning {rate}, {qualifiers}.",
+        "insufficient": "Uppladdning: för lite data.",
+        "skipped": "Uppladdningen hoppades över.",
+        "error": "Uppladdningen misslyckades."
+      },
+      "continuous": {
+        "download": "Nedladdning: medelvärde {rate}, minimum {min} och maximum {max} för hela körningen",
+        "downloadPeak": "Nedladdning: medelvärde {rate}, minimum {min} och maximum {max} för hela körningen, topp {peak} p90, senaste timmen",
+        "upload": "Uppladdning: medelvärde {rate}, minimum {min} och maximum {max} för hela körningen",
+        "uploadPeak": "Uppladdning: medelvärde {rate}, minimum {min} och maximum {max} för hela körningen, topp {peak} p90, senaste timmen",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Nedladdningen kördes inte.",
+        "uploadNotRun": "Uppladdningen kördes inte."
+      },
+      "partial": "ofullständigt, stoppat i förtid",
+      "lowConfidence": "låg konfidens: {reasons}",
+      "idle": "Latens i vila {median}.",
+      "idleJitter": "Latens i vila {median}, jitter {jitter}.",
+      "idleUnavailable": "Latens i vila ej tillgänglig.",
+      "grade": "Betyg {grade}, {words}, plus {increase} under belastning.",
+      "notGraded": "Inget bufferbloat-betyg: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "ingen latens i vila",
+        "noLoaded": "ingen latens under belastning",
+        "noGradable": "ingen riktning kan betygsättas",
+        "incomplete": "testet är ofullständigt"
+      },
+      "grades": {
+        "aPlus": "minimal bufferbloat",
+        "a": "låg bufferbloat",
+        "b": "lindrig bufferbloat",
+        "c": "måttlig bufferbloat",
+        "d": "hög bufferbloat",
+        "f": "allvarlig bufferbloat"
+      },
+      "responsiveness": "HTTP-responsivitet under belastning, delad anslutning kan inte verifieras, över {protocol}: {directions}.",
+      "responsivenessNotReported": "HTTP-responsivitet under belastning, delad anslutning kan inte verifieras, över ett protokoll som inte rapporterats: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "nedladdning {state}",
+        "upload": "uppladdning {state}",
+        "measured": "{rpm} tur- och returresor per minut, uppmätt",
+        "uncertain": "{rpm} tur- och returresor per minut, osäkert",
+        "needsH2": "ej tillgängligt, kräver HTTP/2 eller HTTP/3 i den omvända proxyn",
+        "treatedH1": "ej tillgängligt, protokollet ej rapporterat – behandlas som HTTP/1.1",
+        "insufficient": "ej tillgängligt, för få mätvärden"
+      },
+      "quality": "Kvalitetsbedömningar, en övre gräns eftersom paketförlust inte mäts: {experiences}.",
+      "qualityBasis": "Kvalitetsbedömningar, {basis}, en övre gräns eftersom paketförlust inte mäts: {experiences}.",
+      "experience": "{name}: {value}",
+      "experiences": {
+        "streaming": "streaming",
+        "gaming": "spel",
+        "rtc": "videosamtal"
+      },
+      "bands": {
+        "great": "utmärkt",
+        "good": "bra",
+        "average": "medel",
+        "poor": "svagt",
+        "bad": "dåligt"
+      },
+      "data": "Använda data {data}.",
+      "notices": "Avisering: {titles}. | Aviseringar: {titles}."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "as configurações do teste não são válidas",
+    "requests-failed": "3 requisições seguidas falharam",
+    "rate-limited": "{server} recusou uma requisição por exceder o limite de requisições durante {phase}; o teste parou após 3 falhas de requisição consecutivas.",
+    "server-busy": "{server} estava ocupado e recusou uma requisição durante {phase}; o teste parou após 3 falhas de requisição consecutivas.",
+    "network-changed": "a rede mudou",
+    "server-restarted": "o servidor foi reiniciado",
+    "server-unreachable": "o servidor parou de responder"
+  }
+}

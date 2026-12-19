@@ -40,7 +40,7 @@ const en = { ...app, ...test, ...notices, ...errors, ...history, ...settings, ..
 type Messages = typeof en
 
 /** The shipped locales, which the Settings screen offers. */
-export const SUPPORTED_LOCALES = ['en', 'de', 'es', 'fr', 'it', 'nl'] as const
+export const SUPPORTED_LOCALES = ['en', 'de', 'es', 'fr', 'it', 'nl', 'pt-BR', 'sv'] as const
 type Locale = (typeof SUPPORTED_LOCALES)[number]
 
 const CATALOGS: Readonly<Record<Exclude<Locale, 'en'>, () => Promise<{ default: Messages }>>> = {
@@ -49,6 +49,8 @@ const CATALOGS: Readonly<Record<Exclude<Locale, 'en'>, () => Promise<{ default: 
   fr: () => import('@/i18n/locales/fr'),
   it: () => import('@/i18n/locales/it'),
   nl: () => import('@/i18n/locales/nl'),
+  'pt-BR': () => import('@/i18n/locales/pt-BR'),
+  sv: () => import('@/i18n/locales/sv'),
 }
 
 /** Load non-English catalogs only when requested, keeping English as the fallback. */

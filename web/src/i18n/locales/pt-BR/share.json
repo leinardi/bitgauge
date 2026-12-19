@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Compartilhar resultado",
+    "open": "Compartilhar",
+    "description": "Somente velocidades e latência. Seu endereço IP e suas observações nunca são incluídos.",
+    "close": "Fechar",
+    "grade": "Nota {grade} · Bufferbloat: {word}",
+    "overhead": "+{percent} de compensação de overhead",
+    "image": {
+      "title": "Imagem para compartilhar",
+      "size": "PNG 1200 × 630",
+      "preview": "Imagem para compartilhar: {summary}",
+      "download": "↓ Download",
+      "upload": "↑ Upload",
+      "idle": "{ms} ms em repouso",
+      "jitter": "{ms} ms de jitter",
+      "loaded": "+{ms} ms sob carga ({qualifier})",
+      "bufferbloat": "bufferbloat",
+      "save": "Baixar imagem",
+      "saved": "Imagem baixada.",
+      "failed": "O navegador não conseguiu criar a imagem.",
+      "share": "Compartilhar",
+      "shareVia": "Compartilhar via…",
+      "shareHint": "Envia a imagem ao menu de compartilhamento do sistema",
+      "shareTitle": "Resultado do BitGauge",
+      "basisDownload": "somente download",
+      "basisUpload": "somente upload"
+    },
+    "text": {
+      "heading": "Resumo em texto",
+      "copy": "Copiar resumo",
+      "copyShort": "Copiar",
+      "copied": "Resumo copiado.",
+      "denied": "O acesso à área de transferência foi negado",
+      "deniedBody": "O texto abaixo está selecionado: pressione Ctrl+C (⌘C no Mac) para copiá-lo.",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Download {rate}",
+      "uploadRate": "Upload {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Latência em repouso {ms} ms",
+      "jitter": "Jitter {ms} ms",
+      "loaded": "Latência sob carga +{ms} ms ({qualifier})",
+      "download": "download",
+      "upload": "upload",
+      "server": "Servidor: {server}",
+      "vsIdle": "em relação ao repouso por {path}"
+    },
+    "include": {
+      "label": "Incluir rótulo",
+      "note": "Adiciona “{label}” à imagem e ao texto. O endereço IP e a observação nunca são compartilhados.",
+      "none": "nenhum rótulo definido"
+    },
+    "qualifiers": {
+      "partial": "parcial",
+      "insufficient": "sem dados suficientes",
+      "skipped": "pulado",
+      "error": "erro",
+      "lowConfidence": "confiança baixa",
+      "cpuBound": "limitado pela CPU deste dispositivo",
+      "lowConfidenceReasons": "confiança baixa: {reasons}",
+      "reasons": {
+        "rampUnsettled": "rampa não estabilizada",
+        "insufficientSamples": "amostras insuficientes",
+        "unstable": "instável"
+      }
+    }
+  }
+}

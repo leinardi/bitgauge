@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Dela resultatet",
+    "open": "Dela",
+    "description": "Endast hastigheter och latens. Din IP-adress och dina anteckningar tas aldrig med.",
+    "close": "Stäng",
+    "grade": "Betyg {grade} · bufferbloat: {word}",
+    "overhead": "+{percent} overheadkompensation",
+    "image": {
+      "title": "Bild att dela",
+      "size": "PNG, 1200 × 630",
+      "preview": "Bild att dela: {summary}",
+      "download": "↓ Nedladdning",
+      "upload": "↑ Uppladdning",
+      "idle": "{ms} ms i vila",
+      "jitter": "{ms} ms jitter",
+      "loaded": "+{ms} ms under belastning ({qualifier})",
+      "bufferbloat": "bufferbloat",
+      "save": "Ladda ner bilden",
+      "saved": "Bilden har laddats ner.",
+      "failed": "Webbläsaren kunde inte skapa bilden.",
+      "share": "Dela",
+      "shareVia": "Dela via…",
+      "shareHint": "Skickar bilden till systemets delningsmeny",
+      "shareTitle": "BitGauge-resultat",
+      "basisDownload": "endast nedladdning",
+      "basisUpload": "endast uppladdning"
+    },
+    "text": {
+      "heading": "Sammanfattning som text",
+      "copy": "Kopiera sammanfattningen",
+      "copyShort": "Kopiera",
+      "copied": "Sammanfattningen har kopierats.",
+      "denied": "Åtkomst till urklipp nekades",
+      "deniedBody": "Texten nedan är markerad – tryck på Ctrl+C (⌘C på Mac) för att kopiera den.",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Nedladdning {rate}",
+      "uploadRate": "Uppladdning {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Latens i vila {ms} ms",
+      "jitter": "Jitter {ms} ms",
+      "loaded": "Latens under belastning +{ms} ms ({qualifier})",
+      "download": "nedladdning",
+      "upload": "uppladdning",
+      "server": "Server: {server}",
+      "vsIdle": "jämfört med vila via {path}"
+    },
+    "include": {
+      "label": "Ta med etiketten",
+      "note": "Lägger till ”{label}” i bilden och texten. IP-adress och anteckning delas aldrig.",
+      "none": "ingen etikett angiven"
+    },
+    "qualifiers": {
+      "partial": "ofullständigt",
+      "insufficient": "för lite data",
+      "skipped": "hoppades över",
+      "error": "fel",
+      "lowConfidence": "låg konfidens",
+      "cpuBound": "begränsat av enhetens CPU",
+      "lowConfidenceReasons": "låg konfidens: {reasons}",
+      "reasons": {
+        "rampUnsettled": "upptrappningen stabiliserades inte",
+        "insufficientSamples": "för få mätvärden",
+        "unstable": "instabilt"
+      }
+    }
+  }
+}

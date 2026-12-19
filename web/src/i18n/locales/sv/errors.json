@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "testinställningarna är inte giltiga",
+    "requests-failed": "3 förfrågningar i rad misslyckades",
+    "rate-limited": "{server} nekade en förfrågan på grund av sin gräns för förfrågningar under {phase}; testet stoppades efter 3 misslyckade förfrågningar i rad.",
+    "server-busy": "{server} var upptagen och nekade en förfrågan under {phase}; testet stoppades efter 3 misslyckade förfrågningar i rad.",
+    "network-changed": "nätverket ändrades",
+    "server-restarted": "servern startades om",
+    "server-unreachable": "servern slutade svara"
+  }
+}

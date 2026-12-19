@@ -80,6 +80,10 @@ describe('regional tags', () => {
     expect(resolveLocale(tag, SHIPPED)).toBe(locale)
   })
 
+  it('finds the shipped Brazilian Portuguese from any Portuguese', () => {
+    expect([resolveLocale('pt'), resolveLocale('PT-br'), detectLocale('', ['pt-PT', 'en'])]).toEqual(['pt-BR', 'pt-BR', 'pt-BR'])
+  })
+
   it('names nothing that is not shipped', () => {
     expect([resolveLocale('pt', ['en']), resolveLocale('zh-CN', ['en'])]).toEqual([null, null])
   })
