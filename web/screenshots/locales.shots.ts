@@ -27,7 +27,8 @@ import { expect, type Page, test } from '@playwright/test'
 
 import { SCREENSHOTS_DIR } from './server.ts'
 
-const LOCALE = process.env.SCREENSHOTS_LOCALE ?? ''
+// In the case the app writes a tag, so that LOCALE=pt-br works too.
+const LOCALE = Intl.getCanonicalLocales(process.env.SCREENSHOTS_LOCALE || [])[0] ?? ''
 const VIEWPORTS = [{ width: 390, height: 700 }, { width: 1440, height: 720 }] as const
 const HIDE_PANEL = '[data-testid="demo-panel"] { display: none !important; }'
 
@@ -52,11 +53,19 @@ const SHOTS: readonly Shot[] = [
   { name: 'test-countdown', choice: { scenario: 'countdown' }, path: '?run=1', ready: visible('auto-start') },
   {
     name: 'test-download',
-    choice: { scenario: 'download' },
+    // Forced, the scenario holds 7.5 s into the download.
+    choice: { scenario: 'download', forceState: 'download' },
     ready: async (page) => {
-      await visible('phase-indicator')(page)
-      // The scenario holds 7.5 s into the download, after the idle latency.
-      await page.waitForTimeout(12_000)
+      const download = page.getByTestId('phase-indicator').filter({ visible: true }).getByRole('listitem').nth(1)
+      await expect(download).toHaveAttribute('aria-current', 'step', { timeout: 60_000 })
+      // Held, nothing on the screen counts on any more.
+      const main = page.getByRole('main')
+      await expect.poll(async () => {
+        const before = await main.innerText()
+        await page.waitForTimeout(1500)
+        return (await main.innerText()) === before
+      }, { timeout: 60_000 }).toBe(true)
+      await expect(download).toHaveAttribute('aria-current', 'step')
     },
   },
   { name: 'test-complete', choice: { scenario: 'complete', speed: 4 }, ready: visible('result-details') },
@@ -93,8 +102,9 @@ for (const scheme of ['light', 'dark'] as const) {
         }, [JSON.stringify(choice), LOCALE] as const)
         await page.goto(path)
         await page.addStyleTag({ content: HIDE_PANEL })
-        await ready(page)
+        // First: a language the app does not ship shows English.
         await expect(page.locator('html')).toHaveAttribute('lang', LOCALE)
+        await ready(page)
         // A label too long for its place can push the page wider than the screen.
         expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
         await page.mouse.move(0, 0)
