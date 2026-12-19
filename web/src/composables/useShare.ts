@@ -42,7 +42,7 @@ export function useShare(result: MaybeRefOrGetter<Result>, units: MaybeRefOrGett
   const hasLabel = computed(() => toValue(result).label !== '')
   const view = computed(() => shareView(shareContent(toValue(result), includeLabel.value), toValue(units), { t, locale: locale.value }))
   const text = computed(() => view.value.lines.join('\n'))
-  const words = () => ({ wordmark: [t('app.brand.bit'), t('app.brand.gauge')] as [string, string], bufferbloat: t('share.image.bufferbloat') })
+  const words = () => ({ wordmark: [t('app.brand.bit'), t('app.brand.gauge')] as [string, string], bufferbloat: t('share.image.bufferbloat'), locale: locale.value })
 
   async function image(): Promise<Blob | null> {
     busy.value = true

@@ -22,7 +22,7 @@ import type { Router } from 'vue-router'
 
 import type { ThemeChoice } from '@/composables/useTheme'
 import type { ConfigureOverride, IgnoredParameter, Preset, TestSettings } from '@/engine/messages'
-import { isSupportedLocale } from '@/i18n'
+import { resolveLocale, SUPPORTED_LOCALES } from '@/i18n'
 import type { UrlParamName } from '@/lib/settingsEdit'
 import { choose, dataCap, labelValue, MAX_DURATION_S, MAX_RUN_LENGTH_S, MIN_DURATION_S, MIN_RUN_LENGTH_S, runFlag, SECOND, streamsValue, type Test, testPhases, unitsValue, wholeNumber } from '@/lib/urlValues'
 
@@ -64,7 +64,7 @@ function ignoredParameter(parameter: string, value: string): IgnoredParameter {
 }
 
 /** Reads one parameter into `params`; false when its value is invalid. */
-function read(params: UrlParams, name: string, value: string): boolean {
+function read(params: UrlParams, name: string, value: string, locales: readonly string[]): boolean {
   switch (name) {
     case 'run': {
       const flag = runFlag(value)
@@ -104,7 +104,7 @@ function read(params: UrlParams, name: string, value: string): boolean {
       params.units = unitsValue(value)
       return params.units !== undefined
     case 'lang':
-      params.lang = isSupportedLocale(value) ? value.toLowerCase() : undefined
+      params.lang = resolveLocale(value, locales) ?? undefined
       return params.lang !== undefined
     case 'theme':
       params.theme = choose(value, ['system', 'light', 'dark'] as const)
@@ -119,7 +119,7 @@ function read(params: UrlParams, name: string, value: string): boolean {
 }
 
 /** The parameters of a query string; absent fields keep their stored or server value. */
-export function parseUrlParams(search: string): UrlParams {
+export function parseUrlParams(search: string, locales: readonly string[] = SUPPORTED_LOCALES): UrlParams {
   const params: UrlParams = { run: false, ignored: [] }
   const seen = new Set<string>()
   for (const [rawName, value] of new URLSearchParams(search)) {
@@ -128,7 +128,7 @@ export function parseUrlParams(search: string): UrlParams {
       continue
     }
     seen.add(name)
-    if (!read(params, name, value)) {
+    if (!read(params, name, value, locales)) {
       params.ignored.push(ignoredParameter(name, value))
     }
   }

@@ -25,6 +25,7 @@ import type { BrowserIdentity, ConfidenceReason, Direction, DirectionResult, Idl
 import type { Wording } from '@/components/test/wording'
 import { bytesParts, formatBytes, formatDuration, formatLimit, formatPercent, latencyNumber, rateParts, secondsNumber } from '@/lib/format'
 import { protocolLabel } from '@/lib/protocol'
+import { unitLabels } from '@/lib/units'
 
 // The metric tiles' contents (ui/screens.md section 6, design_system/docs/components/tiles.md),
 // worded from what the engine sent: a live tile's numbers so far, or a finished phase's part of the
@@ -243,7 +244,7 @@ export function idleTile(input: IdleInput | null, context: Wording): TileView {
   const line = input.stopped
     ? t('test.tiles.idlePartial', { k: input.stopped.samples, n: input.stopped.pings, path })
     : t('test.tiles.idleLine', { min: ms(idle.minMs), p90: ms(idle.p90Ms), path, loss: loss ?? t('test.tiles.empty') })
-  return { ...tile, pill, number: latencyNumber(idle.medianMs, locale, resolutionMs), unit: 'ms', lines: [{ text: line }] }
+  return { ...tile, pill, number: latencyNumber(idle.medianMs, locale, resolutionMs), unit: unitLabels(locale).milliseconds, lines: [{ text: line }] }
 }
 
 /** Idle latency that ended with an error: how far it came. */
@@ -261,7 +262,7 @@ export function jitterTile(input: IdleInput | null, context: Wording): TileView 
     return tile
   }
   const pill = input.live ? pills.live(t) : input.stopped ? pills.partial(t) : null
-  return { ...tile, pill, number: latencyNumber(input.idle.jitterMs, locale, input.resolutionMs), unit: 'ms', lines: [{ text: t('test.tiles.jitterNote') }] }
+  return { ...tile, pill, number: latencyNumber(input.idle.jitterMs, locale, input.resolutionMs), unit: unitLabels(locale).milliseconds, lines: [{ text: t('test.tiles.jitterNote') }] }
 }
 
 export function dataTile(bytes: number | null, context: Wording): TileView {
@@ -271,7 +272,7 @@ export function dataTile(bytes: number | null, context: Wording): TileView {
 
 export function durationTile(ms: number | null, context: Wording): TileView {
   const tile = blank(context.t('test.tiles.duration'), Timer, SERIES.neutral)
-  return ms === null ? tile : { ...tile, number: secondsNumber(ms, context.locale), unit: 's' }
+  return ms === null ? tile : { ...tile, number: secondsNumber(ms, context.locale), unit: unitLabels(context.locale).seconds }
 }
 
 /** The Browser and OS rows of the Test and Session cards: family and major version, then the operating system, each a dash when unrecognized. */

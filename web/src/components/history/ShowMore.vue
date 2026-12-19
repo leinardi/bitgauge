@@ -49,7 +49,7 @@ const next = computed(() => Math.min(props.step, props.total - props.shown))
         :size="14"
         aria-hidden="true"
       />
-      {{ t('history.more.button', { n: number(next) }) }}
+      {{ t('history.more.button', { n: number(next) }, next) }}
     </AppButton>
   </div>
 </template>

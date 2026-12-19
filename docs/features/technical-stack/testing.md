@@ -141,7 +141,9 @@ vitest with `@vue/test-utils` and jsdom:
 - History module against `fake-indexeddb`: save, migrate, export JSON/CSV, import validation,
   deduplication, unavailable storage.
 - Share image content: no client IP, no note, no URL.
-- i18n: no missing keys in any locale (lint plus a test over all locale files).
+- i18n: no missing keys in any locale (lint plus a test over all locale files), the number of plural
+  forms each locale needs and the form each count takes, every placeholder in every form, and the
+  locale each language tag names.
 
 ## 4. Playwright End-to-End
 

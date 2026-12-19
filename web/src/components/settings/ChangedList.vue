@@ -27,6 +27,7 @@ import { useSettingsForm } from '@/components/settings/form'
 import ResetAllDialog from '@/components/settings/ResetAllDialog.vue'
 import SettingsCard from '@/components/settings/SettingsCard.vue'
 import { moveFocus } from '@/lib/focus'
+import { midSentence } from '@/lib/midSentence'
 
 // The changed settings (ui/screens.md section 4, kit Settings.dc.html): each setting that differs
 // from its default, with the default, the value and a reset, and Reset all to defaults after
@@ -88,8 +89,8 @@ const screenHeading = () => document.querySelector('#main h1')
           variant="ghost"
           size="sm"
           class="w-7 justify-center px-0"
-          :aria-label="t('settings.changed.reset', { name: entry.name.toLocaleLowerCase(locale) })"
-          :title="t('settings.changed.reset', { name: entry.name.toLocaleLowerCase(locale) })"
+          :aria-label="t('settings.changed.reset', { name: midSentence(entry.name, locale) })"
+          :title="t('settings.changed.reset', { name: midSentence(entry.name, locale) })"
           data-reset
           @click="reset(index, entry.key)"
         >

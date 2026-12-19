@@ -22,6 +22,7 @@ import type { Wording } from '@/components/test/wording'
 import type { Direction, Result } from '@/engine/messages'
 import { runPhases } from '@/lib/continuous'
 import { formatBytes, formatDuration, formatPercent, formatSpan, rateParts } from '@/lib/format'
+import { midSentence } from '@/lib/midSentence'
 import { protocolLabel } from '@/lib/protocol'
 
 // The Result detail's test parameters (ui/screens.md section 2, kit ResultDetail.dc.html): the
@@ -89,7 +90,7 @@ function streams(result: Result, wording: Wording): string {
   if (parts.every((part) => part.count === first.count)) {
     return t('result.parameters.streamsValue', { mode: name, streams: first.count })
   }
-  const each = parts.map((part) => t('result.parameters.streamsDirection', { direction: directionName(part.direction, wording).toLocaleLowerCase(locale), streams: part.count }))
+  const each = parts.map((part) => t('result.parameters.streamsDirection', { direction: midSentence(directionName(part.direction, wording), locale), streams: part.count }))
   return t('result.parameters.streamsValue', { mode: name, streams: each.join(t('result.parameters.streamsJoin')) })
 }
 
@@ -141,7 +142,7 @@ function runLength(result: Result, wording: Wording): string {
 function warmup(result: Result, wording: Wording): string {
   const { t, locale } = wording
   const mode = result.settings.warmup === 'auto' ? t('result.parameters.warmupAuto') : t('result.parameters.warmupFixed', { s: formatDuration(result.settings.warmup, locale) })
-  const name = (direction: Direction): string => directionName(direction, wording).toLocaleLowerCase(locale)
+  const name = (direction: Direction): string => midSentence(directionName(direction, wording), locale)
   const ends = directions(result).flatMap((direction) => {
     const series = result[direction]?.series
     return series === undefined ? [] : [t('result.parameters.warmupEnd', { at: formatDuration(series.warmupEndMs, locale), direction: name(direction) })]

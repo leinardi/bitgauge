@@ -17,7 +17,7 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import { paintShareImage } from '@/share/paint'
+import { paintShareImage, type ShareWords } from '@/share/paint'
 import type { ShareView } from '@/share/summary'
 import { darkTokens } from '@/share/tokens'
 
@@ -31,7 +31,7 @@ export const IMAGE_WIDTH = 1200
 export const IMAGE_HEIGHT = 630
 
 /** The share image of `view` as a PNG, or null when the browser cannot make one. */
-export async function renderShareImage(view: ShareView, words: { wordmark: [string, string]; bufferbloat: string }, doc: Document = document): Promise<Blob | null> {
+export async function renderShareImage(view: ShareView, words: ShareWords, doc: Document = document): Promise<Blob | null> {
   const tokens = darkTokens(doc)
   const { sans, mono, cond } = tokens.fonts
   const { regular, medium, semibold, bold, value } = tokens.sizes

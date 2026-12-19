@@ -39,6 +39,7 @@ const { t } = useI18n()
     :icon="ServerOff"
     :title="t('app.offline.title')"
     :body="body ?? t('app.offline.body', { host })"
+    data-testid="offline"
   >
     <template #actions>
       <AppButton
