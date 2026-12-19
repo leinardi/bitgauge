@@ -20,8 +20,9 @@
 // Number formatting of ui/i18n-a11y.md section 1.3: Intl with the active locale, three significant
 // digits, BitGauge's decimal units, and a non-breaking space between number and unit.
 
+import { unitLabels } from '@/lib/units'
+
 const NBSP = '\u00a0'
-const BYTE_UNITS = ['B', 'kB', 'MB', 'GB', 'TB'] as const
 
 /**
  * A value scaled by thousands until it reads below 1000 at three significant digits, at most to
@@ -41,9 +42,10 @@ function scaled(value: number, units: number): { value: number; scale: number } 
  * significant digits with their trailing zeros (1.00 TB), for a threshold.
  */
 export function bytesParts(bytes: number, locale: string, fixed = false): { number: string; unit: string } {
-  const { value, scale } = scaled(bytes, BYTE_UNITS.length)
+  const names = unitLabels(locale).bytes
+  const { value, scale } = scaled(bytes, names.length)
   const number = new Intl.NumberFormat(locale, { minimumSignificantDigits: fixed ? 3 : 1, maximumSignificantDigits: 3 }).format(value)
-  return { number, unit: BYTE_UNITS[scale] ?? 'B' }
+  return { number, unit: names[scale] ?? '' }
 }
 
 /** A byte count in decimal units: 500 MB, 1.5 GB, 999 B. */
@@ -52,14 +54,16 @@ export function formatBytes(bytes: number, locale: string, fixed = false): strin
   return `${number}${NBSP}${unit}`
 }
 
-const RATE_UNITS = {
-  bits: ['kbit/s', 'Mbit/s', 'Gbit/s'],
-  bytes: ['kB/s', 'MB/s', 'GB/s'],
-} as const
+const RATE_SCALES = 3
+
+function rateUnits(units: 'bits' | 'bytes', locale: string): readonly string[] {
+  const { bitRates, byteRates } = unitLabels(locale)
+  return units === 'bits' ? bitRates : byteRates
+}
 
 /** A rate in kbit/s (or kB/s), scaled. */
 function rateScaled(bitsPerSecond: number, units: 'bits' | 'bytes'): { value: number; scale: number } {
-  return scaled((units === 'bytes' ? bitsPerSecond / 8 : bitsPerSecond) / 1000, RATE_UNITS[units].length)
+  return scaled((units === 'bytes' ? bitsPerSecond / 8 : bitsPerSecond) / 1000, RATE_SCALES)
 }
 
 /**
@@ -67,10 +71,10 @@ function rateScaled(bitsPerSecond: number, units: 'bits' | 'bytes'): { value: nu
  * trailing zeros kept (1.00 Mbit/s); `trim` drops them, for round numbers such as a scale's ends.
  */
 export function rateParts(bitsPerSecond: number, units: 'bits' | 'bytes', locale: string, trim = false): { number: string; unit: string } {
-  const names = RATE_UNITS[units]
+  const names = rateUnits(units, locale)
   const { value, scale } = rateScaled(bitsPerSecond, units)
   const number = new Intl.NumberFormat(locale, { minimumSignificantDigits: trim ? 1 : 3, maximumSignificantDigits: 3 }).format(value)
-  return { number, unit: names[scale] ?? names[0] }
+  return { number, unit: names[scale] ?? '' }
 }
 
 const AXIS_FRACTIONS = [0.25, 0.5, 0.75, 1] as const
@@ -84,12 +88,12 @@ const AXIS_FRACTIONS = [0.25, 0.5, 0.75, 1] as const
  */
 export function rateAxisLabels(maxBitsPerSecond: number, units: 'bits' | 'bytes', locale: string): string[] {
   const { scale } = rateScaled(maxBitsPerSecond, units)
-  const names = RATE_UNITS[units]
+  const names = rateUnits(units, locale)
   const max = maxBitsPerSecond / ((units === 'bytes' ? 8 : 1) * 1000 ** (scale + 1))
   const whole = Math.max(1, Math.floor(Math.log10(Math.max(max, 1))) + 1)
   const digits = Math.max(0, 3 - whole)
   const format = new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits })
-  return axisTicks((fraction) => format.format(max * fraction), names[scale] ?? names[0])
+  return axisTicks((fraction) => format.format(max * fraction), names[scale] ?? '')
 }
 
 /**
@@ -99,7 +103,7 @@ export function rateAxisLabels(maxBitsPerSecond: number, units: 'bits' | 'bytes'
  */
 export function latencyAxisLabels(maxMs: number, locale: string): string[] {
   const format = fixedDigits(latencyDigits(maxMs), locale)
-  return axisTicks((fraction) => format.format(maxMs * fraction), 'ms')
+  return axisTicks((fraction) => format.format(maxMs * fraction), unitLabels(locale).milliseconds)
 }
 
 function axisTicks(label: (fraction: number) => string, unit: string): string[] {
@@ -145,7 +149,7 @@ export function roundedLatency(ms: number, resolutionMs = 0): number {
 
 /** A latency with its unit: 9.4 ms, 51 ms, < 1 ms. */
 export function formatLatency(ms: number, locale: string, resolutionMs = 0): string {
-  return `${latencyNumber(ms, locale, resolutionMs)}${NBSP}ms`
+  return `${latencyNumber(ms, locale, resolutionMs)}${NBSP}${unitLabels(locale).milliseconds}`
 }
 
 /** A duration's number of seconds, with one decimal. */
@@ -155,12 +159,12 @@ export function secondsNumber(ms: number, locale: string): string {
 
 /** A duration in seconds with one decimal: 12.3 s. */
 export function formatDuration(ms: number, locale: string): string {
-  return `${secondsNumber(ms, locale)}${NBSP}s`
+  return `${secondsNumber(ms, locale)}${NBSP}${unitLabels(locale).seconds}`
 }
 
 /** A configured limit in whole seconds, as settings give it: 20 s. */
 export function formatLimit(ms: number, locale: string): string {
-  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(ms / 1000)}${NBSP}s`
+  return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(ms / 1000)}${NBSP}${unitLabels(locale).seconds}`
 }
 
 /**
@@ -170,14 +174,15 @@ export function formatLimit(ms: number, locale: string): string {
 export function formatSpan(ms: number, locale: string): string {
   const total = Math.max(0, Math.floor(ms / 1000))
   const number = new Intl.NumberFormat(locale)
+  const units = unitLabels(locale)
   const parts: [number, string][] = [
-    [Math.floor(total / 86_400), 'd'],
-    [Math.floor((total % 86_400) / 3600), 'h'],
-    [Math.floor((total % 3600) / 60), 'min'],
-    [total < 3600 ? total % 60 : 0, 's'],
+    [Math.floor(total / 86_400), units.days],
+    [Math.floor((total % 86_400) / 3600), units.hours],
+    [Math.floor((total % 3600) / 60), units.minutes],
+    [total < 3600 ? total % 60 : 0, units.seconds],
   ]
   const shown = parts.filter(([value]) => value > 0)
-  return shown.length === 0 ? `0${NBSP}s` : shown.map(([value, unit]) => `${number.format(value)}${NBSP}${unit}`).join(' ')
+  return shown.length === 0 ? `0${NBSP}${units.seconds}` : shown.map(([value, unit]) => `${number.format(value)}${NBSP}${unit}`).join(' ')
 }
 
 /** An elapsed time as a clock reads it: 0:06, 42:18, 1:02:03, 50:00:00 past a day. */
@@ -223,7 +228,7 @@ export function spokenRate(bitsPerSecond: number, units: 'bits' | 'bytes', local
 
 /** A byte count spoken: 1.2 gigabytes, on the scale and with the digits of formatBytes. */
 export function spokenBytes(bytes: number, locale: string): string {
-  const { value, scale } = scaled(bytes, BYTE_UNITS.length)
+  const { value, scale } = scaled(bytes, SPOKEN_BYTE_UNITS.length)
   return spoken(value, SPOKEN_BYTE_UNITS[scale] ?? 'byte', locale, { maximumSignificantDigits: 3 })
 }
 

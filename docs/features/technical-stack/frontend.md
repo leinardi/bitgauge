@@ -287,7 +287,11 @@ screens, and TanStack Query is not used ([decisions.md](decisions.md)).
   file per namespace whose single top-level key is that namespace (`app.json` for the header and
   navigation, `test.json`, `history.json`, `result.json`, `settings.json`, `about.json`, and
   `a11y.json`, `errors.json`, `notices.json` and `share.json` shared across screens); English as the
-  source and fallback; non-default locales lazy-loaded.
+  source and fallback; non-default locales lazy-loaded. `i18n/index.ts` lists the shipped locales
+  and loads their catalogs; the plural rules and the unit labels follow the locale
+  (`i18n/plurals.ts`, `lib/units.ts`).
+- `make locale-screenshots LOCALE=<tag>` takes the main screens in one language, on a phone and a
+  desktop in both themes, for reviewing its translation in place.
 - Numbers, units and dates go through `Intl` with the active locale; the engine returns raw numbers
   and enum codes only, never text.
 - The ESLint vue-i18n plugin flags raw strings in templates and missing keys, as in Runhold.

@@ -33,15 +33,19 @@ import { startServer } from './fixtures/server'
 import { expect, test } from './fixtures/test'
 
 // Additional locales get smoke coverage only; testing.md section 4 keeps the full matrices English-only.
-test('smoke: loads Italian and switches back to English', async ({ page }) => {
-  await page.goto('/settings?lang=it')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Impostazioni')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'it')
-  await page.getByRole('combobox', { name: 'Lingua' }).click()
-  await page.getByRole('option', { name: /^english$/i }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-})
+const LOCALES = [{ lang: 'it', heading: 'Impostazioni', language: 'Lingua' }]
+
+for (const { lang, heading, language } of LOCALES) {
+  test(`smoke: loads ${lang} and switches back to English`, async ({ page }) => {
+    await page.goto(`/settings?lang=${lang}`)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    await page.getByRole('combobox', { name: language }).click()
+    await page.getByRole('option', { name: /^english$/i }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  })
+}
 
 test('stores a change at once, which the Test screen and the shareable link follow', async ({ page }) => {
   await page.goto('/settings')

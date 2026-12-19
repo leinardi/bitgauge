@@ -136,6 +136,20 @@ describe('the formatting table of screens.md section 6', () => {
   })
 })
 
+describe('localized units', () => {
+  // The non-breaking space, read as a plain one.
+  const plain = (text: string) => text.replace(/\s/g, ' ')
+
+  it('writes French bytes in octets and keeps the bit units', () => {
+    expect(plain(formatBytes(500_000_000, 'fr'))).toBe('500 Mo')
+    expect(plain(formatBytes(999, 'fr'))).toBe('999 o')
+    expect(plain(formatRate(94_100_000, 'bytes', 'fr'))).toBe('11,8 Mo/s')
+    expect(plain(formatRate(94_100_000, 'bits', 'fr'))).toBe('94,1 Mbit/s')
+    expect(rateAxisLabels(8e9, 'bytes', 'fr').map(plain).at(-1)).toBe('1,00 Go/s')
+    expect(plain(formatSpan(788_000_000, 'fr'))).toBe('9 j 2 h 53 min')
+  })
+})
+
 describe('the spoken forms', () => {
   it('say a rate with the visual scale and digits, and the long unit names', () => {
     expect(spokenRate(9.41e7, 'bits', 'en')).toBe('94.1 megabits per second')

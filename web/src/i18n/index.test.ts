@@ -18,11 +18,12 @@
  */
 
 // The locale detection of ui/i18n-a11y.md section 1.2: the lang parameter, then the language
-// stored on the Settings screen, then the browser, then English. The catalog's completeness is locales.test.ts.
+// stored on the Settings screen, then the browser, then English. The catalogs' completeness is
+// locales.test.ts, their plural forms plurals.test.ts.
 
 import { describe, expect, it } from 'vitest'
 
-import { detectLocale } from '@/i18n'
+import { detectLocale, resolveLocale } from '@/i18n'
 
 describe('detectLocale', () => {
   it.each([
@@ -52,5 +53,50 @@ describe('detectLocale', () => {
     ['', [], 'xx', 'en'],
   ])('reads %j with the browser languages %j and the stored %s as %s', (search, languages, stored, locale) => {
     expect(detectLocale(search, languages, stored)).toBe(locale)
+  })
+})
+
+describe('regional tags', () => {
+  const SHIPPED = ['en', 'de', 'pt-BR', 'zh-CN']
+
+  it.each([
+    ['pt-br', 'pt-BR'],
+    ['pt', 'pt-BR'],
+    ['pt-PT', 'pt-BR'],
+    ['ZH-cn', 'zh-CN'],
+    ['zh', 'zh-CN'],
+    ['zh-SG', 'zh-CN'],
+    ['zh-Hans', 'zh-CN'],
+    ['zh-Hans-HK', 'zh-CN'],
+    ['zh-TW', null],
+    ['zh-HK', null],
+    ['zh-MO', null],
+    ['zh-Hant', null],
+    ['zh-Hant-TW', null],
+    ['de-AT', null],
+  ])('resolves %s to %s', (tag, locale) => {
+    expect(resolveLocale(tag, SHIPPED)).toBe(locale)
+  })
+
+  it('names nothing that is not shipped', () => {
+    expect([resolveLocale('pt', ['en']), resolveLocale('zh-CN', ['en'])]).toEqual([null, null])
+  })
+
+  it.each([
+    [['zh-TW', 'de'], 'de'],
+    [['zh-TW'], 'en'],
+    [['zh-Hant-HK', 'zh-Hans'], 'zh-CN'],
+    [['zh'], 'zh-CN'],
+    [['pt-PT', 'de'], 'pt-BR'],
+    [['de-AT', 'zh-CN'], 'de'],
+  ])('starts in the first browser language of %j that is shipped, never Simplified for Traditional Chinese: %s', (languages, locale) => {
+    expect(detectLocale('', languages, null, SHIPPED)).toBe(locale)
+  })
+
+  it('reads the parameter and the stored language the same way', () => {
+    expect(detectLocale('?lang=pt-br', ['de'], null, SHIPPED)).toBe('pt-BR')
+    expect(detectLocale('?lang=zh-TW', ['de'], null, SHIPPED)).toBe('de')
+    expect(detectLocale('', ['de'], 'ZH-cn', SHIPPED)).toBe('zh-CN')
+    expect(detectLocale('', ['de'], 'zh-TW', SHIPPED)).toBe('de')
   })
 })

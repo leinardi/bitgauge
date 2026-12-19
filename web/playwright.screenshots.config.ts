@@ -17,8 +17,10 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// The documentation's screenshots of the web app (web/screenshots/, make docs-screenshots): the
-// demo build on a simulated link, in the light and the dark theme. Never part of CI.
+// Screenshots of the web app (web/screenshots/) from the demo build on a simulated link, in the
+// light and the dark theme: the documentation's (make docs-screenshots, docs.shots.ts) and one
+// language's, for its review (make locale-screenshots, locales.shots.ts). Each npm script names
+// its file, so neither takes the other's. Never part of CI.
 
 import { defineConfig } from '@playwright/test'
 

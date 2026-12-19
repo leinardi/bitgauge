@@ -38,6 +38,13 @@ interface Font {
   tracking?: number
 }
 
+/** The words the image shows beside the view's, and the locale its labels are uppercased in. */
+export interface ShareWords {
+  wordmark: [string, string]
+  bufferbloat: string
+  locale: string
+}
+
 function setFont(context: Context, { weight, size, family, tracking = 0 }: Font): void {
   context.font = `${weight} ${size}px ${family}`
   context.letterSpacing = `${tracking * size}px`
@@ -204,7 +211,7 @@ function paintGrade(context: Context, grade: NonNullable<ShareView['grade']>, { 
 }
 
 /** The group, centered between `top` and `bottom`: the blocks' label, number and qualifier rows, the grade on the number row. */
-function paintGroup(context: Context, view: ShareView, tokens: ShareTokens, bufferbloat: string, top: number, bottom: number): void {
+function paintGroup(context: Context, view: ShareView, tokens: ShareTokens, { bufferbloat, locale }: ShareWords, top: number, bottom: number): void {
   const { sizes: s, colors, fonts } = tokens
   const qualifierFont: Font = { weight: s.regular, size: s.qual, family: fonts.mono }
   const qualifierLine = s.qual * s.lhSnug
@@ -222,7 +229,7 @@ function paintGroup(context: Context, view: ShareView, tokens: ShareTokens, buff
     const x = s.padX + index * (s.blockW + s.space35)
     setFont(context, { weight: s.semibold, size: s.label, family: fonts.cond, tracking: s.trackingCaps })
     context.fillStyle = block.direction === 'download' ? colors.download : colors.upload
-    context.fillText(block.label.toLocaleUpperCase(), x, baseline(context, labelTop, s.labelH))
+    context.fillText(block.label.toLocaleUpperCase(locale), x, baseline(context, labelTop, s.labelH))
     setFont(context, { weight: s.medium, size: s.value, family: fonts.mono })
     const y = baseline(context, numberTop, s.value)
     context.fillStyle = block.value === '—' ? colors.subtle : colors.fg
@@ -245,7 +252,7 @@ function paintGroup(context: Context, view: ShareView, tokens: ShareTokens, buff
 }
 
 /** Paints `view` on `context`: the reference box at --share-scale, in the dark palette. */
-export function paintShareImage(context: Context, view: ShareView, tokens: ShareTokens, words: { wordmark: [string, string]; bufferbloat: string }): void {
+export function paintShareImage(context: Context, view: ShareView, tokens: ShareTokens, words: ShareWords): void {
   const { sizes: s, colors } = tokens
   context.save()
   context.scale(s.scale, s.scale)
@@ -255,6 +262,6 @@ export function paintShareImage(context: Context, view: ShareView, tokens: Share
   context.textAlign = 'left'
   paintHeader(context, view, tokens, words.wordmark)
   const footTop = paintFoot(context, view, tokens)
-  paintGroup(context, view, tokens, words.bufferbloat, s.padY + s.headerH + s.gapMin, footTop - s.gapMin)
+  paintGroup(context, view, tokens, words, s.padY + s.headerH + s.gapMin, footTop - s.gapMin)
   context.restore()
 }

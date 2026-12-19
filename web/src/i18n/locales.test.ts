@@ -21,12 +21,14 @@
 
 // The English catalog is complete (ui/i18n-a11y.md section 1): one namespace per file, every file
 // in the application's catalog, every key the sources use present, and a key for every code the
-// engine sends: each notice's title, each error's message key, each phase's announcement.
+// engine sends: each notice's title, each error's message key, each phase's announcement. Every
+// other catalog has the same keys and placeholders, and its own number of plural forms.
 
 import { describe, expect, it, vi } from 'vitest'
 
 import type { EngineErrorCode, NoticeCode, PhaseName } from '@/engine/messages'
 import { createAppI18n, loadLocaleMessages, SUPPORTED_LOCALES } from '@/i18n'
+import { pluralForms, pluralRules } from '@/i18n/plurals'
 
 const files = import.meta.glob<Record<string, object>>('/src/i18n/locales/en/*.json', { import: 'default', eager: true })
 
@@ -46,7 +48,16 @@ function keys(catalog: object, prefix = ''): string[] {
 const catalog = Object.assign({}, ...Object.values(files)) as object
 const known = new Set(keys(catalog))
 
-const translations = import.meta.glob<Record<string, object>>('/src/i18n/locales/it/*.json', { import: 'default', eager: true })
+const translations = import.meta.glob<Record<string, object>>(['/src/i18n/locales/*/*.json', '!/src/i18n/locales/en/*.json'], { import: 'default', eager: true })
+const TRANSLATED = SUPPORTED_LOCALES.filter((locale) => locale !== 'en')
+
+function filesOf(locale: string): [string, Record<string, object>][] {
+  return Object.entries(locale === 'en' ? files : translations).filter(([path]) => path.startsWith(`/src/i18n/locales/${locale}/`))
+}
+
+function catalogOf(locale: string): object {
+  return Object.assign({}, ...filesOf(locale).map(([, file]) => file)) as object
+}
 
 function messageAt(messages: object, key: string): string {
   return key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown>)[part], messages) as string
@@ -56,41 +67,71 @@ function placeholders(message: string): string[] {
   return [...new Set([...message.matchAll(/\{([a-zA-Z][\w]*)\}/g)].map((match) => match[1]))].sort() as string[]
 }
 
-describe('the Italian catalog', () => {
-  const italian = Object.assign({}, ...Object.values(translations)) as object
+// Plural forms that leave a placeholder out on purpose. Only a form that takes a single number may
+// leave its count out: never the first one of Russian or Ukrainian, which also takes 21.
+const OMITTED: readonly { locale: string; key: string; form: number; placeholder: string }[] = [
+  { locale: 'en', key: 'history.deleted.title', form: 0, placeholder: 'n' },
+  { locale: 'it', key: 'history.deleted.title', form: 0, placeholder: 'n' },
+]
 
-  it('ships a complete set of namespaces and keys, without relying on fallback', () => {
-    expect(Object.keys(translations)).toHaveLength(Object.keys(files).length)
-    for (const [path, file] of Object.entries(translations)) {
-      expect(Object.keys(file)).toEqual([path.split('/').at(-1)?.replace('.json', '')])
+/** The counts up to 200 that take each form of the locale's messages. */
+function countsOfForm(locale: string, form: number): number[] {
+  const rule = pluralRules([locale])[locale]
+  return Array.from({ length: 200 }, (_, n) => n).filter((n) => rule?.(n, pluralForms(locale)) === form)
+}
+
+describe.each(SUPPORTED_LOCALES)('the plurals and placeholders of %s', (locale) => {
+  const messages = catalogOf(locale)
+
+  it('gives every form of a plural message its words, as many forms as the locale needs', () => {
+    for (const key of known) {
+      const forms = messageAt(messages, key).split('|')
+      expect(forms, key).toHaveLength(messageAt(catalog, key).includes('|') || forms.length > 1 ? pluralForms(locale) : 1)
+      for (const form of forms) {
+        expect(form.trim(), key).not.toBe('')
+      }
     }
-    expect(new Set(keys(italian))).toEqual(known)
   })
 
-  it('preserves named placeholders in every plural form', () => {
+  it('keeps every placeholder in each form', () => {
     for (const key of known) {
-      const source = messageAt(catalog, key).split('|')
-      const translated = messageAt(italian, key).split('|')
-      expect(translated, key).toHaveLength(source.length)
-      translated.forEach((form, index) => {
-        expect(form.trim(), key).not.toBe('')
-        expect(placeholders(form), key).toEqual(placeholders(source[index] ?? ''))
+      const all = placeholders(messageAt(catalog, key))
+      messageAt(messages, key).split('|').forEach((text, form) => {
+        const omitted = OMITTED.filter((entry) => entry.locale === locale && entry.key === key && entry.form === form).map(({ placeholder }) => placeholder)
+        expect([...placeholders(text), ...omitted].sort(), `${key}, form ${form}`).toEqual(all)
       })
     }
   })
 
+  it('leaves a count out only of a form for one number', () => {
+    for (const { key, form } of OMITTED.filter((entry) => entry.locale === locale && entry.placeholder === 'n')) {
+      expect(countsOfForm(locale, form).filter((n) => n > 0), key).toHaveLength(1)
+    }
+  })
+})
+
+describe.each(TRANSLATED)('the %s catalog', (locale) => {
+  const messages = catalogOf(locale)
+
+  it('ships a complete set of namespaces and keys, without relying on fallback', () => {
+    expect(filesOf(locale)).toHaveLength(Object.keys(files).length)
+    for (const [path, file] of filesOf(locale)) {
+      expect(Object.keys(file)).toEqual([path.split('/').at(-1)?.replace('.json', '')])
+    }
+    expect(new Set(keys(messages))).toEqual(known)
+  })
+
   it('loads on demand and compiles every message, including plural forms', async () => {
-    expect(SUPPORTED_LOCALES).toContain('it')
-    const i18n = createAppI18n('?lang=it', ['en'])
-    expect(document.documentElement.lang).toBe('it')
-    expect(i18n.global.availableLocales).not.toContain('it')
-    await loadLocaleMessages(i18n, 'it')
-    expect(new Set(keys(i18n.global.getLocaleMessage('it')))).toEqual(known)
+    const i18n = createAppI18n(`?lang=${locale}`, ['en'])
+    expect(document.documentElement.lang).toBe(locale)
+    expect(i18n.global.availableLocales).not.toContain(locale)
+    await loadLocaleMessages(i18n, locale)
+    expect(new Set(keys(i18n.global.getLocaleMessage(locale)))).toEqual(known)
     const warning = vi.spyOn(console, 'warn')
     try {
       for (const key of known) {
-        const params = Object.fromEntries(placeholders(messageAt(italian, key)).map((name) => [name, 'esempio']))
-        for (const n of [0, 1, 2]) {
+        const params = Object.fromEntries(placeholders(messageAt(messages, key)).map((name) => [name, 'x']))
+        for (const n of [0, 1, 2, 5, 11, 21, 22]) {
           // eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys -- Compile every catalog entry, not a runtime UI key.
           expect(i18n.global.t(key, { ...params, n }, n), key).not.toBe(key)
         }
@@ -99,10 +140,15 @@ describe('the Italian catalog', () => {
     } finally {
       warning.mockRestore()
     }
-    expect(i18n.global.t('test.start.start')).toBe('Avvia test')
-    expect(i18n.global.t('settings.notSaved', { n: 1 }, 1)).toBe('1 valore non salvato')
-    expect(i18n.global.t('settings.notSaved', { n: 2 }, 2)).toBe('2 valori non salvati')
   })
+})
+
+it('translates a message and its plural', async () => {
+  const i18n = createAppI18n('?lang=it', ['en'])
+  await loadLocaleMessages(i18n, 'it')
+  expect(i18n.global.t('test.start.start')).toBe('Avvia test')
+  expect(i18n.global.t('settings.notSaved', { n: 1 }, 1)).toBe('1 valore non salvato')
+  expect(i18n.global.t('settings.notSaved', { n: 2 }, 2)).toBe('2 valori non salvati')
 })
 
 function camel(code: string): string {
@@ -178,9 +224,7 @@ describe('the English catalog', () => {
     expect(Object.keys(PHASES).filter((phase) => !known.has(`a11y.live.phase.${phase}`))).toEqual([])
   })
 
-  it('names its placeholders and gives a plural both forms', () => {
-    const messages = keys(catalog).map((key) => key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown>)[part], catalog) as string)
-    expect(messages.filter((message) => /\{\d*\}/.test(message))).toEqual([])
-    expect(messages.filter((message) => message.includes('|') && message.split('|').some((form) => form.trim() === ''))).toEqual([])
+  it('names its placeholders', () => {
+    expect([...known].filter((key) => /\{\d*\}/.test(messageAt(catalog, key)))).toEqual([])
   })
 })

@@ -129,6 +129,15 @@ describe('parseUrlParams', () => {
     expect(params).toEqual(fields === null ? { run: false, ignored: [{ parameter: 'cap', value: '2KiB' }] } : { run: false, ignored: [], ...fields })
   })
 
+  it.each([
+    ['pt-br', { lang: 'pt-BR', ignored: [] }],
+    ['pt-PT', { lang: 'pt-BR', ignored: [] }],
+    ['ZH-cn', { lang: 'zh-CN', ignored: [] }],
+    ['zh-TW', { ignored: [{ parameter: 'lang', value: 'zh-TW' }] }],
+  ])('reads lang=%s as the shipped locale it names', (value, fields) => {
+    expect(parseUrlParams(`?lang=${value}`, ['en', 'pt-BR', 'zh-CN'])).toEqual({ run: false, ...fields })
+  })
+
   it('applies the rest when one value is invalid, takes the first of a repeated name, and ignores unknown names silently', () => {
     expect(parseUrlParams('?run=1&streams=12&Preset=quick&preset=extended&server=other&R=1')).toEqual({ run: true, preset: 'quick', ignored: [{ parameter: 'streams', value: '12' }] })
   })

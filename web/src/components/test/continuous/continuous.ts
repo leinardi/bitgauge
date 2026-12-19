@@ -25,6 +25,7 @@ import type { Wording } from '@/components/test/wording'
 import type { DirectionLive } from '@/composables/runLive'
 import type { BrowserIdentity, ContinuousSoFar, Direction, DirectionResult } from '@/engine/messages'
 import { bytesParts, clockTime, formatBytes, formatLatency, formatPercent, formatRate, latencyNumber, rateParts } from '@/lib/format'
+import { unitLabels } from '@/lib/units'
 
 // The Continuous live view (ui/screens.md section 1, ui/flows.md section 7, kit TestScreen.dc.html
 // states continuous, cont-upload, cont-warmup and cont-done), in place of the direction's tile:
@@ -142,7 +143,7 @@ export function continuousView(input: ContinuousInput, context: Wording): Contin
   const loadedMs = ended ? (result.loadedLatency !== undefined && 'medianMs' in result.loadedLatency ? result.loadedLatency.medianMs : undefined) : live?.continuous?.loadedLastMinuteMedianMs
   const loaded = blank(t('test.continuous.loaded'), Activity, SERIES.latency, [{ text: ended ? t('test.continuous.loadedDone') : warming ? t('test.continuous.warmup') : t('test.continuous.loadedLive') }])
   // While warming the tile says it starts after warm-up, so it shows no number yet.
-  const loadedTile = loadedMs === undefined || (warming && !ended) ? loaded : { ...loaded, number: latencyNumber(loadedMs, locale, input.resolutionMs), unit: 'ms' }
+  const loadedTile = loadedMs === undefined || (warming && !ended) ? loaded : { ...loaded, number: latencyNumber(loadedMs, locale, input.resolutionMs), unit: unitLabels(locale).milliseconds }
 
   const elapsedMs = elapsedOf(input)
   const bytes = input.dataUsedBytes

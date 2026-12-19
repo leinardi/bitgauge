@@ -21,6 +21,7 @@ import { directionName, phasesText } from '@/components/result/parameters'
 import type { Wording } from '@/components/test/wording'
 import type { Direction, Result } from '@/engine/messages'
 import { formatDuration, formatSpan } from '@/lib/format'
+import { midSentence } from '@/lib/midSentence'
 
 // The settings Compare lists beside the preset (ui/screens.md section 3): the phases, each
 // direction's duration bounds (a Continuous run's length in their place), the warm-up and the ping
@@ -60,7 +61,7 @@ export function compareSettings(a: Result, b: Result, wording: Wording): Setting
   const both = continuous(a) && continuous(b)
   const durations: SettingRow[] = (['download', 'upload'] as const).map((direction) => ({
     key: `duration-${direction}`,
-    name: t('history.compare.durationOf', { direction: directionName(direction, wording).toLocaleLowerCase(wording.locale) }),
+    name: t('history.compare.durationOf', { direction: midSentence(directionName(direction, wording), wording.locale) }),
     of: (result) => bounds(result, direction, wording),
   }))
   const length: SettingRow = { key: 'run-length', name: t('result.parameters.runLength'), of: (result) => (continuous(result) ? runLength(result, wording) : DASH) }

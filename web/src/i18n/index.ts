@@ -29,6 +29,7 @@ import result from '@/i18n/locales/en/result.json'
 import settings from '@/i18n/locales/en/settings.json'
 import share from '@/i18n/locales/en/share.json'
 import test from '@/i18n/locales/en/test.json'
+import { pluralRules } from '@/i18n/plurals'
 
 // vue-i18n in Composition API mode (ui/i18n-a11y.md section 1): one catalog per language, a file
 // per screen or shared component group, each holding its own namespace. English is the source and
@@ -36,29 +37,45 @@ import test from '@/i18n/locales/en/test.json'
 
 const en = { ...app, ...test, ...notices, ...errors, ...history, ...settings, ...about, ...result, ...share, ...a11y }
 
+type Messages = typeof en
+
 /** The shipped locales, which the Settings screen offers. */
 export const SUPPORTED_LOCALES = ['en', 'it'] as const
 type Locale = (typeof SUPPORTED_LOCALES)[number]
 
+const CATALOGS: Readonly<Record<Exclude<Locale, 'en'>, () => Promise<{ default: Messages }>>> = {
+  it: () => import('@/i18n/locales/it'),
+}
+
 /** Load non-English catalogs only when requested, keeping English as the fallback. */
 export async function loadLocaleMessages(i18n: { global: {
   availableLocales: readonly string[]
-  setLocaleMessage: (locale: string, messages: typeof en) => void
+  setLocaleMessage: (locale: string, messages: Messages) => void
 } }, locale: string): Promise<void> {
-  if (locale === 'it' && !i18n.global.availableLocales.includes('it')) {
-    const { default: messages } = await import('@/i18n/locales/it')
-    i18n.global.setLocaleMessage('it', messages)
+  const load = (CATALOGS as Readonly<Record<string, (typeof CATALOGS)[keyof typeof CATALOGS] | undefined>>)[locale]
+  if (load !== undefined && !i18n.global.availableLocales.includes(locale)) {
+    const { default: messages } = await load()
+    i18n.global.setLocaleMessage(locale, messages)
   }
 }
 
-function supported(tag: string): Locale | null {
+const SIMPLIFIED_CHINESE = /^zh(-cn|-sg|-hans(-.+)?)?$/
+
+/**
+ * The supported locale a language tag names, in its canonical form (section 1.2): whatever the
+ * tag's case, every Portuguese is the Brazilian one, and Simplified Chinese is zh-CN, which
+ * Traditional Chinese is not.
+ */
+export function resolveLocale(tag: string, supported: readonly string[] = SUPPORTED_LOCALES): string | null {
   const lower = tag.toLowerCase()
-  return SUPPORTED_LOCALES.find((locale) => locale === lower) ?? null
+  const named = lower === 'pt' || lower.startsWith('pt-') ? 'pt-br' : SIMPLIFIED_CHINESE.test(lower) ? 'zh-cn' : lower
+  return supported.find((locale) => locale.toLowerCase() === named) ?? null
 }
 
-/** Whether a `lang` value names a supported locale, as section 1.2 reads it. */
-export function isSupportedLocale(tag: string): boolean {
-  return supported(tag) !== null
+/** A browser language: its own locale, else its language's; a Chinese tag has no other to fall back on. */
+function browserLocale(tag: string, supported: readonly string[]): string | null {
+  const language = tag.split('-')[0] ?? ''
+  return resolveLocale(tag, supported) ?? (language.toLowerCase() === 'zh' ? null : resolveLocale(language, supported))
 }
 
 /** The `lang` URL parameter's value; parameter names match case-insensitively (url-params.md section 1). */
@@ -76,18 +93,15 @@ function langParam(search: string): string | null {
  * Settings screen when supported; the first supported browser language, by its language subtag
  * when the full tag is not supported; English.
  */
-export function detectLocale(search: string, languages: readonly string[], stored: string | null = null): Locale {
-  const param = langParam(search)
-  const fromParam = param === null ? null : supported(param)
-  if (fromParam !== null) {
-    return fromParam
-  }
-  const fromStored = stored === null ? null : supported(stored)
-  if (fromStored !== null) {
-    return fromStored
+export function detectLocale(search: string, languages: readonly string[], stored: string | null = null, supported: readonly string[] = SUPPORTED_LOCALES): string {
+  for (const tag of [langParam(search), stored]) {
+    const named = tag === null ? null : resolveLocale(tag, supported)
+    if (named !== null) {
+      return named
+    }
   }
   for (const tag of languages) {
-    const match = supported(tag) ?? supported(tag.split('-')[0] ?? '')
+    const match = browserLocale(tag, supported)
     if (match !== null) {
       return match
     }
@@ -104,5 +118,6 @@ export function createAppI18n(search: string, languages: readonly string[], stor
     locale,
     fallbackLocale: 'en',
     messages: { en },
+    pluralRules: pluralRules(SUPPORTED_LOCALES),
   })
 }
