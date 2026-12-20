@@ -71,6 +71,9 @@ test('opens in English when the catalog of the chosen language cannot be loaded'
 
 test('loads the stored language when it is chosen again after its catalog failed', async ({ page }) => {
   await page.goto('/settings')
+  // The language field reads the stored settings as it mounts: wait for it, or this first page can
+  // pick up the language stored below and ask for its catalog too.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
   await page.evaluate(() => localStorage.setItem('bitgauge.settings.v1', JSON.stringify({ lang: 'de' })))
   const catalog = /\/assets\/de-[^/]*\.js$/
   let failures = 0
