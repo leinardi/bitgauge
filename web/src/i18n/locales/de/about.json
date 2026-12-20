@@ -1,0 +1,83 @@
+{
+  "about": {
+    "tagline": "Selbst gehosteter Netzwerk-Geschwindigkeitstest",
+    "clients": {
+      "title": "Mit anderen Clients verwenden",
+      "intro": "Dieser Server kann die Protokolle von LibreSpeed und OpenSpeedTest beantworten und eine Konfiguration für Apples networkQuality bereitstellen, sodass du ihn auch aus einem Terminal oder einer anderen Oberfläche testen kannst. Welche davon aktiv sind, legt der Betreiber fest."
+    },
+    "unreachable": "Die Befehle unten sind aus der Adresse dieser Seite gebildet, {origin}. BitGauge kann erst prüfen, welche Clients der Betreiber aktiviert hat und wie der Server heißt, wenn der Server antwortet.",
+    "layers": {
+      "off": "Aus",
+      "notConfirmed": "Nicht bestätigt",
+      "offTitle": "Auf diesem Server nicht aktiviert – der Betreiber kann es aktivieren.",
+      "openspeedtest": {
+        "name": "OpenSpeedTest™-Weboberfläche",
+        "tag": "Weboberfläche",
+        "desc": "Öffne deine eigene selbst gehostete OpenSpeedTest-Oberfläche und richte sie mit dem Parameter Host auf diesen Server.",
+        "offWhat": "Die Endpunkte des OpenSpeedTest-Protokolls sind ausgeschaltet, deshalb kann eine OpenSpeedTest-Oberfläche diesen Server nicht testen.",
+        "note": "Der Ergebnislink in der OpenSpeedTest-Oberfläche kontaktiert OpenSpeedTest, nicht diesen Server."
+      },
+      "librespeed": {
+        "name": "librespeed-cli",
+        "tag": "CLI",
+        "desc": "Speichere diesen Server in einer lokalen Liste und starte die CLI dann damit.",
+        "offWhat": "Die Endpunkte des LibreSpeed-Protokolls sind ausgeschaltet, deshalb kann librespeed-cli diesen Server nicht testen."
+      },
+      "networkquality": {
+        "name": "macOS networkQuality",
+        "tag": "macOS 12+",
+        "desc": "Apples integriertes Werkzeug meldet Durchsatz und Reaktionsfähigkeit (RPM). Richte es auf die Konfiguration dieses Servers.",
+        "offWhat": "Die networkQuality-Konfiguration wird nicht bereitgestellt, deshalb kann networkQuality -C diesen Server nicht verwenden.",
+        "https": "Diese Seite wird nicht über HTTPS ausgeliefert. networkQuality braucht HTTPS über den Reverse-Proxy (oder server.public_url), die angezeigte URL ist also möglicherweise nicht die richtige.",
+        "note": "networkQuality braucht TLS 1.3 und HTTP/2 am Reverse-Proxy. Über HTTP/1.1 oder unverschlüsseltes HTTP läuft es nicht."
+      }
+    },
+    "snippets": {
+      "ostUrl": {
+        "copy": "OpenSpeedTest-URL kopieren"
+      },
+      "serverList": {
+        "caption": "bitgauge.json",
+        "copy": "bitgauge.json kopieren"
+      },
+      "localJson": {
+        "copy": "librespeed-cli-Befehl kopieren"
+      },
+      "serverJson": {
+        "caption": "Oder die CLI die Liste von diesem Server laden lassen",
+        "copy": "librespeed-cli-Befehl mit URL der Serverliste kopieren"
+      },
+      "nqConfig": {
+        "copy": "networkQuality-Befehl kopieren"
+      },
+      "nqVerbose": {
+        "caption": "Ausführlich",
+        "copy": "Ausführlichen networkQuality-Befehl kopieren"
+      }
+    },
+    "snippet": {
+      "copied": "Kopiert",
+      "copyFailed": "Kopieren nicht möglich; markiere den Text und kopiere ihn von Hand."
+    },
+    "facts": {
+      "version": "Version",
+      "build": "{version} · {commit} · {date}",
+      "license": "Lizenz",
+      "licenseValue": "GPL-3.0-or-later",
+      "serverName": "Servername",
+      "unknown": "—",
+      "versionUnreachable": "— · Server nicht erreichbar"
+    },
+    "source": "Quellcode-Repository",
+    "licenseFile": "Datei LICENSE im Repository",
+    "methodology": {
+      "title": "So wird gemessen",
+      "summary": "Download und Upload laufen über einen oder mehrere HTTP-Streams; die Aufwärmphase wird verworfen, bevor die Rate berechnet wird. Die Latenz wird im Leerlauf über WebSocket gemessen (über HTTP, falls nicht verfügbar) und dann noch einmal unter Last – der Anstieg bestimmt die Bufferbloat-Note. Die Qualitätsbewertungen für Streaming, Gaming und Videoanrufe werden aus diesen Werten abgeleitet.",
+      "link": "Methodik in der BitGauge-Doku"
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "body": "Keine Konten, kein Tracking, keine Werbung. Der Server speichert keine Ergebnisse – der Verlauf existiert nur in deinem Browser."
+    }
+  }
+}

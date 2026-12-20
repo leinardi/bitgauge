@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Compartir resultado",
+    "open": "Compartir",
+    "description": "Solo velocidades y latencia. Tu dirección IP y tus notas nunca se incluyen.",
+    "close": "Cerrar",
+    "grade": "Calificación {grade} · Bufferbloat: {word}",
+    "overhead": "+{percent} de compensación de sobrecarga",
+    "image": {
+      "title": "Imagen para compartir",
+      "size": "1200 × 630 PNG",
+      "preview": "Imagen para compartir: {summary}",
+      "download": "↓ Descarga",
+      "upload": "↑ Subida",
+      "idle": "{ms} ms en reposo",
+      "jitter": "{ms} ms de jitter",
+      "loaded": "+{ms} ms bajo carga ({qualifier})",
+      "bufferbloat": "bufferbloat",
+      "save": "Descargar imagen",
+      "saved": "Imagen descargada.",
+      "failed": "El navegador no ha podido crear la imagen.",
+      "share": "Compartir",
+      "shareVia": "Compartir con…",
+      "shareHint": "Envía la imagen al menú de compartir del sistema",
+      "shareTitle": "Resultado de BitGauge",
+      "basisDownload": "solo descarga",
+      "basisUpload": "solo subida"
+    },
+    "text": {
+      "heading": "Resumen de texto",
+      "copy": "Copiar resumen",
+      "copyShort": "Copiar",
+      "copied": "Resumen copiado.",
+      "denied": "Acceso al portapapeles denegado",
+      "deniedBody": "El texto de abajo está seleccionado: pulsa Ctrl+C (⌘C en Mac) para copiarlo.",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Descarga {rate}",
+      "uploadRate": "Subida {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Latencia en reposo {ms} ms",
+      "jitter": "Jitter {ms} ms",
+      "loaded": "Latencia bajo carga +{ms} ms ({qualifier})",
+      "download": "descarga",
+      "upload": "subida",
+      "server": "Servidor: {server}",
+      "vsIdle": "respecto al reposo por {path}"
+    },
+    "include": {
+      "label": "Incluir etiqueta",
+      "note": "Añade «{label}» a la imagen y al texto. La dirección IP y la nota nunca se comparten.",
+      "none": "sin etiqueta"
+    },
+    "qualifiers": {
+      "partial": "parcial",
+      "insufficient": "sin datos suficientes",
+      "skipped": "omitida",
+      "error": "error",
+      "lowConfidence": "confianza baja",
+      "cpuBound": "limitado por la CPU de este dispositivo",
+      "lowConfidenceReasons": "confianza baja: {reasons}",
+      "reasons": {
+        "rampUnsettled": "rampa sin estabilizar",
+        "insufficientSamples": "muestras insuficientes",
+        "unstable": "inestable"
+      }
+    }
+  }
+}

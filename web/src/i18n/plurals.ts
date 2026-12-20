@@ -29,7 +29,7 @@ export function pluralForms(locale: string): number {
 
 /**
  * vue-i18n's plural rules of `locales`: the form a count takes. The last form takes every category
- * without its own: the rest, the "many" of 1,000,000 in French, and a fraction.
+ * without its own (the rest, the "many" of 1,000,000 in French) and every fraction.
  */
 export function pluralRules(locales: readonly string[]): Record<string, (count: number, forms: number) => number> {
   return Object.fromEntries(
@@ -39,7 +39,7 @@ export function pluralRules(locales: readonly string[]): Record<string, (count: 
       return [
         locale,
         (count: number, forms: number) => {
-          const category = rules.select(count)
+          const category = Number.isInteger(count) ? rules.select(count) : 'other'
           const form = category === 'one' ? 0 : category === 'few' ? 1 : last
           return Math.min(form, forms - 1)
         },

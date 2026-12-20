@@ -18,7 +18,7 @@
 -->
 <script setup lang="ts">
 import { Languages, Monitor, Moon, Sun } from '@lucide/vue'
-import { computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useSettingsForm } from '@/components/settings/form'
@@ -51,8 +51,12 @@ const themes = computed(() => [
 
 const languages = computed(() => SUPPORTED_LOCALES.map((tag) => ({ tag, name: new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? tag })))
 
+// Choosing the stored language again tries again: its catalog may have failed to load, which leaves
+// the page in another one. Not a shallowRef, which would run the watcher at every edit of a setting.
+const choices = ref(0)
+
 // Follow edits and resets alike; a reset returns to browser-language detection.
-watch(() => form.valueOf('lang'), async (tag, _previous, onCleanup) => {
+watch([() => form.valueOf('lang'), choices], async ([tag], _previous, onCleanup) => {
   let cancelled = false
   onCleanup(() => { cancelled = true })
   const next = detectLocale('', navigator.languages ?? [], typeof tag === 'string' ? tag : null)
@@ -67,6 +71,7 @@ function choose(tag: unknown): void {
   const shipped = SUPPORTED_LOCALES.find((supported) => supported === tag)
   if (shipped !== undefined) {
     form.set({ lang: shipped })
+    choices.value += 1
   }
 }
 </script>

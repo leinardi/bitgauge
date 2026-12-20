@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Resultaat delen",
+    "open": "Delen",
+    "description": "Alleen snelheden en latentie. Je IP-adres en notities worden nooit meegestuurd.",
+    "close": "Sluiten",
+    "grade": "Bufferbloat-cijfer {grade} · bufferbloat: {word}",
+    "overhead": "+{percent} overheadcompensatie",
+    "image": {
+      "title": "Afbeelding om te delen",
+      "size": "1200 × 630 PNG",
+      "preview": "Afbeelding om te delen: {summary}",
+      "download": "↓ Download",
+      "upload": "↑ Upload",
+      "idle": "{ms} ms in rust",
+      "jitter": "{ms} ms jitter",
+      "loaded": "+{ms} ms onder belasting ({qualifier})",
+      "bufferbloat": "bufferbloat",
+      "save": "Afbeelding downloaden",
+      "saved": "Afbeelding gedownload.",
+      "failed": "De browser kon de afbeelding niet maken.",
+      "share": "Delen",
+      "shareVia": "Delen via…",
+      "shareHint": "Geeft de afbeelding door aan het deelmenu van het systeem",
+      "shareTitle": "BitGauge-resultaat",
+      "basisDownload": "alleen download",
+      "basisUpload": "alleen upload"
+    },
+    "text": {
+      "heading": "Tekstsamenvatting",
+      "copy": "Samenvatting kopiëren",
+      "copyShort": "Kopiëren",
+      "copied": "Samenvatting gekopieerd.",
+      "denied": "Toegang tot het klembord geweigerd",
+      "deniedBody": "De tekst hieronder is geselecteerd — druk op Ctrl+C (⌘C op een Mac) om hem te kopiëren.",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Download {rate}",
+      "uploadRate": "Upload {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Latentie in rust {ms} ms",
+      "jitter": "Jitter {ms} ms",
+      "loaded": "Latentie onder belasting +{ms} ms ({qualifier})",
+      "download": "download",
+      "upload": "upload",
+      "server": "Server: {server}",
+      "vsIdle": "ten opzichte van rust via {path}"
+    },
+    "include": {
+      "label": "Label opnemen",
+      "note": "Voegt ‘{label}’ toe aan de afbeelding en de tekst. IP-adres en notitie worden nooit gedeeld.",
+      "none": "geen label ingesteld"
+    },
+    "qualifiers": {
+      "partial": "gedeeltelijk",
+      "insufficient": "onvoldoende gegevens",
+      "skipped": "overgeslagen",
+      "error": "fout",
+      "lowConfidence": "weinig betrouwbaar",
+      "cpuBound": "beperkt door de CPU van dit apparaat",
+      "lowConfidenceReasons": "weinig betrouwbaar ({reasons})",
+      "reasons": {
+        "rampUnsettled": "opbouw niet gestabiliseerd",
+        "insufficientSamples": "onvoldoende metingen",
+        "unstable": "instabiel"
+      }
+    }
+  }
+}

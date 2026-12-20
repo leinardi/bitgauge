@@ -361,7 +361,7 @@ describe('screenTiles', () => {
     expect(main.map((tile) => [tile.label, tile.number ?? tile.word, tile.pill?.text ?? null, tile.lines[0]?.text ?? null])).toEqual([
       ['Download', 'warming up', 'Live', null],
       ['Upload', null, null, 'up next'],
-      ['Idle latency', '3.1', null, 'min 2.4 · p90 4.1 ms · WebSocket · 0.0\u00a0% probe timeouts'],
+      ['Idle latency', '3.1', null, 'min 2.4 · p90 4.1 ms · WebSocket · 0.0\u00a0% probe timeouts'],
       ['Jitter', '0.8', null, 'mean of consecutive differences'],
     ])
     expect(more.map((tile) => tile.number)).toEqual(['1.5', null])

@@ -1,0 +1,224 @@
+{
+  "settings": {
+    "title": "Instellingen",
+    "saved": "Opgeslagen",
+    "notSaved": "{n} waarde niet opgeslagen | {n} waarden niet opgeslagen",
+    "storageRefused": "Deze browser heeft de wijziging niet opgeslagen; ze geldt tot je de pagina sluit.",
+    "intro": "Wijzigingen worden automatisch in deze browser opgeslagen en gelden voor de volgende test.",
+    "changedMark": "gewijzigd",
+    "fromLink": "uit de link",
+    "custom": "aangepast",
+    "loading": "Standaardwaarden van de server laden…",
+    "preset": {
+      "title": "Testprofiel",
+      "default": "Standaardkeuze",
+      "names": {
+        "quick": "Snel",
+        "standard": "Standaard",
+        "extended": "Uitgebreid",
+        "continuous": "Continu"
+      },
+      "streamsAuto": "Streams automatisch",
+      "streamsFixed": "Vast, {n} stream | Vast, {n} streams",
+      "same": "{range} per richting",
+      "split": "{download} download, {upload} upload",
+      "pings": "{n} ping | {n} pings",
+      "line": "{streams} · {durations} · {pings}",
+      "continuous": "{streams}, opbouw zoals Standaard · één richting tot je stopt · {pings}"
+    },
+    "phases": {
+      "title": "Fasen",
+      "idle": "Latentie",
+      "download": "Download",
+      "upload": "Upload",
+      "order": "Volgorde",
+      "orderLabel": "Volgorde van de fasen",
+      "downloadFirst": "Download eerst",
+      "uploadFirst": "Upload eerst",
+      "help": "De latentie in rust komt eerst. Zet een fase uit om de andere te testen; er blijft er minstens één aan.",
+      "helpContinuous": "Continu test alleen de hierboven gekozen richting. De latentie in rust komt eerst als die aan staat."
+    },
+    "continuous": {
+      "direction": "Richting",
+      "directionCaption": "Continu meet één richting totdat je stopt.",
+      "directionLabel": "Richting van de continue test",
+      "runLength": "Looptijd",
+      "runLengthCaption": "Optioneel. Standaard geen. Een heel aantal minuten, uren of dagen, van 1 minuut tot 7 dagen.",
+      "switch": "Stoppen na een ingestelde tijd",
+      "unit": "Eenheid van de looptijd: {unit}",
+      "units": {
+        "minutes": "minuten",
+        "hours": "uren",
+        "days": "dagen"
+      },
+      "none": "geen",
+      "noLimit": "Geen limiet",
+      "noRunLength": "geen looptijd"
+    },
+    "connections": {
+      "title": "Verbindingen en limieten"
+    },
+    "streams": {
+      "title": "Parallelle streams",
+      "caption": "Automatisch bouwt op ({ramp} streams) en stopt wanneer meer streams niet meer helpen. Vast gebruikt er 1–{max}. Eén stream toont één verbinding.",
+      "auto": "Automatisch",
+      "fixed": "Vast",
+      "single": "Eén stream",
+      "count": "Aantal streams",
+      "countInput": "Streams",
+      "fewer": "Minder streams",
+      "more": "Meer streams"
+    },
+    "duration": {
+      "title": "Duur per richting",
+      "caption": "Een richting eindigt na het minimum zodra de resultaten stabiel zijn, en loopt tot het maximum op trage of onrustige verbindingen.",
+      "downloadMin": "Minimale duur van de download in seconden",
+      "downloadMax": "Maximale duur van de download in seconden",
+      "uploadMin": "Minimale duur van de upload in seconden",
+      "uploadMax": "Maximale duur van de upload in seconden",
+      "to": "–"
+    },
+    "cap": {
+      "title": "Datalimiet per test",
+      "caption": "Handig bij mobiel internet met een databundel. Een richting stopt eerder als de limiet is bereikt en het resultaat wordt gemarkeerd.",
+      "switch": "Datalimiet",
+      "input": "Datalimiet in MB"
+    },
+    "display": {
+      "title": "Weergave en gedrag"
+    },
+    "units": {
+      "title": "Eenheden",
+      "bits": "Bits · Mbit/s",
+      "bytes": "Bytes · MB/s"
+    },
+    "theme": {
+      "title": "Thema"
+    },
+    "language": {
+      "title": "Taal",
+      "caption": "Alleen meegeleverde talen worden getoond."
+    },
+    "autoStart": {
+      "title": "Autostart bij het laden van de pagina",
+      "caption": "Toont eerst een aftelling, zodat je kunt annuleren. Ook beschikbaar als {param}.",
+      "switch": "Autostart",
+      "countdown": "Seconden van de aftelling"
+    },
+    "label": {
+      "title": "Resultaatlabel",
+      "caption": "Optioneel, maximaal {max} tekens. Vult het label van elk resultaat in deze browser vooraf in, zoals de linkparameter label dat voor één paginabezoek doet.",
+      "input": "Resultaatlabel",
+      "placeholder": "bijv. wifi in de keuken",
+      "noLabel": "geen label"
+    },
+    "advanced": {
+      "title": "Geavanceerd",
+      "summary": "Opwarmen, pings, overhead"
+    },
+    "warmup": {
+      "title": "Opwarmen",
+      "caption": "Automatisch beëindigt het opwarmen zodra de doorvoer stabiel is. Metingen tijdens het opwarmen worden weggelaten.",
+      "auto": "Automatisch",
+      "fixed": "Vast",
+      "input": "Seconden opwarmen"
+    },
+    "pings": {
+      "title": "Aantal pings",
+      "caption": "Voor latentie in rust en jitter. Standaard van het profiel: {n}.",
+      "captionServer": "Voor latentie in rust en jitter. Standaard van de server: {n}.",
+      "input": "Aantal pings",
+      "suffix": "pings"
+    },
+    "overhead": {
+      "title": "Overheadcompensatie",
+      "caption": "Telt geschatte protocoloverhead op bij de gemeten doorvoer. Wordt naast elke waarde getoond als het geen 0 % is.",
+      "none": "Geen · 0 %",
+      "libreSpeed": "Standaard van LibreSpeed · 6 %",
+      "ipv6": "IPv6 · 5,13 %",
+      "alternative": "Alternatief · 3,69 %",
+      "alternative2": "Alternatief 2 · 8,1 %",
+      "other": "{percent} %"
+    },
+    "share": {
+      "title": "Deelbare link",
+      "caption": "Opent BitGauge met de instellingen die afwijken van de standaard.",
+      "url": "Deelbare URL",
+      "copy": "Link kopiëren",
+      "copied": "Link gekopieerd",
+      "copyFailed": "De link kon niet worden gekopieerd; selecteer hem en kopieer hem handmatig.",
+      "includeRun": "{param} opnemen (automatisch starten)",
+      "notInLink": "Niet in de link: {names}"
+    },
+    "changed": {
+      "title": "Afwijkend van de standaard",
+      "none": "Alles staat op de standaardwaarde.",
+      "default": "standaard {value}",
+      "reset": "{name} terugzetten",
+      "resetAll": "Alles terugzetten naar de standaard",
+      "confirmTitle": "Alle instellingen terugzetten?",
+      "confirmBody": "{n} instelling gaat terug naar de standaard: {names}. Je testgeschiedenis verandert niet. | {n} instellingen gaan terug naar de standaard: {names}. Je testgeschiedenis verandert niet.",
+      "cancel": "Annuleren",
+      "close": "Sluiten",
+      "confirm": "Alles terugzetten"
+    },
+    "names": {
+      "preset": "Profiel",
+      "phases": "Fasen",
+      "streams": "Parallelle streams",
+      "download": "Duur van de download",
+      "upload": "Duur van de upload",
+      "durations": "Duur per richting",
+      "continuousDirection": "Richting van de continue test",
+      "runLengthS": "Looptijd",
+      "dataCapBytes": "Datalimiet",
+      "units": "Eenheden",
+      "theme": "Thema",
+      "lang": "Taal",
+      "label": "Resultaatlabel",
+      "autoStart": "Autostart",
+      "countdown": "Aftelling van de autostart",
+      "warmup": "Opwarmen",
+      "pingCount": "Aantal pings",
+      "overheadCompensationPercent": "Overheadcompensatie"
+    },
+    "values": {
+      "none": "Geen",
+      "off": "Uit",
+      "on": "Aan",
+      "browser": "Browsertaal",
+      "system": "Systeem",
+      "light": "Licht",
+      "dark": "Donker",
+      "bits": "Bits",
+      "bytes": "Bytes",
+      "auto": "Automatisch",
+      "single": "Eén stream",
+      "fixed": "Vast · {n}",
+      "seconds": "{n} s",
+      "secondsUnit": "s",
+      "megabytesUnit": "MB",
+      "range": "{min}–{max} s",
+      "megabytes": "{n} MB",
+      "autoStart": "{state} · {n} s",
+      "fixedWarmup": "Vast · {n} s",
+      "overhead": "+{n} %",
+      "download": "Download",
+      "upload": "Upload",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} u",
+        "days": "{n} d"
+      }
+    },
+    "errors": {
+      "duration": "Voer hele seconden in, van 5 s tot 10 min (600 s).",
+      "minAboveMax": "Mag niet hoger zijn dan het maximum ({max} s).",
+      "maxBelowMin": "Mag niet lager zijn dan het minimum ({min} s).",
+      "range": "Voer een heel getal in van {min} tot {max}.",
+      "label": "Gebruik maximaal {max} tekens.",
+      "runLength": "De looptijd moet tussen 1 minuut en 7 dagen liggen.",
+      "notSaved": "Niet opgeslagen · Esc herstelt {value}."
+    }
+  }
+}

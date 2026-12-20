@@ -1,0 +1,224 @@
+{
+  "settings": {
+    "title": "Einstellungen",
+    "saved": "Gespeichert",
+    "notSaved": "{n} Wert nicht gespeichert | {n} Werte nicht gespeichert",
+    "storageRefused": "Dieser Browser hat die Änderung nicht gespeichert; sie gilt, bis die Seite geschlossen wird.",
+    "intro": "Änderungen werden automatisch in diesem Browser gespeichert und gelten ab dem nächsten Test.",
+    "changedMark": "geändert",
+    "fromLink": "aus dem Link",
+    "custom": "eigener Wert",
+    "loading": "Standardwerte des Servers werden geladen…",
+    "preset": {
+      "title": "Testprofil",
+      "default": "Voreinstellung",
+      "names": {
+        "quick": "Schnell",
+        "standard": "Standard",
+        "extended": "Erweitert",
+        "continuous": "Dauertest"
+      },
+      "streamsAuto": "Streams automatisch",
+      "streamsFixed": "Fest {n} Stream | Fest {n} Streams",
+      "same": "{range} pro Richtung",
+      "split": "{download} Download, {upload} Upload",
+      "pings": "{n} Ping | {n} Pings",
+      "line": "{streams} · {durations} · {pings}",
+      "continuous": "{streams}, Hochlauf wie „Standard“ · eine Richtung bis zum Stopp · {pings}"
+    },
+    "phases": {
+      "title": "Phasen",
+      "idle": "Latenz",
+      "download": "Download",
+      "upload": "Upload",
+      "order": "Reihenfolge",
+      "orderLabel": "Reihenfolge der Phasen",
+      "downloadFirst": "Download zuerst",
+      "uploadFirst": "Upload zuerst",
+      "help": "Die Leerlauflatenz läuft zuerst. Schalte eine Phase aus, um die anderen zu testen; mindestens eine bleibt an.",
+      "helpContinuous": "Der Dauertest läuft nur in der oben gewählten Richtung. Die Leerlauflatenz läuft zuerst, wenn sie an ist."
+    },
+    "continuous": {
+      "direction": "Richtung",
+      "directionCaption": "Der Dauertest misst eine Richtung, bis du ihn stoppst.",
+      "directionLabel": "Richtung des Dauertests",
+      "runLength": "Laufzeit",
+      "runLengthCaption": "Optional. Standardmäßig keine. Eine ganze Zahl von Minuten, Stunden oder Tagen, 1 Minute bis 7 Tage.",
+      "switch": "Nach einer festen Zeit stoppen",
+      "unit": "Einheit der Laufzeit: {unit}",
+      "units": {
+        "minutes": "Minuten",
+        "hours": "Stunden",
+        "days": "Tage"
+      },
+      "none": "keine",
+      "noLimit": "Keine Begrenzung",
+      "noRunLength": "keine feste Laufzeit"
+    },
+    "connections": {
+      "title": "Verbindungen und Grenzen"
+    },
+    "streams": {
+      "title": "Parallele Streams",
+      "caption": "„Automatisch“ steigert die Streams ({ramp}) und stoppt, sobald weitere nichts mehr bringen. „Fest“ nutzt 1–{max}. „Einzeln“ zeigt eine Verbindung.",
+      "auto": "Automatisch",
+      "fixed": "Fest",
+      "single": "Einzeln",
+      "count": "Anzahl der Streams",
+      "countInput": "Streams",
+      "fewer": "Weniger Streams",
+      "more": "Mehr Streams"
+    },
+    "duration": {
+      "title": "Dauer pro Richtung",
+      "caption": "Eine Richtung endet nach der Mindestdauer, sobald die Ergebnisse stabil sind, und läuft bei langsamen oder schwankenden Verbindungen bis zur Maximaldauer.",
+      "downloadMin": "Mindestdauer des Downloads in Sekunden",
+      "downloadMax": "Maximaldauer des Downloads in Sekunden",
+      "uploadMin": "Mindestdauer des Uploads in Sekunden",
+      "uploadMax": "Maximaldauer des Uploads in Sekunden",
+      "to": "–"
+    },
+    "cap": {
+      "title": "Datenlimit pro Test",
+      "caption": "Nützlich bei Mobilfunk mit begrenztem Datenvolumen. Eine Richtung stoppt vorzeitig, wenn das Limit erreicht ist, und das Ergebnis wird markiert.",
+      "switch": "Datenlimit",
+      "input": "Datenlimit in MB"
+    },
+    "display": {
+      "title": "Anzeige und Verhalten"
+    },
+    "units": {
+      "title": "Einheiten",
+      "bits": "Bit · Mbit/s",
+      "bytes": "Byte · MB/s"
+    },
+    "theme": {
+      "title": "Design"
+    },
+    "language": {
+      "title": "Sprache",
+      "caption": "Nur mitgelieferte Sprachen werden aufgeführt."
+    },
+    "autoStart": {
+      "title": "Autostart beim Laden der Seite",
+      "caption": "Zeigt zuerst einen Countdown, damit du abbrechen kannst. Auch als {param} verfügbar.",
+      "switch": "Autostart",
+      "countdown": "Countdown in Sekunden"
+    },
+    "label": {
+      "title": "Ergebnislabel",
+      "caption": "Optional, bis zu {max} Zeichen. Füllt das Label jedes Ergebnisses in diesem Browser vor, so wie der Linkparameter label für einen Seitenaufruf.",
+      "input": "Ergebnislabel",
+      "placeholder": "z. B. WLAN Küche",
+      "noLabel": "kein Label"
+    },
+    "advanced": {
+      "title": "Erweitert",
+      "summary": "Aufwärmphase, Pings, Overhead"
+    },
+    "warmup": {
+      "title": "Aufwärmphase",
+      "caption": "„Automatisch“ beendet die Aufwärmphase, sobald sich der Durchsatz stabilisiert. Messwerte aus der Aufwärmphase werden verworfen.",
+      "auto": "Automatisch",
+      "fixed": "Fest",
+      "input": "Aufwärmphase in Sekunden"
+    },
+    "pings": {
+      "title": "Ping-Anzahl",
+      "caption": "Für Leerlauflatenz und Jitter. Standard des Profils: {n}.",
+      "captionServer": "Für Leerlauflatenz und Jitter. Standard des Servers: {n}.",
+      "input": "Ping-Anzahl",
+      "suffix": "Pings"
+    },
+    "overhead": {
+      "title": "Overhead-Ausgleich",
+      "caption": "Rechnet geschätzten Protokoll-Overhead zum gemessenen Durchsatz hinzu. Wird neben jedem Wert angezeigt, wenn er nicht 0 % ist.",
+      "none": "Keiner · 0 %",
+      "libreSpeed": "LibreSpeed-Standard · 6 %",
+      "ipv6": "IPv6 · 5,13 %",
+      "alternative": "Alternative · 3,69 %",
+      "alternative2": "Alternative 2 · 8,1 %",
+      "other": "{percent} %"
+    },
+    "share": {
+      "title": "Link zum Teilen",
+      "caption": "Öffnet BitGauge mit den Einstellungen, die vom Standard abweichen.",
+      "url": "URL zum Teilen",
+      "copy": "Link kopieren",
+      "copied": "Link kopiert",
+      "copyFailed": "Der Link konnte nicht kopiert werden; markiere ihn und kopiere ihn von Hand.",
+      "includeRun": "{param} einschließen (automatisch starten)",
+      "notInLink": "Nicht im Link: {names}"
+    },
+    "changed": {
+      "title": "Vom Standard abweichend",
+      "none": "Alles entspricht dem Standard.",
+      "default": "Standard {value}",
+      "reset": "{name} zurücksetzen",
+      "resetAll": "Alles auf Standard zurücksetzen",
+      "confirmTitle": "Alle Einstellungen zurücksetzen?",
+      "confirmBody": "{n} Einstellung wird auf ihren Standard zurückgesetzt: {names}. Dein Testverlauf ist nicht betroffen. | {n} Einstellungen werden auf ihren Standard zurückgesetzt: {names}. Dein Testverlauf ist nicht betroffen.",
+      "cancel": "Abbrechen",
+      "close": "Schließen",
+      "confirm": "Alle zurücksetzen"
+    },
+    "names": {
+      "preset": "Profil",
+      "phases": "Phasen",
+      "streams": "Parallele Streams",
+      "download": "Download-Dauer",
+      "upload": "Upload-Dauer",
+      "durations": "Dauer pro Richtung",
+      "continuousDirection": "Richtung des Dauertests",
+      "runLengthS": "Laufzeit",
+      "dataCapBytes": "Datenlimit",
+      "units": "Einheiten",
+      "theme": "Design",
+      "lang": "Sprache",
+      "label": "Ergebnislabel",
+      "autoStart": "Autostart",
+      "countdown": "Autostart-Countdown",
+      "warmup": "Aufwärmphase",
+      "pingCount": "Ping-Anzahl",
+      "overheadCompensationPercent": "Overhead-Ausgleich"
+    },
+    "values": {
+      "none": "Ohne",
+      "off": "Aus",
+      "on": "An",
+      "browser": "Browsersprache",
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "bits": "Bit",
+      "bytes": "Byte",
+      "auto": "Automatisch",
+      "single": "Einzeln",
+      "fixed": "Fest · {n}",
+      "seconds": "{n} s",
+      "secondsUnit": "s",
+      "megabytesUnit": "MB",
+      "range": "{min}–{max} s",
+      "megabytes": "{n} MB",
+      "autoStart": "{state} · {n} s",
+      "fixedWarmup": "Fest · {n} s",
+      "overhead": "+{n} %",
+      "download": "Download",
+      "upload": "Upload",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      }
+    },
+    "errors": {
+      "duration": "Gib ganze Sekunden von 5 s bis 10 min (600 s) ein.",
+      "minAboveMax": "Darf höchstens das Maximum sein ({max} s).",
+      "maxBelowMin": "Muss mindestens das Minimum sein ({min} s).",
+      "range": "Gib eine ganze Zahl von {min} bis {max} ein.",
+      "label": "Verwende höchstens {max} Zeichen.",
+      "runLength": "Die Laufzeit muss zwischen 1 Minute und 7 Tagen liegen.",
+      "notSaved": "Nicht gespeichert · Esc stellt {value} wieder her."
+    }
+  }
+}

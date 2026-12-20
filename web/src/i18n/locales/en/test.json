@@ -220,7 +220,7 @@
       "pathWebsocket": "WebSocket",
       "pathHttp": "HTTP probe",
       "pathProbe": "{protocol} probe",
-      "idleLine": "min {min} · p90 {p90} ms · {path} · {loss} probe timeouts",
+      "idleLine": "min {min} · p90 {p90} ms · {path} · {loss} probe timeouts",
       "idlePartial": "median of {k} pings · first of {n} discarded · {path}",
       "idleError": "error · {n} of {count} pings before the error",
       "pathLoss": "{path} · {loss} probe timeouts",

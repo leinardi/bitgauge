@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "die Testeinstellungen sind ungültig",
+    "requests-failed": "3 Anfragen in Folge sind fehlgeschlagen",
+    "rate-limited": "{server} hat in der Phase {phase} eine Anfrage wegen des Anfragelimits abgelehnt; der Test wurde nach 3 aufeinanderfolgenden fehlgeschlagenen Anfragen gestoppt.",
+    "server-busy": "{server} war ausgelastet und hat in der Phase {phase} eine Anfrage abgelehnt; der Test wurde nach 3 aufeinanderfolgenden fehlgeschlagenen Anfragen gestoppt.",
+    "network-changed": "das Netzwerk hat gewechselt",
+    "server-restarted": "der Server wurde neu gestartet",
+    "server-unreachable": "der Server antwortet nicht mehr"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "about": {
+    "tagline": "Zelfgehoste netwerksnelheidstest",
+    "clients": {
+      "title": "Met andere clients gebruiken",
+      "intro": "Deze server kan de protocollen van LibreSpeed en OpenSpeedTest beantwoorden en een configuratie voor Apples networkQuality leveren, zodat je hem ook vanuit een terminal of een andere interface kunt testen. De beheerder kiest welke aan staan."
+    },
+    "unreachable": "De opdrachten hieronder zijn gemaakt met het adres van deze pagina, {origin}. BitGauge kan pas nagaan welke clients de beheerder heeft ingeschakeld en hoe de server heet als de server antwoordt.",
+    "layers": {
+      "off": "Uit",
+      "notConfirmed": "Niet bevestigd",
+      "offTitle": "Niet ingeschakeld op deze server — de beheerder kan dit inschakelen.",
+      "openspeedtest": {
+        "name": "OpenSpeedTest™-webinterface",
+        "tag": "Webinterface",
+        "desc": "Open je eigen zelfgehoste OpenSpeedTest-interface en laat die met de parameter Host naar deze server wijzen.",
+        "offWhat": "De endpoints van het OpenSpeedTest-protocol staan uit, dus een OpenSpeedTest-interface kan deze server niet testen.",
+        "note": "De resultatenlink in de OpenSpeedTest-interface maakt contact met OpenSpeedTest, niet met deze server."
+      },
+      "librespeed": {
+        "name": "librespeed-cli",
+        "tag": "CLI",
+        "desc": "Sla deze server op in een lokale lijst en voer de CLI daarmee uit.",
+        "offWhat": "De endpoints van het LibreSpeed-protocol staan uit, dus librespeed-cli kan deze server niet testen."
+      },
+      "networkquality": {
+        "name": "macOS networkQuality",
+        "tag": "macOS 12+",
+        "desc": "Het ingebouwde hulpmiddel van Apple meldt doorvoer en responsiviteit (RPM). Laat het naar de configuratie van deze server wijzen.",
+        "offWhat": "De networkQuality-configuratie wordt niet aangeboden, dus networkQuality -C kan deze server niet gebruiken.",
+        "https": "Deze pagina wordt niet via HTTPS aangeboden. networkQuality heeft HTTPS via de reverse proxy nodig (of server.public_url), dus de getoonde URL is mogelijk niet de juiste.",
+        "note": "networkQuality heeft TLS 1.3 en HTTP/2 op de reverse proxy nodig. Via HTTP/1.1 of onversleutelde HTTP werkt het niet."
+      }
+    },
+    "snippets": {
+      "ostUrl": {
+        "copy": "OpenSpeedTest-URL kopiëren"
+      },
+      "serverList": {
+        "caption": "bitgauge.json",
+        "copy": "bitgauge.json kopiëren"
+      },
+      "localJson": {
+        "copy": "librespeed-cli-opdracht kopiëren"
+      },
+      "serverJson": {
+        "caption": "Of laat de CLI de lijst van deze server ophalen",
+        "copy": "librespeed-cli-opdracht met URL van de serverlijst kopiëren"
+      },
+      "nqConfig": {
+        "copy": "networkQuality-opdracht kopiëren"
+      },
+      "nqVerbose": {
+        "caption": "Uitgebreid",
+        "copy": "Uitgebreide networkQuality-opdracht kopiëren"
+      }
+    },
+    "snippet": {
+      "copied": "Gekopieerd",
+      "copyFailed": "Kopiëren is niet gelukt; selecteer de tekst en kopieer die handmatig."
+    },
+    "facts": {
+      "version": "Versie",
+      "build": "{version} · {commit} · {date}",
+      "license": "Licentie",
+      "licenseValue": "GPL-3.0-or-later",
+      "serverName": "Servernaam",
+      "unknown": "—",
+      "versionUnreachable": "— · server onbereikbaar"
+    },
+    "source": "Broncoderepository",
+    "licenseFile": "LICENSE-bestand in de repository",
+    "methodology": {
+      "title": "Hoe er wordt gemeten",
+      "summary": "Download en upload lopen over een of meer HTTP-streams; het opwarmen wordt weggelaten voordat de snelheid wordt berekend. De latentie wordt in rust gemeten via WebSocket (HTTP als dat niet beschikbaar is) en daarna opnieuw onder belasting — de toename bepaalt het bufferbloat-cijfer. De kwaliteitsbeoordelingen voor streaming, gaming en videobellen worden van die waarden afgeleid.",
+      "link": "Methodologie in de BitGauge-documentatie"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "body": "Geen accounts, geen tracking, geen advertenties. De server bewaart geen resultaten — de geschiedenis staat alleen in je browser."
+    }
+  }
+}

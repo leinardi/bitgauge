@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Aller au contenu principal",
+    "notifications": "Notifications",
+    "lessThan": "moins de {value}",
+    "live": {
+      "phase": {
+        "info": "Connexion au serveur",
+        "idle": "Mesure de la latence au repos",
+        "download": "Mesure du téléchargement",
+        "upload": "Mesure de l’envoi",
+        "continuousDownload": "Téléchargement continu en cours.",
+        "continuousUpload": "Envoi continu en cours."
+      },
+      "rate": {
+        "download": "Téléchargement, {rate}",
+        "upload": "Envoi émis, {rate}"
+      },
+      "headline": {
+        "download": "Résultat du téléchargement : {rate}",
+        "upload": "Résultat de l’envoi : {rate}"
+      },
+      "stoppedNothing": "Test arrêté ; rien n’a été mesuré.",
+      "noHeadline": {
+        "download": "Téléchargement terminé sans valeur",
+        "upload": "Envoi terminé sans valeur"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Test terminé.",
+        "partial": "Résultat partiel : le test a été arrêté prématurément.",
+        "error": "Échec du test. Les phases terminées avant l’erreur sont conservées."
+      },
+      "download": {
+        "measured": "Téléchargement {rate}.",
+        "qualified": "Téléchargement {rate}, {qualifiers}.",
+        "insufficient": "Téléchargement : données insuffisantes.",
+        "skipped": "Téléchargement ignoré.",
+        "error": "Échec du téléchargement."
+      },
+      "upload": {
+        "measured": "Envoi {rate}.",
+        "qualified": "Envoi {rate}, {qualifiers}.",
+        "insufficient": "Envoi : données insuffisantes.",
+        "skipped": "Envoi ignoré.",
+        "error": "Échec de l’envoi."
+      },
+      "continuous": {
+        "download": "Téléchargement : moyenne {rate}, minimum {min} et maximum {max} sur toute l’exécution",
+        "downloadPeak": "Téléchargement : moyenne {rate}, minimum {min} et maximum {max} sur toute l’exécution, pic {peak} p90, dernière heure",
+        "upload": "Envoi : moyenne {rate}, minimum {min} et maximum {max} sur toute l’exécution",
+        "uploadPeak": "Envoi : moyenne {rate}, minimum {min} et maximum {max} sur toute l’exécution, pic {peak} p90, dernière heure",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Téléchargement non exécuté.",
+        "uploadNotRun": "Envoi non exécuté."
+      },
+      "partial": "partiel, arrêté prématurément",
+      "lowConfidence": "confiance faible : {reasons}",
+      "idle": "Latence au repos {median}.",
+      "idleJitter": "Latence au repos {median}, gigue {jitter}.",
+      "idleUnavailable": "Latence au repos indisponible.",
+      "grade": "Note de bufferbloat {grade}, {words}, plus {increase} en charge.",
+      "notGraded": "Bufferbloat non noté : {reason}.",
+      "notGradedReasons": {
+        "noIdle": "pas de latence au repos",
+        "noLoaded": "pas de latence en charge",
+        "noGradable": "aucun sens évaluable",
+        "incomplete": "test incomplet"
+      },
+      "grades": {
+        "aPlus": "bufferbloat minime",
+        "a": "bufferbloat faible",
+        "b": "bufferbloat léger",
+        "c": "bufferbloat modéré",
+        "d": "bufferbloat élevé",
+        "f": "bufferbloat sévère"
+      },
+      "responsiveness": "Réactivité HTTP en charge, partage de connexion non vérifiable, via {protocol} : {directions}.",
+      "responsivenessNotReported": "Réactivité HTTP en charge, partage de connexion non vérifiable, via un protocole non indiqué : {directions}.",
+      "rpm": {
+        "pair": "{first} ; {second}",
+        "download": "téléchargement {state}",
+        "upload": "envoi {state}",
+        "measured": "{rpm} allers-retours par minute, mesurée",
+        "uncertain": "{rpm} allers-retours par minute, incertaine",
+        "needsH2": "indisponible, nécessite HTTP/2 ou HTTP/3 sur le proxy inverse",
+        "treatedH1": "indisponible, protocole non indiqué — traité comme HTTP/1.1",
+        "insufficient": "indisponible, pas assez de mesures"
+      },
+      "quality": "Scores de qualité, une limite supérieure puisque la perte de paquets n’est pas mesurée : {experiences}.",
+      "qualityBasis": "Scores de qualité, {basis}, une limite supérieure puisque la perte de paquets n’est pas mesurée : {experiences}.",
+      "experience": "{name} {value}",
+      "experiences": {
+        "streaming": "streaming",
+        "gaming": "jeu",
+        "rtc": "appels vidéo"
+      },
+      "bands": {
+        "great": "excellent",
+        "good": "bon",
+        "average": "moyen",
+        "poor": "médiocre",
+        "bad": "mauvais"
+      },
+      "data": "Données utilisées : {data}.",
+      "notices": "Avis : {titles}. | Avis : {titles}."
+    }
+  }
+}

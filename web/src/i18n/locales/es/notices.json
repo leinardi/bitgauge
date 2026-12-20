@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "Prueba ampliada",
+      "download": "La descarga no tenía una ventana estable al llegar a su duración mínima, así que se ha ampliado hasta su máximo.",
+      "upload": "La subida no tenía una ventana estable al llegar a su duración mínima, así que se ha ampliado hasta su máximo.",
+      "both": "Ni la descarga ni la subida tenían una ventana estable al llegar a su duración mínima, así que ambas se han ampliado hasta su máximo."
+    },
+    "lowConfidence": {
+      "title": "Confianza baja",
+      "download": "Descarga: {reasons}.",
+      "upload": "Subida: {reasons}."
+    },
+    "dataCapReached": {
+      "title": "Límite de datos alcanzado",
+      "download": "La descarga se ha detenido al llegar al límite de datos; se conserva lo medido hasta entonces.",
+      "upload": "La subida se ha detenido al llegar al límite de datos; se conserva lo medido hasta entonces."
+    },
+    "dataUsed": {
+      "title": "Datos usados: {data}",
+      "body": "Esta ejecución ha superado {data}. El próximo aviso aparecerá al llegar a {next}.",
+      "passed": "Esta ejecución ha superado {data}."
+    },
+    "streamLimit": {
+      "title": "Límite de flujos del servidor: {n} flujo | Límite de flujos del servidor: {n} flujos",
+      "download": "El servidor ha rechazado más flujos paralelos, así que la descarga se ha ejecutado con {n} como máximo.",
+      "upload": "El servidor ha rechazado más flujos paralelos, así que la subida se ha ejecutado con {n} como máximo."
+    },
+    "rateLimited": {
+      "title": "Límite de solicitudes del servidor",
+      "titleTableFull": "Servidor ocupado",
+      "rate": {
+        "download": "El límite de solicitudes del servidor ha rechazado algunas solicitudes de descarga. La descarga ha esperado el tiempo que indicaba el servidor y ha continuado, así que su cifra puede estar por debajo de lo que admite el enlace.",
+        "upload": "El límite de solicitudes del servidor ha rechazado algunas solicitudes de subida. La subida ha esperado el tiempo que indicaba el servidor y ha continuado, así que su cifra puede estar por debajo de lo que admite el enlace."
+      },
+      "tableFull": {
+        "download": "El servidor atendía a demasiados clientes y ha rechazado algunas solicitudes de descarga. La descarga ha esperado el tiempo que indicaba el servidor y ha continuado, así que su cifra puede estar por debajo de lo que admite el enlace.",
+        "upload": "El servidor atendía a demasiados clientes y ha rechazado algunas solicitudes de subida. La subida ha esperado el tiempo que indicaba el servidor y ha continuado, así que su cifra puede estar por debajo de lo que admite el enlace."
+      },
+      "notRetried": {
+        "download": "Se han rechazado algunas solicitudes de descarga. La descarga no las ha reintentado antes de que terminara la fase.",
+        "upload": "Se han rechazado algunas solicitudes de subida. La subida no las ha reintentado antes de que terminara la fase."
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "Una solicitud fallida ha interrumpido la subida antes de tener una ventana estable confirmada lo bastante larga para dar una cifra.",
+      "title": "{direction}: datos insuficientes",
+      "directions": {
+        "download": "Descarga",
+        "upload": "Subida"
+      },
+      "download": "La descarga no ha tenido una ventana estable confirmada lo bastante larga para dar una cifra.",
+      "upload": "La subida no ha tenido una ventana estable confirmada lo bastante larga para dar una cifra.",
+      "downloadMax": "La descarga ha llegado a su máximo de {max} sin una ventana estable confirmada lo bastante larga para dar una cifra.",
+      "uploadMax": "La subida ha llegado a su máximo de {max} sin una ventana estable confirmada lo bastante larga para dar una cifra.",
+      "downloadCap": "La descarga se ha detenido al llegar al límite de datos antes de tener una ventana estable confirmada lo bastante larga para dar una cifra.",
+      "uploadCap": "La subida se ha detenido al llegar al límite de datos antes de tener una ventana estable confirmada lo bastante larga para dar una cifra.",
+      "used": "{data} usados.",
+      "offer": {
+        "standard": "El perfil Estándar permite hasta 20 s de descarga y 25 s de subida.",
+        "extended": "El perfil Ampliado permite hasta 40 s por sentido."
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "Parámetro de URL ignorado",
+      "body": "{parameter}={value} ignorado; valores permitidos: {allowed}. {stays}; los demás parámetros del enlace se han aplicado.",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "1 MiB o más, 0 o none",
+        "label": "64 caracteres como máximo"
+      },
+      "stays": {
+        "run": "La prueba espera a que la inicies",
+        "test": "Las fases siguen siendo {value}",
+        "preset": "El perfil sigue siendo {value}",
+        "duration": "Las duraciones siguen siendo las del perfil",
+        "durations": "Las duraciones siguen siendo {range}",
+        "durationsSplit": "Las duraciones siguen siendo {download} de descarga y {upload} de subida",
+        "runLength": "La duración fijada sigue siendo {value}",
+        "noRunLength": "La ejecución no tiene una duración fijada",
+        "direction": "El sentido es {value}",
+        "streams": "El ajuste de flujos sigue siendo {value}",
+        "cap": "El límite de datos sigue siendo {value}",
+        "units": "Las unidades siguen siendo {value}",
+        "lang": "El idioma sigue siendo {value}",
+        "theme": "El tema sigue siendo {value}",
+        "label": "La etiqueta sigue siendo la sugerida",
+        "labelStored": "La etiqueta sigue siendo «{value}»",
+        "default": "El ajuste conserva su valor predeterminado"
+      },
+      "phases": {
+        "idle": "latencia en reposo",
+        "download": "descarga",
+        "upload": "subida"
+      },
+      "presets": {
+        "quick": "Rápido",
+        "standard": "Estándar",
+        "extended": "Ampliado",
+        "continuous": "Continuo"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      },
+      "streams": {
+        "auto": "Automático",
+        "single": "Único"
+      },
+      "themes": {
+        "system": "Sistema",
+        "light": "Claro",
+        "dark": "Oscuro"
+      },
+      "none": "ninguno"
+    },
+    "stoppedEarly": {
+      "title": "Prueba cancelada durante la {phase}",
+      "partialUpload": "Parcial: detenida antes de tiempo · subida basada en una ventana estable de {covered}",
+      "phases": {
+        "idle": "latencia",
+        "download": "descarga",
+        "upload": "subida"
+      },
+      "completed": "Completado: {phases}.",
+      "notRun": "No ejecutado: {phases}.",
+      "noProbe": "El WebSocket se ha cerrado y su reapertura nunca ha recibido respuesta, así que no se ha podido enviar ninguna sonda de latencia durante la {phase}.",
+      "downloadNone": "La descarga se ha detenido antes de una ventana estable de 3 s, así que no tiene valor.",
+      "downloadPartial": "La descarga tiene una ventana estable de {covered}, suficiente para un valor parcial.",
+      "uploadNone": "La subida se ha detenido a los {at}, antes de una ventana estable confirmada de 3 s, así que no tiene valor.",
+      "uploadNoneWarmup": "La subida se ha detenido a los {at}, antes de una ventana estable confirmada de 3 s (aún en calentamiento), así que no tiene valor.",
+      "uploadNoneUntimed": "La subida se ha detenido antes de una ventana estable confirmada de 3 s, así que no tiene valor.",
+      "uploadNoneWarmupUntimed": "La subida se ha detenido antes de una ventana estable confirmada de 3 s (aún en calentamiento), así que no tiene valor.",
+      "uploadPartial": "La subida se ha detenido a los {at}; las solicitudes en curso se han cancelado y {n} solicitud confirmada hasta los {end} da el valor parcial. | La subida se ha detenido a los {at}; las solicitudes en curso se han cancelado y las {n} solicitudes confirmadas hasta los {end} dan el valor parcial.",
+      "uploadPartialUntimed": "La subida se ha detenido; las solicitudes en curso se han cancelado y {n} solicitud confirmada da el valor parcial. | La subida se ha detenido; las solicitudes en curso se han cancelado y las {n} solicitudes confirmadas dan el valor parcial.",
+      "latency": "Detenida tras {pings} de {count} pings. El primero es una muestra de calentamiento, así que la latencia en reposo y el jitter proceden de los {other} restantes.",
+      "latencyNotRun": "Detenida tras {pings} de {count} pings. El primero es una muestra de calentamiento, así que la latencia en reposo y el jitter proceden de los {other} restantes; no ejecutado: {phases}."
+    },
+    "serverRestarted": {
+      "title": "Servidor reiniciado",
+      "body": "El servidor se ha reiniciado durante la prueba, así que la fase en curso no da ningún resultado."
+    },
+    "serverUnreachable": {
+      "title": "Servidor inaccesible",
+      "body": "El servidor ha dejado de responder durante la prueba."
+    },
+    "proxyBufferingSuspected": {
+      "title": "Posible almacenamiento en búfer de la subida",
+      "body": "Las solicitudes de subida han terminado mucho después de que el servidor las leyera, lo que indica que un proxy o el navegador almacena en búfer el cuerpo de las solicitudes."
+    },
+    "browserUploadLimit": {
+      "title": "{browser} puede limitar la subida",
+      "body": "En enlaces rápidos, la propia ruta de subida de {browser}, y no la red, puede limitar la cifra de subida; la medición es la del servidor y es válida. Compárala con otro navegador en este dispositivo para distinguir ambos casos."
+    },
+    "uploadInterrupted": {
+      "noNumber": "Una solicitud fallida ha terminado la subida antes de que pudiera dar una cifra. Con HTTP/2 en el proxy inverso, las subidas toleran los fallos transitorios.",
+      "title": "Subida interrumpida por una solicitud fallida",
+      "body": "Con HTTP/1.1, una solicitud fallida termina la subida, así que su cifra abarca la ventana hasta el fallo. Con HTTP/2 en el proxy, las subidas toleran los fallos transitorios."
+    },
+    "responseCompressionDetected": {
+      "title": "Compresión de respuestas detectada",
+      "body": "Algo en la ruta ha comprimido los datos de prueba, así que las cifras de descarga pueden no reflejar el enlace."
+    },
+    "overheadCompensation": {
+      "title": "Compensación de sobrecarga +{percent}",
+      "body": "Las velocidades incluyen un +{percent} por la sobrecarga del protocolo."
+    },
+    "timerThrottlingDetected": {
+      "title": "Ralentización de temporizadores detectada",
+      "body": "El navegador ha retrasado los temporizadores de la prueba con la página visible, por ejemplo en un modo de ahorro de energía. Mantén la pantalla encendida durante las pruebas."
+    },
+    "pageHidden": {
+      "title": "La página ha estado oculta durante la prueba",
+      "body": "El navegador ha seguido ejecutando la prueba con la página oculta."
+    },
+    "networkChanged": {
+      "title": "La red ha cambiado",
+      "body": "La red ha cambiado durante la prueba; se conservan las fases completadas."
+    },
+    "websocketReopened": {
+      "title": "WebSocket reabierto",
+      "body": "La conexión de latencia se ha cerrado durante la prueba y se ha vuelto a abrir."
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket no disponible: latencia por HTTP como alternativa",
+      "body": "El servidor o un proxy inverso no ha aceptado un WebSocket, así que la latencia se mide con solicitudes HTTP. Puede que otras pestañas en esta dirección estén usando las 4 conexiones WebSocket del servidor.",
+      "closed": "El WebSocket se ha cerrado tras la latencia en reposo, así que la latencia bajo carga se mide con solicitudes HTTP; el cambio respecto al reposo compara las dos rutas."
+    },
+    "probeReservation": {
+      "title": "Reserva de HTTP/1.1 para la sonda activa: {n} flujo | Reserva de HTTP/1.1 para la sonda activa: {n} flujos",
+      "body": "Se mantiene libre una conexión HTTP/1.1 para la sonda de latencia, así que la medición de velocidad usa como máximo {n} flujo. | Se mantiene libre una conexión HTTP/1.1 para la sonda de latencia, así que la medición de velocidad usa como máximo {n} flujos."
+    },
+    "basePathMismatch": {
+      "title": "La ruta base no coincide",
+      "body": "El servidor está configurado para una ruta base distinta de la de esta página."
+    },
+    "actions": {
+      "docs": "Guía de despliegue",
+      "retry": "Reintentar",
+      "tryPreset": "Probar {preset}",
+      "browserLimits": "Límites conocidos de los navegadores",
+      "dismiss": "Descartar"
+    }
+  }
+}

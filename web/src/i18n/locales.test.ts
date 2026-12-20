@@ -29,6 +29,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { EngineErrorCode, NoticeCode, PhaseName } from '@/engine/messages'
 import { createAppI18n, loadLocaleMessages, SUPPORTED_LOCALES } from '@/i18n'
 import { pluralForms, pluralRules } from '@/i18n/plurals'
+import { unitLabels } from '@/lib/units'
 
 const files = import.meta.glob<Record<string, object>>('/src/i18n/locales/en/*.json', { import: 'default', eager: true })
 
@@ -69,9 +70,9 @@ function placeholders(message: string): string[] {
 
 // Plural forms that leave a placeholder out on purpose. Only a form that takes a single number may
 // leave its count out: never the first one of Russian or Ukrainian, which also takes 21.
-const OMITTED: readonly { locale: string; key: string; form: number; placeholder: string }[] = [
-  { locale: 'en', key: 'history.deleted.title', form: 0, placeholder: 'n' },
-  { locale: 'it', key: 'history.deleted.title', form: 0, placeholder: 'n' },
+const OMITTED: readonly { locales: readonly string[]; key: string; form: number; placeholder: string }[] = [
+  // Never worded for 0, which the first form also takes in French and Brazilian Portuguese.
+  { locales: ['en', 'de', 'es', 'fr', 'it', 'nl'], key: 'history.deleted.title', form: 0, placeholder: 'n' },
 ]
 
 /** The counts up to 200 that take each form of the locale's messages. */
@@ -97,17 +98,26 @@ describe.each(SUPPORTED_LOCALES)('the plurals and placeholders of %s', (locale) 
     for (const key of known) {
       const all = placeholders(messageAt(catalog, key))
       messageAt(messages, key).split('|').forEach((text, form) => {
-        const omitted = OMITTED.filter((entry) => entry.locale === locale && entry.key === key && entry.form === form).map(({ placeholder }) => placeholder)
+        const omitted = OMITTED.filter((entry) => entry.locales.includes(locale) && entry.key === key && entry.form === form).map(({ placeholder }) => placeholder)
         expect([...placeholders(text), ...omitted].sort(), `${key}, form ${form}`).toEqual(all)
       })
     }
   })
 
   it('leaves a count out only of a form for one number', () => {
-    for (const { key, form } of OMITTED.filter((entry) => entry.locale === locale && entry.placeholder === 'n')) {
+    for (const { key, form } of OMITTED.filter((entry) => entry.locales.includes(locale) && entry.placeholder === 'n')) {
       expect(countsOfForm(locale, form).filter((n) => n > 0), key).toHaveLength(1)
     }
   })
+})
+
+it.each(SUPPORTED_LOCALES)('abbreviates hours and days in the %s messages as its unit labels do', (locale) => {
+  const messages = catalogOf(locale)
+  const { minutes, hours, days } = unitLabels(locale)
+  for (const runLength of ['settings.values.runLength', 'notices.urlParameterIgnored.runLength']) {
+    expect([`${runLength}.minutes`, `${runLength}.hours`, `${runLength}.days`].map((key) => messageAt(messages, key).replace(/^\{n\}\s*/, ''))).toEqual([minutes, hours, days])
+  }
+  expect([messageAt(messages, 'test.chart.hours'), messageAt(messages, 'test.chart.days')].map((text) => text.replace(/^\{n\}\s*/, ''))).toEqual([hours, days])
 })
 
 describe.each(TRANSLATED)('the %s catalog', (locale) => {

@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "de testinstellingen zijn niet geldig",
+    "requests-failed": "3 verzoeken op rij zijn mislukt",
+    "rate-limited": "{server} weigerde een verzoek vanwege de verzoeklimiet tijdens de {phase}; de test is gestopt na 3 opeenvolgende mislukte verzoeken.",
+    "server-busy": "{server} was bezet en weigerde een verzoek tijdens de {phase}; de test is gestopt na 3 opeenvolgende mislukte verzoeken.",
+    "network-changed": "het netwerk is gewijzigd",
+    "server-restarted": "de server is herstart",
+    "server-unreachable": "de server antwoordt niet meer"
+  }
+}

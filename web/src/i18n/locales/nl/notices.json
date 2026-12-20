@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "Test verlengd",
+      "download": "De download had bij de minimale duur geen stabiel venster en mocht daarom langer duren, tot ten hoogste de maximale duur.",
+      "upload": "De upload had bij de minimale duur geen stabiel venster en mocht daarom langer duren, tot ten hoogste de maximale duur.",
+      "both": "De download en de upload hadden bij hun minimale duur geen stabiel venster en mochten daarom allebei langer duren, tot ten hoogste hun maximale duur."
+    },
+    "lowConfidence": {
+      "title": "Weinig betrouwbaar",
+      "download": "Download: {reasons}.",
+      "upload": "Upload: {reasons}."
+    },
+    "dataCapReached": {
+      "title": "Datalimiet bereikt",
+      "download": "De download is gestopt bij de datalimiet; wat tot dan toe is gemeten, blijft bewaard.",
+      "upload": "De upload is gestopt bij de datalimiet; wat tot dan toe is gemeten, blijft bewaard."
+    },
+    "dataUsed": {
+      "title": "Dataverbruik: {data}",
+      "body": "Deze run heeft {data} overschreden. De volgende melding verschijnt bij {next}.",
+      "passed": "Deze run heeft {data} overschreden."
+    },
+    "streamLimit": {
+      "title": "Streamlimiet van de server — {n} stream | Streamlimiet van de server — {n} streams",
+      "download": "De server weigerde meer parallelle streams, dus de download gebruikte er maximaal {n}.",
+      "upload": "De server weigerde meer parallelle streams, dus de upload gebruikte er maximaal {n}."
+    },
+    "rateLimited": {
+      "title": "Verzoeklimiet van de server",
+      "titleTableFull": "Server bezet",
+      "rate": {
+        "download": "De verzoeklimiet van de server weigerde enkele downloadverzoeken. De download wachtte zoals de server vroeg en ging daarna verder, dus de waarde kan lager zijn dan wat de verbinding aankan.",
+        "upload": "De verzoeklimiet van de server weigerde enkele uploadverzoeken. De upload wachtte zoals de server vroeg en ging daarna verder, dus de waarde kan lager zijn dan wat de verbinding aankan."
+      },
+      "tableFull": {
+        "download": "De server hield te veel clients bij en weigerde enkele downloadverzoeken. De download wachtte zoals de server vroeg en ging daarna verder, dus de waarde kan lager zijn dan wat de verbinding aankan.",
+        "upload": "De server hield te veel clients bij en weigerde enkele uploadverzoeken. De upload wachtte zoals de server vroeg en ging daarna verder, dus de waarde kan lager zijn dan wat de verbinding aankan."
+      },
+      "notRetried": {
+        "download": "Enkele downloadverzoeken zijn geweigerd. De download heeft ze niet opnieuw geprobeerd voordat de fase eindigde.",
+        "upload": "Enkele uploadverzoeken zijn geweigerd. De upload heeft ze niet opnieuw geprobeerd voordat de fase eindigde."
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "De upload is door een mislukt verzoek onderbroken voordat er een bevestigd stabiel venster was dat lang genoeg was voor een waarde.",
+      "title": "{direction}: onvoldoende gegevens",
+      "directions": {
+        "download": "Download",
+        "upload": "Upload"
+      },
+      "download": "De download had geen bevestigd stabiel venster dat lang genoeg was voor een waarde.",
+      "upload": "De upload had geen bevestigd stabiel venster dat lang genoeg was voor een waarde.",
+      "downloadMax": "De download bereikte zijn maximum van {max} zonder bevestigd stabiel venster dat lang genoeg was voor een waarde.",
+      "uploadMax": "De upload bereikte zijn maximum van {max} zonder bevestigd stabiel venster dat lang genoeg was voor een waarde.",
+      "downloadCap": "De download is bij de datalimiet gestopt voordat er een bevestigd stabiel venster was dat lang genoeg was voor een waarde.",
+      "uploadCap": "De upload is bij de datalimiet gestopt voordat er een bevestigd stabiel venster was dat lang genoeg was voor een waarde.",
+      "used": "{data} verbruikt.",
+      "offer": {
+        "standard": "Het profiel Standaard staat tot 20 s toe voor de download en 25 s voor de upload.",
+        "extended": "Het profiel Uitgebreid staat tot 40 s per richting toe."
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "URL-parameter genegeerd",
+      "body": "{parameter}={value} genegeerd, toegestaan: {allowed}. {stays}; de andere parameters uit de link zijn toegepast.",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "1 MiB of meer, 0 of none",
+        "label": "maximaal 64 tekens"
+      },
+      "stays": {
+        "run": "De test wacht tot je hem start",
+        "test": "De fasen blijven {value}",
+        "preset": "Het profiel blijft {value}",
+        "duration": "De duur blijft die van het profiel",
+        "durations": "De duur blijft {range}",
+        "durationsSplit": "De duur blijft {download} voor de download en {upload} voor de upload",
+        "runLength": "De looptijd blijft {value}",
+        "noRunLength": "De run heeft geen looptijd",
+        "direction": "De richting is {value}",
+        "streams": "Streams blijven op {value}",
+        "cap": "De datalimiet blijft {value}",
+        "units": "De eenheden blijven {value}",
+        "lang": "De taal blijft {value}",
+        "theme": "Het thema blijft {value}",
+        "label": "Het voorgestelde label blijft staan",
+        "labelStored": "Het label blijft ‘{value}’",
+        "default": "De instelling houdt haar standaardwaarde"
+      },
+      "phases": {
+        "idle": "latentie in rust",
+        "download": "download",
+        "upload": "upload"
+      },
+      "presets": {
+        "quick": "Snel",
+        "standard": "Standaard",
+        "extended": "Uitgebreid",
+        "continuous": "Continu"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} u",
+        "days": "{n} d"
+      },
+      "streams": {
+        "auto": "Automatisch",
+        "single": "Eén stream"
+      },
+      "themes": {
+        "system": "Systeem",
+        "light": "Licht",
+        "dark": "Donker"
+      },
+      "none": "uitgeschakeld"
+    },
+    "stoppedEarly": {
+      "title": "Test geannuleerd tijdens de {phase}",
+      "partialUpload": "Gedeeltelijk — vroegtijdig gestopt · upload op basis van een stabiel venster van {covered}",
+      "phases": {
+        "idle": "latentiemeting",
+        "download": "download",
+        "upload": "upload"
+      },
+      "completed": "Voltooid: {phases}.",
+      "notRun": "Niet uitgevoerd: {phases}.",
+      "noProbe": "De WebSocket is gesloten en het opnieuw openen is nooit beantwoord, dus er kon tijdens de {phase} geen latentiemeting worden verzonden.",
+      "downloadNone": "De download is gestopt vóór een stabiel venster van 3 s en heeft daarom geen waarde.",
+      "downloadPartial": "De download heeft een stabiel venster van {covered}, genoeg voor een gedeeltelijke waarde.",
+      "uploadNone": "De upload is gestopt bij {at}, vóór een bevestigd stabiel venster van 3 s, en heeft daarom geen waarde.",
+      "uploadNoneWarmup": "De upload is gestopt bij {at}, vóór een bevestigd stabiel venster van 3 s (nog aan het opwarmen), en heeft daarom geen waarde.",
+      "uploadNoneUntimed": "De upload is gestopt vóór een bevestigd stabiel venster van 3 s en heeft daarom geen waarde.",
+      "uploadNoneWarmupUntimed": "De upload is gestopt vóór een bevestigd stabiel venster van 3 s (nog aan het opwarmen) en heeft daarom geen waarde.",
+      "uploadPartial": "De upload is gestopt bij {at}; lopende verzoeken zijn afgebroken en {n} verzoek dat vóór {end} is bevestigd, geeft de gedeeltelijke waarde. | De upload is gestopt bij {at}; lopende verzoeken zijn afgebroken en de {n} verzoeken die vóór {end} zijn bevestigd, geven de gedeeltelijke waarde.",
+      "uploadPartialUntimed": "De upload is gestopt; lopende verzoeken zijn afgebroken en {n} bevestigd verzoek geeft de gedeeltelijke waarde. | De upload is gestopt; lopende verzoeken zijn afgebroken en de {n} bevestigde verzoeken geven de gedeeltelijke waarde.",
+      "latency": "Gestopt na {pings} van {count} pings. De eerste is een opwarmmeting, dus de latentie in rust en de jitter komen van de overige {other}.",
+      "latencyNotRun": "Gestopt na {pings} van {count} pings. De eerste is een opwarmmeting, dus de latentie in rust en de jitter komen van de overige {other}; niet uitgevoerd: {phases}."
+    },
+    "serverRestarted": {
+      "title": "Server herstart",
+      "body": "De server is tijdens de test herstart, dus de fase die bezig was meldt niets."
+    },
+    "serverUnreachable": {
+      "title": "Server onbereikbaar",
+      "body": "De server antwoordde tijdens de test niet meer."
+    },
+    "proxyBufferingSuspected": {
+      "title": "Buffering van de upload vermoed",
+      "body": "Uploadverzoeken eindigden veel later dan de server ze las, wat erop wijst dat een proxy of de browser de inhoud van verzoeken buffert."
+    },
+    "browserUploadLimit": {
+      "title": "{browser} beperkt mogelijk de upload",
+      "body": "Op snelle verbindingen kan het uploadpad van {browser} zelf, en niet het netwerk, de uploadwaarde begrenzen; de meting is die van de server en blijft geldig. Vergelijk met een andere browser op dit apparaat om de twee te onderscheiden."
+    },
+    "uploadInterrupted": {
+      "noNumber": "Een mislukt verzoek beëindigde de upload voordat die een waarde kon melden. Met HTTP/2 op de reverse proxy overleven uploads tijdelijke fouten.",
+      "title": "Upload onderbroken door een mislukt verzoek",
+      "body": "Via HTTP/1.1 beëindigt één mislukt verzoek de upload, dus de waarde beslaat het venster tot aan de fout. Met HTTP/2 op de proxy overleven uploads tijdelijke fouten."
+    },
+    "responseCompressionDetected": {
+      "title": "Compressie van antwoorden gedetecteerd",
+      "body": "Iets op het pad heeft de testgegevens gecomprimeerd, dus de downloadwaarden geven de verbinding mogelijk niet goed weer."
+    },
+    "overheadCompensation": {
+      "title": "Overheadcompensatie +{percent}",
+      "body": "De snelheden bevatten een toeslag van +{percent} voor protocoloverhead."
+    },
+    "timerThrottlingDetected": {
+      "title": "Vertraging van timers gedetecteerd",
+      "body": "De browser vertraagde de timers van de test terwijl de pagina zichtbaar was, bijvoorbeeld in een energiebesparende modus. Houd het scherm aan tijdens tests."
+    },
+    "pageHidden": {
+      "title": "Pagina was verborgen tijdens de test",
+      "body": "De browser liet de test doorlopen terwijl de pagina verborgen was."
+    },
+    "networkChanged": {
+      "title": "Netwerk gewijzigd",
+      "body": "Het netwerk is tijdens de test gewijzigd; de voltooide fasen blijven bewaard."
+    },
+    "websocketReopened": {
+      "title": "WebSocket opnieuw geopend",
+      "body": "De latentieverbinding is tijdens de test gesloten en opnieuw geopend."
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket niet beschikbaar — latentie via HTTP als alternatief",
+      "body": "De server of een reverse proxy accepteerde geen WebSocket, dus de latentie wordt met HTTP-verzoeken gemeten. Mogelijk gebruiken andere tabbladen op dit adres de 4 WebSocket-verbindingen van de server.",
+      "closed": "De WebSocket is na de latentie in rust gesloten, dus de latentie onder belasting wordt met HTTP-verzoeken gemeten; de verandering ten opzichte van rust vergelijkt de twee paden."
+    },
+    "probeReservation": {
+      "title": "HTTP/1.1-reservering voor metingen actief — {n} stream | HTTP/1.1-reservering voor metingen actief — {n} streams",
+      "body": "Eén HTTP/1.1-verbinding blijft vrij voor de latentiemeting, dus de doorvoer gebruikt maximaal {n} stream. | Eén HTTP/1.1-verbinding blijft vrij voor de latentiemeting, dus de doorvoer gebruikt maximaal {n} streams."
+    },
+    "basePathMismatch": {
+      "title": "Basispad komt niet overeen",
+      "body": "De server is ingesteld voor een ander basispad dan deze pagina."
+    },
+    "actions": {
+      "docs": "Installatiehandleiding",
+      "retry": "Opnieuw proberen",
+      "tryPreset": "Probeer {preset}",
+      "browserLimits": "Bekende browserbeperkingen",
+      "dismiss": "Sluiten"
+    }
+  }
+}

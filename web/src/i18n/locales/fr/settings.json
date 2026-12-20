@@ -1,0 +1,224 @@
+{
+  "settings": {
+    "title": "Paramètres",
+    "saved": "Enregistré",
+    "notSaved": "{n} valeur non enregistrée | {n} valeurs non enregistrées",
+    "storageRefused": "Ce navigateur n’a pas enregistré la modification ; elle s’applique jusqu’à la fermeture de la page.",
+    "intro": "Les modifications sont enregistrées automatiquement dans ce navigateur et s’appliquent au prochain test.",
+    "changedMark": "modifié",
+    "fromLink": "du lien",
+    "custom": "personnalisé",
+    "loading": "Chargement des valeurs par défaut du serveur…",
+    "preset": {
+      "title": "Profil de test",
+      "default": "Par défaut",
+      "names": {
+        "quick": "Rapide",
+        "standard": "Standard",
+        "extended": "Étendu",
+        "continuous": "Continu"
+      },
+      "streamsAuto": "Flux automatiques",
+      "streamsFixed": "{n} flux fixe | {n} flux fixes",
+      "same": "{range} par sens",
+      "split": "{download} en téléchargement, {upload} en envoi",
+      "pings": "{n} ping | {n} pings",
+      "line": "{streams} · {durations} · {pings}",
+      "continuous": "{streams}, montée en charge Standard · un sens jusqu’à l’arrêt · {pings}"
+    },
+    "phases": {
+      "title": "Phases",
+      "idle": "Latence",
+      "download": "Téléchargement",
+      "upload": "Envoi",
+      "order": "Ordre",
+      "orderLabel": "Ordre des phases",
+      "downloadFirst": "Téléchargement d’abord",
+      "uploadFirst": "Envoi d’abord",
+      "help": "La latence au repos est mesurée en premier. Désactivez une phase pour tester les autres ; au moins une reste active.",
+      "helpContinuous": "Le test continu ne mesure que le sens choisi ci-dessus. La latence au repos passe en premier si elle est activée."
+    },
+    "continuous": {
+      "direction": "Sens",
+      "directionCaption": "Le test continu mesure un sens jusqu’à ce que vous l’arrêtiez.",
+      "directionLabel": "Sens du test continu",
+      "runLength": "Durée fixée",
+      "runLengthCaption": "Facultatif. Aucune par défaut. Un nombre entier de minutes, d’heures ou de jours, de 1 minute à 7 jours.",
+      "switch": "Arrêter après une durée fixée",
+      "unit": "Unité de la durée fixée : {unit}",
+      "units": {
+        "minutes": "minutes",
+        "hours": "heures",
+        "days": "jours"
+      },
+      "none": "aucune",
+      "noLimit": "Sans limite",
+      "noRunLength": "aucune durée fixée"
+    },
+    "connections": {
+      "title": "Connexions et limites"
+    },
+    "streams": {
+      "title": "Flux parallèles",
+      "caption": "Auto augmente les flux ({ramp}) et s’arrête quand en ajouter n’apporte plus rien. Fixe en utilise de 1 à {max}. Unique montre une seule connexion.",
+      "auto": "Auto",
+      "fixed": "Fixe",
+      "single": "Unique",
+      "count": "Nombre de flux",
+      "countInput": "Flux",
+      "fewer": "Moins de flux",
+      "more": "Plus de flux"
+    },
+    "duration": {
+      "title": "Durée par sens",
+      "caption": "Un sens se termine après le minimum dès que les résultats sont stables, et va jusqu’au maximum sur les liaisons lentes ou irrégulières.",
+      "downloadMin": "Durée minimale du téléchargement en secondes",
+      "downloadMax": "Durée maximale du téléchargement en secondes",
+      "uploadMin": "Durée minimale de l’envoi en secondes",
+      "uploadMax": "Durée maximale de l’envoi en secondes",
+      "to": "–"
+    },
+    "cap": {
+      "title": "Limite de données par test",
+      "caption": "Utile sur les liaisons mobiles à volume limité. Un sens s’arrête plus tôt quand la limite est atteinte, et le résultat est signalé.",
+      "switch": "Limite de données",
+      "input": "Limite de données en Mo"
+    },
+    "display": {
+      "title": "Affichage et comportement"
+    },
+    "units": {
+      "title": "Unités",
+      "bits": "Bits · Mbit/s",
+      "bytes": "Octets · Mo/s"
+    },
+    "theme": {
+      "title": "Thème"
+    },
+    "language": {
+      "title": "Langue",
+      "caption": "Seules les langues fournies sont proposées."
+    },
+    "autoStart": {
+      "title": "Démarrage automatique au chargement de la page",
+      "caption": "Affiche d’abord un compte à rebours pour que vous puissiez annuler. Aussi disponible avec {param}.",
+      "switch": "Démarrage automatique",
+      "countdown": "Secondes du compte à rebours"
+    },
+    "label": {
+      "title": "Libellé du résultat",
+      "caption": "Facultatif, {max} caractères au plus. Préremplit le libellé de chaque résultat dans ce navigateur, comme le paramètre label d’un lien pour un seul chargement de page.",
+      "input": "Libellé du résultat",
+      "placeholder": "p. ex. Wi-Fi cuisine",
+      "noLabel": "sans libellé"
+    },
+    "advanced": {
+      "title": "Avancé",
+      "summary": "Mise en route, pings, surcharge"
+    },
+    "warmup": {
+      "title": "Mise en route",
+      "caption": "Auto met fin à la mise en route dès que le débit se stabilise. Les mesures de la mise en route sont écartées.",
+      "auto": "Auto",
+      "fixed": "Fixe",
+      "input": "Secondes de mise en route"
+    },
+    "pings": {
+      "title": "Nombre de pings",
+      "caption": "Sert à la latence au repos et à la gigue. Valeur du profil : {n}.",
+      "captionServer": "Sert à la latence au repos et à la gigue. Valeur du serveur : {n}.",
+      "input": "Nombre de pings",
+      "suffix": "pings"
+    },
+    "overhead": {
+      "title": "Compensation de surcharge",
+      "caption": "Ajoute la surcharge estimée du protocole au débit mesuré. Affichée à côté de chaque valeur si elle n’est pas de 0 %.",
+      "none": "Aucune · 0 %",
+      "libreSpeed": "Valeur de LibreSpeed · 6 %",
+      "ipv6": "IPv6 · 5,13 %",
+      "alternative": "Alternative · 3,69 %",
+      "alternative2": "Alternative 2 · 8,1 %",
+      "other": "{percent} %"
+    },
+    "share": {
+      "title": "Lien à partager",
+      "caption": "Ouvre BitGauge avec les paramètres qui diffèrent des valeurs par défaut.",
+      "url": "URL à partager",
+      "copy": "Copier le lien",
+      "copied": "Lien copié",
+      "copyFailed": "Impossible de copier le lien ; sélectionnez-le et copiez-le à la main.",
+      "includeRun": "Inclure {param} (démarrage automatique)",
+      "notInLink": "Absents du lien : {names}"
+    },
+    "changed": {
+      "title": "Modifiés par rapport aux valeurs par défaut",
+      "none": "Tout est à sa valeur par défaut.",
+      "default": "par défaut : {value}",
+      "reset": "Réinitialiser {name}",
+      "resetAll": "Tout réinitialiser",
+      "confirmTitle": "Réinitialiser tous les paramètres ?",
+      "confirmBody": "{n} paramètre revient à sa valeur par défaut : {names}. Votre historique de tests n’est pas concerné. | {n} paramètres reviennent à leurs valeurs par défaut : {names}. Votre historique de tests n’est pas concerné.",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "confirm": "Tout réinitialiser"
+    },
+    "names": {
+      "preset": "Profil",
+      "phases": "Phases",
+      "streams": "Flux parallèles",
+      "download": "Durée du téléchargement",
+      "upload": "Durée de l’envoi",
+      "durations": "Durées par sens",
+      "continuousDirection": "Sens du test continu",
+      "runLengthS": "Durée fixée",
+      "dataCapBytes": "Limite de données",
+      "units": "Unités",
+      "theme": "Thème",
+      "lang": "Langue",
+      "label": "Libellé du résultat",
+      "autoStart": "Démarrage automatique",
+      "countdown": "Compte à rebours du démarrage automatique",
+      "warmup": "Mise en route",
+      "pingCount": "Nombre de pings",
+      "overheadCompensationPercent": "Compensation de surcharge"
+    },
+    "values": {
+      "none": "Aucun",
+      "off": "Désactivé",
+      "on": "Activé",
+      "browser": "Langue du navigateur",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre",
+      "bits": "Bits",
+      "bytes": "Octets",
+      "auto": "Auto",
+      "single": "Unique",
+      "fixed": "Fixe · {n}",
+      "seconds": "{n} s",
+      "secondsUnit": "s",
+      "megabytesUnit": "Mo",
+      "range": "{min}–{max} s",
+      "megabytes": "{n} Mo",
+      "autoStart": "{state} · {n} s",
+      "fixedWarmup": "Fixe · {n} s",
+      "overhead": "+{n} %",
+      "download": "Téléchargement",
+      "upload": "Envoi",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} j"
+      }
+    },
+    "errors": {
+      "duration": "Saisissez un nombre entier de secondes, de 5 s à 10 min (600 s).",
+      "minAboveMax": "Ne doit pas dépasser le maximum ({max} s).",
+      "maxBelowMin": "Ne doit pas être inférieur au minimum ({min} s).",
+      "range": "Saisissez un nombre entier de {min} à {max}.",
+      "label": "Utilisez {max} caractères au plus.",
+      "runLength": "La durée fixée doit être comprise entre 1 minute et 7 jours.",
+      "notSaved": "Non enregistré · Échap rétablit {value}."
+    }
+  }
+}

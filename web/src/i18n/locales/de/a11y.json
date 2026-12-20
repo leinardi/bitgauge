@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Zum Hauptinhalt springen",
+    "notifications": "Benachrichtigungen",
+    "lessThan": "weniger als {value}",
+    "live": {
+      "phase": {
+        "info": "Verbindung zum Server wird hergestellt",
+        "idle": "Leerlauflatenz wird gemessen",
+        "download": "Download wird gemessen",
+        "upload": "Upload wird gemessen",
+        "continuousDownload": "Dauertest Download läuft.",
+        "continuousUpload": "Dauertest Upload läuft."
+      },
+      "rate": {
+        "download": "Download, {rate}",
+        "upload": "Upload wird gesendet, {rate}"
+      },
+      "headline": {
+        "download": "Download-Ergebnis: {rate}",
+        "upload": "Upload-Ergebnis: {rate}"
+      },
+      "stoppedNothing": "Test gestoppt; nichts wurde gemessen.",
+      "noHeadline": {
+        "download": "Download ohne Wert beendet",
+        "upload": "Upload ohne Wert beendet"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Test abgeschlossen.",
+        "partial": "Teilergebnis: Der Test wurde vorzeitig gestoppt.",
+        "error": "Test fehlgeschlagen. Die vor dem Fehler abgeschlossenen Phasen bleiben erhalten."
+      },
+      "download": {
+        "measured": "Download {rate}.",
+        "qualified": "Download {rate}, {qualifiers}.",
+        "insufficient": "Download: zu wenig Daten.",
+        "skipped": "Download übersprungen.",
+        "error": "Download fehlgeschlagen."
+      },
+      "upload": {
+        "measured": "Upload {rate}.",
+        "qualified": "Upload {rate}, {qualifiers}.",
+        "insufficient": "Upload: zu wenig Daten.",
+        "skipped": "Upload übersprungen.",
+        "error": "Upload fehlgeschlagen."
+      },
+      "continuous": {
+        "download": "Download Durchschnitt {rate}, im gesamten Lauf Minimum {min}, Maximum {max}",
+        "downloadPeak": "Download Durchschnitt {rate}, im gesamten Lauf Minimum {min}, Maximum {max}, Spitze {peak} p90, letzte Stunde",
+        "upload": "Upload Durchschnitt {rate}, im gesamten Lauf Minimum {min}, Maximum {max}",
+        "uploadPeak": "Upload Durchschnitt {rate}, im gesamten Lauf Minimum {min}, Maximum {max}, Spitze {peak} p90, letzte Stunde",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Download nicht ausgeführt.",
+        "uploadNotRun": "Upload nicht ausgeführt."
+      },
+      "partial": "Teilergebnis, vorzeitig gestoppt",
+      "lowConfidence": "geringe Konfidenz: {reasons}",
+      "idle": "Leerlauflatenz {median}.",
+      "idleJitter": "Leerlauflatenz {median}, Jitter {jitter}.",
+      "idleUnavailable": "Leerlauflatenz nicht verfügbar.",
+      "grade": "Bufferbloat-Note {grade}, {words}, plus {increase} unter Last.",
+      "notGraded": "Bufferbloat nicht bewertet: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "keine Leerlauflatenz",
+        "noLoaded": "keine Latenz unter Last",
+        "noGradable": "keine bewertbare Richtung",
+        "incomplete": "Test unvollständig"
+      },
+      "grades": {
+        "aPlus": "minimaler Bufferbloat",
+        "a": "geringer Bufferbloat",
+        "b": "leichter Bufferbloat",
+        "c": "mäßiger Bufferbloat",
+        "d": "hoher Bufferbloat",
+        "f": "extremer Bufferbloat"
+      },
+      "responsiveness": "HTTP-Reaktionsfähigkeit unter Last, gemeinsame Verbindungsnutzung nicht überprüfbar, über {protocol}: {directions}.",
+      "responsivenessNotReported": "HTTP-Reaktionsfähigkeit unter Last, gemeinsame Verbindungsnutzung nicht überprüfbar, über ein nicht gemeldetes Protokoll: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "Download {state}",
+        "upload": "Upload {state}",
+        "measured": "{rpm} Umläufe pro Minute, gemessen",
+        "uncertain": "{rpm} Umläufe pro Minute, unsicher",
+        "needsH2": "nicht verfügbar, erfordert HTTP/2 oder HTTP/3 am Reverse-Proxy",
+        "treatedH1": "nicht verfügbar, Protokoll nicht gemeldet – als HTTP/1.1 behandelt",
+        "insufficient": "nicht verfügbar, zu wenige Messwerte"
+      },
+      "quality": "Qualitätsbewertungen, eine Obergrenze, da Paketverlust nicht gemessen wird: {experiences}.",
+      "qualityBasis": "Qualitätsbewertungen, {basis}, eine Obergrenze, da Paketverlust nicht gemessen wird: {experiences}.",
+      "experience": "{name} {value}",
+      "experiences": {
+        "streaming": "Streaming",
+        "gaming": "Gaming",
+        "rtc": "Videoanrufe"
+      },
+      "bands": {
+        "great": "sehr gut",
+        "good": "gut",
+        "average": "mittel",
+        "poor": "schwach",
+        "bad": "schlecht"
+      },
+      "data": "Datenverbrauch {data}.",
+      "notices": "Hinweis: {titles}. | Hinweise: {titles}."
+    }
+  }
+}

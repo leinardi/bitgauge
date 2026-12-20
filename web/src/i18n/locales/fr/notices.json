@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "Test prolongé",
+      "download": "Le téléchargement n’avait pas de fenêtre stable à sa durée minimale, il a donc été prolongé jusqu’à son maximum.",
+      "upload": "L’envoi n’avait pas de fenêtre stable à sa durée minimale, il a donc été prolongé jusqu’à son maximum.",
+      "both": "Ni le téléchargement ni l’envoi n’avaient de fenêtre stable à leur durée minimale, ils ont donc été prolongés jusqu’à leur maximum."
+    },
+    "lowConfidence": {
+      "title": "Confiance faible",
+      "download": "Téléchargement : {reasons}.",
+      "upload": "Envoi : {reasons}."
+    },
+    "dataCapReached": {
+      "title": "Limite de données atteinte",
+      "download": "Le téléchargement s’est arrêté à la limite de données ; ce qu’il a mesuré jusque-là est conservé.",
+      "upload": "L’envoi s’est arrêté à la limite de données ; ce qu’il a mesuré jusque-là est conservé."
+    },
+    "dataUsed": {
+      "title": "Données utilisées : {data}",
+      "body": "Cette exécution a dépassé {data}. Le prochain avis apparaîtra à {next}.",
+      "passed": "Cette exécution a dépassé {data}."
+    },
+    "streamLimit": {
+      "title": "Limite de flux du serveur — {n} flux | Limite de flux du serveur — {n} flux",
+      "download": "Le serveur a refusé d’autres flux parallèles, le téléchargement a donc utilisé au plus {n} flux.",
+      "upload": "Le serveur a refusé d’autres flux parallèles, l’envoi a donc utilisé au plus {n} flux."
+    },
+    "rateLimited": {
+      "title": "Limite de requêtes du serveur",
+      "titleTableFull": "Serveur occupé",
+      "rate": {
+        "download": "La limite de requêtes du serveur a refusé certaines requêtes de téléchargement. Le téléchargement a attendu comme le serveur le demandait, puis a continué ; sa valeur peut donc être inférieure à ce que la liaison permet.",
+        "upload": "La limite de requêtes du serveur a refusé certaines requêtes d’envoi. L’envoi a attendu comme le serveur le demandait, puis a continué ; sa valeur peut donc être inférieure à ce que la liaison permet."
+      },
+      "tableFull": {
+        "download": "Le serveur suivait trop de clients et a refusé certaines requêtes de téléchargement. Le téléchargement a attendu comme le serveur le demandait, puis a continué ; sa valeur peut donc être inférieure à ce que la liaison permet.",
+        "upload": "Le serveur suivait trop de clients et a refusé certaines requêtes d’envoi. L’envoi a attendu comme le serveur le demandait, puis a continué ; sa valeur peut donc être inférieure à ce que la liaison permet."
+      },
+      "notRetried": {
+        "download": "Certaines requêtes de téléchargement ont été refusées. Le téléchargement ne les a pas relancées avant la fin de la phase.",
+        "upload": "Certaines requêtes d’envoi ont été refusées. L’envoi ne les a pas relancées avant la fin de la phase."
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "Une requête échouée a interrompu l’envoi avant une fenêtre stable confirmée assez longue pour donner une valeur.",
+      "title": "{direction} : données insuffisantes",
+      "directions": {
+        "download": "Téléchargement",
+        "upload": "Envoi"
+      },
+      "download": "Le téléchargement n’a pas eu de fenêtre stable confirmée assez longue pour donner une valeur.",
+      "upload": "L’envoi n’a pas eu de fenêtre stable confirmée assez longue pour donner une valeur.",
+      "downloadMax": "Le téléchargement a atteint son maximum de {max} sans fenêtre stable confirmée assez longue pour donner une valeur.",
+      "uploadMax": "L’envoi a atteint son maximum de {max} sans fenêtre stable confirmée assez longue pour donner une valeur.",
+      "downloadCap": "Le téléchargement s’est arrêté à la limite de données avant une fenêtre stable confirmée assez longue pour donner une valeur.",
+      "uploadCap": "L’envoi s’est arrêté à la limite de données avant une fenêtre stable confirmée assez longue pour donner une valeur.",
+      "used": "{data} utilisés.",
+      "offer": {
+        "standard": "Standard permet jusqu’à 20 s en téléchargement et 25 s en envoi.",
+        "extended": "Étendu permet jusqu’à 40 s par sens."
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "Paramètre d’URL ignoré",
+      "body": "{parameter}={value} ignoré ; valeurs acceptées : {allowed}. {stays} ; les autres paramètres du lien ont été appliqués.",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "1 MiB ou plus, 0 ou none",
+        "label": "64 caractères au plus"
+      },
+      "stays": {
+        "run": "Le test attend que vous le lanciez",
+        "test": "Phases conservées : {value}",
+        "preset": "Profil conservé : {value}",
+        "duration": "Les durées restent celles du profil",
+        "durations": "Durées conservées : {range}",
+        "durationsSplit": "Durées conservées : {download} en téléchargement et {upload} en envoi",
+        "runLength": "Durée fixée conservée : {value}",
+        "noRunLength": "L’exécution n’a pas de durée fixée",
+        "direction": "Sens : {value}",
+        "streams": "Flux conservés : {value}",
+        "cap": "Limite de données conservée : {value}",
+        "units": "Unités conservées : {value}",
+        "lang": "Langue conservée : {value}",
+        "theme": "Thème conservé : {value}",
+        "label": "Le libellé suggéré est conservé",
+        "labelStored": "Libellé conservé : « {value} »",
+        "default": "Le paramètre garde sa valeur par défaut"
+      },
+      "phases": {
+        "idle": "latence au repos",
+        "download": "téléchargement",
+        "upload": "envoi"
+      },
+      "presets": {
+        "quick": "Rapide",
+        "standard": "Standard",
+        "extended": "Étendu",
+        "continuous": "Continu"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} j"
+      },
+      "streams": {
+        "auto": "Auto",
+        "single": "Unique"
+      },
+      "themes": {
+        "system": "Système",
+        "light": "Clair",
+        "dark": "Sombre"
+      },
+      "none": "aucune"
+    },
+    "stoppedEarly": {
+      "title": "Test annulé pendant la phase {phase}",
+      "partialUpload": "Partiel — arrêté prématurément · envoi basé sur une fenêtre stable de {covered}",
+      "phases": {
+        "idle": "latence",
+        "download": "téléchargement",
+        "upload": "envoi"
+      },
+      "completed": "Terminé : {phases}.",
+      "notRun": "Non exécuté : {phases}.",
+      "noProbe": "Le WebSocket s’est fermé et sa réouverture est restée sans réponse ; aucune sonde de latence n’a donc pu être envoyée pendant la phase {phase}.",
+      "downloadNone": "Le téléchargement s’est arrêté avant une fenêtre stable de 3 s, il n’a donc pas de valeur.",
+      "downloadPartial": "Le téléchargement a une fenêtre stable de {covered}, suffisante pour une valeur partielle.",
+      "uploadNone": "L’envoi s’est arrêté à {at}, avant une fenêtre stable confirmée de 3 s, il n’a donc pas de valeur.",
+      "uploadNoneWarmup": "L’envoi s’est arrêté à {at}, avant une fenêtre stable confirmée de 3 s (encore en mise en route), il n’a donc pas de valeur.",
+      "uploadNoneUntimed": "L’envoi s’est arrêté avant une fenêtre stable confirmée de 3 s, il n’a donc pas de valeur.",
+      "uploadNoneWarmupUntimed": "L’envoi s’est arrêté avant une fenêtre stable confirmée de 3 s (encore en mise en route), il n’a donc pas de valeur.",
+      "uploadPartial": "L’envoi s’est arrêté à {at} ; les requêtes en cours ont été abandonnées, et {n} requête confirmée avant {end} donne la valeur partielle. | L’envoi s’est arrêté à {at} ; les requêtes en cours ont été abandonnées, et les {n} requêtes confirmées avant {end} donnent la valeur partielle.",
+      "uploadPartialUntimed": "L’envoi s’est arrêté ; les requêtes en cours ont été abandonnées, et {n} requête confirmée donne la valeur partielle. | L’envoi s’est arrêté ; les requêtes en cours ont été abandonnées, et les {n} requêtes confirmées donnent la valeur partielle.",
+      "latency": "Arrêté après {pings} sur {count} pings. Le premier sert de mise en route ; la latence au repos et la gigue proviennent donc des autres pings ({other}).",
+      "latencyNotRun": "Arrêté après {pings} sur {count} pings. Le premier sert de mise en route ; la latence au repos et la gigue proviennent donc des autres pings ({other}). Non exécuté : {phases}."
+    },
+    "serverRestarted": {
+      "title": "Serveur redémarré",
+      "body": "Le serveur a redémarré pendant le test, la phase en cours ne donne donc aucun résultat."
+    },
+    "serverUnreachable": {
+      "title": "Serveur injoignable",
+      "body": "Le serveur a cessé de répondre pendant le test."
+    },
+    "proxyBufferingSuspected": {
+      "title": "Mise en tampon de l’envoi suspectée",
+      "body": "Les requêtes d’envoi se sont terminées bien après leur lecture par le serveur, ce qui laisse penser qu’un proxy ou le navigateur met en tampon le corps des requêtes."
+    },
+    "browserUploadLimit": {
+      "title": "{browser} peut limiter l’envoi",
+      "body": "Sur les liaisons rapides, le chemin d’envoi propre à {browser}, et non le réseau, peut limiter la valeur d’envoi ; la mesure est celle du serveur et reste valable. Comparez avec un autre navigateur sur cet appareil pour distinguer les deux."
+    },
+    "uploadInterrupted": {
+      "noNumber": "Une requête échouée a mis fin à l’envoi avant qu’il puisse donner une valeur. Avec HTTP/2 sur le proxy inverse, les envois survivent aux échecs passagers.",
+      "title": "Envoi interrompu par une requête échouée",
+      "body": "En HTTP/1.1, une requête échouée met fin à l’envoi ; sa valeur couvre donc la fenêtre jusqu’à l’échec. Avec HTTP/2 sur le proxy, les envois survivent aux échecs passagers."
+    },
+    "responseCompressionDetected": {
+      "title": "Compression des réponses détectée",
+      "body": "Un élément sur le trajet a compressé les données de test ; les valeurs de téléchargement peuvent donc ne pas refléter la liaison."
+    },
+    "overheadCompensation": {
+      "title": "Compensation de surcharge +{percent}",
+      "body": "Les débits incluent une marge de +{percent} pour la surcharge du protocole."
+    },
+    "timerThrottlingDetected": {
+      "title": "Ralentissement des minuteurs détecté",
+      "body": "Le navigateur a retardé les minuteurs du test alors que la page était visible, par exemple en mode d’économie d’énergie. Gardez l’écran allumé pendant les tests."
+    },
+    "pageHidden": {
+      "title": "La page a été masquée pendant le test",
+      "body": "Le navigateur a poursuivi le test pendant que la page était masquée."
+    },
+    "networkChanged": {
+      "title": "Changement de réseau",
+      "body": "Le réseau a changé pendant le test ; les phases terminées sont conservées."
+    },
+    "websocketReopened": {
+      "title": "WebSocket rouvert",
+      "body": "La connexion de latence s’est fermée pendant le test et a été rouverte."
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket indisponible — latence mesurée en HTTP",
+      "body": "Le serveur ou un proxy inverse n’a pas accepté de WebSocket ; la latence est donc mesurée avec des requêtes HTTP. D’autres onglets à cette adresse utilisent peut-être les 4 connexions WebSocket du serveur.",
+      "closed": "Le WebSocket s’est fermé après la latence au repos ; la latence en charge est donc mesurée avec des requêtes HTTP, et l’écart par rapport au repos compare les deux chemins."
+    },
+    "probeReservation": {
+      "title": "Réservation HTTP/1.1 en place pour la sonde — {n} flux",
+      "body": "Une connexion HTTP/1.1 reste libre pour la sonde de latence, la mesure du débit utilise donc au plus {n} flux."
+    },
+    "basePathMismatch": {
+      "title": "Chemin de base différent",
+      "body": "Le serveur est configuré pour un autre chemin de base que cette page."
+    },
+    "actions": {
+      "docs": "Guide de déploiement",
+      "retry": "Réessayer",
+      "tryPreset": "Essayer {preset}",
+      "browserLimits": "Limites connues des navigateurs",
+      "dismiss": "Fermer"
+    }
+  }
+}

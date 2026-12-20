@@ -89,6 +89,8 @@ const SHOTS: readonly Shot[] = [
   { name: 'about', choice: { scenario: 'idle' }, path: 'about', ready: visible('snippet') },
 ]
 
+test.describe.configure({ mode: 'parallel' })
+
 for (const scheme of ['light', 'dark'] as const) {
   for (const viewport of VIEWPORTS) {
     for (const { name, choice, path = '', ready } of SHOTS) {

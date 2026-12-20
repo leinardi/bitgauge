@@ -121,6 +121,12 @@ function placeSingle(chart: uPlot): void {
       : null
 }
 
+/** Half the width of "Today" in the axis font, whose characters are 6 px wide; null where uPlot's own inset holds it. */
+function todayInset(): number | null {
+  const half = t('history.trend.today').length * 3
+  return half > 15 ? half : null
+}
+
 function options(size: { width: number; height: number }): uPlot.Options {
   readPalette()
   const axis = { stroke: () => palette.value.axis, font: palette.value.font, ticks: { show: false } }
@@ -131,8 +137,9 @@ function options(size: { width: number; height: number }): uPlot.Options {
     height: size.height,
     cursor: { show: false },
     legend: { show: false },
-    // The kit's plot inset above, 6 px (History.dc.html pt); the axes set the others.
-    padding: [6, null, 0, null],
+    // The kit's plot inset above, 6 px (History.dc.html pt); the axes set the others, but the last
+    // label, centered on the plot's right edge, may need more room than uPlot leaves.
+    padding: [6, todayInset(), 0, null],
     scales: { x: { time: true, range: () => [props.frame.from, props.frame.to] }, y: props.log ? { distr: 3, range: () => [first(), last()] } : { range: () => [first(), last()] } },
     axes: [
       { ...axis, grid: { show: false }, size: 20, splits: () => props.ticks.map((tick) => tick.at), values: (_plot, splits) => splits.map(tickText) },

@@ -45,6 +45,8 @@ const COMMON: UnitLabels = {
 const OWN: Readonly<Record<string, Partial<UnitLabels>>> = {
   // French counts in octets and keeps the bit units.
   fr: { bytes: ['o', 'ko', 'Mo', 'Go', 'To'], byteRates: ['ko/s', 'Mo/s', 'Go/s'], days: 'j' },
+  it: { days: 'g' },
+  nl: { hours: 'u' },
 }
 
 export function unitLabels(locale: string): UnitLabels {

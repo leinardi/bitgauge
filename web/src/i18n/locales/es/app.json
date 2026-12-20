@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "Inicio de BitGauge",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "Navegación principal",
+      "test": "Prueba",
+      "history": "Historial",
+      "settings": "Ajustes",
+      "about": "Acerca de"
+    },
+    "theme": {
+      "label": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Según el sistema",
+      "current": "Tema: {theme}"
+    },
+    "server": {
+      "connected": "Servidor conectado",
+      "unreachable": "Servidor inaccesible",
+      "stateConnected": ", conectado",
+      "stateUnreachable": ", inaccesible",
+      "unreachableTag": "Inaccesible",
+      "unreachableTagShort": "· Inaccesible"
+    },
+    "offline": {
+      "title": "Servidor inaccesible",
+      "body": "BitGauge no ha podido contactar con el servidor en {host}. No se puede iniciar ninguna prueba hasta que responda.",
+      "retry": "Reintentar"
+    },
+    "basePath": {
+      "eyebrow": "La ruta base no coincide",
+      "title": "La ruta base no coincide con esta URL",
+      "body": "BitGauge está configurado para {basePath}, pero esta página se ha servido en {pagePath}. Su API responde en otra ruta, así que no se puede ejecutar ninguna prueba desde aquí.",
+      "apiBody": "Esta página se ha servido para la ruta base {basePath}, pero la API del servidor indica {apiBasePath}. La página y la API no coinciden, así que no se puede ejecutar ninguna prueba desde aquí.",
+      "pagePath": "Ruta de la página",
+      "serverBasePath": "Ruta base del servidor",
+      "apiBasePath": "Ruta base indicada por la API",
+      "hintLabel": "Consejo de despliegue",
+      "hintTitle": "Cómo solucionarlo",
+      "hint": "Asigna a server.base_path (BITGAUGE_SERVER__BASE_PATH) el prefijo de ruta que reenvía el proxy inverso, conserva el prefijo en las solicitudes reenviadas en lugar de quitarlo y reinicia BitGauge.",
+      "reload": "Recargar",
+      "docs": "Documentación de despliegue"
+    },
+    "toast": {
+      "dismiss": "Descartar",
+      "undoWithin": "Puedes deshacerlo durante {n} s."
+    }
+  }
+}
