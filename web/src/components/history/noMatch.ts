@@ -19,6 +19,7 @@
 
 import type { Wording } from '@/components/test/wording'
 import type { HistoryFilter } from '@/history/filters'
+import { punctuation } from '@/lib/punctuation'
 import { fill, slot, type TimedText, timeRange } from '@/lib/timeText'
 
 // The no-match text of the History list (ui/screens.md section 3; kit History.dc.html): what the
@@ -26,6 +27,7 @@ import { fill, slot, type TimedText, timeRange } from '@/lib/timeText'
 
 /** "Nothing with context VPN in the last 7 days matches “airport”. All 48 results are still in history.", a custom range's days in <time> elements. */
 export function noMatchBody(filter: HistoryFilter, total: number, { t, locale }: Wording): TimedText {
+  const marks = punctuation(locale)
   const or = (values: readonly string[]) => new Intl.ListFormat(locale, { type: 'disjunction' }).format(values)
   const parts = [
     ...(filter.contexts.length > 0 ? [t('history.noMatch.context', { values: or(filter.contexts) })] : []),
@@ -33,8 +35,8 @@ export function noMatchBody(filter: HistoryFilter, total: number, { t, locale }:
     ...(filter.range.kind === 'days' ? [t('history.noMatch.days', { n: filter.range.days })] : []),
     ...(filter.range.kind === 'custom' ? [t('history.noMatch.between', { range: slot('range') })] : []),
   ]
-  const what = parts.length === 0 ? t('history.noMatch.nothing') : t('history.noMatch.nothingWith', { parts: parts.join(' ') })
+  const what = parts.length === 0 ? t('history.noMatch.nothing') : t('history.noMatch.nothingWith', { parts: parts.join(marks.phrase) })
   const sentence = filter.q === '' ? t('history.noMatch.matches', { what }) : t('history.noMatch.matchesQuery', { what, q: filter.q })
   const range = filter.range.kind === 'custom' ? timeRange(filter.range.from, filter.range.to, { dateStyle: 'medium' }, locale) : []
-  return fill(`${sentence} ${t('history.noMatch.still', { n: total }, total)}`, { range })
+  return fill(`${sentence}${marks.sentence}${t('history.noMatch.still', { n: total }, total)}`, { range })
 }

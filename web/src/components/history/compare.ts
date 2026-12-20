@@ -29,6 +29,7 @@ import type { Bufferbloat, Direction, Responsiveness, Result, ScoreBand } from '
 import { formatBytes, formatDuration, formatLatency, formatPercent, formatRate, rpmNumber } from '@/lib/format'
 import { runPhases } from '@/lib/continuous'
 import { protocolLabel } from '@/lib/protocol'
+import { punctuation } from '@/lib/punctuation'
 
 // Compare two results (ui/screens.md section 3, ui/flows.md section 6): the
 // older by start is A and the newer B, and each change is B's against A. A rate within ±2 % of A's
@@ -199,7 +200,7 @@ export function compare(x: Result, y: Result, units: 'bits' | 'bytes', locale: s
     const part = result[direction]
     const qualifiers = part === undefined || !runPhases(result.settings).includes(direction) ? [] : directionQualifiers(qualifiedRate(part), result.settings.overheadCompensationPercent, wording).map((qualifier) => qualifier.text)
     const all = peak && value !== undefined && result.settings.preset === 'continuous' ? [t('history.compare.peakLastHour'), ...qualifiers] : qualifiers
-    return all.length === 0 ? text : t('history.compare.qualified', { value: text, qualifiers: all.join('; ') })
+    return all.length === 0 ? text : t('history.compare.qualified', { value: text, qualifiers: all.join(punctuation(locale).semicolon) })
   }
   const signed = (value: number, text: string) => `${value > 0 ? '+' : value < 0 ? '−' : '±'}${text}`
 
@@ -257,7 +258,7 @@ export function compare(x: Result, y: Result, units: 'bits' | 'bytes', locale: s
     const delta = change.deltaMs === undefined ? undefined : signed(change.deltaMs, formatLatency(Math.abs(change.deltaMs), locale))
     return { key, name, a: x.text, b: y.text, verdict: change.verdict, ...(delta === undefined ? {} : { change: delta }) }
   }
-  const [gradeA, gradeB] = [gradeCell(a, t), gradeCell(b, t)]
+  const [gradeA, gradeB] = [gradeCell(a, locale, t), gradeCell(b, locale, t)]
   const gradeName = t('history.compare.grade')
   const gradeApart = gradeA.grade !== undefined && gradeB.grade !== undefined && gradeA.basis !== gradeB.basis
   const loss = (result: Result) => (result.idle === undefined ? DASH : formatPercent(result.idle.lossPercent, locale))
@@ -296,7 +297,7 @@ export function compare(x: Result, y: Result, units: 'bits' | 'bytes', locale: s
   }
   const apart = parameters.filter((row) => row.differs === 'apart' && kinds.includes(row.key as Difference))
   const named = [...apart.map(different), ...apartMetrics]
-  const warning = named.length === 0 ? null : named.join('; ')
+  const warning = named.length === 0 ? null : named.join(punctuation(locale).semicolon)
   return { a, b, warning, parameters, metrics }
 }
 
@@ -314,16 +315,17 @@ export function verdictWord(verdict: Verdict, t: Translate): string {
 }
 
 /** The comparison as plain text, for Copy comparison: the same rows, in the page's language. */
-export function comparisonText(comparison: Comparison, heading: { a: string; b: string }, t: Translate): string {
+export function comparisonText(comparison: Comparison, heading: { a: string; b: string }, locale: string, t: Translate): string {
+  const marks = punctuation(locale)
   const row = (item: CompareRow) => {
-    const judged = item.verdict === null || item.verdict === undefined ? '' : ` (${[item.change, verdictWord(item.verdict, t)].filter(Boolean).join(', ')})`
-    return `${item.name}: ${item.a} → ${item.b}${judged}`
+    const judged = item.verdict === null || item.verdict === undefined ? '' : `${marks.aside[0]}${[item.change, verdictWord(item.verdict, t)].filter(Boolean).join(marks.comma)}${marks.aside[1]}`
+    return `${item.name}${marks.colon}${item.a} → ${item.b}${judged}`
   }
   return [
     t('history.compare.title'),
-    `A: ${heading.a}`,
-    `B: ${heading.b}`,
-    ...(comparison.warning === null ? [] : [`${t('history.compare.apart')} ${comparison.warning}`]),
+    `A${marks.colon}${heading.a}`,
+    `B${marks.colon}${heading.b}`,
+    ...(comparison.warning === null ? [] : [`${t('history.compare.apart')}${marks.sentence}${comparison.warning}`]),
     '',
     t('history.compare.parameters'),
     ...comparison.parameters.map(row),

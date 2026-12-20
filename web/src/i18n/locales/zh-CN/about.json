@@ -1,0 +1,83 @@
+{
+  "about": {
+    "tagline": "自托管网速测试",
+    "clients": {
+      "title": "在其他客户端中使用",
+      "intro": "此服务器可以响应 LibreSpeed 和 OpenSpeedTest 协议，并提供 Apple networkQuality 配置，因此你可以从终端或其他界面对它进行测试。启用哪些由管理员决定。"
+    },
+    "unreachable": "下面的命令根据此页面的地址 {origin} 生成。在服务器响应之前，BitGauge 无法确认管理员启用了哪些客户端，也无法获知服务器的名称。",
+    "layers": {
+      "off": "关闭",
+      "notConfirmed": "未确认",
+      "offTitle": "此服务器未启用——管理员可以启用。",
+      "openspeedtest": {
+        "name": "OpenSpeedTest™ 网页界面",
+        "tag": "网页界面",
+        "desc": "打开你自托管的 OpenSpeedTest 界面，并通过 Host 参数指向此服务器。",
+        "offWhat": "OpenSpeedTest 协议端点已关闭，因此 OpenSpeedTest 界面无法对此服务器进行测试。",
+        "note": "OpenSpeedTest 界面中的结果链接连接的是 OpenSpeedTest，而不是此服务器。"
+      },
+      "librespeed": {
+        "name": "librespeed-cli",
+        "tag": "CLI",
+        "desc": "将此服务器保存到本地列表，然后用 CLI 对它进行测试。",
+        "offWhat": "LibreSpeed 协议端点已关闭，因此 librespeed-cli 无法对此服务器进行测试。"
+      },
+      "networkquality": {
+        "name": "macOS networkQuality",
+        "tag": "macOS 12+",
+        "desc": "Apple 的内置工具会报告吞吐量和响应能力（RPM）。让它使用此服务器的配置。",
+        "offWhat": "未提供 networkQuality 配置，因此 networkQuality -C 无法使用此服务器。",
+        "https": "此页面不是通过 HTTPS 提供的。networkQuality 需要经由反向代理的 HTTPS（或 server.public_url），因此显示的网址可能不是应使用的网址。",
+        "note": "networkQuality 需要反向代理支持 TLS 1.3 和 HTTP/2。使用 HTTP/1.1 或明文 HTTP 时无法运行。"
+      }
+    },
+    "snippets": {
+      "ostUrl": {
+        "copy": "复制 OpenSpeedTest 网址"
+      },
+      "serverList": {
+        "caption": "bitgauge.json",
+        "copy": "复制 bitgauge.json"
+      },
+      "localJson": {
+        "copy": "复制 librespeed-cli 命令"
+      },
+      "serverJson": {
+        "caption": "或让 CLI 从此服务器获取列表",
+        "copy": "复制带服务器列表网址的 librespeed-cli 命令"
+      },
+      "nqConfig": {
+        "copy": "复制 networkQuality 命令"
+      },
+      "nqVerbose": {
+        "caption": "详细输出",
+        "copy": "复制详细输出的 networkQuality 命令"
+      }
+    },
+    "snippet": {
+      "copied": "已复制",
+      "copyFailed": "无法复制；请选择文本并手动复制。"
+    },
+    "facts": {
+      "version": "版本",
+      "build": "{version} · {commit} · {date}",
+      "license": "许可证",
+      "licenseValue": "GPL-3.0-or-later",
+      "serverName": "服务器名称",
+      "unknown": "—",
+      "versionUnreachable": "— · 无法连接服务器"
+    },
+    "source": "源代码仓库",
+    "licenseFile": "仓库中的 LICENSE 文件",
+    "methodology": {
+      "title": "测量方法",
+      "summary": "下载和上传通过一个或多个 HTTP 流进行；计算速率前会舍弃预热部分。先在空闲时通过 WebSocket（不可用时用 HTTP）测量延迟，然后在负载下再次测量——增加的幅度决定缓冲膨胀评级。流媒体、游戏和视频通话的质量评价由这些数值得出。",
+      "link": "BitGauge 文档中的测量方法"
+    },
+    "privacy": {
+      "title": "隐私",
+      "body": "没有账户，没有跟踪，没有广告。服务器不保留任何结果——历史记录只存在于你的浏览器中。"
+    }
+  }
+}

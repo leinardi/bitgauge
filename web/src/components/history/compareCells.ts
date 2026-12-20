@@ -24,6 +24,7 @@ import { reasonText, sourceName } from '@/components/result/load'
 import { ungradedText } from '@/components/result/ungraded'
 import type { Bufferbloat, Direction, IdleResult, Result } from '@/engine/messages'
 import { formatLatency, roundedLatency } from '@/lib/format'
+import { punctuation } from '@/lib/punctuation'
 
 // Compare's latency and grade cells with their qualifiers (ui/screens.md sections 3 and 6): idle
 // latency with its path, loaded latency with its source, "vs idle over" the idle path when that is
@@ -55,8 +56,8 @@ export function measuredApart(x: LatencyCell, y: LatencyCell): boolean {
   return x.source !== y.source || (x.idlePath !== undefined && y.idlePath !== undefined && x.idlePath !== y.idlePath)
 }
 
-function qualified(value: string, qualifiers: readonly string[], t: Translate): string {
-  return qualifiers.length === 0 ? value : t('history.compare.qualified', { value, qualifiers: qualifiers.join('; ') })
+function qualified(value: string, qualifiers: readonly string[], locale: string, t: Translate): string {
+  return qualifiers.length === 0 ? value : t('history.compare.qualified', { value, qualifiers: qualifiers.join(punctuation(locale).semicolon) })
 }
 
 function pathName(path: IdleResult['path'], t: Translate): string {
@@ -73,7 +74,7 @@ export function idleCell(result: Result, of: (idle: IdleResult) => number | unde
   const resolution = result.client.timerResolutionMs
   const path = pathName(idle.path, t)
   const text = formatLatency(ms, locale, resolution)
-  return { text: withPath ? qualified(text, [path], t) : text, value: roundedLatency(ms, resolution), basis: path, source: idle.path }
+  return { text: withPath ? qualified(text, [path], locale, t) : text, value: roundedLatency(ms, resolution), basis: path, source: idle.path }
 }
 
 /** A direction's loaded-latency median with its source, or the reason it has none. */
@@ -83,7 +84,7 @@ export function loadedCell(result: Result, direction: Direction, locale: string,
     return { text: DASH, basis: '' }
   }
   if ('status' in loaded) {
-    return { text: qualified(DASH, [reasonText(loaded.reason, t)], t), basis: '' }
+    return { text: qualified(DASH, [reasonText(loaded.reason, t)], locale, t), basis: '' }
   }
   const resolution = result.client.timerResolutionMs
   const source = sourceName(loaded.source, t)
@@ -92,7 +93,7 @@ export function loadedCell(result: Result, direction: Direction, locale: string,
   const basis = idle === null ? source : t('history.compare.sourceIdle', { source, path: idle })
   // The idle path its increase is over: the other one, named, or its own; none without an idle median.
   const idlePath = loaded.idleSource ?? (loaded.increaseMs === undefined ? undefined : loaded.source === 'websocket' ? 'websocket' : 'http')
-  const cell = { text: qualified(formatLatency(loaded.medianMs, locale, resolution), qualifiers, t), value: roundedLatency(loaded.medianMs, resolution), basis, source: loaded.source }
+  const cell = { text: qualified(formatLatency(loaded.medianMs, locale, resolution), qualifiers, locale, t), value: roundedLatency(loaded.medianMs, resolution), basis, source: loaded.source }
   return idlePath === undefined ? cell : { ...cell, idlePath }
 }
 
@@ -108,11 +109,11 @@ function basisWord(basis: Bufferbloat['basis'], t: Translate): string {
 }
 
 /** The grade in letter and words with its basis, or "Not graded" with its one reason. */
-export function gradeCell(result: Result, t: Translate): { text: string; grade?: Bufferbloat['grade']; basis: string } {
+export function gradeCell(result: Result, locale: string, t: Translate): { text: string; grade?: Bufferbloat['grade']; basis: string } {
   const bufferbloat = result.bufferbloat
   if (bufferbloat === undefined) {
     return { text: t('history.table.notGraded', { reason: ungradedText(result, t) }), basis: '' }
   }
   const basis = basisWord(bufferbloat.basis, t)
-  return { text: qualified(`${bufferbloat.grade} · ${gradeWord(bufferbloat.grade, t)}`, [basis], t), grade: bufferbloat.grade, basis }
+  return { text: qualified(`${bufferbloat.grade} · ${gradeWord(bufferbloat.grade, t)}`, [basis], locale, t), grade: bufferbloat.grade, basis }
 }

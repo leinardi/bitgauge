@@ -98,7 +98,7 @@ const TONES: Record<TilePill['tone'], { pill: string; dot: string }> = {
     <span
       v-for="(line, index) in tile.lines.length > 0 ? tile.lines : [EMPTY_LINE]"
       :key="index"
-      class="min-h-(--tile-qualifier-h) font-mono text-(length:--text-micro) leading-(--lh-compact) text-pretty"
+      class="min-h-(--tile-qualifier-h) font-mono text-(length:--text-micro) leading-(--lh-compact) text-pretty break-keep wrap-anywhere"
       :class="line.tone === 'danger' ? 'text-(--danger-fg)' : line.tone === 'warn' ? 'text-(--warn-fg)' : 'text-subtle-foreground'"
       data-testid="tile-line"
     >{{ line.text }}</span>

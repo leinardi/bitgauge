@@ -27,6 +27,7 @@ import { type RowRate, rowView } from '@/components/history/rows'
 import type { Result } from '@/engine/messages'
 import { continuousDirection } from '@/lib/continuous'
 import { formatAgo } from '@/lib/format'
+import { punctuation } from '@/lib/punctuation'
 import { unitLabels } from '@/lib/units'
 
 // The last result line in the idle state (ui/screens.md section 1; design_system/components
@@ -49,7 +50,7 @@ const when = computed(() => formatAgo(Date.parse(props.result.startedAt), now.va
  * its qualifiers in History's words; without a number, its qualifiers alone, or a dash.
  */
 function shown(rate: RowRate, unit: boolean): string {
-  const words = rate.qualifiers.join(', ')
+  const words = rate.qualifiers.join(punctuation(locale.value).comma)
   if (rate.value === null) {
     return words === '' ? '—' : words
   }

@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "测试已延长",
+      "download": "下载在最短时长内没有出现稳定窗口，因此已延长，最多到其最长时长。",
+      "upload": "上传在最短时长内没有出现稳定窗口，因此已延长，最多到其最长时长。",
+      "both": "下载和上传在最短时长内都没有出现稳定窗口，因此两者都已延长，最多到各自的最长时长。"
+    },
+    "lowConfidence": {
+      "title": "置信度低",
+      "download": "下载：{reasons}。",
+      "upload": "上传：{reasons}。"
+    },
+    "dataCapReached": {
+      "title": "已达流量上限",
+      "download": "下载因达到流量上限而停止；此前的测量结果已保留。",
+      "upload": "上传因达到流量上限而停止；此前的测量结果已保留。"
+    },
+    "dataUsed": {
+      "title": "已用流量：{data}",
+      "body": "本次运行已超过 {data}。下一次通知将在达到 {next} 时显示。",
+      "passed": "本次运行已超过 {data}。"
+    },
+    "streamLimit": {
+      "title": "服务器流数限制——{n} 个流",
+      "download": "服务器拒绝了更多并行流，因此下载最多使用了 {n} 个流。",
+      "upload": "服务器拒绝了更多并行流，因此上传最多使用了 {n} 个流。"
+    },
+    "rateLimited": {
+      "title": "服务器请求频率限制",
+      "titleTableFull": "服务器繁忙",
+      "rate": {
+        "download": "服务器的请求频率限制拒绝了部分下载请求。下载按服务器的要求等待后继续，因此其数值可能低于链路的实际能力。",
+        "upload": "服务器的请求频率限制拒绝了部分上传请求。上传按服务器的要求等待后继续，因此其数值可能低于链路的实际能力。"
+      },
+      "tableFull": {
+        "download": "服务器正在跟踪的客户端过多，拒绝了部分下载请求。下载按服务器的要求等待后继续，因此其数值可能低于链路的实际能力。",
+        "upload": "服务器正在跟踪的客户端过多，拒绝了部分上传请求。上传按服务器的要求等待后继续，因此其数值可能低于链路的实际能力。"
+      },
+      "notRetried": {
+        "download": "部分下载请求被拒绝。在该阶段结束前，下载没有重试这些请求。",
+        "upload": "部分上传请求被拒绝。在该阶段结束前，上传没有重试这些请求。"
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "上传因请求失败而中断，此前没有足够长的已确认稳定窗口来得出数值。",
+      "title": "{direction}：数据不足",
+      "directions": {
+        "download": "下载",
+        "upload": "上传"
+      },
+      "download": "下载没有足够长的已确认稳定窗口来得出数值。",
+      "upload": "上传没有足够长的已确认稳定窗口来得出数值。",
+      "downloadMax": "下载达到了 {max} 的最长时长，但没有足够长的已确认稳定窗口来得出数值。",
+      "uploadMax": "上传达到了 {max} 的最长时长，但没有足够长的已确认稳定窗口来得出数值。",
+      "downloadCap": "下载因达到流量上限而停止，此前没有足够长的已确认稳定窗口来得出数值。",
+      "uploadCap": "上传因达到流量上限而停止，此前没有足够长的已确认稳定窗口来得出数值。",
+      "used": "已用 {data}。",
+      "offer": {
+        "standard": "“标准”预设最多允许下载 20 s、上传 25 s。",
+        "extended": "“扩展”预设每个方向最多允许 40 s。"
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "已忽略 URL 参数",
+      "body": "已忽略 {parameter}={value}，允许的值：{allowed}。{stays}；链接中的其他参数已应用。",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "1 MiB 或以上、0 或 none",
+        "label": "最多 64 个字符"
+      },
+      "stays": {
+        "run": "测试等待你点击开始",
+        "test": "阶段保持为{value}",
+        "preset": "预设保持为{value}",
+        "duration": "时长保持为预设的值",
+        "durations": "时长保持为 {range}",
+        "durationsSplit": "时长保持为下载 {download}、上传 {upload}",
+        "runLength": "运行时长保持为 {value}",
+        "noRunLength": "本次运行不限时长",
+        "direction": "方向为{value}",
+        "streams": "流数保持为{value}",
+        "cap": "流量上限保持为 {value}",
+        "units": "单位保持为 {value}",
+        "lang": "语言保持为{value}",
+        "theme": "主题保持为{value}",
+        "label": "标签保持为建议的标签",
+        "labelStored": "标签保持为“{value}”",
+        "default": "该设置保持默认值"
+      },
+      "phases": {
+        "idle": "空闲延迟",
+        "download": "下载",
+        "upload": "上传"
+      },
+      "presets": {
+        "quick": "快速",
+        "standard": "标准",
+        "extended": "扩展",
+        "continuous": "持续"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} 天"
+      },
+      "streams": {
+        "auto": "自动",
+        "single": "单个"
+      },
+      "themes": {
+        "system": "跟随系统",
+        "light": "浅色",
+        "dark": "深色"
+      },
+      "none": "无"
+    },
+    "stoppedEarly": {
+      "title": "测试在{phase}期间取消",
+      "partialUpload": "部分结果——提前停止 · 上传基于 {covered} 的稳定窗口",
+      "phases": {
+        "idle": "延迟测量",
+        "download": "下载",
+        "upload": "上传"
+      },
+      "completed": "{phases}已完成。",
+      "notRun": "{phases}未运行。",
+      "noProbe": "WebSocket 已关闭，重新打开的尝试没有得到响应，因此{phase}期间无法发送延迟探测。",
+      "downloadNone": "下载在出现 3 s 的稳定窗口前停止，因此没有数值。",
+      "downloadPartial": "下载有 {covered} 的稳定窗口，足以得出部分数值。",
+      "uploadNone": "上传在 {at} 时停止，此前没有 3 s 的已确认稳定窗口，因此没有数值。",
+      "uploadNoneWarmup": "上传在 {at} 时停止，此前没有 3 s 的已确认稳定窗口（仍在预热），因此没有数值。",
+      "uploadNoneUntimed": "上传在出现 3 s 的已确认稳定窗口前停止，因此没有数值。",
+      "uploadNoneWarmupUntimed": "上传在出现 3 s 的已确认稳定窗口前停止（仍在预热），因此没有数值。",
+      "uploadPartial": "上传在 {at} 时停止；传输中的请求已中止，部分数值来自截至 {end} 已确认的 {n} 个请求。",
+      "uploadPartialUntimed": "上传已停止；传输中的请求已中止，部分数值来自已确认的 {n} 个请求。",
+      "latency": "在完成 {pings} / {count} 次 ping 后停止。第一次是预热采样，因此空闲延迟和抖动来自其余 {other} 次。",
+      "latencyNotRun": "在完成 {pings} / {count} 次 ping 后停止。第一次是预热采样，因此空闲延迟和抖动来自其余 {other} 次；{phases}未运行。"
+    },
+    "serverRestarted": {
+      "title": "服务器已重启",
+      "body": "服务器在测试期间重启，因此当时正在运行的阶段没有结果。"
+    },
+    "serverUnreachable": {
+      "title": "无法连接服务器",
+      "body": "服务器在测试期间停止响应。"
+    },
+    "proxyBufferingSuspected": {
+      "title": "疑似存在上传缓冲",
+      "body": "上传请求的完成时间远晚于服务器读取它们的时间，这表明代理或浏览器可能缓冲了请求正文。"
+    },
+    "browserUploadLimit": {
+      "title": "{browser} 可能限制了上传",
+      "body": "在高速链路上，限制上传数值的可能是 {browser} 自身的上传路径，而不是网络；测量由服务器完成，结果依然有效。可在本设备上用另一个浏览器对比来区分两者。"
+    },
+    "uploadInterrupted": {
+      "noNumber": "一个失败的请求使上传在得出数值前结束。在反向代理上启用 HTTP/2 可让上传承受短暂故障。",
+      "title": "上传因请求失败而中断",
+      "body": "使用 HTTP/1.1 时，一个失败的请求就会结束上传，因此其数值只涵盖失败前的窗口。在代理上启用 HTTP/2 可让上传承受短暂故障。"
+    },
+    "responseCompressionDetected": {
+      "title": "检测到响应压缩",
+      "body": "路径上的某个环节压缩了测试数据，因此下载数值可能无法反映链路的情况。"
+    },
+    "overheadCompensation": {
+      "title": "开销补偿 +{percent}",
+      "body": "速率包含 +{percent} 的协议开销补偿。"
+    },
+    "timerThrottlingDetected": {
+      "title": "检测到计时器节流",
+      "body": "页面可见时，浏览器延迟了测试的计时器，例如处于省电模式时。测试期间请保持屏幕开启。"
+    },
+    "pageHidden": {
+      "title": "测试期间页面曾被隐藏",
+      "body": "页面隐藏期间，浏览器仍让测试继续运行。"
+    },
+    "networkChanged": {
+      "title": "网络已变化",
+      "body": "网络在测试期间发生了变化；已完成的阶段已保留。"
+    },
+    "websocketReopened": {
+      "title": "WebSocket 已重新打开",
+      "body": "延迟连接在测试期间关闭，并已重新打开。"
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket 不可用——改用 HTTP 测量延迟",
+      "body": "服务器或反向代理没有接受 WebSocket，因此通过 HTTP 请求测量延迟。此地址的其他标签页可能正在占用服务器的 4 个 WebSocket 连接。",
+      "closed": "WebSocket 在测量空闲延迟后关闭，因此通过 HTTP 请求测量负载延迟；相对空闲的变化比较的是两条不同的路径。"
+    },
+    "probeReservation": {
+      "title": "已为 HTTP/1.1 探测预留连接——{n} 个流",
+      "body": "为延迟探测保留了一个 HTTP/1.1 连接，因此吞吐量测试最多使用 {n} 个流。"
+    },
+    "basePathMismatch": {
+      "title": "基础路径不一致",
+      "body": "服务器配置的基础路径与此页面不同。"
+    },
+    "actions": {
+      "docs": "部署指南",
+      "retry": "重试",
+      "tryPreset": "试试{preset}",
+      "browserLimits": "已知的浏览器限制",
+      "dismiss": "关闭"
+    }
+  }
+}

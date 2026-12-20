@@ -30,8 +30,8 @@ import { darkTokens } from '@/share/tokens'
 export const IMAGE_WIDTH = 1200
 export const IMAGE_HEIGHT = 630
 
-/** One paint for each family of a stack, and the last with all of them loaded. */
-const MAX_PAINTS = 5
+/** One paint for each family of the longest stack, and the last with all of them loaded. */
+const MAX_PAINTS = 7
 
 /** The share image of `view` as a PNG, or null when the browser cannot make one. */
 export async function renderShareImage(view: ShareView, words: ShareWords, doc: Document = document): Promise<Blob | null> {

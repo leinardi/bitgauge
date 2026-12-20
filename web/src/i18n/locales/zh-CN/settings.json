@@ -1,0 +1,224 @@
+{
+  "settings": {
+    "title": "设置",
+    "saved": "已保存",
+    "notSaved": "{n} 个值未保存",
+    "storageRefused": "此浏览器没有存储该更改；更改在页面关闭前有效。",
+    "intro": "更改会自动保存在此浏览器中，并应用于下一次测试。",
+    "changedMark": "已更改",
+    "fromLink": "来自链接",
+    "custom": "自定义",
+    "loading": "正在加载服务器的默认值…",
+    "preset": {
+      "title": "测试预设",
+      "default": "默认",
+      "names": {
+        "quick": "快速",
+        "standard": "标准",
+        "extended": "扩展",
+        "continuous": "持续"
+      },
+      "streamsAuto": "自动选择流数",
+      "streamsFixed": "固定 {n} 个流",
+      "same": "每个方向 {range}",
+      "split": "下载 {download}，上传 {upload}",
+      "pings": "{n} 次 ping",
+      "line": "{streams} · {durations} · {pings}",
+      "continuous": "{streams}，按“标准”预设爬升 · 单一方向，直到停止 · {pings}"
+    },
+    "phases": {
+      "title": "阶段",
+      "idle": "延迟",
+      "download": "下载",
+      "upload": "上传",
+      "order": "顺序",
+      "orderLabel": "阶段顺序",
+      "downloadFirst": "先下载",
+      "uploadFirst": "先上传",
+      "help": "首先测量空闲延迟。关闭某个阶段可只测试其他阶段；至少保留一个。",
+      "helpContinuous": "“持续”运行上面选择的一个方向。启用空闲延迟时，会先测量它。"
+    },
+    "continuous": {
+      "direction": "方向",
+      "directionCaption": "“持续”会一直测量一个方向，直到你停止。",
+      "directionLabel": "持续测试方向",
+      "runLength": "运行时长",
+      "runLengthCaption": "可选。默认不限。可设为整数分钟、小时或天，范围为 1 分钟到 7 天。",
+      "switch": "在设定时间后停止",
+      "unit": "运行时长单位：{unit}",
+      "units": {
+        "minutes": "分钟",
+        "hours": "小时",
+        "days": "天"
+      },
+      "none": "无",
+      "noLimit": "不限",
+      "noRunLength": "不限运行时长"
+    },
+    "connections": {
+      "title": "连接与限制"
+    },
+    "streams": {
+      "title": "并行流",
+      "caption": "“自动”会依次增加流数（{ramp}），当增加流不再有帮助时停止。“固定”使用 1–{max} 个流。“单个”显示单一连接的表现。",
+      "auto": "自动",
+      "fixed": "固定",
+      "single": "单个",
+      "count": "流数",
+      "countInput": "流",
+      "fewer": "减少流",
+      "more": "增加流"
+    },
+    "duration": {
+      "title": "每个方向的时长",
+      "caption": "结果稳定后，每个方向在最短时长过后结束；在慢速或波动较大的链路上，最多运行到最长时长。",
+      "downloadMin": "下载最短秒数",
+      "downloadMax": "下载最长秒数",
+      "uploadMin": "上传最短秒数",
+      "uploadMax": "上传最长秒数",
+      "to": "–"
+    },
+    "cap": {
+      "title": "每次测试的流量上限",
+      "caption": "适用于按流量计费的移动网络。达到上限时，该方向会提前停止，结果会带有标记。",
+      "switch": "流量上限",
+      "input": "流量上限（MB）"
+    },
+    "display": {
+      "title": "显示与行为"
+    },
+    "units": {
+      "title": "单位",
+      "bits": "比特 · Mbit/s",
+      "bytes": "字节 · MB/s"
+    },
+    "theme": {
+      "title": "主题"
+    },
+    "language": {
+      "title": "语言",
+      "caption": "仅列出应用自带的语言。"
+    },
+    "autoStart": {
+      "title": "页面加载时自动开始",
+      "caption": "会先显示倒计时，方便你取消。也可通过 {param} 使用。",
+      "switch": "自动开始",
+      "countdown": "倒计时秒数"
+    },
+    "label": {
+      "title": "结果标签",
+      "caption": "可选，最多 {max} 个字符。为此浏览器中的每个结果预填标签，作用与仅对单次页面加载生效的 label 链接参数相同。",
+      "input": "结果标签",
+      "placeholder": "例如：厨房 Wi-Fi",
+      "noLabel": "无标签"
+    },
+    "advanced": {
+      "title": "高级",
+      "summary": "预热、ping 次数、开销补偿"
+    },
+    "warmup": {
+      "title": "预热",
+      "caption": "“自动”会在吞吐量稳定后结束预热。预热期间的采样会被舍弃。",
+      "auto": "自动",
+      "fixed": "固定",
+      "input": "预热秒数"
+    },
+    "pings": {
+      "title": "ping 次数",
+      "caption": "用于空闲延迟和抖动。预设默认值：{n}。",
+      "captionServer": "用于空闲延迟和抖动。服务器默认值：{n}。",
+      "input": "ping 次数",
+      "suffix": "次"
+    },
+    "overhead": {
+      "title": "开销补偿",
+      "caption": "在测得的吞吐量上加上估算的协议开销。不为 0 % 时，会显示在每个数值旁。",
+      "none": "无 · 0 %",
+      "libreSpeed": "LibreSpeed 默认值 · 6 %",
+      "ipv6": "IPv6 · 5.13 %",
+      "alternative": "备选 · 3.69 %",
+      "alternative2": "备选 2 · 8.1 %",
+      "other": "{percent} %"
+    },
+    "share": {
+      "title": "可分享的链接",
+      "caption": "打开 BitGauge 时使用与默认值不同的设置。",
+      "url": "可分享的网址",
+      "copy": "复制链接",
+      "copied": "链接已复制",
+      "copyFailed": "无法复制链接；请选择并手动复制。",
+      "includeRun": "包含 {param}（自动开始）",
+      "notInLink": "链接中不包含：{names}"
+    },
+    "changed": {
+      "title": "与默认值不同的设置",
+      "none": "全部为默认值。",
+      "default": "默认 {value}",
+      "reset": "重置{name}",
+      "resetAll": "全部恢复默认值",
+      "confirmTitle": "重置所有设置？",
+      "confirmBody": "{n} 项设置将恢复默认值：{names}。你的测试历史记录不受影响。",
+      "cancel": "取消",
+      "close": "关闭",
+      "confirm": "全部重置"
+    },
+    "names": {
+      "preset": "预设",
+      "phases": "阶段",
+      "streams": "并行流",
+      "download": "下载时长",
+      "upload": "上传时长",
+      "durations": "各方向时长",
+      "continuousDirection": "持续测试方向",
+      "runLengthS": "运行时长",
+      "dataCapBytes": "流量上限",
+      "units": "单位",
+      "theme": "主题",
+      "lang": "语言",
+      "label": "结果标签",
+      "autoStart": "自动开始",
+      "countdown": "自动开始倒计时",
+      "warmup": "预热",
+      "pingCount": "ping 次数",
+      "overheadCompensationPercent": "开销补偿"
+    },
+    "values": {
+      "none": "无",
+      "off": "关闭",
+      "on": "开启",
+      "browser": "浏览器语言",
+      "system": "跟随系统",
+      "light": "浅色",
+      "dark": "深色",
+      "bits": "比特",
+      "bytes": "字节",
+      "auto": "自动",
+      "single": "单个",
+      "fixed": "固定 · {n}",
+      "seconds": "{n} s",
+      "secondsUnit": "s",
+      "megabytesUnit": "MB",
+      "range": "{min}–{max} s",
+      "megabytes": "{n} MB",
+      "autoStart": "{state} · {n} s",
+      "fixedWarmup": "固定 · {n} s",
+      "overhead": "+{n} %",
+      "download": "下载",
+      "upload": "上传",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} 天"
+      }
+    },
+    "errors": {
+      "duration": "请输入 5 s 到 10 min（600 s）之间的整数秒。",
+      "minAboveMax": "不得大于最大值（{max} s）。",
+      "maxBelowMin": "不得小于最小值（{min} s）。",
+      "range": "请输入 {min} 到 {max} 之间的整数。",
+      "label": "最多使用 {max} 个字符。",
+      "runLength": "运行时长必须为 1 分钟到 7 天。",
+      "notSaved": "未保存 · 按 Esc 恢复为 {value}。"
+    }
+  }
+}

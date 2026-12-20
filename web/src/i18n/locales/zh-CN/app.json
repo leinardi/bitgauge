@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "BitGauge 首页",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "主导航",
+      "test": "测试",
+      "history": "历史记录",
+      "settings": "设置",
+      "about": "关于"
+    },
+    "theme": {
+      "label": "主题",
+      "light": "浅色",
+      "dark": "深色",
+      "system": "跟随系统",
+      "current": "主题：{theme}"
+    },
+    "server": {
+      "connected": "服务器已连接",
+      "unreachable": "无法连接服务器",
+      "stateConnected": "，已连接",
+      "stateUnreachable": "，无法连接",
+      "unreachableTag": "无法连接",
+      "unreachableTagShort": "· 无法连接"
+    },
+    "offline": {
+      "title": "无法连接服务器",
+      "body": "BitGauge 无法连接 {host} 上的服务器。服务器恢复响应前无法开始测试。",
+      "retry": "重试"
+    },
+    "basePath": {
+      "eyebrow": "基础路径不一致",
+      "title": "基础路径与此网址不符",
+      "body": "BitGauge 配置的基础路径为 {basePath}，但此页面的访问路径为 {pagePath}。它的 API 在另一个路径上响应，因此无法在此运行测试。",
+      "apiBody": "此页面按基础路径 {basePath} 提供，但服务器的 API 报告的是 {apiBasePath}。页面与 API 不一致，因此无法在此运行测试。",
+      "pagePath": "页面路径",
+      "serverBasePath": "服务器基础路径",
+      "apiBasePath": "API 报告的基础路径",
+      "hintLabel": "部署提示",
+      "hintTitle": "如何解决",
+      "hint": "请将 server.base_path（BITGAUGE_SERVER__BASE_PATH）设为反向代理转发的路径前缀，在转发的请求中保留该前缀而不要去除，然后重启 BitGauge。",
+      "reload": "重新加载",
+      "docs": "部署文档"
+    },
+    "toast": {
+      "dismiss": "关闭",
+      "undoWithin": "可在 {n} s 内撤销。"
+    }
+  }
+}

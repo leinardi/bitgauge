@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "测试设置无效",
+    "requests-failed": "连续 3 个请求失败",
+    "rate-limited": "{server} 在{phase}期间因频率限制拒绝了一个请求；测试在连续 3 个请求失败后停止。",
+    "server-busy": "{server} 繁忙，在{phase}期间拒绝了一个请求；测试在连续 3 个请求失败后停止。",
+    "network-changed": "网络发生了变化",
+    "server-restarted": "服务器已重启",
+    "server-unreachable": "服务器停止响应"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "result": {
+    "pageTitle": "结果",
+    "breadcrumb": "路径导航",
+    "history": "历史记录",
+    "loading": "正在加载结果",
+    "header": {
+      "editLabel": "编辑标签",
+      "label": "标签",
+      "noLabel": "无标签",
+      "preset": "{preset}预设",
+      "notSaved": "未保存"
+    },
+    "notSaved": {
+      "unavailable": "历史记录不可用 · 此窗口中不保存任何内容",
+      "partial": "部分结果不会保存",
+      "error": "失败测试的结果不会保存",
+      "failed": "此结果不在此浏览器的历史记录中"
+    },
+    "unavailable": {
+      "title": "历史记录不可用",
+      "body": "此浏览器阻止了存储，因此无法保存结果。你看到的是内存中本次会话的结果，关闭标签页后就会消失。如需保留，请下载 JSON。"
+    },
+    "actions": {
+      "runAgain": "再次运行",
+      "delete": "删除结果",
+      "jsonWarning": "JSON 包含客户端 IP 和备注"
+    },
+    "notFound": {
+      "title": "未找到结果",
+      "body": "此结果不在此浏览器的历史记录中。它可能已被删除，或保存在其他浏览器中。",
+      "deletedTitle": "结果已删除",
+      "deletedBody": "它已从此浏览器的历史记录中移除。",
+      "history": "前往历史记录"
+    },
+    "metrics": {
+      "downloadAverage": "下载 · 平均",
+      "uploadAverage": "上传 · 平均",
+      "runWide": "整个运行过程最小 {min} · 最大 {max}",
+      "lastHour": "峰值 {peak} · p90，最近一小时，1 s 单元",
+      "notRun": "未运行 · “持续”只运行一个方向"
+    },
+    "load": {
+      "title": "缓冲膨胀",
+      "words": "缓冲膨胀{word}",
+      "notGraded": "未评级",
+      "grade": "缓冲膨胀评级 {grade}，{words}",
+      "noGrade": "缓冲膨胀未评级",
+      "pendingGrade": "缓冲膨胀等待评级",
+      "basisBoth": "依据：下载和上传中较差者——{worse} +{increase} ms",
+      "basisBothBrief": "依据：下载和上传中较差者",
+      "basisDownloadBrief": "依据：仅下载",
+      "basisUploadBrief": "依据：仅上传",
+      "basisBothOther": "依据：下载和上传中较差者——{worse} +{increase} ms（{other} +{otherIncrease} ms）",
+      "basisDownload": "依据：仅下载——相对空闲 +{increase} ms",
+      "basisUpload": "依据：仅上传——相对空闲 +{increase} ms",
+      "basisWithout": "{basis}；{direction}：{reason}",
+      "basisNotRun": "{basis}；{direction}未运行 · “持续”只运行一个方向",
+      "lastHour": "{sub} · 最近一小时",
+      "ungraded": {
+        "noIdle": "没有空闲延迟",
+        "noLoaded": "无负载延迟",
+        "noGradable": "没有可评级的方向",
+        "incomplete": "测试不完整"
+      },
+      "download": "下载",
+      "upload": "上传",
+      "during": {
+        "download": "下载期间",
+        "upload": "上传期间"
+      },
+      "row": "{direction} · {source}",
+      "increase": "p90 {p90} · 相对空闲 +{increase} ms",
+      "increaseOver": "p90 {p90} · 相对经由 {path} 的空闲延迟 +{increase} ms",
+      "noIdle": "p90 {p90} · 没有空闲延迟",
+      "ms": "ms",
+      "sources": {
+        "websocket": "WebSocket",
+        "httpH1Reserved": "HTTP/1.1 预留连接",
+        "httpH2": "HTTP/2 探测",
+        "httpH3": "HTTP/3 探测"
+      },
+      "paths": {
+        "websocket": "WebSocket",
+        "http": "HTTP"
+      },
+      "reasons": {
+        "noSteadyWindow": "没有稳定窗口",
+        "insufficientSamples": "少于 10 个样本",
+        "reservationBroken": "未能保持 HTTP/1.1 预留连接",
+        "noProbePath": "没有延迟探测"
+      },
+      "rpm": {
+        "label": "HTTP 负载响应能力——无法验证是否共享连接",
+        "unit": "RPM",
+        "download": "下载",
+        "upload": "上传",
+        "notReported": "未报告",
+        "needsH2": "反向代理需支持 HTTP/2 或 HTTP/3",
+        "treatedH1": "未报告协议——按 HTTP/1.1 处理",
+        "noteUncertain": "每分钟往返次数 · 不确定",
+        "noteBoth": "每分钟往返次数，每个方向一个值",
+        "noteDownload": "每分钟往返次数，仅下载",
+        "noteUpload": "每分钟往返次数，仅上传",
+        "uncertain": "不确定",
+        "unavailable": "不可用",
+        "insufficient": "样本不足",
+        "samples": "{n} 个样本",
+        "detailPlain": "TM95 {tm95} · {samples} · TM95 等于普通平均值",
+        "detailTrimmed": "TM95 {tm95} · {samples} · 截去 {trimmed} 个"
+      }
+    },
+    "quality": {
+      "title": "适合用途",
+      "streaming": "流媒体",
+      "gaming": "游戏",
+      "rtc": "视频通话",
+      "bands": {
+        "great": "极佳",
+        "good": "良好",
+        "average": "一般",
+        "poor": "较差",
+        "bad": "很差"
+      },
+      "basisDownload": "仅下载",
+      "basisUpload": "仅上传",
+      "needs": "需要{inputs}",
+      "needsFullTest": "需要完整测试",
+      "inputs": {
+        "idleLatency": "空闲延迟",
+        "jitter": "抖动",
+        "loadedLatency": "负载延迟",
+        "download": "下载"
+      },
+      "upperBound": "评分为上限值：未测量丢包"
+    },
+    "confidence": {
+      "title": "置信度与通知",
+      "group": "置信度",
+      "notices": "通知",
+      "level": {
+        "normal": "置信度：正常",
+        "low": "置信度：低",
+        "cpuBound": "置信度：受 CPU 限制"
+      },
+      "normal": {
+        "download": "下载置信度：正常",
+        "upload": "上传置信度：正常",
+        "body": "预热在 {at} 时结束，稳定窗口涵盖 {window}。",
+        "window": "稳定窗口涵盖 {window}。"
+      },
+      "low": {
+        "download": "下载置信度：低",
+        "upload": "上传置信度：低",
+        "body": "置信度低的原因：{reasons}。"
+      },
+      "cpuBound": {
+        "download": "下载置信度：受 CPU 限制",
+        "upload": "上传置信度：受 CPU 限制",
+        "body": "该数值可能受限于本设备的 CPU，而不是网络。"
+      },
+      "none": "没有任何方向有可评价的数值。"
+    },
+    "charts": {
+      "download": "下载",
+      "upload": "上传",
+      "idle": "空闲延迟",
+      "view": "{title}视图",
+      "chart": "图表",
+      "table": "表格",
+      "latency": "负载延迟",
+      "warmup": "预热 · 未存储（0–{end} s）",
+      "gap": "没有已知数据",
+      "failedGap": "没有已知数据 · 请求失败（{spans}）",
+      "gapSpan": "{from}–{to} s",
+      "meta": "{duration} · {n} 个流",
+      "streams": "{n} 个流",
+      "cells": "{size} 单元",
+      "lastSevenDays": "已保存最近 7 天",
+      "clockSpan": "{from}–{to}",
+      "idleMeta": "{n} 次 ping · 中位数 {median}",
+      "idleCount": "{n} 次 ping",
+      "summary": "{title}图表：{meta}",
+      "warmupExcluded": "；不含预热",
+      "latencyAxis": "；负载延迟使用第二刻度",
+      "events": "；事件：{marks}",
+      "columns": {
+        "windows": "2 s 窗口",
+        "cells": "{size} 单元",
+        "known": "已知",
+        "throughput": "吞吐量",
+        "latency": "延迟（中位数）",
+        "pings": "ping",
+        "median": "中位数",
+        "min": "最小",
+        "max": "最大"
+      },
+      "span": "{from}–{to} s",
+      "pingSpan": "{first}–{last}",
+      "foot": "从预热结束（{at} s）起。吞吐量 = 字节数 ÷ 已知时间；“—”表示该窗口内没有已知时间。完整采样见 JSON 导出。",
+      "cellsFoot": "每个已存储的 {size} 单元一行，从预热结束（{at} s）起。吞吐量 = 字节数 ÷ 已知时间；“—”表示该单元内没有已知时间。完整采样见 JSON 导出。",
+      "cutFoot": "每个已存储的 {size} 单元一行。本次 {span} 的运行超过了 7 天的保存上限，因此只保存了最后 7 天（从 {from} 起）；图表和此表格显示的就是这 7 天。吞吐量 = 字节数 ÷ 已知时间；“—”表示该单元内没有已知时间。完整采样见 JSON 导出。",
+      "overhead": "吞吐量为实测值，不含主数值中的 {percent} 开销补偿。",
+      "idleFoot": "按发送顺序每 5 次 ping 为一组。延迟测量没有预热。"
+    },
+    "note": {
+      "tooLong": "未保存 · 最多使用 {max} 个字符。上次保存的备注没有变化。",
+      "label": "备注",
+      "placeholder": "没有备注",
+      "hint": "自动保存在此浏览器中。分享时绝不会包含。"
+    },
+    "parameters": {
+      "title": "测试参数",
+      "test": "测试",
+      "limits": "限制",
+      "measurement": "测量",
+      "environment": "环境",
+      "preset": "预设",
+      "phases": "阶段与顺序",
+      "then": " → ",
+      "idle": "空闲延迟",
+      "download": "下载",
+      "upload": "上传",
+      "streams": "并行流",
+      "streamsAuto": "自动",
+      "streamsFixed": "固定",
+      "streamsSingle": "单个",
+      "streamsValue": "{mode} · {streams}",
+      "streamsDirection": "{direction} {streams}",
+      "streamsJoin": "；",
+      "streamCount": "{n} · 平台期：{plateau}",
+      "duration": "{duration} · 最短 {min} · 最长 {max}",
+      "durationOnly": "{duration}",
+      "durationStopped": "{duration} · 由你停止 · 最短 {min} · 最长 {max}",
+      "durationOnlyStopped": "{duration} · 由你停止",
+      "continuousPhase": "{direction}（持续）",
+      "runLength": "运行时长",
+      "runLengthNone": "无",
+      "runLengthNoneRan": "不限 · 运行了 {ran}",
+      "runLengthRan": "{length} · 运行了 {ran}",
+      "dataCap": "流量上限",
+      "dataCapValue": "{cap} · 已用 {used}",
+      "capOff": "关闭",
+      "units": "单位",
+      "bits": "比特 · {unit}",
+      "bytes": "字节 · {unit}",
+      "warmup": "预热",
+      "warmupAuto": "自动",
+      "warmupFixed": "固定 · {s}",
+      "warmupEnded": "{mode} · 在 {ends} 结束",
+      "warmupEnd": "{at}（{direction}）",
+      "warmupEndedStopped": "{mode} · 在 {ends} 结束；{stopped}",
+      "warmupStoppedOnly": "{mode} · {stopped}",
+      "warmupStopped": "{direction}在预热期间停止",
+      "pingCount": "ping 次数",
+      "overhead": "开销补偿",
+      "overheadNone": "无 · 0 %",
+      "protocol": "协议",
+      "server": "服务器",
+      "serverValue": "{name} · v{version}",
+      "browser": "浏览器",
+      "browserValue": "{name} {major}",
+      "os": "操作系统",
+      "clientIp": "客户端 IP",
+      "timer": "计时器分辨率",
+      "timerValue": "{ms} ms",
+      "isolated": "跨源隔离",
+      "yes": "是",
+      "no": "否",
+      "protocolNotReported": "未报告"
+    }
+  }
+}

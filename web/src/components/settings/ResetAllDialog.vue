@@ -25,6 +25,7 @@ import { useI18n } from 'vue-i18n'
 import AppButton from '@/components/actions/AppButton.vue'
 import { AlertDialog, AlertDialogDescription, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import { moveFocus } from '@/lib/focus'
+import { punctuation } from '@/lib/punctuation'
 
 // Reset all to defaults and its confirmation (ui/screens.md section 4; kit Settings.dc.html, Dialog
 // in design_system/components/src): the shadcn-vue alert dialog in the kit's modal, danger in tone,
@@ -32,7 +33,7 @@ import { moveFocus } from '@/lib/focus'
 
 const props = defineProps<{ names: string[]; focusAfter?: () => Element | null | undefined }>()
 const emit = defineEmits<{ confirm: [] }>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 // Confirmed, the trigger is disabled, so focus goes where focusAfter says (ui/i18n-a11y.md 2.3).
 let confirmed = false
@@ -83,7 +84,7 @@ function restore(event: Event): void {
               {{ t('settings.changed.confirmTitle') }}
             </AlertDialogTitle>
             <AlertDialogDescription class="mt-1 text-(length:--text-sm) leading-(--lh-prose) text-muted-foreground">
-              {{ t('settings.changed.confirmBody', { n: names.length, names: names.join(', ') }, names.length) }}
+              {{ t('settings.changed.confirmBody', { n: names.length, names: names.join(punctuation(locale).names) }, names.length) }}
             </AlertDialogDescription>
           </div>
           <AlertDialogCancel as-child>

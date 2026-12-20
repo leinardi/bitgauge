@@ -22,6 +22,7 @@ import { useI18n } from 'vue-i18n'
 
 import { phaseAnnouncements, rateAnnouncement, resultSummary } from '@/components/a11y/announce'
 import type { RunView } from '@/components/test/screen/states'
+import { punctuation } from '@/lib/punctuation'
 
 // The Test screen's two visually hidden live regions (ui/i18n-a11y.md sections 2.1 and 2.7). The
 // polite one announces the phase as it starts, a direction's headline once as it finishes, and the
@@ -64,7 +65,7 @@ function announce(messages: string[]): void {
   }
   flush = setTimeout(() => {
     flush = null
-    live.value = pending.join(' ')
+    live.value = pending.join(punctuation(locale.value).sentence)
     pending = []
   }, COALESCE_MS)
 }

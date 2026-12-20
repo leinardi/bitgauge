@@ -40,8 +40,8 @@ const entries = computed(() =>
   SHOWN_ORDER.filter((key) => form.changed.value.has(key)).map((key) => ({
     key,
     name: settingName(key, t),
-    value: settingValue(key, form.valueOf(key), t),
-    byDefault: settingValue(key, form.defaultOf(key), t),
+    value: settingValue(key, form.valueOf(key), t, locale.value),
+    byDefault: settingValue(key, form.defaultOf(key), t, locale.value),
   })),
 )
 // Reset all also clears stored values masked by the link or unused by the effective preset.

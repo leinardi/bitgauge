@@ -47,6 +47,7 @@ const OWN: Readonly<Record<string, Partial<UnitLabels>>> = {
   fr: { bytes: ['o', 'ko', 'Mo', 'Go', 'To'], byteRates: ['ko/s', 'Mo/s', 'Go/s'], days: 'j' },
   it: { days: 'g' },
   nl: { hours: 'u' },
+  'zh-CN': { days: '天' },
 }
 
 export function unitLabels(locale: string): UnitLabels {

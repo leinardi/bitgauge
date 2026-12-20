@@ -27,6 +27,7 @@ import SettingRow from '@/components/settings/SettingRow.vue'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useTheme } from '@/composables/useTheme'
 import { detectLocale, loadLocaleMessages, SUPPORTED_LOCALES } from '@/i18n'
+import { languageName } from '@/lib/languageName'
 import type { ThemeChoice } from '@/lib/settingsStorage'
 
 // The theme and the language (ui/screens.md section 4, kit Settings.dc.html): the theme in effect,
@@ -49,7 +50,7 @@ const themes = computed(() => [
   { value: 'system' as const, label: t('settings.values.system'), icon: Monitor },
 ])
 
-const languages = computed(() => SUPPORTED_LOCALES.map((tag) => ({ tag, name: new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? tag })))
+const languages = computed(() => SUPPORTED_LOCALES.map((tag) => ({ tag, name: languageName(tag) })))
 
 // Choosing the stored language again tries again: its catalog may have failed to load, which leaves
 // the page in another one. Not a shallowRef, which would run the watcher at every edit of a setting.

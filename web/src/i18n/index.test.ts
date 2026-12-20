@@ -84,6 +84,11 @@ describe('regional tags', () => {
     expect([resolveLocale('pt'), resolveLocale('PT-br'), detectLocale('', ['pt-PT', 'en'])]).toEqual(['pt-BR', 'pt-BR', 'pt-BR'])
   })
 
+  it('finds the shipped Simplified Chinese from its tags, and nothing for Traditional Chinese', () => {
+    expect([resolveLocale('zh'), resolveLocale('zh-Hans-SG'), detectLocale('', ['zh-CN', 'en'])]).toEqual(['zh-CN', 'zh-CN', 'zh-CN'])
+    expect([resolveLocale('zh-TW'), detectLocale('', ['zh-TW', 'zh-Hant', 'fr'])]).toEqual([null, 'fr'])
+  })
+
   it('names nothing that is not shipped', () => {
     expect([resolveLocale('pt', ['en']), resolveLocale('zh-CN', ['en'])]).toEqual([null, null])
   })

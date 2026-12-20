@@ -52,13 +52,13 @@ function text(part: SummaryPart, line: boolean): string {
     case 'direction':
       return part.direction === 'upload' ? t('test.summary.directionUpload') : t('test.summary.directionDownload')
     case 'runLength':
-      return part.ms === null ? t('test.summary.runLengthNone') : t('test.summary.runLength', { length: settingValue('runLengthS', part.ms / 1000, t) })
+      return part.ms === null ? t('test.summary.runLengthNone') : t('test.summary.runLength', { length: settingValue('runLengthS', part.ms / 1000, t, locale.value) })
     case 'phases':
-      return t('test.summary.phases', { phases: settingValue('phases', part.phases, t) })
+      return t('test.summary.phases', { phases: settingValue('phases', part.phases, t, locale.value) })
     case 'download':
-      return t('test.summary.download', { range: settingValue('download', part.bounds, t) })
+      return t('test.summary.download', { range: settingValue('download', part.bounds, t, locale.value) })
     case 'upload':
-      return t('test.summary.upload', { range: settingValue('upload', part.bounds, t) })
+      return t('test.summary.upload', { range: settingValue('upload', part.bounds, t, locale.value) })
     case 'warmup':
       return part.warmup === 'auto' ? t('test.summary.warmupAuto') : t('test.summary.warmup', { n: part.warmup / 1000 })
     case 'pings':
