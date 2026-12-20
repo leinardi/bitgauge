@@ -1,7 +1,7 @@
 {
   "share": {
     "title": "Condividi risultato", "open": "Condividi", "description": "Solo velocità e latenza. Il tuo indirizzo IP e le note non vengono mai inclusi.", "close": "Chiudi",
-    "grade": "Voto bufferbloat {grade} · bufferbloat {word}", "overhead": "+{percent} di compensazione dell'overhead",
+    "grade": "Voto {grade} · Bufferbloat: {word}", "overhead": "+{percent} di compensazione dell'overhead",
     "image": {
       "title": "Immagine da condividere", "size": "1200 × 630 PNG", "preview": "Immagine da condividere: {summary}", "download": "↓ Download", "upload": "↑ Upload",
       "idle": "{ms} ms a riposo", "jitter": "{ms} ms di jitter", "loaded": "+{ms} ms sotto carico ({qualifier})", "bufferbloat": "bufferbloat",
