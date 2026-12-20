@@ -72,7 +72,7 @@ function placeholders(message: string): string[] {
 // leave its count out: never the first one of Russian or Ukrainian, which also takes 21.
 const OMITTED: readonly { locales: readonly string[]; key: string; form: number; placeholder: string }[] = [
   // Never worded for 0, which the first form also takes in French and Brazilian Portuguese.
-  { locales: ['en', 'de', 'es', 'fr', 'it', 'nl'], key: 'history.deleted.title', form: 0, placeholder: 'n' },
+  { locales: ['en', 'de', 'es', 'fr', 'it', 'nl', 'pt-BR', 'sv'], key: 'history.deleted.title', form: 0, placeholder: 'n' },
 ]
 
 /** The counts up to 200 that take each form of the locale's messages. */

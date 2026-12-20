@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "Teste estendido",
+      "download": "O download não teve uma janela estável na duração mínima, então foi estendido, podendo chegar à duração máxima.",
+      "upload": "O upload não teve uma janela estável na duração mínima, então foi estendido, podendo chegar à duração máxima.",
+      "both": "Nem o download nem o upload tiveram uma janela estável na duração mínima, então ambos foram estendidos, podendo chegar à duração máxima."
+    },
+    "lowConfidence": {
+      "title": "Confiança baixa",
+      "download": "Download: {reasons}.",
+      "upload": "Upload: {reasons}."
+    },
+    "dataCapReached": {
+      "title": "Limite de dados atingido",
+      "download": "O download parou no limite de dados; o que foi medido até então é mantido.",
+      "upload": "O upload parou no limite de dados; o que foi medido até então é mantido."
+    },
+    "dataUsed": {
+      "title": "Dados usados: {data}",
+      "body": "Esta execução ultrapassou {data}. O próximo aviso aparece em {next}.",
+      "passed": "Esta execução ultrapassou {data}."
+    },
+    "streamLimit": {
+      "title": "Limite de fluxos do servidor: {n} fluxo | Limite de fluxos do servidor: {n} fluxos",
+      "download": "O servidor recusou mais fluxos paralelos, então o download usou no máximo {n}.",
+      "upload": "O servidor recusou mais fluxos paralelos, então o upload usou no máximo {n}."
+    },
+    "rateLimited": {
+      "title": "Limite de requisições do servidor",
+      "titleTableFull": "Servidor ocupado",
+      "rate": {
+        "download": "O limite de requisições do servidor recusou algumas requisições de download. O download esperou o tempo pedido pelo servidor e continuou, então seu valor pode estar abaixo do que a conexão suporta.",
+        "upload": "O limite de requisições do servidor recusou algumas requisições de upload. O upload esperou o tempo pedido pelo servidor e continuou, então seu valor pode estar abaixo do que a conexão suporta."
+      },
+      "tableFull": {
+        "download": "O servidor acompanhava clientes demais e recusou algumas requisições de download. O download esperou o tempo pedido pelo servidor e continuou, então seu valor pode estar abaixo do que a conexão suporta.",
+        "upload": "O servidor acompanhava clientes demais e recusou algumas requisições de upload. O upload esperou o tempo pedido pelo servidor e continuou, então seu valor pode estar abaixo do que a conexão suporta."
+      },
+      "notRetried": {
+        "download": "Algumas requisições de download foram recusadas. O download não as repetiu antes do fim da fase.",
+        "upload": "Algumas requisições de upload foram recusadas. O upload não as repetiu antes do fim da fase."
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "O upload foi interrompido por uma requisição que falhou antes de uma janela estável confirmada longa o bastante para um valor.",
+      "title": "{direction}: dados insuficientes",
+      "directions": {
+        "download": "Download",
+        "upload": "Upload"
+      },
+      "download": "O download não teve uma janela estável confirmada longa o bastante para um valor.",
+      "upload": "O upload não teve uma janela estável confirmada longa o bastante para um valor.",
+      "downloadMax": "O download atingiu o máximo de {max} sem uma janela estável confirmada longa o bastante para um valor.",
+      "uploadMax": "O upload atingiu o máximo de {max} sem uma janela estável confirmada longa o bastante para um valor.",
+      "downloadCap": "O download parou no limite de dados antes de uma janela estável confirmada longa o bastante para um valor.",
+      "uploadCap": "O upload parou no limite de dados antes de uma janela estável confirmada longa o bastante para um valor.",
+      "used": "{data} usados.",
+      "offer": {
+        "standard": "O perfil Padrão permite até 20 s para o download e 25 s para o upload.",
+        "extended": "O perfil Estendido permite até 40 s por direção."
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "Parâmetro de URL ignorado",
+      "body": "{parameter}={value} ignorado; permitido: {allowed}. {stays}; os outros parâmetros do link foram aplicados.",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "1 MiB ou mais, 0 ou none",
+        "label": "no máximo 64 caracteres"
+      },
+      "stays": {
+        "run": "O teste aguarda você iniciar",
+        "test": "As fases continuam sendo {value}",
+        "preset": "O perfil continua sendo {value}",
+        "duration": "As durações continuam sendo as do perfil",
+        "durations": "As durações continuam sendo {range}",
+        "durationsSplit": "As durações continuam sendo {download} para download e {upload} para upload",
+        "runLength": "A duração definida continua sendo {value}",
+        "noRunLength": "A execução não tem duração definida",
+        "direction": "A direção é {value}",
+        "streams": "Os fluxos continuam em {value}",
+        "cap": "O limite de dados continua {value}",
+        "units": "As unidades continuam em {value}",
+        "lang": "O idioma continua sendo {value}",
+        "theme": "O tema continua sendo {value}",
+        "label": "O rótulo continua sendo o sugerido",
+        "labelStored": "O rótulo continua sendo “{value}”",
+        "default": "A configuração mantém o valor padrão"
+      },
+      "phases": {
+        "idle": "latência em repouso",
+        "download": "download",
+        "upload": "upload"
+      },
+      "presets": {
+        "quick": "Rápido",
+        "standard": "Padrão",
+        "extended": "Estendido",
+        "continuous": "Contínuo"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      },
+      "streams": {
+        "auto": "Automático",
+        "single": "Único"
+      },
+      "themes": {
+        "system": "Sistema",
+        "light": "Claro",
+        "dark": "Escuro"
+      },
+      "none": "desativado"
+    },
+    "stoppedEarly": {
+      "title": "Teste cancelado durante {phase}",
+      "partialUpload": "Parcial: parado antes do fim · upload com base em uma janela estável de {covered}",
+      "phases": {
+        "idle": "a medição de latência",
+        "download": "o download",
+        "upload": "o upload"
+      },
+      "completed": "Concluído: {phases}.",
+      "notRun": "Não executado: {phases}.",
+      "noProbe": "O WebSocket foi fechado e a tentativa de reabri-lo não teve resposta, então nenhuma sonda de latência pôde ser enviada durante {phase}.",
+      "downloadNone": "O download parou antes de uma janela estável de 3 s, então não tem valor.",
+      "downloadPartial": "O download tem uma janela estável de {covered}, suficiente para um valor parcial.",
+      "uploadNone": "O upload parou aos {at}, antes de uma janela estável confirmada de 3 s, então não tem valor.",
+      "uploadNoneWarmup": "O upload parou aos {at}, antes de uma janela estável confirmada de 3 s (ainda no aquecimento), então não tem valor.",
+      "uploadNoneUntimed": "O upload parou antes de uma janela estável confirmada de 3 s, então não tem valor.",
+      "uploadNoneWarmupUntimed": "O upload parou antes de uma janela estável confirmada de 3 s (ainda no aquecimento), então não tem valor.",
+      "uploadPartial": "O upload parou aos {at}; as requisições em andamento foram abortadas, e {n} requisição confirmada até {end} fornece o valor parcial. | O upload parou aos {at}; as requisições em andamento foram abortadas, e as {n} requisições confirmadas até {end} fornecem o valor parcial.",
+      "uploadPartialUntimed": "O upload parou; as requisições em andamento foram abortadas, e {n} requisição confirmada fornece o valor parcial. | O upload parou; as requisições em andamento foram abortadas, e as {n} requisições confirmadas fornecem o valor parcial.",
+      "latency": "Parado após {pings} de {count} pings. O primeiro é uma amostra de aquecimento, então a latência em repouso e o jitter vêm dos demais ({other}).",
+      "latencyNotRun": "Parado após {pings} de {count} pings. O primeiro é uma amostra de aquecimento, então a latência em repouso e o jitter vêm dos demais ({other}). Não executado: {phases}."
+    },
+    "serverRestarted": {
+      "title": "Servidor reiniciado",
+      "body": "O servidor foi reiniciado durante o teste, então a fase que estava em execução não informa nada."
+    },
+    "serverUnreachable": {
+      "title": "Servidor inacessível",
+      "body": "O servidor parou de responder durante o teste."
+    },
+    "proxyBufferingSuspected": {
+      "title": "Possível buffer no upload",
+      "body": "As requisições de upload terminaram muito depois de o servidor tê-las lido, o que sugere que um proxy ou o navegador armazena em buffer o corpo das requisições."
+    },
+    "browserUploadLimit": {
+      "title": "{browser} pode limitar o upload",
+      "body": "Em conexões rápidas, o próprio caminho de upload do {browser}, e não a rede, pode limitar o valor do upload; a medição é do servidor e continua válida. Compare com outro navegador neste dispositivo para distinguir os dois casos."
+    },
+    "uploadInterrupted": {
+      "noNumber": "Uma requisição que falhou encerrou o upload antes que ele pudesse informar um valor. Com HTTP/2 no proxy reverso, os uploads resistem a falhas temporárias.",
+      "title": "Upload interrompido por uma requisição que falhou",
+      "body": "Com HTTP/1.1, uma requisição que falha encerra o upload, então seu valor cobre a janela até a falha. Com HTTP/2 no proxy, os uploads resistem a falhas temporárias."
+    },
+    "responseCompressionDetected": {
+      "title": "Compressão de resposta detectada",
+      "body": "Algo no caminho comprimiu os dados do teste, então os valores de download podem não refletir a conexão."
+    },
+    "overheadCompensation": {
+      "title": "Compensação de overhead +{percent}",
+      "body": "As taxas incluem um acréscimo de +{percent} pelo overhead do protocolo."
+    },
+    "timerThrottlingDetected": {
+      "title": "Limitação de temporizadores detectada",
+      "body": "O navegador atrasou os temporizadores do teste com a página visível, por exemplo em um modo de economia de energia. Mantenha a tela ligada durante os testes."
+    },
+    "pageHidden": {
+      "title": "A página ficou oculta durante o teste",
+      "body": "O navegador manteve o teste em execução enquanto a página estava oculta."
+    },
+    "networkChanged": {
+      "title": "A rede mudou",
+      "body": "A rede mudou durante o teste; as fases concluídas são mantidas."
+    },
+    "websocketReopened": {
+      "title": "WebSocket reaberto",
+      "body": "A conexão de latência foi fechada durante o teste e aberta de novo."
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket indisponível: latência medida por HTTP",
+      "body": "O servidor ou um proxy reverso não aceitou um WebSocket, então a latência é medida com requisições HTTP. Outras abas neste endereço podem estar usando as 4 conexões WebSocket do servidor.",
+      "closed": "O WebSocket foi fechado após a latência em repouso, então a latência sob carga é medida com requisições HTTP; a variação em relação ao repouso compara os dois caminhos."
+    },
+    "probeReservation": {
+      "title": "Reserva HTTP/1.1 para a sonda em vigor: {n} fluxo | Reserva HTTP/1.1 para a sonda em vigor: {n} fluxos",
+      "body": "Uma conexão HTTP/1.1 fica livre para a sonda de latência, então a taxa de transferência usa no máximo {n} fluxo. | Uma conexão HTTP/1.1 fica livre para a sonda de latência, então a taxa de transferência usa no máximo {n} fluxos."
+    },
+    "basePathMismatch": {
+      "title": "Caminho base divergente",
+      "body": "O servidor está configurado para um caminho base diferente do desta página."
+    },
+    "actions": {
+      "docs": "Guia de implantação",
+      "retry": "Tentar de novo",
+      "tryPreset": "Testar com {preset}",
+      "browserLimits": "Limites conhecidos dos navegadores",
+      "dismiss": "Dispensar"
+    }
+  }
+}

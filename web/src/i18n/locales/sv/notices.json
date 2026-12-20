@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "Testet förlängdes",
+      "download": "Nedladdningen hade inget stabilt fönster vid minimitiden och förlängdes därför, som längst till maxtiden.",
+      "upload": "Uppladdningen hade inget stabilt fönster vid minimitiden och förlängdes därför, som längst till maxtiden.",
+      "both": "Varken nedladdningen eller uppladdningen hade ett stabilt fönster vid minimitiden, så båda förlängdes, som längst till maxtiden."
+    },
+    "lowConfidence": {
+      "title": "Låg konfidens",
+      "download": "Nedladdning: {reasons}.",
+      "upload": "Uppladdning: {reasons}."
+    },
+    "dataCapReached": {
+      "title": "Datagränsen nådd",
+      "download": "Nedladdningen stoppades vid datagränsen; det som mättes fram till dess behålls.",
+      "upload": "Uppladdningen stoppades vid datagränsen; det som mättes fram till dess behålls."
+    },
+    "dataUsed": {
+      "title": "Använda data: {data}",
+      "body": "Den här körningen har passerat {data}. Nästa avisering visas vid {next}.",
+      "passed": "Den här körningen passerade {data}."
+    },
+    "streamLimit": {
+      "title": "Serverns strömgräns – {n} ström | Serverns strömgräns – {n} strömmar",
+      "download": "Servern nekade fler parallella strömmar, så nedladdningen kördes med högst {n}.",
+      "upload": "Servern nekade fler parallella strömmar, så uppladdningen kördes med högst {n}."
+    },
+    "rateLimited": {
+      "title": "Serverns gräns för förfrågningar",
+      "titleTableFull": "Servern är upptagen",
+      "rate": {
+        "download": "Serverns gräns för förfrågningar nekade några nedladdningsförfrågningar. Nedladdningen väntade så länge servern bad om och fortsatte, så värdet kan vara lägre än vad förbindelsen klarar.",
+        "upload": "Serverns gräns för förfrågningar nekade några uppladdningsförfrågningar. Uppladdningen väntade så länge servern bad om och fortsatte, så värdet kan vara lägre än vad förbindelsen klarar."
+      },
+      "tableFull": {
+        "download": "Servern höll reda på för många klienter och nekade några nedladdningsförfrågningar. Nedladdningen väntade så länge servern bad om och fortsatte, så värdet kan vara lägre än vad förbindelsen klarar.",
+        "upload": "Servern höll reda på för många klienter och nekade några uppladdningsförfrågningar. Uppladdningen väntade så länge servern bad om och fortsatte, så värdet kan vara lägre än vad förbindelsen klarar."
+      },
+      "notRetried": {
+        "download": "Några nedladdningsförfrågningar nekades. Nedladdningen försökte inte igen med dem innan fasen slutade.",
+        "upload": "Några uppladdningsförfrågningar nekades. Uppladdningen försökte inte igen med dem innan fasen slutade."
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "Uppladdningen avbröts av en misslyckad förfrågan innan det fanns ett bekräftat stabilt fönster som var långt nog för ett värde.",
+      "title": "{direction}: för lite data",
+      "directions": {
+        "download": "Nedladdning",
+        "upload": "Uppladdning"
+      },
+      "download": "Nedladdningen hade inget bekräftat stabilt fönster som var långt nog för ett värde.",
+      "upload": "Uppladdningen hade inget bekräftat stabilt fönster som var långt nog för ett värde.",
+      "downloadMax": "Nedladdningen nådde sitt maximum på {max} utan ett bekräftat stabilt fönster som var långt nog för ett värde.",
+      "uploadMax": "Uppladdningen nådde sitt maximum på {max} utan ett bekräftat stabilt fönster som var långt nog för ett värde.",
+      "downloadCap": "Nedladdningen stoppades vid datagränsen innan det fanns ett bekräftat stabilt fönster som var långt nog för ett värde.",
+      "uploadCap": "Uppladdningen stoppades vid datagränsen innan det fanns ett bekräftat stabilt fönster som var långt nog för ett värde.",
+      "used": "{data} använt.",
+      "offer": {
+        "standard": "Profilen Standard tillåter upp till 20 s för nedladdning och 25 s för uppladdning.",
+        "extended": "Profilen Utökad tillåter upp till 40 s per riktning."
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "URL-parametern ignorerades",
+      "body": "{parameter}={value} ignorerades; tillåtet: {allowed}. {stays}; länkens övriga parametrar tillämpades.",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "1 MiB eller mer, 0 eller none",
+        "label": "högst 64 tecken"
+      },
+      "stays": {
+        "run": "Testet väntar på att du startar det",
+        "test": "Faserna är fortfarande {value}",
+        "preset": "Profilen är fortfarande {value}",
+        "duration": "Varaktigheterna är fortfarande profilens",
+        "durations": "Varaktigheterna är fortfarande {range}",
+        "durationsSplit": "Varaktigheterna är fortfarande {download} för nedladdning och {upload} för uppladdning",
+        "runLength": "Körtiden är fortfarande {value}",
+        "noRunLength": "Körningen har ingen angiven körtid",
+        "direction": "Riktningen är {value}",
+        "streams": "Inställningen för strömmar är fortfarande {value}",
+        "cap": "Datagränsen är fortfarande {value}",
+        "units": "Enheterna är fortfarande {value}",
+        "lang": "Språket är fortfarande {value}",
+        "theme": "Temat är fortfarande {value}",
+        "label": "Etiketten är fortfarande den föreslagna",
+        "labelStored": "Etiketten är fortfarande ”{value}”",
+        "default": "Inställningen behåller sitt standardvärde"
+      },
+      "phases": {
+        "idle": "latens i vila",
+        "download": "nedladdning",
+        "upload": "uppladdning"
+      },
+      "presets": {
+        "quick": "Snabb",
+        "standard": "Standard",
+        "extended": "Utökad",
+        "continuous": "Kontinuerlig"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      },
+      "streams": {
+        "auto": "automatiskt",
+        "single": "en ström"
+      },
+      "themes": {
+        "system": "system",
+        "light": "ljust",
+        "dark": "mörkt"
+      },
+      "none": "avstängd"
+    },
+    "stoppedEarly": {
+      "title": "Testet avbröts under {phase}",
+      "partialUpload": "Ofullständigt – stoppat i förtid · uppladdningen baseras på ett stabilt fönster på {covered}",
+      "phases": {
+        "idle": "latensmätningen",
+        "download": "nedladdningen",
+        "upload": "uppladdningen"
+      },
+      "completed": "Klart: {phases}.",
+      "notRun": "Kördes inte: {phases}.",
+      "noProbe": "WebSocket-anslutningen stängdes och försöket att öppna den igen besvarades aldrig, så ingen latenssond kunde skickas under {phase}.",
+      "downloadNone": "Nedladdningen stoppades före ett stabilt fönster på 3 s, så den har inget värde.",
+      "downloadPartial": "Nedladdningen har ett stabilt fönster på {covered}, vilket räcker för ett ofullständigt värde.",
+      "uploadNone": "Uppladdningen stoppades vid {at}, före ett bekräftat stabilt fönster på 3 s, så den har inget värde.",
+      "uploadNoneWarmup": "Uppladdningen stoppades vid {at}, före ett bekräftat stabilt fönster på 3 s (fortfarande under uppvärmningen), så den har inget värde.",
+      "uploadNoneUntimed": "Uppladdningen stoppades före ett bekräftat stabilt fönster på 3 s, så den har inget värde.",
+      "uploadNoneWarmupUntimed": "Uppladdningen stoppades före ett bekräftat stabilt fönster på 3 s (fortfarande under uppvärmningen), så den har inget värde.",
+      "uploadPartial": "Uppladdningen stoppades vid {at}; pågående förfrågningar avbröts, och {n} förfrågan som bekräftats senast vid {end} ger det ofullständiga värdet. | Uppladdningen stoppades vid {at}; pågående förfrågningar avbröts, och de {n} förfrågningar som bekräftats senast vid {end} ger det ofullständiga värdet.",
+      "uploadPartialUntimed": "Uppladdningen stoppades; pågående förfrågningar avbröts, och {n} bekräftad förfrågan ger det ofullständiga värdet. | Uppladdningen stoppades; pågående förfrågningar avbröts, och de {n} bekräftade förfrågningarna ger det ofullständiga värdet.",
+      "latency": "Stoppat efter {pings} av {count} pingar. Den första är ett uppvärmningsvärde, så latens i vila och jitter kommer från de övriga ({other}).",
+      "latencyNotRun": "Stoppat efter {pings} av {count} pingar. Den första är ett uppvärmningsvärde, så latens i vila och jitter kommer från de övriga ({other}). Kördes inte: {phases}."
+    },
+    "serverRestarted": {
+      "title": "Servern startades om",
+      "body": "Servern startades om under testet, så fasen som pågick ger inget resultat."
+    },
+    "serverUnreachable": {
+      "title": "Servern kan inte nås",
+      "body": "Servern slutade svara under testet."
+    },
+    "proxyBufferingSuspected": {
+      "title": "Misstänkt buffring av uppladdningen",
+      "body": "Uppladdningsförfrågningarna blev klara långt efter att servern hade läst dem, vilket tyder på att en proxy eller webbläsaren buffrar förfrågningarnas innehåll."
+    },
+    "browserUploadLimit": {
+      "title": "{browser} kan begränsa uppladdningen",
+      "body": "På snabba förbindelser kan uppladdningsvägen i {browser}, inte nätverket, begränsa uppladdningsvärdet; mätningen är serverns och gäller. Jämför med en annan webbläsare på den här enheten för att skilja dem åt."
+    },
+    "uploadInterrupted": {
+      "noNumber": "En misslyckad förfrågan avslutade uppladdningen innan den kunde ge ett värde. Med HTTP/2 i den omvända proxyn klarar uppladdningar tillfälliga fel.",
+      "title": "Uppladdningen avbröts av en misslyckad förfrågan",
+      "body": "Över HTTP/1.1 avslutar en enda misslyckad förfrågan uppladdningen, så värdet täcker fönstret fram till felet. Med HTTP/2 i proxyn klarar uppladdningar tillfälliga fel."
+    },
+    "responseCompressionDetected": {
+      "title": "Komprimering av svar upptäckt",
+      "body": "Något på vägen komprimerade testdata, så nedladdningsvärdena speglar kanske inte förbindelsen."
+    },
+    "overheadCompensation": {
+      "title": "Overheadkompensation +{percent}",
+      "body": "Hastigheterna innehåller ett tillägg på +{percent} för protokollets overhead."
+    },
+    "timerThrottlingDetected": {
+      "title": "Strypning av timrar upptäckt",
+      "body": "Webbläsaren fördröjde testets timrar medan sidan var synlig, till exempel i ett energisparläge. Håll skärmen tänd under testet."
+    },
+    "pageHidden": {
+      "title": "Sidan var dold under testet",
+      "body": "Webbläsaren fortsatte att köra testet medan sidan var dold."
+    },
+    "networkChanged": {
+      "title": "Nätverket ändrades",
+      "body": "Nätverket ändrades under testet; de slutförda faserna behålls."
+    },
+    "websocketReopened": {
+      "title": "WebSocket öppnades igen",
+      "body": "Latensanslutningen stängdes under testet och öppnades igen."
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket ej tillgänglig – latens mäts via HTTP",
+      "body": "Servern eller en omvänd proxy godtog inte en WebSocket, så latensen mäts med HTTP-förfrågningar. Andra flikar på den här adressen kan använda serverns 4 WebSocket-anslutningar.",
+      "closed": "WebSocket-anslutningen stängdes efter latensen i vila, så latensen under belastning mäts med HTTP-förfrågningar; ändringen jämfört med vila jämför de två vägarna."
+    },
+    "probeReservation": {
+      "title": "HTTP/1.1-reservation för sonden gäller – {n} ström | HTTP/1.1-reservation för sonden gäller – {n} strömmar",
+      "body": "En HTTP/1.1-anslutning hålls ledig för latenssonden, så genomströmningen använder högst {n} ström. | En HTTP/1.1-anslutning hålls ledig för latenssonden, så genomströmningen använder högst {n} strömmar."
+    },
+    "basePathMismatch": {
+      "title": "Bassökvägen stämmer inte",
+      "body": "Servern är konfigurerad för en annan bassökväg än den här sidans."
+    },
+    "actions": {
+      "docs": "Guide för driftsättning",
+      "retry": "Försök igen",
+      "tryPreset": "Prova {preset}",
+      "browserLimits": "Kända webbläsarbegränsningar",
+      "dismiss": "Stäng"
+    }
+  }
+}

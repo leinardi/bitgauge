@@ -20,6 +20,7 @@
 import type { Direction, DirectionEvent, DirectionResult, IdleResult, MeasuringPhase, Notice, Result, TestSettings } from '@/engine/messages'
 import { runPhases } from '@/lib/continuous'
 import { formatDuration } from '@/lib/format'
+import { sentence } from '@/lib/midSentence'
 
 import type { Wording } from '@/components/test/wording'
 
@@ -39,11 +40,9 @@ function phaseName(phase: MeasuringPhase, { t }: Wording): string {
   return phase === 'idle' ? t('notices.stoppedEarly.phases.idle') : phase === 'download' ? t('notices.stoppedEarly.phases.download') : t('notices.stoppedEarly.phases.upload')
 }
 
-/** The phases as a sentence's subject: "Latency and download", in the locale's list style. */
+/** The phases in a sentence: "latency and download", in the locale's list style. */
 function phaseList(phases: readonly MeasuringPhase[], wording: Wording): string {
-  const { locale } = wording
-  const list = new Intl.ListFormat(locale, { type: 'conjunction' }).format(phases.map((phase) => phaseName(phase, wording)))
-  return list.charAt(0).toLocaleUpperCase(locale) + list.slice(1)
+  return new Intl.ListFormat(wording.locale, { type: 'conjunction' }).format(phases.map((phase) => phaseName(phase, wording)))
 }
 
 /**
@@ -110,10 +109,10 @@ export function stopWording(notice: StoppedEarly, context: Wording & StopContext
   const loaded = part?.loadedLatency
   const noProbe = loaded !== undefined && 'reason' in loaded && loaded.reason === 'no-probe-path'
   const sentences = [
-    ...(completed.length === 0 ? [] : [t('notices.stoppedEarly.completed', { phases: phaseList(completed, context) })]),
+    ...(completed.length === 0 ? [] : [sentence(t('notices.stoppedEarly.completed', { phases: phaseList(completed, context) }), locale)]),
     ...(noProbe ? [t('notices.stoppedEarly.noProbe', { phase: phaseName(direction, context) })] : []),
     stop,
-    ...(notRun.length === 0 ? [] : [t('notices.stoppedEarly.notRun', { phases: phaseList(notRun, context) })]),
+    ...(notRun.length === 0 ? [] : [sentence(t('notices.stoppedEarly.notRun', { phases: phaseList(notRun, context) }), locale)]),
   ]
   return { title, body: sentences.join(' ') }
 }
@@ -124,12 +123,11 @@ export function stopWording(notice: StoppedEarly, context: Wording & StopContext
  * the pings the run sent, the warm-up one included, and the phases that did not run.
  */
 export function latencyStopWording(pings: number, count: number, notRun: readonly MeasuringPhase[], wording: Wording): { title: string; body: string } {
-  const { t, locale } = wording
+  const { t } = wording
   const title = t('notices.stoppedEarly.title', { phase: phaseName('idle', wording) })
   const values = { pings, count, other: pings - 1 }
   if (notRun.length === 0) {
     return { title, body: t('notices.stoppedEarly.latency', values) }
   }
-  const phases = new Intl.ListFormat(locale, { type: 'conjunction' }).format(notRun.map((phase) => phaseName(phase, wording)))
-  return { title, body: t('notices.stoppedEarly.latencyNotRun', { ...values, phases }) }
+  return { title, body: t('notices.stoppedEarly.latencyNotRun', { ...values, phases: phaseList(notRun, wording) }) }
 }

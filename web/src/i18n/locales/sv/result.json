@@ -1,0 +1,273 @@
+{
+  "result": {
+    "pageTitle": "Resultat",
+    "breadcrumb": "Sökväg till sidan",
+    "history": "Historik",
+    "loading": "Läser in resultatet",
+    "header": {
+      "editLabel": "Ändra etikett",
+      "label": "Etikett",
+      "noLabel": "Ingen etikett",
+      "preset": "Profil: {preset}",
+      "notSaved": "Inte sparat"
+    },
+    "notSaved": {
+      "unavailable": "Historiken ej tillgänglig · inget sparas i det här fönstret",
+      "partial": "Delresultat sparas inte",
+      "error": "Resultat från ett misslyckat test sparas inte",
+      "failed": "Resultatet finns inte i den här webbläsarens historik"
+    },
+    "unavailable": {
+      "title": "Historiken ej tillgänglig",
+      "body": "Den här webbläsaren blockerar lagring, så resultat kan inte sparas. Du ser den här sessionens resultat från minnet; det försvinner när du stänger fliken. Ladda ner JSON för att behålla det."
+    },
+    "actions": {
+      "runAgain": "Kör igen",
+      "delete": "Ta bort resultatet",
+      "jsonWarning": "JSON innehåller klientens IP och anteckningar"
+    },
+    "notFound": {
+      "title": "Resultatet hittades inte",
+      "body": "Resultatet finns inte i den här webbläsarens historik. Det kan ha tagits bort eller sparats i en annan webbläsare.",
+      "deletedTitle": "Resultatet har tagits bort",
+      "deletedBody": "Det har tagits bort från historiken i den här webbläsaren.",
+      "history": "Gå till historiken"
+    },
+    "metrics": {
+      "downloadAverage": "Nedladdning · medelvärde",
+      "uploadAverage": "Uppladdning · medelvärde",
+      "runWide": "hela körningen: min. {min} · max. {max}",
+      "lastHour": "topp {peak} · p90, senaste timmen, celler på 1 s",
+      "notRun": "kördes inte · Kontinuerlig kör en riktning"
+    },
+    "load": {
+      "title": "Bufferbloat",
+      "words": "Bufferbloat: {word}",
+      "notGraded": "Inget betyg",
+      "grade": "Betyg {grade}, {words}",
+      "noGrade": "Inget bufferbloat-betyg",
+      "pendingGrade": "Bufferbloat-betyg väntar",
+      "basisBoth": "Grund: den sämsta av nedladdning och uppladdning – {worse} +{increase} ms",
+      "basisBothBrief": "Grund: den sämsta av nedladdning och uppladdning",
+      "basisDownloadBrief": "Grund: endast nedladdning",
+      "basisUploadBrief": "Grund: endast uppladdning",
+      "basisBothOther": "Grund: den sämsta av nedladdning och uppladdning – {worse} +{increase} ms ({other} +{otherIncrease} ms)",
+      "basisDownload": "Grund: endast nedladdning – +{increase} ms jämfört med vila",
+      "basisUpload": "Grund: endast uppladdning – +{increase} ms jämfört med vila",
+      "basisWithout": "{basis}; {direction}: {reason}",
+      "basisNotRun": "{basis}; kördes inte: {direction} · Kontinuerlig kör en riktning",
+      "lastHour": "{sub} · senaste timmen",
+      "ungraded": {
+        "noIdle": "Ingen latens i vila",
+        "noLoaded": "Ingen latens under belastning",
+        "noGradable": "Ingen riktning kan betygsättas",
+        "incomplete": "Testet är ofullständigt"
+      },
+      "download": "nedladdning",
+      "upload": "uppladdning",
+      "during": {
+        "download": "Under nedladdning",
+        "upload": "Under uppladdning"
+      },
+      "row": "{direction} · {source}",
+      "increase": "p90 {p90} · +{increase} ms jämfört med vila",
+      "increaseOver": "p90 {p90} · +{increase} ms jämfört med vila via {path}",
+      "noIdle": "p90 {p90} · ingen latens i vila",
+      "ms": "ms",
+      "sources": {
+        "websocket": "WebSocket",
+        "httpH1Reserved": "HTTP/1.1 reserverad",
+        "httpH2": "HTTP/2-sond",
+        "httpH3": "HTTP/3-sond"
+      },
+      "paths": {
+        "websocket": "WebSocket",
+        "http": "HTTP"
+      },
+      "reasons": {
+        "noSteadyWindow": "inget stabilt fönster",
+        "insufficientSamples": "färre än 10 mätvärden",
+        "reservationBroken": "HTTP/1.1-reservationen hölls inte",
+        "noProbePath": "ingen latenssond"
+      },
+      "rpm": {
+        "label": "HTTP-responsivitet under belastning – delad anslutning kan inte verifieras",
+        "unit": "RPM",
+        "download": "Nedladdning",
+        "upload": "Uppladdning",
+        "notReported": "ej rapporterat",
+        "needsH2": "kräver HTTP/2 eller HTTP/3 i den omvända proxyn",
+        "treatedH1": "protokollet ej rapporterat – behandlas som HTTP/1.1",
+        "noteUncertain": "tur- och returresor per minut · osäkert värde",
+        "noteBoth": "tur- och returresor per minut, ett värde per riktning",
+        "noteDownload": "tur- och returresor per minut, endast nedladdning",
+        "noteUpload": "tur- och returresor per minut, endast uppladdning",
+        "uncertain": "Osäkert",
+        "unavailable": "ej tillgängligt",
+        "insufficient": "för få mätvärden",
+        "samples": "{n} mätvärde | {n} mätvärden",
+        "detailPlain": "TM95 {tm95} · {samples} · TM95 är lika med det vanliga medelvärdet",
+        "detailTrimmed": "TM95 {tm95} · {samples} · {trimmed} bortskurna"
+      }
+    },
+    "quality": {
+      "title": "Bra för",
+      "streaming": "Streaming",
+      "gaming": "Spel",
+      "rtc": "Videosamtal",
+      "bands": {
+        "great": "Utmärkt",
+        "good": "Bra",
+        "average": "Medel",
+        "poor": "Svagt",
+        "bad": "Dåligt"
+      },
+      "basisDownload": "endast nedladdning",
+      "basisUpload": "endast uppladdning",
+      "needs": "kräver {inputs}",
+      "needsFullTest": "kräver ett fullständigt test",
+      "inputs": {
+        "idleLatency": "latens i vila",
+        "jitter": "jitter",
+        "loadedLatency": "latens under belastning",
+        "download": "nedladdning"
+      },
+      "upperBound": "Övre gräns: paketförlust mäts inte"
+    },
+    "confidence": {
+      "title": "Konfidens och aviseringar",
+      "group": "Konfidens",
+      "notices": "Aviseringar",
+      "level": {
+        "normal": "Konfidens: normal",
+        "low": "Konfidens: låg",
+        "cpuBound": "Konfidens: CPU-begränsad"
+      },
+      "normal": {
+        "download": "Nedladdningens konfidens: normal",
+        "upload": "Uppladdningens konfidens: normal",
+        "body": "Uppvärmningen slutade vid {at} och det stabila fönstret täckte {window}.",
+        "window": "Det stabila fönstret täckte {window}."
+      },
+      "low": {
+        "download": "Nedladdningens konfidens: låg",
+        "upload": "Uppladdningens konfidens: låg",
+        "body": "Låg på grund av: {reasons}."
+      },
+      "cpuBound": {
+        "download": "Nedladdningens konfidens: CPU-begränsad",
+        "upload": "Uppladdningens konfidens: CPU-begränsad",
+        "body": "Värdet kan vara begränsat av enhetens CPU, inte av nätverket."
+      },
+      "none": "Ingen riktning har ett värde att bedöma."
+    },
+    "charts": {
+      "download": "Nedladdning",
+      "upload": "Uppladdning",
+      "idle": "Latens i vila",
+      "view": "Vy för {title}",
+      "chart": "Diagram",
+      "table": "Tabell",
+      "latency": "Latens under belastning",
+      "warmup": "Uppvärmning · lagras inte (0–{end} s)",
+      "gap": "Inga kända data",
+      "failedGap": "Inga kända data · misslyckad förfrågan ({spans})",
+      "gapSpan": "{from}–{to} s",
+      "meta": "{duration} · {n} ström | {duration} · {n} strömmar",
+      "streams": "{n} ström | {n} strömmar",
+      "cells": "celler på {size}",
+      "lastSevenDays": "de senaste 7 dagarna sparade",
+      "clockSpan": "{from}–{to}",
+      "idleMeta": "{n} ping · median {median} | {n} pingar · median {median}",
+      "idleCount": "{n} ping | {n} pingar",
+      "summary": "Diagram för {title}: {meta}",
+      "warmupExcluded": "; uppvärmningen borträknad",
+      "latencyAxis": "; latens under belastning på en andra skala",
+      "events": "; händelser: {marks}",
+      "columns": {
+        "windows": "Fönster på 2 s",
+        "cells": "celler på {size}",
+        "known": "Känd tid",
+        "throughput": "Genomströmning",
+        "latency": "Latens (median)",
+        "pings": "Pingar",
+        "median": "Median",
+        "min": "Min.",
+        "max": "Max."
+      },
+      "span": "{from}–{to} s",
+      "pingSpan": "{first}–{last}",
+      "foot": "Från uppvärmningens slut ({at} s). Genomströmning = byte ÷ känd tid; ”—” = ingen känd tid i fönstret. Alla mätvärden finns i JSON-exporten.",
+      "cellsFoot": "En rad per lagrad cell på {size}, från uppvärmningens slut ({at} s). Genomströmning = byte ÷ känd tid; ”—” = ingen känd tid i cellen. Alla mätvärden finns i JSON-exporten.",
+      "cutFoot": "En rad per lagrad cell på {size}. Den här körningen på {span} är längre än de 7 dagar som lagras, så endast de senaste 7 dagarna sparades (från {from}); diagrammet och tabellen visar dessa 7 dagar. Genomströmning = byte ÷ känd tid; ”—” = ingen känd tid i cellen. Alla mätvärden finns i JSON-exporten.",
+      "overhead": "Genomströmning som den uppmättes, utan den overheadkompensation på {percent} som ingår i huvudvärdet.",
+      "idleFoot": "Grupper om 5 pingar i den ordning de skickades. Latensen har ingen uppvärmning."
+    },
+    "note": {
+      "tooLong": "Inte sparat · använd högst {max} tecken. Din senast sparade anteckning är oförändrad.",
+      "label": "Anteckning",
+      "placeholder": "Ingen anteckning",
+      "hint": "Sparas automatiskt i den här webbläsaren. Tas aldrig med när du delar."
+    },
+    "parameters": {
+      "title": "Testparametrar",
+      "test": "Test",
+      "limits": "Gränser",
+      "measurement": "Mätning",
+      "environment": "Miljö",
+      "preset": "Profil",
+      "phases": "Faser och ordning",
+      "then": " → ",
+      "idle": "Latens i vila",
+      "download": "Nedladdning",
+      "upload": "Uppladdning",
+      "streams": "Strömmar",
+      "streamsAuto": "Automatiskt",
+      "streamsFixed": "Fast",
+      "streamsSingle": "En ström",
+      "streamsValue": "{mode} · {streams}",
+      "streamsDirection": "{direction} {streams}",
+      "streamsJoin": "; ",
+      "streamCount": "{n} · platå: {plateau}",
+      "duration": "{duration} · min. {min} · max. {max}",
+      "durationOnly": "{duration}",
+      "durationStopped": "{duration} · stoppad av dig · min. {min} · max. {max}",
+      "durationOnlyStopped": "{duration} · stoppad av dig",
+      "continuousPhase": "{direction} (kontinuerlig)",
+      "runLength": "Körtid",
+      "runLengthNone": "Ingen",
+      "runLengthNoneRan": "Ingen · kördes {ran}",
+      "runLengthRan": "{length} · kördes {ran}",
+      "dataCap": "Datagräns",
+      "dataCapValue": "{cap} · {used} använt",
+      "capOff": "Av",
+      "units": "Enheter",
+      "bits": "Bitar · {unit}",
+      "bytes": "Byte · {unit}",
+      "warmup": "Uppvärmning",
+      "warmupAuto": "Automatiskt",
+      "warmupFixed": "Fast · {s}",
+      "warmupEnded": "{mode} · slutade vid {ends}",
+      "warmupEnd": "{at} ({direction})",
+      "warmupEndedStopped": "{mode} · slutade vid {ends}; {stopped}",
+      "warmupStoppedOnly": "{mode} · {stopped}",
+      "warmupStopped": "{direction} stoppades under uppvärmningen",
+      "pingCount": "Antal pingar",
+      "overhead": "Overheadkompensation",
+      "overheadNone": "Ingen · 0 %",
+      "protocol": "Protokoll",
+      "server": "Server",
+      "serverValue": "{name} · v{version}",
+      "browser": "Webbläsare",
+      "browserValue": "{name} {major}",
+      "os": "Operativsystem",
+      "clientIp": "Klient-IP",
+      "timer": "Timerns upplösning",
+      "timerValue": "{ms} ms",
+      "isolated": "Cross-origin-isolerad",
+      "yes": "Ja",
+      "no": "Nej",
+      "protocolNotReported": "ej rapporterat"
+    }
+  }
+}

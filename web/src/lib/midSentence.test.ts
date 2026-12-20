@@ -19,10 +19,15 @@
 
 import { expect, it } from 'vitest'
 
-import { midSentence } from '@/lib/midSentence'
+import { midSentence, sentence } from '@/lib/midSentence'
 
 it('lowercases a name inside a sentence, except in German', () => {
   expect(midSentence('Idle latency', 'en')).toBe('idle latency')
   expect(midSentence('Загрузка', 'ru')).toBe('загрузка')
   expect(midSentence('Latenz im Leerlauf', 'de')).toBe('Latenz im Leerlauf')
+})
+
+it('capitalizes a sentence where it starts, and no name inside it', () => {
+  expect(sentence('latency and download completed.', 'en')).toBe('Latency and download completed.')
+  expect(sentence('Terminé : latence et téléchargement.', 'fr')).toBe('Terminé : latence et téléchargement.')
 })

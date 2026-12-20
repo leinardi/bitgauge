@@ -1,0 +1,83 @@
+{
+  "about": {
+    "tagline": "Teste de velocidade de rede auto-hospedado",
+    "clients": {
+      "title": "Usar com outros clientes",
+      "intro": "Este servidor pode responder aos protocolos do LibreSpeed e do OpenSpeedTest e servir uma configuração do networkQuality da Apple, então você pode testar com ele a partir de um terminal ou de outra interface. O operador escolhe quais ficam ativados."
+    },
+    "unreachable": "Os comandos abaixo são montados a partir do endereço desta página, {origin}. O BitGauge não pode verificar quais clientes o operador ativou, nem o nome do servidor, até que o servidor responda.",
+    "layers": {
+      "off": "Desativado",
+      "notConfirmed": "Não confirmado",
+      "offTitle": "Não ativado neste servidor; o operador pode ativá-lo.",
+      "openspeedtest": {
+        "name": "Interface web do OpenSpeedTest™",
+        "tag": "Interface web",
+        "desc": "Abra sua própria interface auto-hospedada do OpenSpeedTest e aponte-a para este servidor com o parâmetro Host.",
+        "offWhat": "Os endpoints do protocolo OpenSpeedTest estão desativados, então uma interface do OpenSpeedTest não pode testar com este servidor.",
+        "note": "O link de resultados na interface do OpenSpeedTest contata o OpenSpeedTest, não este servidor."
+      },
+      "librespeed": {
+        "name": "librespeed-cli",
+        "tag": "CLI",
+        "desc": "Salve este servidor em uma lista local e execute a CLI com essa lista.",
+        "offWhat": "Os endpoints do protocolo LibreSpeed estão desativados, então o librespeed-cli não pode testar com este servidor."
+      },
+      "networkquality": {
+        "name": "networkQuality do macOS",
+        "tag": "macOS 12+",
+        "desc": "A ferramenta integrada da Apple informa a taxa de transferência e a responsividade (RPM). Aponte-a para a configuração deste servidor.",
+        "offWhat": "A configuração do networkQuality não é servida, então networkQuality -C não pode usar este servidor.",
+        "https": "Esta página não é servida por HTTPS. O networkQuality precisa de HTTPS pelo proxy reverso (ou server.public_url), então a URL mostrada pode não ser a correta.",
+        "note": "O networkQuality precisa de TLS 1.3 e HTTP/2 no proxy reverso. Com HTTP/1.1 ou HTTP sem criptografia, ele não funciona."
+      }
+    },
+    "snippets": {
+      "ostUrl": {
+        "copy": "Copiar a URL do OpenSpeedTest"
+      },
+      "serverList": {
+        "caption": "bitgauge.json",
+        "copy": "Copiar bitgauge.json"
+      },
+      "localJson": {
+        "copy": "Copiar o comando do librespeed-cli"
+      },
+      "serverJson": {
+        "caption": "Ou deixe a CLI buscar a lista neste servidor",
+        "copy": "Copiar o comando do librespeed-cli com a URL da lista de servidores"
+      },
+      "nqConfig": {
+        "copy": "Copiar o comando do networkQuality"
+      },
+      "nqVerbose": {
+        "caption": "Detalhado",
+        "copy": "Copiar o comando detalhado do networkQuality"
+      }
+    },
+    "snippet": {
+      "copied": "Copiado",
+      "copyFailed": "Não foi possível copiar; selecione o texto e copie manualmente."
+    },
+    "facts": {
+      "version": "Versão",
+      "build": "{version} · {commit} · {date}",
+      "license": "Licença",
+      "licenseValue": "GPL-3.0-or-later",
+      "serverName": "Nome do servidor",
+      "unknown": "—",
+      "versionUnreachable": "— · servidor inacessível"
+    },
+    "source": "Repositório do código-fonte",
+    "licenseFile": "Arquivo LICENSE no repositório",
+    "methodology": {
+      "title": "Como ele mede",
+      "summary": "O download e o upload usam um ou mais fluxos HTTP; o aquecimento é descartado antes do cálculo da taxa. A latência é medida em repouso por WebSocket (ou HTTP, se indisponível) e de novo sob carga: o aumento define a nota de bufferbloat. As avaliações de qualidade para streaming, jogos e videochamadas são derivadas desses valores.",
+      "link": "Metodologia na documentação do BitGauge"
+    },
+    "privacy": {
+      "title": "Privacidade",
+      "body": "Sem contas, sem rastreamento, sem anúncios. O servidor não guarda resultados: o histórico fica somente no seu navegador."
+    }
+  }
+}

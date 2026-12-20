@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Pular para o conteúdo principal",
+    "notifications": "Notificações",
+    "lessThan": "menos de {value}",
+    "live": {
+      "phase": {
+        "info": "Conectando ao servidor",
+        "idle": "Medindo a latência em repouso",
+        "download": "Medindo o download",
+        "upload": "Medindo o upload",
+        "continuousDownload": "Download contínuo em execução.",
+        "continuousUpload": "Upload contínuo em execução."
+      },
+      "rate": {
+        "download": "Download, {rate}",
+        "upload": "Upload, enviando, {rate}"
+      },
+      "headline": {
+        "download": "Resultado do download: {rate}",
+        "upload": "Resultado do upload: {rate}"
+      },
+      "stoppedNothing": "Teste parado; nada foi medido.",
+      "noHeadline": {
+        "download": "O download terminou sem um valor",
+        "upload": "O upload terminou sem um valor"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Teste concluído.",
+        "partial": "Resultado parcial: o teste foi parado antes do fim.",
+        "error": "O teste falhou. As fases que terminaram antes do erro são mantidas."
+      },
+      "download": {
+        "measured": "Download: {rate}.",
+        "qualified": "Download: {rate}, {qualifiers}.",
+        "insufficient": "Download: dados insuficientes.",
+        "skipped": "Download pulado.",
+        "error": "O download falhou."
+      },
+      "upload": {
+        "measured": "Upload: {rate}.",
+        "qualified": "Upload: {rate}, {qualifiers}.",
+        "insufficient": "Upload: dados insuficientes.",
+        "skipped": "Upload pulado.",
+        "error": "O upload falhou."
+      },
+      "continuous": {
+        "download": "Download: média {rate}, mínimo {min} e máximo {max} em toda a execução",
+        "downloadPeak": "Download: média {rate}, mínimo {min} e máximo {max} em toda a execução, pico {peak} p90, última hora",
+        "upload": "Upload: média {rate}, mínimo {min} e máximo {max} em toda a execução",
+        "uploadPeak": "Upload: média {rate}, mínimo {min} e máximo {max} em toda a execução, pico {peak} p90, última hora",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Download não executado.",
+        "uploadNotRun": "Upload não executado."
+      },
+      "partial": "parcial, parado antes do fim",
+      "lowConfidence": "confiança baixa: {reasons}",
+      "idle": "Latência em repouso: {median}.",
+      "idleJitter": "Latência em repouso: {median}, jitter: {jitter}.",
+      "idleUnavailable": "Latência em repouso indisponível.",
+      "grade": "Nota {grade}, {words}, mais {increase} sob carga.",
+      "notGraded": "Bufferbloat sem nota: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "sem latência em repouso",
+        "noLoaded": "sem latência sob carga",
+        "noGradable": "nenhuma direção avaliável",
+        "incomplete": "teste incompleto"
+      },
+      "grades": {
+        "aPlus": "bufferbloat mínimo",
+        "a": "bufferbloat baixo",
+        "b": "bufferbloat leve",
+        "c": "bufferbloat moderado",
+        "d": "bufferbloat alto",
+        "f": "bufferbloat grave"
+      },
+      "responsiveness": "Responsividade HTTP sob carga, compartilhamento de conexão não verificável, por {protocol}: {directions}.",
+      "responsivenessNotReported": "Responsividade HTTP sob carga, compartilhamento de conexão não verificável, por um protocolo não informado: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "download {state}",
+        "upload": "upload {state}",
+        "measured": "{rpm} idas e voltas por minuto, valor medido",
+        "uncertain": "{rpm} idas e voltas por minuto, valor incerto",
+        "needsH2": "indisponível, requer HTTP/2 ou HTTP/3 no proxy reverso",
+        "treatedH1": "indisponível, protocolo não informado: tratado como HTTP/1.1",
+        "insufficient": "indisponível, amostras insuficientes"
+      },
+      "quality": "Avaliações de qualidade, um limite superior, pois a perda de pacotes não é medida: {experiences}.",
+      "qualityBasis": "Avaliações de qualidade, {basis}, um limite superior, pois a perda de pacotes não é medida: {experiences}.",
+      "experience": "{name}: qualidade {value}",
+      "experiences": {
+        "streaming": "streaming",
+        "gaming": "jogos",
+        "rtc": "videochamadas"
+      },
+      "bands": {
+        "great": "ótima",
+        "good": "boa",
+        "average": "média",
+        "poor": "ruim",
+        "bad": "péssima"
+      },
+      "data": "Dados usados: {data}.",
+      "notices": "Aviso: {titles}. | Avisos: {titles}."
+    }
+  }
+}

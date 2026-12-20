@@ -24,3 +24,8 @@
 export function midSentence(name: string, locale: string): string {
   return locale === 'de' ? name : name.toLocaleLowerCase(locale)
 }
+
+/** A message as a sentence of its own: it may start with an inserted name, which is in its mid-sentence form. */
+export function sentence(message: string, locale: string): string {
+  return message.charAt(0).toLocaleUpperCase(locale) + message.slice(1)
+}

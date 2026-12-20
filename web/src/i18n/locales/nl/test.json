@@ -87,7 +87,7 @@
       "pingsBefore": "{n} van {count} pings",
       "download": "Download",
       "upload": "Upload",
-      "sending": "Upload · verzenden",
+      "sending": "Upload · zenden",
       "average": "Gemiddelde",
       "peakLastHour": "piek {peak} · p90, laatste uur",
       "sessionAverage": "sessiegemiddelde",

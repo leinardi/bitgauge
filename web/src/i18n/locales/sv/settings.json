@@ -1,0 +1,224 @@
+{
+  "settings": {
+    "title": "Inställningar",
+    "saved": "Sparat",
+    "notSaved": "{n} värde inte sparat | {n} värden inte sparade",
+    "storageRefused": "Webbläsaren lagrade inte ändringen; den gäller tills sidan stängs.",
+    "intro": "Ändringar sparas automatiskt i den här webbläsaren och gäller från nästa test.",
+    "changedMark": "ändrat",
+    "fromLink": "från länken",
+    "custom": "egen",
+    "loading": "Läser in serverns standardvärden…",
+    "preset": {
+      "title": "Testprofil",
+      "default": "Förval",
+      "names": {
+        "quick": "Snabb",
+        "standard": "Standard",
+        "extended": "Utökad",
+        "continuous": "Kontinuerlig"
+      },
+      "streamsAuto": "Automatiskt antal strömmar",
+      "streamsFixed": "Fast, {n} ström | Fast, {n} strömmar",
+      "same": "{range} per riktning",
+      "split": "{download} ned, {upload} upp",
+      "pings": "{n} ping | {n} pingar",
+      "line": "{streams} · {durations} · {pings}",
+      "continuous": "{streams}, upptrappning som Standard · en riktning tills du stoppar · {pings}"
+    },
+    "phases": {
+      "title": "Faser",
+      "idle": "Latens",
+      "download": "Nedladdning",
+      "upload": "Uppladdning",
+      "order": "Ordning",
+      "orderLabel": "Fasernas ordning",
+      "downloadFirst": "Ned först",
+      "uploadFirst": "Upp först",
+      "help": "Latensen i vila mäts först. Stäng av en fas för att testa de andra; minst en måste vara på.",
+      "helpContinuous": "Kontinuerlig kör den riktning som valts ovan. Latensen i vila mäts först när den är på."
+    },
+    "continuous": {
+      "direction": "Riktning",
+      "directionCaption": "Kontinuerlig mäter en riktning tills du stoppar den.",
+      "directionLabel": "Riktning för Kontinuerlig",
+      "runLength": "Körtid",
+      "runLengthCaption": "Valfritt. Ingen som standard. Ett heltal i minuter, timmar eller dagar, från 1 minut till 7 dagar.",
+      "switch": "Stoppa efter en angiven tid",
+      "unit": "Enhet för körtiden: {unit}",
+      "units": {
+        "minutes": "minuter",
+        "hours": "timmar",
+        "days": "dagar"
+      },
+      "none": "ingen",
+      "noLimit": "Ingen gräns",
+      "noRunLength": "ingen körtid"
+    },
+    "connections": {
+      "title": "Anslutningar och gränser"
+    },
+    "streams": {
+      "title": "Parallella strömmar",
+      "caption": "Automatiskt ökar antalet strömmar ({ramp}) och slutar när fler inte längre hjälper. Fast använder 1–{max}. En ström visar en enda anslutning.",
+      "auto": "Automatiskt",
+      "fixed": "Fast",
+      "single": "En ström",
+      "count": "Antal strömmar",
+      "countInput": "Strömmar",
+      "fewer": "Färre strömmar",
+      "more": "Fler strömmar"
+    },
+    "duration": {
+      "title": "Varaktighet per riktning",
+      "caption": "En riktning slutar efter minimitiden när resultaten är stabila och kör upp till maxtiden på långsamma eller ojämna förbindelser.",
+      "downloadMin": "Minsta antal sekunder för nedladdning",
+      "downloadMax": "Högsta antal sekunder för nedladdning",
+      "uploadMin": "Minsta antal sekunder för uppladdning",
+      "uploadMax": "Högsta antal sekunder för uppladdning",
+      "to": "–"
+    },
+    "cap": {
+      "title": "Datagräns per test",
+      "caption": "Praktiskt på mobila anslutningar med begränsad datamängd. En riktning stoppas i förtid när gränsen nås, och resultatet markeras.",
+      "switch": "Datagräns",
+      "input": "Datagräns i MB"
+    },
+    "display": {
+      "title": "Visning och beteende"
+    },
+    "units": {
+      "title": "Enheter",
+      "bits": "Bitar · Mbit/s",
+      "bytes": "Byte · MB/s"
+    },
+    "theme": {
+      "title": "Tema"
+    },
+    "language": {
+      "title": "Språk",
+      "caption": "Endast språk som medföljer visas."
+    },
+    "autoStart": {
+      "title": "Autostart när sidan läses in",
+      "caption": "Visar först en nedräkning så att du kan avbryta. Finns även som {param}.",
+      "switch": "Autostart",
+      "countdown": "Nedräkning i sekunder"
+    },
+    "label": {
+      "title": "Resultatets etikett",
+      "caption": "Valfritt, högst {max} tecken. Fyller i etiketten för varje resultat i den här webbläsaren, som länkparametern label gör för en sidinläsning.",
+      "input": "Resultatets etikett",
+      "placeholder": "t.ex. Wifi i köket",
+      "noLabel": "ingen etikett"
+    },
+    "advanced": {
+      "title": "Avancerat",
+      "summary": "Uppvärmning, pingar, overhead"
+    },
+    "warmup": {
+      "title": "Uppvärmning",
+      "caption": "Automatiskt avslutar uppvärmningen när genomströmningen har stabiliserats. Mätvärden från uppvärmningen kasseras.",
+      "auto": "Automatiskt",
+      "fixed": "Fast",
+      "input": "Uppvärmning i sekunder"
+    },
+    "pings": {
+      "title": "Antal pingar",
+      "caption": "Används för latens i vila och jitter. Profilens standard: {n}.",
+      "captionServer": "Används för latens i vila och jitter. Serverns standard: {n}.",
+      "input": "Antal pingar",
+      "suffix": "pingar"
+    },
+    "overhead": {
+      "title": "Overheadkompensation",
+      "caption": "Lägger till protokollets uppskattade overhead till den uppmätta genomströmningen. Visas intill varje värde när den inte är 0 %.",
+      "none": "Ingen · 0 %",
+      "libreSpeed": "LibreSpeeds standard · 6 %",
+      "ipv6": "IPv6 · 5,13 %",
+      "alternative": "Alternativ · 3,69 %",
+      "alternative2": "Alternativ 2 · 8,1 %",
+      "other": "{percent} %"
+    },
+    "share": {
+      "title": "Delbar länk",
+      "caption": "Öppnar BitGauge med de inställningar som skiljer sig från standard.",
+      "url": "Delbar URL",
+      "copy": "Kopiera länk",
+      "copied": "Länken har kopierats",
+      "copyFailed": "Det gick inte att kopiera länken; markera den och kopiera den för hand.",
+      "includeRun": "Ta med {param} (starta automatiskt)",
+      "notInLink": "Inte i länken: {names}"
+    },
+    "changed": {
+      "title": "Ändrat från standard",
+      "none": "Allt har sitt standardvärde.",
+      "default": "standard: {value}",
+      "reset": "Återställ {name}",
+      "resetAll": "Återställ allt till standard",
+      "confirmTitle": "Vill du återställa alla inställningar?",
+      "confirmBody": "{n} inställning återgår till sitt standardvärde: {names}. Din testhistorik påverkas inte. | {n} inställningar återgår till sina standardvärden: {names}. Din testhistorik påverkas inte.",
+      "cancel": "Avbryt",
+      "close": "Stäng",
+      "confirm": "Återställ allt"
+    },
+    "names": {
+      "preset": "Profil",
+      "phases": "Faser",
+      "streams": "Parallella strömmar",
+      "download": "Nedladdningens varaktighet",
+      "upload": "Uppladdningens varaktighet",
+      "durations": "Varaktighet per riktning",
+      "continuousDirection": "Riktning för Kontinuerlig",
+      "runLengthS": "Körtid",
+      "dataCapBytes": "Datagräns",
+      "units": "Enheter",
+      "theme": "Tema",
+      "lang": "Språk",
+      "label": "Resultatets etikett",
+      "autoStart": "Autostart",
+      "countdown": "Nedräkning för autostart",
+      "warmup": "Uppvärmning",
+      "pingCount": "Antal pingar",
+      "overheadCompensationPercent": "Overheadkompensation"
+    },
+    "values": {
+      "none": "Ingen",
+      "off": "Av",
+      "on": "På",
+      "browser": "Webbläsarens språk",
+      "system": "System",
+      "light": "Ljust",
+      "dark": "Mörkt",
+      "bits": "Bitar",
+      "bytes": "Byte",
+      "auto": "Automatiskt",
+      "single": "En ström",
+      "fixed": "Fast · {n}",
+      "seconds": "{n} s",
+      "secondsUnit": "s",
+      "megabytesUnit": "MB",
+      "range": "{min}–{max} s",
+      "megabytes": "{n} MB",
+      "autoStart": "{state} · {n} s",
+      "fixedWarmup": "Fast · {n} s",
+      "overhead": "+{n} %",
+      "download": "Nedladdning",
+      "upload": "Uppladdning",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      }
+    },
+    "errors": {
+      "duration": "Ange hela sekunder från 5 s till 10 min (600 s).",
+      "minAboveMax": "Får vara högst maxvärdet ({max} s).",
+      "maxBelowMin": "Måste vara minst minimivärdet ({min} s).",
+      "range": "Ange ett heltal från {min} till {max}.",
+      "label": "Använd högst {max} tecken.",
+      "runLength": "Körtiden måste vara 1 minut till 7 dagar.",
+      "notSaved": "Inte sparat · Esc återställer {value}."
+    }
+  }
+}

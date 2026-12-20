@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "Página inicial do BitGauge",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "Principal",
+      "test": "Teste",
+      "history": "Histórico",
+      "settings": "Configurações",
+      "about": "Sobre"
+    },
+    "theme": {
+      "label": "Tema",
+      "light": "Claro",
+      "dark": "Escuro",
+      "system": "Seguir o sistema",
+      "current": "Tema: {theme}"
+    },
+    "server": {
+      "connected": "Servidor conectado",
+      "unreachable": "Servidor inacessível",
+      "stateConnected": ", conectado",
+      "stateUnreachable": ", inacessível",
+      "unreachableTag": "Inacessível",
+      "unreachableTagShort": "· Inacessível"
+    },
+    "offline": {
+      "title": "Servidor inacessível",
+      "body": "O BitGauge não conseguiu acessar o servidor em {host}. Nenhum teste pode começar até que ele responda.",
+      "retry": "Tentar de novo"
+    },
+    "basePath": {
+      "eyebrow": "Caminho base divergente",
+      "title": "O caminho base não corresponde a esta URL",
+      "body": "O BitGauge está configurado para {basePath}, mas esta página foi servida em {pagePath}. A API dele responde em outro caminho, então nenhum teste pode ser executado daqui.",
+      "apiBody": "Esta página foi servida para o caminho base {basePath}, mas a API do servidor informa {apiBasePath}. A página e a API divergem, então nenhum teste pode ser executado daqui.",
+      "pagePath": "Caminho da página",
+      "serverBasePath": "Caminho base do servidor",
+      "apiBasePath": "Caminho base informado pela API",
+      "hintLabel": "Dica de implantação",
+      "hintTitle": "Como corrigir",
+      "hint": "Defina server.base_path (BITGAUGE_SERVER__BASE_PATH) com o prefixo de caminho que o proxy reverso encaminha, mantenha o prefixo nas requisições encaminhadas em vez de removê-lo e reinicie o BitGauge.",
+      "reload": "Recarregar",
+      "docs": "Documentação de implantação"
+    },
+    "toast": {
+      "dismiss": "Dispensar",
+      "undoWithin": "Desfaça em até {n} s."
+    }
+  }
+}

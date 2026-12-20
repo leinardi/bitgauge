@@ -35,7 +35,7 @@ import RunFailure from '@/components/test/RunFailure.vue'
 import SaveBar from '@/components/test/SaveBar.vue'
 import type { PhaseView, RunError } from '@/composables/useRunState'
 import type { PhaseName, Result } from '@/engine/messages'
-import { createAppI18n } from '@/i18n'
+import { createAppI18n, loadLocaleMessages } from '@/i18n'
 import { resultFixture } from '@/test/fixtures'
 
 const history = vi.hoisted(() => ({
@@ -55,8 +55,8 @@ beforeEach(() => {
   history.remove.mockResolvedValue([])
 })
 
-function mountWith<T extends Component>(component: T, props: Record<string, unknown>) {
-  return mount(component, { props, global: { plugins: [createAppI18n('', ['en'])], stubs: { RouterLink: RouterLinkStub } }, attachTo: document.body } as never)
+function mountWith<T extends Component>(component: T, props: Record<string, unknown>, i18n = createAppI18n('', ['en'])) {
+  return mount(component, { props, global: { plugins: [i18n], stubs: { RouterLink: RouterLinkStub } }, attachTo: document.body } as never)
 }
 
 /** Captures the blob the button makes and the link it clicks. */
@@ -300,6 +300,14 @@ describe('the failure notice', () => {
     expect(failure({ code: 'server-restarted', phase: 'upload', partial: true }, phases({ idle: { state: 'finished' }, download: { state: 'finished' }, upload: { state: 'failed', ranMs: 3000 } }))[1]).toBe(
       'Upload stopped at 3.0 s. Latency and download finished before the error.',
     )
+  })
+
+  it('capitalizes each sentence, not the phases inside it, in a language whose sentence does not start with them', async () => {
+    const i18n = createAppI18n('?lang=fr', ['en'])
+    await loadLocaleMessages(i18n, 'fr')
+    const shown = phases({ idle: { state: 'finished' }, download: { state: 'failed', ranMs: 6400 } })
+    const wrapper = mountWith(RunFailure, { error: { code: 'requests-failed', phase: 'download', partial: true }, phases: shown, order: ORDER, server: 'NAS' }, i18n)
+    expect(wrapper.get('[role="alert"]').text()).toMatch(/Téléchargement\s: arrêt à 6,4\ss\. Terminé avant l’erreur\s: latence\.$/u)
   })
 
   it('names only the known cause of a rate limit, never three refusals, with the same body', () => {

@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "BitGauges startsida",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "Huvudmeny",
+      "test": "Test",
+      "history": "Historik",
+      "settings": "Inställningar",
+      "about": "Om"
+    },
+    "theme": {
+      "label": "Tema",
+      "light": "Ljust",
+      "dark": "Mörkt",
+      "system": "Följ systemet",
+      "current": "Tema: {theme}"
+    },
+    "server": {
+      "connected": "Servern är ansluten",
+      "unreachable": "Servern kan inte nås",
+      "stateConnected": ", ansluten",
+      "stateUnreachable": ", kan inte nås",
+      "unreachableTag": "Kan inte nås",
+      "unreachableTagShort": "· Kan inte nås"
+    },
+    "offline": {
+      "title": "Servern kan inte nås",
+      "body": "BitGauge kunde inte nå servern på {host}. Inget test kan starta förrän den svarar.",
+      "retry": "Försök igen"
+    },
+    "basePath": {
+      "eyebrow": "Bassökvägen stämmer inte",
+      "title": "Bassökvägen stämmer inte med den här URL:en",
+      "body": "BitGauge är konfigurerat för {basePath}, men den här sidan levererades på {pagePath}. Dess API svarar på en annan sökväg, så inget test kan köras härifrån.",
+      "apiBody": "Den här sidan levererades för bassökvägen {basePath}, men serverns API uppger {apiBasePath}. Sidan och API:et är oense, så inget test kan köras härifrån.",
+      "pagePath": "Sidans sökväg",
+      "serverBasePath": "Serverns bassökväg",
+      "apiBasePath": "Bassökväg enligt API:et",
+      "hintLabel": "Tips om driftsättning",
+      "hintTitle": "Så åtgärdar du det",
+      "hint": "Ange server.base_path (BITGAUGE_SERVER__BASE_PATH) till det sökvägsprefix som den omvända proxyn vidarebefordrar, behåll prefixet i vidarebefordrade förfrågningar i stället för att ta bort det och starta om BitGauge.",
+      "reload": "Läs in igen",
+      "docs": "Dokumentation om driftsättning"
+    },
+    "toast": {
+      "dismiss": "Stäng",
+      "undoWithin": "Ångra inom {n} s."
+    }
+  }
+}
