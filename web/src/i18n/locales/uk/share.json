@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Поділитися результатом",
+    "open": "Поділитися",
+    "description": "Лише швидкість і затримка. Ваша IP-адреса та нотатки ніколи не передаються.",
+    "close": "Закрити",
+    "grade": "Оцінка bufferbloat {grade} · {word} bufferbloat",
+    "overhead": "поправка на накладні витрати +{percent}",
+    "image": {
+      "title": "Зображення",
+      "size": "1200 × 630 PNG",
+      "preview": "Зображення: {summary}",
+      "download": "↓ Завантаження",
+      "upload": "↑ Віддача",
+      "idle": "{ms} мс у спокої",
+      "jitter": "{ms} мс джитер",
+      "loaded": "+{ms} мс під навантаженням ({qualifier})",
+      "bufferbloat": "bufferbloat",
+      "save": "Завантажити зображення",
+      "saved": "Зображення завантажено.",
+      "failed": "Браузеру не вдалося створити зображення.",
+      "share": "Поділитися",
+      "shareVia": "Поділитися через…",
+      "shareHint": "Відкриває системне меню «Поділитися» із зображенням",
+      "shareTitle": "Результат BitGauge",
+      "basisDownload": "лише завантаження",
+      "basisUpload": "лише віддача"
+    },
+    "text": {
+      "heading": "Текстове зведення",
+      "copy": "Копіювати зведення",
+      "copyShort": "Копіювати",
+      "copied": "Зведення скопійовано.",
+      "denied": "Немає доступу до буфера обміну",
+      "deniedBody": "Текст нижче виділено — натисніть Ctrl+C (⌘C на Mac), щоб скопіювати його.",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Завантаження {rate}",
+      "uploadRate": "Віддача {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Затримка в спокої {ms} мс",
+      "jitter": "Джитер {ms} мс",
+      "loaded": "Затримка під навантаженням +{ms} мс ({qualifier})",
+      "download": "завантаження",
+      "upload": "віддача",
+      "server": "Сервер: {server}",
+      "vsIdle": "відносно спокою через {path}"
+    },
+    "include": {
+      "label": "Додати мітку",
+      "note": "Додає «{label}» до зображення й тексту. IP-адреса та нотатка ніколи не передаються.",
+      "none": "немає мітки"
+    },
+    "qualifiers": {
+      "partial": "частковий",
+      "insufficient": "мало даних",
+      "skipped": "пропущено",
+      "error": "помилка",
+      "lowConfidence": "низька надійність",
+      "cpuBound": "обмежено процесором цього пристрою",
+      "lowConfidenceReasons": "низька надійність: {reasons}",
+      "reasons": {
+        "rampUnsettled": "розгін не стабілізувався",
+        "insufficientSamples": "мало замірів",
+        "unstable": "нестабільно"
+      }
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "result": {
+    "pageTitle": "Результат",
+    "breadcrumb": "Навігаційний ланцюжок",
+    "history": "Історія",
+    "loading": "Завантаження результату",
+    "header": {
+      "editLabel": "Змінити мітку",
+      "label": "Мітка",
+      "noLabel": "Без мітки",
+      "preset": "Пресет «{preset}»",
+      "notSaved": "Не збережено"
+    },
+    "notSaved": {
+      "unavailable": "Історія недоступна · у цьому вікні нічого не зберігається",
+      "partial": "Часткові результати не зберігаються",
+      "error": "Результати тесту з помилкою не зберігаються",
+      "failed": "Цього результату немає в історії цього браузера"
+    },
+    "unavailable": {
+      "title": "Історія недоступна",
+      "body": "Браузер блокує зберігання даних, тому зберегти результати неможливо. Ви бачите результат цього сеансу з пам’яті; він зникне, коли ви закриєте вкладку. Завантажте JSON, щоб зберегти його."
+    },
+    "actions": {
+      "runAgain": "Повторити тест",
+      "delete": "Видалити результат",
+      "jsonWarning": "JSON містить IP клієнта та нотатки"
+    },
+    "notFound": {
+      "title": "Результат не знайдено",
+      "body": "Цього результату немає в історії цього браузера. Можливо, його видалено або збережено в іншому браузері.",
+      "deletedTitle": "Результат видалено",
+      "deletedBody": "Його вилучено з історії в цьому браузері.",
+      "history": "Перейти до історії"
+    },
+    "metrics": {
+      "downloadAverage": "Завантаження · середнє",
+      "uploadAverage": "Віддача · середнє",
+      "runWide": "за весь тест мін. {min} · макс. {max}",
+      "lastHour": "пік {peak} · p90 за останню годину, комірки по 1 с",
+      "notRun": "не виконувалося · безперервний тест вимірює один напрямок"
+    },
+    "load": {
+      "title": "Bufferbloat",
+      "words": "{word} bufferbloat",
+      "notGraded": "Без оцінки",
+      "grade": "Оцінка bufferbloat {grade}, {words}",
+      "noGrade": "Без оцінки bufferbloat",
+      "pendingGrade": "Очікується оцінка bufferbloat",
+      "basisBoth": "Оцінка за гіршим із завантаження та віддачі — {worse} +{increase} мс",
+      "basisBothBrief": "Оцінка за гіршим із завантаження та віддачі",
+      "basisDownloadBrief": "Оцінка лише за завантаженням",
+      "basisUploadBrief": "Оцінка лише за віддачею",
+      "basisBothOther": "Оцінка за гіршим із завантаження та віддачі — {worse} +{increase} мс ({other} +{otherIncrease} мс)",
+      "basisDownload": "Оцінка лише за завантаженням — +{increase} мс відносно спокою",
+      "basisUpload": "Оцінка лише за віддачею — +{increase} мс відносно спокою",
+      "basisWithout": "{basis}; {direction}: {reason}",
+      "basisNotRun": "{basis}; {direction}: не виконувалося · безперервний тест вимірює один напрямок",
+      "lastHour": "{sub} · остання година",
+      "ungraded": {
+        "noIdle": "Немає затримки в спокої",
+        "noLoaded": "Немає затримки під навантаженням",
+        "noGradable": "Немає придатного напрямку",
+        "incomplete": "Тест не завершено"
+      },
+      "download": "завантаження",
+      "upload": "віддача",
+      "during": {
+        "download": "Під час завантаження",
+        "upload": "Під час віддачі"
+      },
+      "row": "{direction} · {source}",
+      "increase": "p90 {p90} · +{increase} мс відносно спокою",
+      "increaseOver": "p90 {p90} · +{increase} мс відносно спокою через {path}",
+      "noIdle": "p90 {p90} · немає затримки в спокої",
+      "ms": "мс",
+      "sources": {
+        "websocket": "WebSocket",
+        "httpH1Reserved": "резерв HTTP/1.1",
+        "httpH2": "проба HTTP/2",
+        "httpH3": "проба HTTP/3"
+      },
+      "paths": {
+        "websocket": "WebSocket",
+        "http": "HTTP"
+      },
+      "reasons": {
+        "noSteadyWindow": "немає стабільного вікна",
+        "insufficientSamples": "менше 10 замірів",
+        "reservationBroken": "резерв HTTP/1.1 не втримано",
+        "noProbePath": "немає проб затримки"
+      },
+      "rpm": {
+        "label": "Чуйність HTTP під навантаженням — неможливо перевірити, чи з’єднання спільне",
+        "unit": "RPM",
+        "download": "Завантаження",
+        "upload": "Віддача",
+        "notReported": "немає даних",
+        "needsH2": "потрібен HTTP/2 або HTTP/3 на зворотному проксі",
+        "treatedH1": "протокол невідомий — вважається HTTP/1.1",
+        "noteUncertain": "циклів запит–відповідь за хвилину · неточно",
+        "noteBoth": "циклів запит–відповідь за хвилину, окремо за напрямками",
+        "noteDownload": "циклів запит–відповідь за хвилину, лише завантаження",
+        "noteUpload": "циклів запит–відповідь за хвилину, лише віддача",
+        "uncertain": "Неточно",
+        "unavailable": "недоступно",
+        "insufficient": "недостатньо замірів",
+        "samples": "{n} замір | {n} заміри | {n} замірів",
+        "detailPlain": "TM95 {tm95} · {samples} · TM95 дорівнює звичайному середньому",
+        "detailTrimmed": "TM95 {tm95} · {samples} · відкинуто: {trimmed}"
+      }
+    },
+    "quality": {
+      "title": "Підходить для",
+      "streaming": "Стримінг",
+      "gaming": "Ігри",
+      "rtc": "Відеодзвінки",
+      "bands": {
+        "great": "Відмінно",
+        "good": "Добре",
+        "average": "Середньо",
+        "poor": "Погано",
+        "bad": "Дуже погано"
+      },
+      "basisDownload": "лише завантаження",
+      "basisUpload": "лише віддача",
+      "needs": "потрібно: {inputs}",
+      "needsFullTest": "потрібен повний тест",
+      "inputs": {
+        "idleLatency": "затримка в спокої",
+        "jitter": "джитер",
+        "loadedLatency": "затримка під навантаженням",
+        "download": "завантаження"
+      },
+      "upperBound": "Верхня межа: втрата пакетів не вимірюється"
+    },
+    "confidence": {
+      "title": "Надійність і зауваження",
+      "group": "Надійність",
+      "notices": "Зауваження",
+      "level": {
+        "normal": "Надійність: звичайна",
+        "low": "Надійність: низька",
+        "cpuBound": "Надійність: обмежено процесором"
+      },
+      "normal": {
+        "download": "Завантаження: звичайна надійність",
+        "upload": "Віддача: звичайна надійність",
+        "body": "Прогрів завершився на позначці {at}, стабільне вікно тривало {window}.",
+        "window": "Стабільне вікно тривало {window}."
+      },
+      "low": {
+        "download": "Завантаження: низька надійність",
+        "upload": "Віддача: низька надійність",
+        "body": "Причина: {reasons}."
+      },
+      "cpuBound": {
+        "download": "Завантаження: обмежено процесором",
+        "upload": "Віддача: обмежено процесором",
+        "body": "Можливо, результат обмежений процесором цього пристрою, а не мережею."
+      },
+      "none": "Жоден напрямок не має результату, який можна оцінити."
+    },
+    "charts": {
+      "download": "Завантаження",
+      "upload": "Віддача",
+      "idle": "Затримка в спокої",
+      "view": "Вигляд: {title}",
+      "chart": "Графік",
+      "table": "Таблиця",
+      "latency": "Затримка під навантаженням",
+      "warmup": "Прогрів · не збережено (0–{end} с)",
+      "gap": "Немає відомих даних",
+      "failedGap": "Немає відомих даних · невдалий запит ({spans})",
+      "gapSpan": "{from}–{to} с",
+      "meta": "{duration} · {n} потік | {duration} · {n} потоки | {duration} · {n} потоків",
+      "streams": "{n} потік | {n} потоки | {n} потоків",
+      "cells": "комірки по {size}",
+      "lastSevenDays": "збережено останні 7 днів",
+      "clockSpan": "{from}–{to}",
+      "idleMeta": "{n} пінг · медіана {median} | {n} пінги · медіана {median} | {n} пінгів · медіана {median}",
+      "idleCount": "{n} пінг | {n} пінги | {n} пінгів",
+      "summary": "Графік «{title}»: {meta}",
+      "warmupExcluded": "; без прогріву",
+      "latencyAxis": "; затримка під навантаженням на другій шкалі",
+      "events": "; події: {marks}",
+      "columns": {
+        "windows": "вікна по 2 с",
+        "cells": "комірки по {size}",
+        "known": "Відомо",
+        "throughput": "Швидкість",
+        "latency": "Затримка (медіана)",
+        "pings": "Пінги",
+        "median": "Медіана",
+        "min": "Мін.",
+        "max": "Макс."
+      },
+      "span": "{from}–{to} с",
+      "pingSpan": "{first}–{last}",
+      "foot": "Від кінця прогріву ({at} с). Швидкість = байти ÷ відомий час; «—» = у цьому вікні немає відомого часу. Усі заміри є в JSON-експорті.",
+      "cellsFoot": "Один рядок на збережену комірку {size}, від кінця прогріву ({at} с). Швидкість = байти ÷ відомий час; «—» = у цій комірці немає відомого часу. Усі заміри є в JSON-експорті.",
+      "cutFoot": "Один рядок на збережену комірку {size}. Цей тест ({span}) довший за 7 днів, які вміщує довгий буфер, тому збережено лише останні 7 днів (з {from}); графік і таблиця показують саме їх. Швидкість = байти ÷ відомий час; «—» = у цій комірці немає відомого часу. Усі заміри є в JSON-експорті.",
+      "overhead": "Виміряна швидкість, без поправки {percent} на накладні витрати, яку враховано в головному числі.",
+      "idleFoot": "Групи по 5 пінгів у порядку надсилання. Затримка не має прогріву."
+    },
+    "note": {
+      "tooLong": "Не збережено · не більше {max} символів. Останню збережену нотатку не змінено.",
+      "label": "Нотатка",
+      "placeholder": "Немає нотатки",
+      "hint": "Автоматично зберігається в цьому браузері. Ніколи не передається, коли ви ділитеся результатом."
+    },
+    "parameters": {
+      "title": "Параметри тесту",
+      "test": "Тест",
+      "limits": "Ліміти",
+      "measurement": "Вимірювання",
+      "environment": "Середовище",
+      "preset": "Пресет",
+      "phases": "Етапи й порядок",
+      "then": " → ",
+      "idle": "Затримка в спокої",
+      "download": "Завантаження",
+      "upload": "Віддача",
+      "streams": "Потоки",
+      "streamsAuto": "Авто",
+      "streamsFixed": "Фіксовано",
+      "streamsSingle": "Один",
+      "streamsValue": "{mode} · {streams}",
+      "streamsDirection": "{direction} {streams}",
+      "streamsJoin": "; ",
+      "streamCount": "{n} · плато: {plateau}",
+      "duration": "{duration} · мін. {min} · макс. {max}",
+      "durationOnly": "{duration}",
+      "durationStopped": "{duration} · зупинено вами · мін. {min} · макс. {max}",
+      "durationOnlyStopped": "{duration} · зупинено вами",
+      "continuousPhase": "{direction} (безперервно)",
+      "runLength": "Час роботи",
+      "runLengthNone": "Немає",
+      "runLengthNoneRan": "Немає · тривав {ran}",
+      "runLengthRan": "{length} · тривав {ran}",
+      "dataCap": "Ліміт трафіку",
+      "dataCapValue": "{cap} · використано {used}",
+      "capOff": "Вимк.",
+      "units": "Одиниці",
+      "bits": "Біти · {unit}",
+      "bytes": "Байти · {unit}",
+      "warmup": "Прогрів",
+      "warmupAuto": "Авто",
+      "warmupFixed": "Фіксовано · {s}",
+      "warmupEnded": "{mode} · завершено на {ends}",
+      "warmupEnd": "{at} ({direction})",
+      "warmupEndedStopped": "{mode} · завершено на {ends}; {stopped}",
+      "warmupStoppedOnly": "{mode} · {stopped}",
+      "warmupStopped": "{direction}: зупинено під час прогріву",
+      "pingCount": "Кількість пінгів",
+      "overhead": "Поправка на накладні витрати",
+      "overheadNone": "Немає · 0 %",
+      "protocol": "Протокол",
+      "server": "Сервер",
+      "serverValue": "{name} · v{version}",
+      "browser": "Браузер",
+      "browserValue": "{name} {major}",
+      "os": "ОС",
+      "clientIp": "IP клієнта",
+      "timer": "Точність таймера",
+      "timerValue": "{ms} мс",
+      "isolated": "Ізоляція між джерелами",
+      "yes": "Так",
+      "no": "Ні",
+      "protocolNotReported": "немає даних"
+    }
+  }
+}

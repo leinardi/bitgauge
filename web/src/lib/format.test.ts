@@ -163,6 +163,16 @@ describe('localized units', () => {
     expect(plain(formatSpan(788_000_000, 'ru'))).toBe('9 д 2 ч 53 мин')
   })
 
+  it('writes every Ukrainian unit in Cyrillic, with its own bits, minutes and hours', () => {
+    expect(plain(formatBytes(500_000_000, 'uk'))).toBe('500 МБ')
+    expect(plain(formatRate(94_100_000, 'bytes', 'uk'))).toBe('11,8 МБ/с')
+    expect(plain(formatRate(94_100_000, 'bits', 'uk'))).toBe('94,1 Мбіт/с')
+    expect(plain(formatRate(640_000, 'bits', 'uk'))).toBe('640 кбіт/с')
+    expect(rateAxisLabels(8e9, 'bits', 'uk').map(plain).at(-1)).toBe('8,00 Гбіт/с')
+    expect([1e5, 1e7, 1e9, 1e12].map((rate) => compactRate(rate, 'uk'))).toEqual(['100к', '10М', '1Г', '1Т'])
+    expect(plain(formatSpan(788_000_000, 'uk'))).toBe('9 д 2 год 53 хв')
+  })
+
   it('writes a span with the language’s own hours and days', () => {
     expect(plain(formatSpan(788_000_000, 'nl'))).toBe('9 d 2 u 53 min')
     expect(plain(formatSpan(788_000_000, 'it'))).toBe('9 g 2 h 53 min')

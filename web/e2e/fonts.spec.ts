@@ -35,10 +35,20 @@ import { expect, test } from './fixtures/test'
 const LOCALES = join(import.meta.dirname, '../src/i18n/locales')
 const STACKS = ['--font-sans', '--font-cond', '--font-mono'] as const
 
-/** Every letter of a catalog but the Chinese ones, with its other case: labels are uppercased when they are drawn. */
+/** Letters of each language with files of its own, for a label or a server name; the catalogs need not have them all. */
+const HARD_LETTERS = [
+  { lang: 'pl', hard: 'ąćęłńóśźż' },
+  { lang: 'cs', hard: 'čďěňřšťůž' },
+  { lang: 'ru', hard: 'ёжйщъыьэюя' },
+  { lang: 'uk', hard: 'іїєґ' },
+  { lang: 'zh-CN', hard: '家庭网络👩‍🔬通过HTTP/2' },
+]
+
+/** Every letter of a catalog and of the hard ones but the Chinese, with its other case: labels are uppercased when they are drawn. */
 async function letters(tag: string): Promise<string[]> {
   const files = (await readdir(join(LOCALES, tag))).filter((name) => name.endsWith('.json'))
-  const text = (await Promise.all(files.map((name) => readFile(join(LOCALES, tag, name), 'utf8')))).join('')
+  const catalog = (await Promise.all(files.map((name) => readFile(join(LOCALES, tag, name), 'utf8')))).join('')
+  const text = `${catalog}${HARD_LETTERS.find(({ lang }) => lang === tag)?.hard ?? ''}`
   return [...new Set(`${text}${text.toLocaleUpperCase(tag)}${text.toLocaleLowerCase(tag)}`)].filter((char) => /\p{L}/u.test(char) && !/\p{Script=Han}/u.test(char))
 }
 
@@ -171,12 +181,7 @@ test('paints a chart’s labels again when their font arrives', async ({ page })
   await expect.poll(painted).toBe(warm)
 })
 
-for (const { lang, hard } of [
-  { lang: 'pl', hard: 'ąćęłńóśźż' },
-  { lang: 'cs', hard: 'čďěňřšťůž' },
-  { lang: 'ru', hard: 'ёжйщъыьэюя' },
-  { lang: 'zh-CN', hard: '家庭网络👩‍🔬通过HTTP/2' },
-]) {
+for (const { lang, hard } of HARD_LETTERS) {
   test(`exports the share image in ${lang} with its fonts from the first export`, async ({ page }) => {
     const [newest] = DEMO_RESULTS
     if (newest === undefined) {

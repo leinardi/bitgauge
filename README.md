@@ -49,8 +49,8 @@ never stores a result and never calls out.**
 - **Stores nothing, calls nobody:** one stateless static binary in a read-only, non-root image.
   Results and history stay in your browser; the server never calls out.
 - **Speaks your language:** English, German, French, Spanish, Italian, Dutch, Brazilian
-  Portuguese, Swedish, Polish, Czech, Russian and Simplified Chinese, chosen from the browser or
-  in Settings. Corrections to a translation are welcome.
+  Portuguese, Swedish, Polish, Czech, Russian, Ukrainian and Simplified Chinese, chosen from the
+  browser or in Settings. Corrections to a translation are welcome.
 
 ## 📦 Installation
 
