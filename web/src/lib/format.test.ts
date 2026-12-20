@@ -22,7 +22,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { clockTime, formatAgo, formatBytes, formatDuration, formatLatency, formatPercent, formatRate, formatSpan, latencyAxisLabels, latencyNumber, rateAxisLabels, rateParts, roundedLatency, spokenBytes, spokenLatency, spokenRate } from '@/lib/format'
+import { clockTime, compactRate, formatAgo, formatBytes, formatDuration, formatLatency, formatPercent, formatRate, formatSpan, latencyAxisLabels, latencyNumber, rateAxisLabels, rateParts, roundedLatency, spokenBytes, spokenLatency, spokenRate } from '@/lib/format'
 
 describe('formatBytes', () => {
   it.each([
@@ -140,6 +140,12 @@ describe('localized units', () => {
   // The non-breaking space, read as a plain one.
   const plain = (text: string) => text.replace(/\s/g, ' ')
 
+  it('labels a scale with the language’s own prefixes', () => {
+    const rates = [10, 1e5, 1e7, 1e8, 1e9, 1e12]
+    expect(rates.map((rate) => compactRate(rate, 'en'))).toEqual(['10', '100k', '10M', '100M', '1G', '1T'])
+    expect(rates.map((rate) => compactRate(rate, 'ru'))).toEqual(['10', '100к', '10М', '100М', '1Г', '1Т'])
+  })
+
   it('writes French bytes in octets and keeps the bit units', () => {
     expect(plain(formatBytes(500_000_000, 'fr'))).toBe('500 Mo')
     expect(plain(formatBytes(999, 'fr'))).toBe('999 o')
@@ -147,6 +153,14 @@ describe('localized units', () => {
     expect(plain(formatRate(94_100_000, 'bits', 'fr'))).toBe('94,1 Mbit/s')
     expect(rateAxisLabels(8e9, 'bytes', 'fr').map(plain).at(-1)).toBe('1,00 Go/s')
     expect(plain(formatSpan(788_000_000, 'fr'))).toBe('9 j 2 h 53 min')
+  })
+
+  it('writes every Russian unit in Cyrillic', () => {
+    expect(plain(formatBytes(500_000_000, 'ru'))).toBe('500 МБ')
+    expect(plain(formatRate(94_100_000, 'bytes', 'ru'))).toBe('11,8 МБ/с')
+    expect(plain(formatRate(94_100_000, 'bits', 'ru'))).toBe('94,1 Мбит/с')
+    expect(rateAxisLabels(8e9, 'bits', 'ru').map(plain).at(-1)).toBe('8,00 Гбит/с')
+    expect(plain(formatSpan(788_000_000, 'ru'))).toBe('9 д 2 ч 53 мин')
   })
 
   it('writes a span with the language’s own hours and days', () => {

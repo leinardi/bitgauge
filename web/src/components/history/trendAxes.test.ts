@@ -19,7 +19,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { decadeLabel, latencyTop, rateDecades, timeTicks, timeWindow } from '@/components/history/trendAxes'
+import { latencyTop, rateDecades, timeTicks, timeWindow } from '@/components/history/trendAxes'
 
 const DAY_S = 86_400
 const now = new Date(2026, 9, 18, 14, 2)
@@ -81,7 +81,6 @@ describe('the trend value axes', () => {
     expect(rateDecades([640e3, 241e6])).toEqual([5, 9])
     expect(rateDecades([1e8])).toEqual([6, 8])
     expect(rateDecades([])).toEqual([7, 9])
-    expect([1e5, 1e7, 1e8, 1e9, 1e12, 10].map(decadeLabel)).toEqual(['100k', '10M', '100M', '1G', '1T', '10'])
   })
 
   it('tops latency at 80 ms or a quarter above the highest, rounded up', () => {

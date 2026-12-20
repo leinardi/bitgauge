@@ -24,6 +24,8 @@ interface UnitLabels {
   bytes: readonly string[]
   bitRates: readonly string[]
   byteRates: readonly string[]
+  /** The prefixes an axis puts after a bare number: thousands, millions, and so on. */
+  prefixes: readonly string[]
   milliseconds: string
   seconds: string
   minutes: string
@@ -35,6 +37,7 @@ const COMMON: UnitLabels = {
   bytes: ['B', 'kB', 'MB', 'GB', 'TB'],
   bitRates: ['kbit/s', 'Mbit/s', 'Gbit/s'],
   byteRates: ['kB/s', 'MB/s', 'GB/s'],
+  prefixes: ['k', 'M', 'G', 'T'],
   milliseconds: 'ms',
   seconds: 's',
   minutes: 'min',
@@ -47,6 +50,17 @@ const OWN: Readonly<Record<string, Partial<UnitLabels>>> = {
   fr: { bytes: ['o', 'ko', 'Mo', 'Go', 'To'], byteRates: ['ko/s', 'Mo/s', 'Go/s'], days: 'j' },
   it: { days: 'g' },
   nl: { hours: 'u' },
+  ru: {
+    bytes: ['Б', 'кБ', 'МБ', 'ГБ', 'ТБ'],
+    bitRates: ['кбит/с', 'Мбит/с', 'Гбит/с'],
+    byteRates: ['кБ/с', 'МБ/с', 'ГБ/с'],
+    prefixes: ['к', 'М', 'Г', 'Т'],
+    milliseconds: 'мс',
+    seconds: 'с',
+    minutes: 'мин',
+    hours: 'ч',
+    days: 'д',
+  },
   'zh-CN': { days: '天' },
 }
 

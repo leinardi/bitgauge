@@ -1,0 +1,273 @@
+{
+  "result": {
+    "pageTitle": "Результат",
+    "breadcrumb": "Навигационная цепочка",
+    "history": "История",
+    "loading": "Загрузка результата",
+    "header": {
+      "editLabel": "Изменить метку",
+      "label": "Метка",
+      "noLabel": "Без метки",
+      "preset": "Пресет «{preset}»",
+      "notSaved": "Не сохранено"
+    },
+    "notSaved": {
+      "unavailable": "История недоступна · в этом окне ничего не сохраняется",
+      "partial": "Частичные результаты не сохраняются",
+      "error": "Результаты теста с ошибкой не сохраняются",
+      "failed": "Этого результата нет в истории этого браузера"
+    },
+    "unavailable": {
+      "title": "История недоступна",
+      "body": "Браузер блокирует хранение данных, поэтому сохранить результаты нельзя. Вы видите результат этого сеанса из памяти; он исчезнет, когда вы закроете вкладку. Скачайте JSON, чтобы сохранить его."
+    },
+    "actions": {
+      "runAgain": "Повторить тест",
+      "delete": "Удалить результат",
+      "jsonWarning": "JSON содержит IP клиента и заметки"
+    },
+    "notFound": {
+      "title": "Результат не найден",
+      "body": "Этого результата нет в истории этого браузера. Возможно, он удалён или сохранён в другом браузере.",
+      "deletedTitle": "Результат удалён",
+      "deletedBody": "Он удалён из истории в этом браузере.",
+      "history": "Перейти к истории"
+    },
+    "metrics": {
+      "downloadAverage": "Скачивание · среднее",
+      "uploadAverage": "Отдача · среднее",
+      "runWide": "за весь тест мин. {min} · макс. {max}",
+      "lastHour": "пик {peak} · p90 за последний час, ячейки по 1 с",
+      "notRun": "не выполнялось · непрерывный тест измеряет одно направление"
+    },
+    "load": {
+      "title": "Bufferbloat",
+      "words": "{word} bufferbloat",
+      "notGraded": "Нет оценки",
+      "grade": "Оценка bufferbloat {grade}, {words}",
+      "noGrade": "Нет оценки bufferbloat",
+      "pendingGrade": "Ожидается оценка bufferbloat",
+      "basisBoth": "Оценка по худшему из скачивания и отдачи — {worse} +{increase} мс",
+      "basisBothBrief": "Оценка по худшему из скачивания и отдачи",
+      "basisDownloadBrief": "Оценка только по скачиванию",
+      "basisUploadBrief": "Оценка только по отдаче",
+      "basisBothOther": "Оценка по худшему из скачивания и отдачи — {worse} +{increase} мс ({other} +{otherIncrease} мс)",
+      "basisDownload": "Оценка только по скачиванию — +{increase} мс относительно покоя",
+      "basisUpload": "Оценка только по отдаче — +{increase} мс относительно покоя",
+      "basisWithout": "{basis}; {direction}: {reason}",
+      "basisNotRun": "{basis}; {direction}: не выполнялось · непрерывный тест измеряет одно направление",
+      "lastHour": "{sub} · последний час",
+      "ungraded": {
+        "noIdle": "Нет задержки в покое",
+        "noLoaded": "Нет задержки под нагрузкой",
+        "noGradable": "Нет подходящего направления",
+        "incomplete": "Тест не завершён"
+      },
+      "download": "скачивание",
+      "upload": "отдача",
+      "during": {
+        "download": "При скачивании",
+        "upload": "При отдаче"
+      },
+      "row": "{direction} · {source}",
+      "increase": "p90 {p90} · +{increase} мс относительно покоя",
+      "increaseOver": "p90 {p90} · +{increase} мс относительно покоя через {path}",
+      "noIdle": "p90 {p90} · нет задержки в покое",
+      "ms": "мс",
+      "sources": {
+        "websocket": "WebSocket",
+        "httpH1Reserved": "резерв HTTP/1.1",
+        "httpH2": "проба HTTP/2",
+        "httpH3": "проба HTTP/3"
+      },
+      "paths": {
+        "websocket": "WebSocket",
+        "http": "HTTP"
+      },
+      "reasons": {
+        "noSteadyWindow": "нет стабильного окна",
+        "insufficientSamples": "меньше 10 замеров",
+        "reservationBroken": "резерв HTTP/1.1 не удержан",
+        "noProbePath": "нет проб задержки"
+      },
+      "rpm": {
+        "label": "Отзывчивость HTTP под нагрузкой — нельзя проверить, общее ли соединение",
+        "unit": "RPM",
+        "download": "Скачивание",
+        "upload": "Отдача",
+        "notReported": "нет данных",
+        "needsH2": "нужен HTTP/2 или HTTP/3 на обратном прокси",
+        "treatedH1": "протокол неизвестен — считается HTTP/1.1",
+        "noteUncertain": "циклов приёма-передачи в минуту · неточно",
+        "noteBoth": "циклов приёма-передачи в минуту, отдельно по направлениям",
+        "noteDownload": "циклов приёма-передачи в минуту, только скачивание",
+        "noteUpload": "циклов приёма-передачи в минуту, только отдача",
+        "uncertain": "Неточно",
+        "unavailable": "недоступно",
+        "insufficient": "недостаточно замеров",
+        "samples": "{n} замер | {n} замера | {n} замеров",
+        "detailPlain": "TM95 {tm95} · {samples} · TM95 равно обычному среднему",
+        "detailTrimmed": "TM95 {tm95} · {samples} · отброшено: {trimmed}"
+      }
+    },
+    "quality": {
+      "title": "Подходит для",
+      "streaming": "Стриминг",
+      "gaming": "Игры",
+      "rtc": "Видеозвонки",
+      "bands": {
+        "great": "Отлично",
+        "good": "Хорошо",
+        "average": "Средне",
+        "poor": "Плохо",
+        "bad": "Очень плохо"
+      },
+      "basisDownload": "только скачивание",
+      "basisUpload": "только отдача",
+      "needs": "нужно: {inputs}",
+      "needsFullTest": "нужен полный тест",
+      "inputs": {
+        "idleLatency": "задержка в покое",
+        "jitter": "джиттер",
+        "loadedLatency": "задержка под нагрузкой",
+        "download": "скачивание"
+      },
+      "upperBound": "Верхняя граница: потеря пакетов не измеряется"
+    },
+    "confidence": {
+      "title": "Надёжность и замечания",
+      "group": "Надёжность",
+      "notices": "Замечания",
+      "level": {
+        "normal": "Надёжность: обычная",
+        "low": "Надёжность: низкая",
+        "cpuBound": "Надёжность: ограничено процессором"
+      },
+      "normal": {
+        "download": "Скачивание: обычная надёжность",
+        "upload": "Отдача: обычная надёжность",
+        "body": "Прогрев завершился на отметке {at}, стабильное окно длилось {window}.",
+        "window": "Стабильное окно длилось {window}."
+      },
+      "low": {
+        "download": "Скачивание: низкая надёжность",
+        "upload": "Отдача: низкая надёжность",
+        "body": "Причина: {reasons}."
+      },
+      "cpuBound": {
+        "download": "Скачивание: ограничено процессором",
+        "upload": "Отдача: ограничено процессором",
+        "body": "Возможно, результат ограничен процессором этого устройства, а не сетью."
+      },
+      "none": "Ни у одного направления нет результата, который можно оценить."
+    },
+    "charts": {
+      "download": "Скачивание",
+      "upload": "Отдача",
+      "idle": "Задержка в покое",
+      "view": "Вид: {title}",
+      "chart": "График",
+      "table": "Таблица",
+      "latency": "Задержка под нагрузкой",
+      "warmup": "Прогрев · не сохранён (0–{end} с)",
+      "gap": "Нет известных данных",
+      "failedGap": "Нет известных данных · неудачный запрос ({spans})",
+      "gapSpan": "{from}–{to} с",
+      "meta": "{duration} · {n} поток | {duration} · {n} потока | {duration} · {n} потоков",
+      "streams": "{n} поток | {n} потока | {n} потоков",
+      "cells": "ячейки по {size}",
+      "lastSevenDays": "сохранены последние 7 дней",
+      "clockSpan": "{from}–{to}",
+      "idleMeta": "{n} пинг · медиана {median} | {n} пинга · медиана {median} | {n} пингов · медиана {median}",
+      "idleCount": "{n} пинг | {n} пинга | {n} пингов",
+      "summary": "График «{title}»: {meta}",
+      "warmupExcluded": "; без прогрева",
+      "latencyAxis": "; задержка под нагрузкой на второй шкале",
+      "events": "; события: {marks}",
+      "columns": {
+        "windows": "окна по 2 с",
+        "cells": "ячейки по {size}",
+        "known": "Известно",
+        "throughput": "Скорость",
+        "latency": "Задержка (медиана)",
+        "pings": "Пинги",
+        "median": "Медиана",
+        "min": "Мин.",
+        "max": "Макс."
+      },
+      "span": "{from}–{to} с",
+      "pingSpan": "{first}–{last}",
+      "foot": "От конца прогрева ({at} с). Скорость = байты ÷ известное время; «—» = в этом окне нет известного времени. Все замеры есть в JSON-экспорте.",
+      "cellsFoot": "Одна строка на сохранённую ячейку {size}, от конца прогрева ({at} с). Скорость = байты ÷ известное время; «—» = в этой ячейке нет известного времени. Все замеры есть в JSON-экспорте.",
+      "cutFoot": "Одна строка на сохранённую ячейку {size}. Этот тест ({span}) длиннее 7 дней, которые вмещает длинный буфер, поэтому сохранены только последние 7 дней (с {from}); график и таблица показывают их. Скорость = байты ÷ известное время; «—» = в этой ячейке нет известного времени. Все замеры есть в JSON-экспорте.",
+      "overhead": "Измеренная скорость, без поправки {percent} на накладные расходы, которая учтена в главном числе.",
+      "idleFoot": "Группы по 5 пингов в порядке отправки. У задержки нет прогрева."
+    },
+    "note": {
+      "tooLong": "Не сохранено · не более {max} символов. Последняя сохранённая заметка не изменилась.",
+      "label": "Заметка",
+      "placeholder": "Нет заметки",
+      "hint": "Автоматически сохраняется в этом браузере. Никогда не передаётся, когда вы делитесь результатом."
+    },
+    "parameters": {
+      "title": "Параметры теста",
+      "test": "Тест",
+      "limits": "Лимиты",
+      "measurement": "Измерение",
+      "environment": "Среда",
+      "preset": "Пресет",
+      "phases": "Этапы и порядок",
+      "then": " → ",
+      "idle": "Задержка в покое",
+      "download": "Скачивание",
+      "upload": "Отдача",
+      "streams": "Потоки",
+      "streamsAuto": "Авто",
+      "streamsFixed": "Фиксировано",
+      "streamsSingle": "Один",
+      "streamsValue": "{mode} · {streams}",
+      "streamsDirection": "{direction} {streams}",
+      "streamsJoin": "; ",
+      "streamCount": "{n} · плато: {plateau}",
+      "duration": "{duration} · мин. {min} · макс. {max}",
+      "durationOnly": "{duration}",
+      "durationStopped": "{duration} · остановлено вами · мин. {min} · макс. {max}",
+      "durationOnlyStopped": "{duration} · остановлено вами",
+      "continuousPhase": "{direction} (непрерывно)",
+      "runLength": "Время работы",
+      "runLengthNone": "Нет",
+      "runLengthNoneRan": "Нет · длился {ran}",
+      "runLengthRan": "{length} · длился {ran}",
+      "dataCap": "Лимит трафика",
+      "dataCapValue": "{cap} · использовано {used}",
+      "capOff": "Выкл.",
+      "units": "Единицы",
+      "bits": "Биты · {unit}",
+      "bytes": "Байты · {unit}",
+      "warmup": "Прогрев",
+      "warmupAuto": "Авто",
+      "warmupFixed": "Фиксировано · {s}",
+      "warmupEnded": "{mode} · завершён на {ends}",
+      "warmupEnd": "{at} ({direction})",
+      "warmupEndedStopped": "{mode} · завершён на {ends}; {stopped}",
+      "warmupStoppedOnly": "{mode} · {stopped}",
+      "warmupStopped": "{direction}: остановлено во время прогрева",
+      "pingCount": "Число пингов",
+      "overhead": "Поправка на накладные расходы",
+      "overheadNone": "Нет · 0 %",
+      "protocol": "Протокол",
+      "server": "Сервер",
+      "serverValue": "{name} · v{version}",
+      "browser": "Браузер",
+      "browserValue": "{name} {major}",
+      "os": "ОС",
+      "clientIp": "IP клиента",
+      "timer": "Точность таймера",
+      "timerValue": "{ms} мс",
+      "isolated": "Изоляция между источниками",
+      "yes": "Да",
+      "no": "Нет",
+      "protocolNotReported": "нет данных"
+    }
+  }
+}

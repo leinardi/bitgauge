@@ -31,10 +31,10 @@ import CountdownRing from '@/components/gauge/CountdownRing.vue'
 import Gauge from '@/components/gauge/Gauge.vue'
 import { createAppI18n } from '@/i18n'
 
-function gauge(props: Partial<InstanceType<typeof Gauge>['$props']>) {
+function gauge(props: Partial<InstanceType<typeof Gauge>['$props']>, search = '') {
   return mount(Gauge, {
     props: { mode: 'rate', units: 'bits', value: null, label: 'Download', window: 6, ...props },
-    global: { plugins: [createAppI18n('', ['en'])] },
+    global: { plugins: [createAppI18n(search, ['en'])] },
   })
 }
 
@@ -56,6 +56,12 @@ afterEach(() => {
 })
 
 describe('the gauge', () => {
+  it('labels its scale with the prefixes of the language', () => {
+    const labels = (search: string) => gauge({}, search).findAll('[data-testid="gauge-tick"]').map((label) => label.text())
+    expect(labels('')).toEqual(['1M', '10M', '100M', '1G', '10G'])
+    expect(labels('?lang=ru')).toEqual(['1М', '10М', '100М', '1Г', '10Г'])
+  })
+
   it('reads out the exact value with three significant digits and names the window', async () => {
     const wrapper = gauge({ value: 94_123_456, direction: 'download' })
     expect(wrapper.get('[data-testid="gauge-number"]').text()).toBe('94.1')

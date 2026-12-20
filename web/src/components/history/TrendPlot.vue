@@ -25,8 +25,9 @@ import { computed, shallowRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useUplot } from '@/components/chart/useUplot'
-import { decadeLabel, latencyTop, rateDecades, type TimeTick, type TimeWindow } from '@/components/history/trendAxes'
+import { latencyTop, rateDecades, type TimeTick, type TimeWindow } from '@/components/history/trendAxes'
 import { useTheme } from '@/composables/useTheme'
+import { compactRate } from '@/lib/format'
 
 // One small multiple of the History trend (ui/screens.md section 3; kit History.dc.html): a metric
 // over the results' start times on uPlot, a line through the results that have the number and a
@@ -99,7 +100,7 @@ const whole = computed(() => new Intl.NumberFormat(locale.value, { maximumFracti
 // The kit's value labels: 10M, 100M, 1G on a rate axis; 0, 40, 80 ms on the latency one.
 function valueText(value: number): string {
   if (props.log) {
-    return decadeLabel(value / props.divisor)
+    return compactRate(value / props.divisor, locale.value)
   }
   return value === yTicks.value.at(-1) ? props.format(value) : whole.value.format(value)
 }

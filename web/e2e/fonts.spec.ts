@@ -17,10 +17,12 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 // The embedded fonts (i18n-a11y.md section 1.6): every letter of every translation but Chinese,
-// which uses the system's, is drawn from a bundled file in all three stacks; the first page in English downloads none of the files it has no use
-// for; and the share image a freshly loaded page exports already has its fonts, with the letters
-// of a label and a server name that Polish and Czech add.
+// which uses the system's, is drawn from a bundled file in all three stacks; the first page in
+// English downloads none of the files it has no use for; and the share image a freshly loaded page
+// exports already has its fonts, with the letters of a label and a server name that Polish, Czech
+// and Cyrillic add.
 
+import { createHash } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
@@ -127,20 +129,52 @@ test('draws every letter of every translation from a bundled font', async ({ pag
   expect(await missing(page, '--font-sans', ['a', 'Ω', 'ω'])).not.toEqual([])
 })
 
-test('downloads the extended Latin files for a language that needs them only', async ({ page }) => {
+test('downloads the extended Latin and the Cyrillic files for a language that needs them only', async ({ page }) => {
   const requests = fontRequests(page)
   await page.goto('/')
   await expect(page.getByTestId('settings-summary')).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
   expect(requests).not.toEqual([])
-  expect(requests.filter((name) => name.includes('-ext-'))).toEqual([])
+  expect(requests.filter((name) => /-(ext|cyrillic)-/.test(name))).toEqual([])
   await page.goto('/?lang=pl')
   await expect.poll(() => requests.filter((name) => name.includes('-ext-'))).not.toEqual([])
+  expect(requests.filter((name) => name.includes('-cyrillic-'))).toEqual([])
+  await page.goto('/?lang=ru')
+  await expect.poll(() => requests.filter((name) => name.includes('-cyrillic-'))).not.toEqual([])
+})
+
+test('paints a chart’s labels again when their font arrives', async ({ page }) => {
+  await importHistory(page, DEMO_RESULTS)
+  // A routed request skips the browser's cache, and the chart is painted long before its font is there.
+  await page.route('**/*.woff2', async (route) => {
+    await sleep(1000)
+    await route.continue()
+  })
+  // Not the load event, which Firefox and WebKit hold back until the fonts are there.
+  await page.goto('/history?lang=ru', { waitUntil: 'commit' })
+  const canvas = page.locator('.uplot canvas').first()
+  const painted = async () => createHash('sha256').update(await canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL())).digest('hex')
+  await expect(canvas).toBeVisible()
+  const cold = await painted()
+  const monoLoaded = () => page.evaluate(() => [...document.fonts].some((face) => face.family.includes('Mono Cyrillic') && face.status === 'loaded'))
+  expect(await monoLoaded()).toBe(false)
+  await expect.poll(monoLoaded, { timeout: 15_000 }).toBe(true)
+  await expect.poll(() => page.evaluate(() => document.fonts.status)).toBe('loaded')
+  await expect.poll(painted).not.toBe(cold)
+  const warm = await painted()
+
+  // A new size paints it from scratch, now with every font there.
+  const size = page.viewportSize() ?? { width: 1280, height: 720 }
+  await page.setViewportSize({ width: 700, height: size.height })
+  await expect.poll(painted).not.toBe(warm)
+  await page.setViewportSize(size)
+  await expect.poll(painted).toBe(warm)
 })
 
 for (const { lang, hard } of [
   { lang: 'pl', hard: 'ąćęłńóśźż' },
   { lang: 'cs', hard: 'čďěňřšťůž' },
+  { lang: 'ru', hard: 'ёжйщъыьэюя' },
   { lang: 'zh-CN', hard: '家庭网络👩‍🔬通过HTTP/2' },
 ]) {
   test(`exports the share image in ${lang} with its fonts from the first export`, async ({ page }) => {

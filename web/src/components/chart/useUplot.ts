@@ -23,7 +23,9 @@ import { onBeforeUnmount, onMounted, type Ref, shallowRef, watch } from 'vue'
 /**
  * A uPlot chart in `host`: built once mounted, sized to the host's width and to `height`, fed
  * `data` as it changes, and destroyed with the component. `width` follows the host, for what is laid
- * out around the plot. The caller redraws it when its colors or its frame change.
+ * out around the plot. A canvas keeps the letters it was painted with, so the chart is painted again
+ * when a font arrives, which the first painting may have asked for (ui/i18n-a11y.md section 1.6).
+ * The caller redraws it when its colors or its frame change.
  */
 export function useUplot(
   host: Readonly<Ref<HTMLDivElement | null>>,
@@ -35,6 +37,10 @@ export function useUplot(
   const width = shallowRef(600)
   let observer: ResizeObserver | null = null
   const measure = () => host.value?.clientWidth || 600
+  // jsdom has no fonts.
+  const fonts = 'fonts' in document ? document.fonts : null
+  // WebKit can end a round of loading without a `loadingdone` event, but always settles `ready`.
+  const repaintWhenReady = () => void fonts?.ready.then(() => plot.value?.redraw(false, true))
 
   onMounted(() => {
     if (host.value === null) {
@@ -42,6 +48,10 @@ export function useUplot(
     }
     width.value = measure()
     plot.value = new uPlot(options({ width: width.value, height: height() }), data(), host.value)
+    fonts?.addEventListener('loading', repaintWhenReady)
+    if (fonts?.status === 'loading') {
+      repaintWhenReady()
+    }
     if (typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(() => {
         width.value = measure()
@@ -54,6 +64,7 @@ export function useUplot(
   watch(data, (next) => plot.value?.setData(next))
 
   onBeforeUnmount(() => {
+    fonts?.removeEventListener('loading', repaintWhenReady)
     observer?.disconnect()
     plot.value?.destroy()
     plot.value = null

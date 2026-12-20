@@ -77,6 +77,13 @@ export function rateParts(bitsPerSecond: number, units: 'bits' | 'bytes', locale
   return { number, unit: names[scale] ?? '' }
 }
 
+/** A round rate on a scale that names no unit, short as the kit labels it: 100k, 10M, 1G. */
+export function compactRate(value: number, locale: string): string {
+  const { prefixes } = unitLabels(locale)
+  const scale = prefixes.filter((_, index) => value >= 1000 ** (index + 1)).length
+  return scale === 0 ? String(value) : `${Math.round(value / 1000 ** scale)}${prefixes[scale - 1] ?? ''}`
+}
+
 const AXIS_FRACTIONS = [0.25, 0.5, 0.75, 1] as const
 
 /**

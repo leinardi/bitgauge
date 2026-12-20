@@ -18,9 +18,11 @@
 -->
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useDial } from '@/components/gauge/dial'
 import { angle, point, type Scale, ticks } from '@/components/gauge/scale'
+import { compactRate } from '@/lib/format'
 
 // The dial both faces of the gauge draw (design_system/docs/components/gauge.md, Anatomy): the
 // track, the scale's ticks and the labels of its major ticks. What sits on the track comes in the
@@ -33,21 +35,9 @@ const props = defineProps<{ scale: Scale; mode: 'rate' | 'ms' }>()
 
 const { size, center, radius, track } = useDial()
 
-function compact(value: number): string {
-  if (props.mode === 'ms') {
-    return String(value)
-  }
-  for (const [unit, prefix] of [
-    [1e9, 'G'],
-    [1e6, 'M'],
-    [1e3, 'k'],
-  ] as const) {
-    if (value >= unit) {
-      return `${value / unit}${prefix}`
-    }
-  }
-  return String(value)
-}
+const { locale } = useI18n()
+
+const tickLabel = (value: number) => (props.mode === 'ms' ? String(value) : compactRate(value, locale.value))
 
 const tickMarks = computed(() =>
   ticks(props.scale).map((tick) => {
@@ -58,7 +48,7 @@ const tickMarks = computed(() =>
       from: point(center.value, center.value, radius.value - 14, degrees),
       to: point(center.value, center.value, radius.value - (tick.major ? 22 : 18), degrees),
       major: tick.major,
-      label: tick.major ? { x: label.x, y: label.y + 4, text: compact(tick.value) } : null,
+      label: tick.major ? { x: label.x, y: label.y + 4, text: tickLabel(tick.value) } : null,
     }
   }),
 )

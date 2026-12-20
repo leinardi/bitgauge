@@ -42,6 +42,7 @@ const LOCALES = [
   { lang: 'nl', heading: 'Instellingen', language: 'Taal' },
   { lang: 'pl', heading: 'Ustawienia', language: 'Język' },
   { lang: 'pt-BR', heading: 'Configurações', language: 'Idioma' },
+  { lang: 'ru', heading: 'Настройки', language: 'Язык' },
   { lang: 'sv', heading: 'Inställningar', language: 'Språk' },
   { lang: 'zh-CN', heading: '设置', language: '语言' },
 ]

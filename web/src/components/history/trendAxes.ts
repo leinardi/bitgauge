@@ -41,8 +41,6 @@ const NO_RATE_DECADES = [7, 9] as const
 const MIN_LATENCY_TOP_MS = 80
 const LATENCY_HEADROOM = 1.25
 const NICE_STEPS = [1, 2, 2.5, 5, 10] as const
-/** The SI prefixes a rate axis's decades are labeled with. */
-const SI_PREFIXES = [[1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k']] as const
 
 export interface TimeWindow {
   from: number
@@ -123,10 +121,4 @@ export function latencyTop(values: readonly number[]): number {
   const power = 10 ** Math.floor(Math.log10(wanted))
   const nice = NICE_STEPS.map((step) => step * power).find((value) => value >= wanted) ?? wanted
   return Math.max(MIN_LATENCY_TOP_MS, nice)
-}
-
-/** A rate axis's decade, short as the kit labels it: 10M, 100M, 1G. */
-export function decadeLabel(value: number): string {
-  const prefix = SI_PREFIXES.find(([scale]) => value >= scale)
-  return prefix === undefined ? String(value) : `${Math.round(value / prefix[0])}${prefix[1]}`
 }
