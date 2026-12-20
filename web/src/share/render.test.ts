@@ -20,7 +20,7 @@
 
 // The share image (ui/flows.md section 8, share-panel.md "Share image layout"): the 480 × 252
 // reference box at 2.5× on a 1200 × 630 PNG in the dark theme, its tokens read under
-// data-theme="dark", its fonts loaded first, and exactly the view's words drawn.
+// data-theme="dark", painted again until its fonts have loaded, and exactly the view's words drawn.
 
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -92,12 +92,30 @@ afterEach(() => {
 const designDir = resolve(dirname(fileURLToPath(import.meta.url)), '../../design')
 const tokens = ['tokens.css', 'colors_and_type.css'].map((name) => readFileSync(resolve(designDir, name), 'utf8')).join('\n')
 
+/** The page's fonts: the first `rounds` paints each ask for one more, the rest for none. */
+function fontRounds(rounds: number): { waits: number } {
+  const state = { waits: 0 }
+  Object.defineProperty(document, 'fonts', {
+    configurable: true,
+    value: {
+      get status() {
+        return state.waits < rounds ? 'loading' : 'loaded'
+      },
+      get ready() {
+        state.waits += 1
+        return Promise.resolve()
+      },
+    },
+  })
+  return state
+}
+
 describe('renderShareImage', () => {
   it('keeps the specified label ellipsis without changing the full source label (QA-130)', async () => {
     const style = document.createElement('style')
     style.textContent = tokens
     document.head.append(style)
-    Object.defineProperty(document, 'fonts', { configurable: true, value: { load: vi.fn().mockResolvedValue([]) } })
+    fontRounds(0)
     const { texts } = recordCanvas()
     const head = 'W'.repeat(64)
     const view = { ...VIEW, head }
@@ -107,19 +125,18 @@ describe('renderShareImage', () => {
     expect(view.head).toBe(head)
   })
   it('uppercases the labels in the page’s language', async () => {
-    Object.defineProperty(document, 'fonts', { configurable: true, value: { load: vi.fn().mockResolvedValue([]) } })
+    fontRounds(0)
     const { texts } = recordCanvas()
     const view = { ...VIEW, blocks: VIEW.blocks.map((block) => ({ ...block, label: 'indirme' })) }
     await renderShareImage(view, { wordmark: ['bit', 'gauge'], bufferbloat: 'bufferbloat', locale: 'tr' })
     expect(texts).toContain('İNDİRME')
   })
 
-  it('draws the view on the reference box at 2.5× on a 1200 × 630 canvas in the dark palette, its fonts loaded first, and exports a PNG', async () => {
+  it('draws the view on the reference box at 2.5× on a 1200 × 630 canvas in the dark palette and exports a PNG', async () => {
     const style = document.createElement('style')
     style.textContent = tokens
     document.head.append(style)
-    const load = vi.fn().mockResolvedValue([])
-    Object.defineProperty(document, 'fonts', { configurable: true, value: { load } })
+    const fonts = fontRounds(0)
     const { texts, fills, exported, sizes, scales } = recordCanvas()
     const blob = await renderShareImage(VIEW, { wordmark: ['bit', 'gauge'], bufferbloat: 'bufferbloat', locale: 'en' })
     expect(blob?.type).toBe('image/png')
@@ -128,7 +145,7 @@ describe('renderShareImage', () => {
     expect([IMAGE_WIDTH, IMAGE_HEIGHT]).toEqual([1200, 630])
     expect(scales[0]).toEqual([2.5, 2.5])
     expect(fills[0]).toBe('oklch(0.165 0.013 255)')
-    expect(load).toHaveBeenCalledWith(expect.stringMatching(/^500 42px "IBM Plex Mono"/))
+    expect(fonts.waits).toBe(0)
     expect(texts).toEqual([
       'bit',
       'gauge',
@@ -157,8 +174,17 @@ describe('renderShareImage', () => {
     expect(document.querySelector('[data-theme="dark"]')).toBeNull()
   })
 
-  it('still draws when the fonts cannot load, and gives null where the browser has no 2D context', async () => {
-    Object.defineProperty(document, 'fonts', { configurable: true, value: { load: vi.fn().mockRejectedValue(new Error('font')) } })
+  it('paints again until the fonts the text needs have loaded, and exports the last paint only', async () => {
+    const fonts = fontRounds(2)
+    const { texts, exported } = recordCanvas()
+    await renderShareImage(VIEW, { wordmark: ['bit', 'gauge'], bufferbloat: 'bufferbloat', locale: 'en' })
+    expect(fonts.waits).toBe(2)
+    expect(texts.filter((text) => text === 'bufferbloat')).toHaveLength(3)
+    expect(exported).toEqual(['image/png'])
+  })
+
+  it('still draws when the fonts never settle, and gives null where the browser has no 2D context', async () => {
+    fontRounds(Number.POSITIVE_INFINITY)
     const { texts } = recordCanvas()
     expect(await renderShareImage({ ...VIEW, head: '', grade: null }, { wordmark: ['bit', 'gauge'], bufferbloat: 'bufferbloat', locale: 'en' })).not.toBeNull()
     expect(texts).not.toContain('Home Wi-Fi')

@@ -1,0 +1,83 @@
+{
+  "about": {
+    "tagline": "Test rychlosti sítě na vlastním serveru",
+    "clients": {
+      "title": "Použití s jinými klienty",
+      "intro": "Tento server může odpovídat na protokoly LibreSpeed a OpenSpeedTest a poskytovat konfiguraci pro Apple networkQuality, takže ho můžete testovat z terminálu nebo z jiného rozhraní. Které jsou zapnuté, určuje provozovatel."
+    },
+    "unreachable": "Příkazy níže vycházejí z adresy této stránky, {origin}. Dokud server neodpoví, BitGauge nemůže ověřit, které klienty provozovatel zapnul, ani název serveru.",
+    "layers": {
+      "off": "Vypnuto",
+      "notConfirmed": "Nepotvrzeno",
+      "offTitle": "Na tomto serveru není zapnuto – může to zapnout provozovatel.",
+      "openspeedtest": {
+        "name": "Webové rozhraní OpenSpeedTest™",
+        "tag": "Webové rozhraní",
+        "desc": "Otevřete vlastní rozhraní OpenSpeedTest a parametrem Host ho nasměrujte na tento server.",
+        "offWhat": "Koncové body protokolu OpenSpeedTest jsou vypnuté, takže rozhraní OpenSpeedTest nemůže testovat proti tomuto serveru.",
+        "note": "Odkaz na výsledky v rozhraní OpenSpeedTest kontaktuje OpenSpeedTest, ne tento server."
+      },
+      "librespeed": {
+        "name": "librespeed-cli",
+        "tag": "CLI",
+        "desc": "Uložte tento server do místního seznamu a spusťte s ním CLI.",
+        "offWhat": "Koncové body protokolu LibreSpeed jsou vypnuté, takže librespeed-cli nemůže testovat proti tomuto serveru."
+      },
+      "networkquality": {
+        "name": "networkQuality v macOS",
+        "tag": "macOS 12+",
+        "desc": "Vestavěný nástroj Applu hlásí propustnost a odezvu (RPM). Nasměrujte ho na konfiguraci tohoto serveru.",
+        "offWhat": "Konfigurace networkQuality se neposkytuje, takže networkQuality -C nemůže tento server použít.",
+        "https": "Tato stránka není doručena přes HTTPS. networkQuality potřebuje HTTPS přes reverzní proxy (nebo server.public_url), takže zobrazená adresa URL nemusí být ta správná.",
+        "note": "networkQuality potřebuje na reverzní proxy TLS 1.3 a HTTP/2. Přes HTTP/1.1 ani nešifrované HTTP nefunguje."
+      }
+    },
+    "snippets": {
+      "ostUrl": {
+        "copy": "Kopírovat URL pro OpenSpeedTest"
+      },
+      "serverList": {
+        "caption": "bitgauge.json",
+        "copy": "Kopírovat bitgauge.json"
+      },
+      "localJson": {
+        "copy": "Kopírovat příkaz librespeed-cli"
+      },
+      "serverJson": {
+        "caption": "Nebo nechte CLI stáhnout seznam z tohoto serveru",
+        "copy": "Kopírovat příkaz librespeed-cli s URL seznamu serverů"
+      },
+      "nqConfig": {
+        "copy": "Kopírovat příkaz networkQuality"
+      },
+      "nqVerbose": {
+        "caption": "Podrobně",
+        "copy": "Kopírovat podrobný příkaz networkQuality"
+      }
+    },
+    "snippet": {
+      "copied": "Zkopírováno",
+      "copyFailed": "Nepodařilo se zkopírovat; vyberte text a zkopírujte ho ručně."
+    },
+    "facts": {
+      "version": "Verze",
+      "build": "{version} · {commit} · {date}",
+      "license": "Licence",
+      "licenseValue": "GPL-3.0-or-later",
+      "serverName": "Název serveru",
+      "unknown": "—",
+      "versionUnreachable": "— · server nedostupný"
+    },
+    "source": "Repozitář zdrojového kódu",
+    "licenseFile": "Soubor LICENSE v repozitáři",
+    "methodology": {
+      "title": "Jak měření probíhá",
+      "summary": "Stahování a odesílání běží přes jeden nebo více streamů HTTP; zahřívání se před výpočtem rychlosti zahodí. Latence se měří v klidu přes WebSocket (nebo přes HTTP, není-li dostupný) a potom znovu při zátěži – nárůst určuje známku bufferbloatu. Hodnocení kvality pro streamování, hry a videohovory se odvozuje z těchto hodnot.",
+      "link": "Metodika v dokumentaci BitGauge"
+    },
+    "privacy": {
+      "title": "Soukromí",
+      "body": "Žádné účty, žádné sledování, žádné reklamy. Server výsledky neuchovává – historie existuje jen ve vašem prohlížeči."
+    }
+  }
+}

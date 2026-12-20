@@ -1,0 +1,209 @@
+{
+  "notices": {
+    "slowLinkExtended": {
+      "title": "Test prodloužen",
+      "download": "Stahování nemělo při minimální době stabilní okno, proto se prodloužilo, nejvýše na maximální dobu.",
+      "upload": "Odesílání nemělo při minimální době stabilní okno, proto se prodloužilo, nejvýše na maximální dobu.",
+      "both": "Stahování ani odesílání nemělo při minimální době stabilní okno, proto se obojí prodloužilo, nejvýše na maximální dobu."
+    },
+    "lowConfidence": {
+      "title": "Nízká spolehlivost",
+      "download": "Stahování: {reasons}.",
+      "upload": "Odesílání: {reasons}."
+    },
+    "dataCapReached": {
+      "title": "Dosažen datový limit",
+      "download": "Stahování se zastavilo na datovém limitu; co do té doby změřilo, zůstává.",
+      "upload": "Odesílání se zastavilo na datovém limitu; co do té doby změřilo, zůstává."
+    },
+    "dataUsed": {
+      "title": "Použitá data: {data}",
+      "body": "Tento běh překročil {data}. Další oznámení se zobrazí při {next}.",
+      "passed": "Tento běh překročil {data}."
+    },
+    "streamLimit": {
+      "title": "Limit streamů serveru – {n} stream | Limit streamů serveru – {n} streamy | Limit streamů serveru – {n} streamů",
+      "download": "Server odmítl další souběžné streamy; nejvyšší počet streamů při stahování: {n}.",
+      "upload": "Server odmítl další souběžné streamy; nejvyšší počet streamů při odesílání: {n}."
+    },
+    "rateLimited": {
+      "title": "Limit požadavků serveru",
+      "titleTableFull": "Server je zaneprázdněn",
+      "rate": {
+        "download": "Limit požadavků serveru odmítl část požadavků na stahování. Stahování počkalo, jak server žádal, a pokračovalo, takže jeho hodnota může být nižší, než kolik linka zvládne přenést.",
+        "upload": "Limit požadavků serveru odmítl část požadavků na odesílání. Odesílání počkalo, jak server žádal, a pokračovalo, takže jeho hodnota může být nižší, než kolik linka zvládne přenést."
+      },
+      "tableFull": {
+        "download": "Server sledoval příliš mnoho klientů a odmítl část požadavků na stahování. Stahování počkalo, jak server žádal, a pokračovalo, takže jeho hodnota může být nižší, než kolik linka zvládne přenést.",
+        "upload": "Server sledoval příliš mnoho klientů a odmítl část požadavků na odesílání. Odesílání počkalo, jak server žádal, a pokračovalo, takže jeho hodnota může být nižší, než kolik linka zvládne přenést."
+      },
+      "notRetried": {
+        "download": "Některé požadavky na stahování byly odmítnuty. Do konce fáze je stahování už nezopakovalo.",
+        "upload": "Některé požadavky na odesílání byly odmítnuty. Do konce fáze je odesílání už nezopakovalo."
+      }
+    },
+    "insufficientData": {
+      "uploadInterrupted": "Odesílání přerušil neúspěšný požadavek dřív, než vzniklo potvrzené stabilní okno dost dlouhé pro určení hodnoty.",
+      "title": "{direction}: málo dat",
+      "directions": {
+        "download": "Stahování",
+        "upload": "Odesílání"
+      },
+      "download": "Stahování nemělo potvrzené stabilní okno dost dlouhé pro určení hodnoty.",
+      "upload": "Odesílání nemělo potvrzené stabilní okno dost dlouhé pro určení hodnoty.",
+      "downloadMax": "Stahování dosáhlo maxima {max} bez potvrzeného stabilního okna dost dlouhého pro určení hodnoty.",
+      "uploadMax": "Odesílání dosáhlo maxima {max} bez potvrzeného stabilního okna dost dlouhého pro určení hodnoty.",
+      "downloadCap": "Stahování se zastavilo na datovém limitu dřív, než vzniklo potvrzené stabilní okno dost dlouhé pro určení hodnoty.",
+      "uploadCap": "Odesílání se zastavilo na datovém limitu dřív, než vzniklo potvrzené stabilní okno dost dlouhé pro určení hodnoty.",
+      "used": "Použito {data}.",
+      "offer": {
+        "standard": "Profil Standardní povoluje až 20 s pro stahování a 25 s pro odesílání.",
+        "extended": "Profil Rozšířený povoluje až 40 s na směr."
+      }
+    },
+    "urlParameterIgnored": {
+      "title": "Parametr URL ignorován",
+      "body": "{parameter}={value} ignorováno; povoleno: {allowed}. {stays}; ostatní parametry z odkazu se použily.",
+      "allowed": {
+        "count": "1–{max}",
+        "duration": "5–600 s",
+        "runLength": "60–604800 s",
+        "cap": "alespoň 1 MiB, 0 nebo none",
+        "label": "nejvýše 64 znaků"
+      },
+      "stays": {
+        "run": "Test čeká na spuštění",
+        "test": "Fáze zůstávají: {value}",
+        "preset": "Profil zůstává: {value}",
+        "duration": "Doby trvání zůstávají podle profilu",
+        "durations": "Doby trvání zůstávají: {range}",
+        "durationsSplit": "Doby trvání zůstávají: stahování {download}, odesílání {upload}",
+        "runLength": "Časový limit zůstává: {value}",
+        "noRunLength": "Běh nemá časový limit",
+        "direction": "Směr: {value}",
+        "streams": "Streamy zůstávají: {value}",
+        "cap": "Datový limit zůstává: {value}",
+        "units": "Jednotky zůstávají: {value}",
+        "lang": "Jazyk zůstává: {value}",
+        "theme": "Motiv zůstává: {value}",
+        "label": "Zůstává navržený štítek",
+        "labelStored": "Štítek zůstává: „{value}“",
+        "default": "Nastavení zůstává na výchozí hodnotě"
+      },
+      "phases": {
+        "idle": "latence v klidu",
+        "download": "stahování",
+        "upload": "odesílání"
+      },
+      "presets": {
+        "quick": "Rychlý",
+        "standard": "Standardní",
+        "extended": "Rozšířený",
+        "continuous": "Nepřetržitý"
+      },
+      "range": "{min}–{max} s",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      },
+      "streams": {
+        "auto": "automaticky",
+        "single": "jeden"
+      },
+      "themes": {
+        "system": "systémový",
+        "light": "světlý",
+        "dark": "tmavý"
+      },
+      "none": "vypnuto"
+    },
+    "stoppedEarly": {
+      "title": "Test zrušen během {phase}",
+      "partialUpload": "Částečné – zastaveno předčasně · odesílání podle stabilního okna {covered}",
+      "phases": {
+        "idle": "měření latence",
+        "download": "stahování",
+        "upload": "odesílání"
+      },
+      "completed": "Dokončeno: {phases}.",
+      "notRun": "Neprovedeno: {phases}.",
+      "noProbe": "WebSocket se zavřel a na pokus o jeho opětovné otevření nepřišla odpověď, takže během {phase} nebylo možné odeslat žádnou sondu latence.",
+      "downloadNone": "Stahování se zastavilo před 3s stabilním oknem, takže nemá hodnotu.",
+      "downloadPartial": "Stahování má stabilní okno {covered}, což stačí na částečnou hodnotu.",
+      "uploadNone": "Odesílání se zastavilo v {at}, před 3s potvrzeným stabilním oknem, takže nemá hodnotu.",
+      "uploadNoneWarmup": "Odesílání se zastavilo v {at}, před 3s potvrzeným stabilním oknem (ještě při zahřívání), takže nemá hodnotu.",
+      "uploadNoneUntimed": "Odesílání se zastavilo před 3s potvrzeným stabilním oknem, takže nemá hodnotu.",
+      "uploadNoneWarmupUntimed": "Odesílání se zastavilo před 3s potvrzeným stabilním oknem (ještě při zahřívání), takže nemá hodnotu.",
+      "uploadPartial": "Odesílání se zastavilo v {at}; probíhající požadavky byly přerušeny a částečnou hodnotu dává {n} požadavek potvrzený do {end}. | Odesílání se zastavilo v {at}; probíhající požadavky byly přerušeny a částečnou hodnotu dávají {n} požadavky potvrzené do {end}. | Odesílání se zastavilo v {at}; probíhající požadavky byly přerušeny a částečnou hodnotu dává {n} požadavků potvrzených do {end}.",
+      "uploadPartialUntimed": "Odesílání se zastavilo; probíhající požadavky byly přerušeny a částečnou hodnotu dává {n} potvrzený požadavek. | Odesílání se zastavilo; probíhající požadavky byly přerušeny a částečnou hodnotu dávají {n} potvrzené požadavky. | Odesílání se zastavilo; probíhající požadavky byly přerušeny a částečnou hodnotu dává {n} potvrzených požadavků.",
+      "latency": "Zastaveno po {pings} z {count} pingů. První je zahřívací vzorek, takže latence v klidu a jitter vycházejí z ostatních {other}.",
+      "latencyNotRun": "Zastaveno po {pings} z {count} pingů. První je zahřívací vzorek, takže latence v klidu a jitter vycházejí z ostatních {other}; neprovedeno: {phases}."
+    },
+    "serverRestarted": {
+      "title": "Server se restartoval",
+      "body": "Server se během testu restartoval, takže fáze, která právě probíhala, nic nehlásí."
+    },
+    "serverUnreachable": {
+      "title": "Server nedostupný",
+      "body": "Server během testu přestal odpovídat."
+    },
+    "proxyBufferingSuspected": {
+      "title": "Podezření na bufferování při odesílání",
+      "body": "Požadavky na odesílání končily mnohem později, než je server přečetl, což naznačuje, že proxy nebo prohlížeč ukládá jejich obsah do vyrovnávací paměti."
+    },
+    "browserUploadLimit": {
+      "title": "{browser} může omezovat odesílání",
+      "body": "Na rychlých linkách může hodnotu odesílání omezovat sám prohlížeč {browser}, nikoli síť; měření pochází ze serveru a platí. Rozlišíte to porovnáním s jiným prohlížečem na tomto zařízení."
+    },
+    "uploadInterrupted": {
+      "noNumber": "Neúspěšný požadavek ukončil odesílání dřív, než mohlo uvést hodnotu. S HTTP/2 na reverzní proxy odesílání přechodné chyby přečká.",
+      "title": "Odesílání přerušil neúspěšný požadavek",
+      "body": "Přes HTTP/1.1 ukončí odesílání jediný neúspěšný požadavek, takže jeho hodnota pokrývá okno do okamžiku chyby. S HTTP/2 na proxy odesílání přechodné chyby přečká."
+    },
+    "responseCompressionDetected": {
+      "title": "Zjištěna komprese odpovědí",
+      "body": "Něco na cestě zkomprimovalo testovací data, takže hodnoty stahování nemusí odpovídat lince."
+    },
+    "overheadCompensation": {
+      "title": "Kompenzace režie +{percent}",
+      "body": "Rychlosti zahrnují přídavek +{percent} na režii protokolu."
+    },
+    "timerThrottlingDetected": {
+      "title": "Zjištěno zpomalování časovačů",
+      "body": "Prohlížeč zpožďoval časovače testu, i když byla stránka viditelná, například v úsporném režimu. Během testů nechte obrazovku zapnutou."
+    },
+    "pageHidden": {
+      "title": "Stránka byla během testu skrytá",
+      "body": "Prohlížeč nechal test běžet, i když byla stránka skrytá."
+    },
+    "networkChanged": {
+      "title": "Síť se změnila",
+      "body": "Síť se během testu změnila; dokončené fáze zůstávají."
+    },
+    "websocketReopened": {
+      "title": "WebSocket znovu otevřen",
+      "body": "Spojení pro měření latence se během testu zavřelo a znovu otevřelo."
+    },
+    "websocketUnavailable": {
+      "title": "WebSocket nedostupný – latence měřena přes HTTP",
+      "body": "Server nebo reverzní proxy nepřijaly WebSocket, takže se latence měří požadavky HTTP. Jiné karty na této adrese mohou využívat 4 spojení WebSocket serveru.",
+      "closed": "WebSocket se po změření latence v klidu zavřel, takže se latence při zátěži měří požadavky HTTP; změna oproti klidu porovnává obě cesty."
+    },
+    "probeReservation": {
+      "title": "Rezervace HTTP/1.1 pro sondu je aktivní – {n} stream | Rezervace HTTP/1.1 pro sondu je aktivní – {n} streamy | Rezervace HTTP/1.1 pro sondu je aktivní – {n} streamů",
+      "body": "Jedno spojení HTTP/1.1 zůstává volné pro sondu latence, takže propustnost využívá nejvýše {n} stream. | Jedno spojení HTTP/1.1 zůstává volné pro sondu latence, takže propustnost využívá nejvýše {n} streamy. | Jedno spojení HTTP/1.1 zůstává volné pro sondu latence, takže propustnost využívá nejvýše {n} streamů."
+    },
+    "basePathMismatch": {
+      "title": "Nesouhlasí základní cesta",
+      "body": "Server je nastaven pro jinou základní cestu než tato stránka."
+    },
+    "actions": {
+      "docs": "Průvodce nasazením",
+      "retry": "Zkusit znovu",
+      "tryPreset": "Zkusit {preset}",
+      "browserLimits": "Známá omezení prohlížečů",
+      "dismiss": "Zavřít"
+    }
+  }
+}

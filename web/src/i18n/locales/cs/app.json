@@ -1,0 +1,55 @@
+{
+  "app": {
+    "pageTitle": "{page} · BitGauge",
+    "brand": {
+      "home": "Domovská stránka BitGauge",
+      "bit": "Bit",
+      "gauge": "Gauge"
+    },
+    "nav": {
+      "label": "Hlavní navigace",
+      "test": "Test",
+      "history": "Historie",
+      "settings": "Nastavení",
+      "about": "O aplikaci"
+    },
+    "theme": {
+      "label": "Motiv",
+      "light": "Světlý",
+      "dark": "Tmavý",
+      "system": "Podle systému",
+      "current": "Motiv: {theme}"
+    },
+    "server": {
+      "connected": "Server připojen",
+      "unreachable": "Server nedostupný",
+      "stateConnected": ", připojen",
+      "stateUnreachable": ", nedostupný",
+      "unreachableTag": "Nedostupný",
+      "unreachableTagShort": "· Nedostupný"
+    },
+    "offline": {
+      "title": "Server nedostupný",
+      "body": "BitGauge se nedokázal spojit se serverem {host}. Dokud server neodpoví, nelze spustit žádný test.",
+      "retry": "Zkusit znovu"
+    },
+    "basePath": {
+      "eyebrow": "Nesouhlasí základní cesta",
+      "title": "Základní cesta neodpovídá této adrese URL",
+      "body": "BitGauge je nastaven pro {basePath}, ale tato stránka byla doručena na {pagePath}. Jeho API odpovídá na jiné cestě, takže odtud nelze spustit žádný test.",
+      "apiBody": "Tato stránka byla doručena pro základní cestu {basePath}, ale API serveru hlásí {apiBasePath}. Stránka a API se neshodují, takže odtud nelze spustit žádný test.",
+      "pagePath": "Cesta stránky",
+      "serverBasePath": "Základní cesta serveru",
+      "apiBasePath": "Základní cesta hlášená API",
+      "hintLabel": "Tip k nasazení",
+      "hintTitle": "Jak to opravit",
+      "hint": "Nastavte server.base_path (BITGAUGE_SERVER__BASE_PATH) na předponu cesty, kterou předává reverzní proxy, ponechte ji v předávaných požadavcích místo jejího odstranění a restartujte BitGauge.",
+      "reload": "Načíst znovu",
+      "docs": "Dokumentace k nasazení"
+    },
+    "toast": {
+      "dismiss": "Zavřít",
+      "undoWithin": "Zpět lze vrátit do {n} s."
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "about": {
+    "tagline": "Test szybkości sieci na własnym serwerze",
+    "clients": {
+      "title": "Użycie z innymi klientami",
+      "intro": "Ten serwer może obsługiwać protokoły LibreSpeed i OpenSpeedTest oraz udostępniać konfigurację dla Apple networkQuality, więc można go testować z terminala lub innego interfejsu. Operator decyduje, które z nich są włączone."
+    },
+    "unreachable": "Poniższe polecenia powstają z adresu tej strony, {origin}. Dopóki serwer nie odpowie, BitGauge nie może sprawdzić, których klientów włączył operator, ani jak nazywa się serwer.",
+    "layers": {
+      "off": "Wyłączone",
+      "notConfirmed": "Niepotwierdzone",
+      "offTitle": "Wyłączone na tym serwerze – może to włączyć operator.",
+      "openspeedtest": {
+        "name": "Interfejs WWW OpenSpeedTest™",
+        "tag": "Interfejs WWW",
+        "desc": "Otwórz własny interfejs OpenSpeedTest i skieruj go na ten serwer parametrem Host.",
+        "offWhat": "Punkty końcowe protokołu OpenSpeedTest są wyłączone, więc interfejs OpenSpeedTest nie może testować tego serwera.",
+        "note": "Link do wyników w interfejsie OpenSpeedTest łączy się z OpenSpeedTest, a nie z tym serwerem."
+      },
+      "librespeed": {
+        "name": "librespeed-cli",
+        "tag": "CLI",
+        "desc": "Zapisz ten serwer na lokalnej liście, a potem uruchom CLI z tą listą.",
+        "offWhat": "Punkty końcowe protokołu LibreSpeed są wyłączone, więc librespeed-cli nie może testować tego serwera."
+      },
+      "networkquality": {
+        "name": "networkQuality w macOS",
+        "tag": "macOS 12+",
+        "desc": "Wbudowane narzędzie Apple podaje przepustowość i responsywność (RPM). Skieruj je na konfigurację tego serwera.",
+        "offWhat": "Konfiguracja networkQuality nie jest udostępniana, więc networkQuality -C nie może użyć tego serwera.",
+        "https": "Ta strona nie jest udostępniana przez HTTPS. networkQuality wymaga HTTPS przez odwrotne proxy (lub server.public_url), więc pokazany URL może nie być właściwy.",
+        "note": "networkQuality wymaga TLS 1.3 i HTTP/2 na odwrotnym proxy. Przez HTTP/1.1 lub nieszyfrowane HTTP nie zadziała."
+      }
+    },
+    "snippets": {
+      "ostUrl": {
+        "copy": "Kopiuj URL OpenSpeedTest"
+      },
+      "serverList": {
+        "caption": "bitgauge.json",
+        "copy": "Kopiuj bitgauge.json"
+      },
+      "localJson": {
+        "copy": "Kopiuj polecenie librespeed-cli"
+      },
+      "serverJson": {
+        "caption": "Albo niech CLI pobierze listę z tego serwera",
+        "copy": "Kopiuj polecenie librespeed-cli z URL listy serwerów"
+      },
+      "nqConfig": {
+        "copy": "Kopiuj polecenie networkQuality"
+      },
+      "nqVerbose": {
+        "caption": "Szczegółowo",
+        "copy": "Kopiuj szczegółowe polecenie networkQuality"
+      }
+    },
+    "snippet": {
+      "copied": "Skopiowano",
+      "copyFailed": "Nie udało się skopiować; zaznacz tekst i skopiuj go ręcznie."
+    },
+    "facts": {
+      "version": "Wersja",
+      "build": "{version} · {commit} · {date}",
+      "license": "Licencja",
+      "licenseValue": "GPL-3.0-or-later",
+      "serverName": "Nazwa serwera",
+      "unknown": "—",
+      "versionUnreachable": "— · serwer nieosiągalny"
+    },
+    "source": "Repozytorium źródłowe",
+    "licenseFile": "Plik LICENSE w repozytorium",
+    "methodology": {
+      "title": "Jak przebiega pomiar",
+      "summary": "Pobieranie i wysyłanie odbywają się przez jeden lub więcej strumieni HTTP; rozgrzewka jest odrzucana przed obliczeniem szybkości. Opóźnienie mierzone jest w spoczynku przez WebSocket (lub HTTP, jeśli jest niedostępny), a potem ponownie pod obciążeniem – wzrost decyduje o ocenie bufferbloatu. Oceny jakości dla streamingu, gier i rozmów wideo wynikają z tych wartości.",
+      "link": "Metodologia w dokumentacji BitGauge"
+    },
+    "privacy": {
+      "title": "Prywatność",
+      "body": "Bez kont, śledzenia i reklam. Serwer nie przechowuje wyników – historia istnieje tylko w Twojej przeglądarce."
+    }
+  }
+}

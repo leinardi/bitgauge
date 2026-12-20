@@ -24,23 +24,18 @@ import { darkTokens } from '@/share/tokens'
 // The share image (frontend.md section 6, ui/flows.md section 8, share-panel.md "Share image
 // layout"): the 480 × 252 reference box SharePreview.vue shows, drawn at --share-scale (2.5) on a
 // 1200 × 630 canvas, always in the dark theme whatever the page's, with the dark palette's tokens
-// (share/tokens.ts) and the embedded fonts, loaded first through document.fonts.load; exported as
-// PNG. It draws exactly the share view the panel previews.
+// (share/tokens.ts) and the embedded fonts, painted again until those its text needs have loaded;
+// exported as PNG. It draws exactly the share view the panel previews.
 
 export const IMAGE_WIDTH = 1200
 export const IMAGE_HEIGHT = 630
 
+/** One paint for each family of a stack, and the last with all of them loaded. */
+const MAX_PAINTS = 5
+
 /** The share image of `view` as a PNG, or null when the browser cannot make one. */
 export async function renderShareImage(view: ShareView, words: ShareWords, doc: Document = document): Promise<Blob | null> {
   const tokens = darkTokens(doc)
-  const { sans, mono, cond } = tokens.fonts
-  const { regular, medium, semibold, bold, value } = tokens.sizes
-  const faces = [`${semibold} ${sans}`, `${bold} ${sans}`, `${regular} ${sans}`, `${medium} ${mono}`, `${regular} ${mono}`, `${semibold} ${mono}`, `${semibold} ${cond}`]
-  try {
-    await Promise.all(faces.map((face) => doc.fonts.load(face.replace(' ', ` ${value}px `))))
-  } catch {
-    // A font that cannot load leaves the canvas on its fallback; the image still says the same.
-  }
   const canvas = doc.createElement('canvas')
   canvas.width = IMAGE_WIDTH
   canvas.height = IMAGE_HEIGHT
@@ -48,6 +43,16 @@ export async function renderShareImage(view: ShareView, words: ShareWords, doc: 
   if (context === null) {
     return null
   }
-  paintShareImage(context, view, tokens, words)
+  // Painting asks for the fonts the text needs and no others: a family further down the stack only
+  // once those before it have loaded and lack a letter, hence the repeats. A font that cannot load
+  // leaves the canvas on its fallback; the image still says the same.
+  for (let round = 0; round < MAX_PAINTS; round += 1) {
+    context.clearRect(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT)
+    paintShareImage(context, view, tokens, words)
+    if (doc.fonts.status !== 'loading') {
+      break
+    }
+    await doc.fonts.ready
+  }
   return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'))
 }

@@ -1,0 +1,224 @@
+{
+  "settings": {
+    "title": "Ustawienia",
+    "saved": "Zapisano",
+    "notSaved": "{n} wartość niezapisana | {n} wartości niezapisane | {n} wartości niezapisanych",
+    "storageRefused": "Przeglądarka nie zapisała zmiany; obowiązuje ona do zamknięcia strony.",
+    "intro": "Zmiany zapisują się automatycznie w tej przeglądarce i obowiązują od następnego testu.",
+    "changedMark": "zmieniono",
+    "fromLink": "z linku",
+    "custom": "własne",
+    "loading": "Wczytywanie ustawień domyślnych serwera…",
+    "preset": {
+      "title": "Profil testu",
+      "default": "Domyślny",
+      "names": {
+        "quick": "Szybki",
+        "standard": "Standardowy",
+        "extended": "Rozszerzony",
+        "continuous": "Ciągły"
+      },
+      "streamsAuto": "Strumienie automatycznie",
+      "streamsFixed": "{n} strumień na stałe | {n} strumienie na stałe | {n} strumieni na stałe",
+      "same": "{range} na kierunek",
+      "split": "pobieranie {download}, wysyłanie {upload}",
+      "pings": "{n} ping | {n} pingi | {n} pingów",
+      "line": "{streams} · {durations} · {pings}",
+      "continuous": "{streams}, narastanie jak w profilu Standardowym · jeden kierunek do zatrzymania · {pings}"
+    },
+    "phases": {
+      "title": "Fazy",
+      "idle": "Opóźnienie",
+      "download": "Pobieranie",
+      "upload": "Wysyłanie",
+      "order": "Kolejność",
+      "orderLabel": "Kolejność faz",
+      "downloadFirst": "Najpierw pobieranie",
+      "uploadFirst": "Najpierw wysyłanie",
+      "help": "Najpierw mierzone jest opóźnienie w spoczynku. Wyłącz fazę, aby testować pozostałe; co najmniej jedna pozostaje włączona.",
+      "helpContinuous": "Profil Ciągły mierzy jeden kierunek wybrany powyżej. Jeśli pomiar opóźnienia w spoczynku jest włączony, odbywa się najpierw."
+    },
+    "continuous": {
+      "direction": "Kierunek",
+      "directionCaption": "Profil Ciągły mierzy jeden kierunek, dopóki go nie zatrzymasz.",
+      "directionLabel": "Kierunek profilu Ciągłego",
+      "runLength": "Limit czasu",
+      "runLengthCaption": "Opcjonalnie. Domyślnie brak. Pełna liczba minut, godzin lub dni, od 1 minuty do 7 dni.",
+      "switch": "Zatrzymaj po ustalonym czasie",
+      "unit": "Jednostka limitu czasu: {unit}",
+      "units": {
+        "minutes": "minuty",
+        "hours": "godziny",
+        "days": "dni"
+      },
+      "none": "brak",
+      "noLimit": "Bez limitu",
+      "noRunLength": "bez limitu czasu"
+    },
+    "connections": {
+      "title": "Połączenia i limity"
+    },
+    "streams": {
+      "title": "Równoległe strumienie",
+      "caption": "„Automatycznie” zwiększa liczbę strumieni ({ramp}) i kończy, gdy kolejne już nie pomagają. „Stała liczba” używa 1–{max}. „Jeden” pokazuje pojedyncze połączenie.",
+      "auto": "Automatycznie",
+      "fixed": "Stała liczba",
+      "single": "Jeden",
+      "count": "Liczba strumieni",
+      "countInput": "Strumienie",
+      "fewer": "Mniej strumieni",
+      "more": "Więcej strumieni"
+    },
+    "duration": {
+      "title": "Czas trwania na kierunek",
+      "caption": "Kierunek kończy się po czasie minimalnym, gdy wyniki są stabilne, a na wolnych lub niestabilnych łączach trwa najwyżej do maksimum.",
+      "downloadMin": "Minimum pobierania w sekundach",
+      "downloadMax": "Maksimum pobierania w sekundach",
+      "uploadMin": "Minimum wysyłania w sekundach",
+      "uploadMax": "Maksimum wysyłania w sekundach",
+      "to": "–"
+    },
+    "cap": {
+      "title": "Limit danych na test",
+      "caption": "Przydatne na łączach komórkowych z limitem danych. Po osiągnięciu limitu kierunek kończy się wcześniej, a wynik zostaje oznaczony.",
+      "switch": "Limit danych",
+      "input": "Limit danych w MB"
+    },
+    "display": {
+      "title": "Wygląd i działanie"
+    },
+    "units": {
+      "title": "Jednostki",
+      "bits": "Bity · Mbit/s",
+      "bytes": "Bajty · MB/s"
+    },
+    "theme": {
+      "title": "Motyw"
+    },
+    "language": {
+      "title": "Język",
+      "caption": "Lista zawiera tylko języki dołączone do aplikacji."
+    },
+    "autoStart": {
+      "title": "Autostart po wczytaniu strony",
+      "caption": "Najpierw pokazuje odliczanie, aby można było anulować. Dostępne też jako {param}.",
+      "switch": "Autostart",
+      "countdown": "Odliczanie w sekundach"
+    },
+    "label": {
+      "title": "Etykieta wyniku",
+      "caption": "Opcjonalnie, do {max} znaków. Wypełnia etykietę każdego wyniku w tej przeglądarce, tak jak parametr linku label przy jednym wczytaniu strony.",
+      "input": "Etykieta wyniku",
+      "placeholder": "np. Wi-Fi w kuchni",
+      "noLabel": "bez etykiety"
+    },
+    "advanced": {
+      "title": "Zaawansowane",
+      "summary": "Rozgrzewka, pingi, narzut"
+    },
+    "warmup": {
+      "title": "Rozgrzewka",
+      "caption": "„Automatycznie” kończy rozgrzewkę, gdy przepustowość się ustabilizuje. Próbki z rozgrzewki są odrzucane.",
+      "auto": "Automatycznie",
+      "fixed": "Stała",
+      "input": "Rozgrzewka w sekundach"
+    },
+    "pings": {
+      "title": "Liczba pingów",
+      "caption": "Dla opóźnienia w spoczynku i jittera. Domyślnie w profilu: {n}.",
+      "captionServer": "Dla opóźnienia w spoczynku i jittera. Domyślnie na serwerze: {n}.",
+      "input": "Liczba pingów",
+      "suffix": "pingów"
+    },
+    "overhead": {
+      "title": "Kompensacja narzutu",
+      "caption": "Dodaje szacowany narzut protokołu do zmierzonej przepustowości. Gdy wartość jest inna niż 0 %, widać ją przy każdym wyniku.",
+      "none": "Brak · 0 %",
+      "libreSpeed": "Domyślna w LibreSpeed · 6 %",
+      "ipv6": "IPv6 · 5,13 %",
+      "alternative": "Alternatywna · 3,69 %",
+      "alternative2": "Alternatywna 2 · 8,1 %",
+      "other": "{percent} %"
+    },
+    "share": {
+      "title": "Link do udostępnienia",
+      "caption": "Otwiera BitGauge z ustawieniami, które różnią się od domyślnych.",
+      "url": "URL do udostępnienia",
+      "copy": "Kopiuj link",
+      "copied": "Skopiowano link",
+      "copyFailed": "Nie udało się skopiować linku; zaznacz go i skopiuj ręcznie.",
+      "includeRun": "Dołącz {param} (automatyczny start)",
+      "notInLink": "Poza linkiem: {names}"
+    },
+    "changed": {
+      "title": "Zmienione względem domyślnych",
+      "none": "Wszystko ma wartości domyślne.",
+      "default": "domyślnie: {value}",
+      "reset": "Przywróć domyślne: {name}",
+      "resetAll": "Przywróć wszystko do domyślnych",
+      "confirmTitle": "Przywrócić wszystkie ustawienia?",
+      "confirmBody": "{n} ustawienie wróci do wartości domyślnej: {names}. Historia testów pozostanie bez zmian. | {n} ustawienia wrócą do wartości domyślnych: {names}. Historia testów pozostanie bez zmian. | {n} ustawień wróci do wartości domyślnych: {names}. Historia testów pozostanie bez zmian.",
+      "cancel": "Anuluj",
+      "close": "Zamknij",
+      "confirm": "Przywróć wszystko"
+    },
+    "names": {
+      "preset": "Profil",
+      "phases": "Fazy",
+      "streams": "Równoległe strumienie",
+      "download": "Czas pobierania",
+      "upload": "Czas wysyłania",
+      "durations": "Czasy dla kierunków",
+      "continuousDirection": "Kierunek profilu Ciągłego",
+      "runLengthS": "Limit czasu",
+      "dataCapBytes": "Limit danych",
+      "units": "Jednostki",
+      "theme": "Motyw",
+      "lang": "Język",
+      "label": "Etykieta wyniku",
+      "autoStart": "Autostart",
+      "countdown": "Odliczanie autostartu",
+      "warmup": "Rozgrzewka",
+      "pingCount": "Liczba pingów",
+      "overheadCompensationPercent": "Kompensacja narzutu"
+    },
+    "values": {
+      "none": "Brak",
+      "off": "Wyłączone",
+      "on": "Włączone",
+      "browser": "Język przeglądarki",
+      "system": "Systemowy",
+      "light": "Jasny",
+      "dark": "Ciemny",
+      "bits": "Bity",
+      "bytes": "Bajty",
+      "auto": "Automatycznie",
+      "single": "Jeden",
+      "fixed": "Stała liczba · {n}",
+      "seconds": "{n} s",
+      "secondsUnit": "s",
+      "megabytesUnit": "MB",
+      "range": "{min}–{max} s",
+      "megabytes": "{n} MB",
+      "autoStart": "{state} · {n} s",
+      "fixedWarmup": "Stała · {n} s",
+      "overhead": "+{n} %",
+      "download": "Pobieranie",
+      "upload": "Wysyłanie",
+      "runLength": {
+        "minutes": "{n} min",
+        "hours": "{n} h",
+        "days": "{n} d"
+      }
+    },
+    "errors": {
+      "duration": "Podaj liczbę całkowitą sekund od 5 do 600 (10 min).",
+      "minAboveMax": "Nie może przekraczać maksimum ({max} s).",
+      "maxBelowMin": "Nie może być mniejsze niż minimum ({min} s).",
+      "range": "Podaj liczbę całkowitą od {min} do {max}.",
+      "label": "Użyj najwyżej {max} znaków.",
+      "runLength": "Limit czasu musi wynosić od 1 minuty do 7 dni.",
+      "notSaved": "Nie zapisano · Esc przywraca {value}."
+    }
+  }
+}

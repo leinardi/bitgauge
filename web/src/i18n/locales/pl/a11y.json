@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Przejdź do głównej treści",
+    "notifications": "Powiadomienia",
+    "lessThan": "mniej niż {value}",
+    "live": {
+      "phase": {
+        "info": "Łączenie z serwerem",
+        "idle": "Pomiar opóźnienia w spoczynku",
+        "download": "Pomiar pobierania",
+        "upload": "Pomiar wysyłania",
+        "continuousDownload": "Trwa ciągłe pobieranie.",
+        "continuousUpload": "Trwa ciągłe wysyłanie."
+      },
+      "rate": {
+        "download": "Pobieranie, {rate}",
+        "upload": "Wysyłanie, postęp po stronie klienta, {rate}"
+      },
+      "headline": {
+        "download": "Wynik pobierania: {rate}",
+        "upload": "Wynik wysyłania: {rate}"
+      },
+      "stoppedNothing": "Test zatrzymany; niczego nie zmierzono.",
+      "noHeadline": {
+        "download": "Pobieranie zakończyło się bez wyniku",
+        "upload": "Wysyłanie zakończyło się bez wyniku"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Test zakończony.",
+        "partial": "Wynik częściowy: test zatrzymano przed czasem.",
+        "error": "Test nie powiódł się. Fazy ukończone przed błędem zostają zachowane."
+      },
+      "download": {
+        "measured": "Pobieranie {rate}.",
+        "qualified": "Pobieranie {rate}, {qualifiers}.",
+        "insufficient": "Pobieranie: za mało danych.",
+        "skipped": "Pobieranie pominięto.",
+        "error": "Pobieranie nie powiodło się."
+      },
+      "upload": {
+        "measured": "Wysyłanie {rate}.",
+        "qualified": "Wysyłanie {rate}, {qualifiers}.",
+        "insufficient": "Wysyłanie: za mało danych.",
+        "skipped": "Wysyłanie pominięto.",
+        "error": "Wysyłanie nie powiodło się."
+      },
+      "continuous": {
+        "download": "Pobieranie: średnia {rate}, minimum {min} i maksimum {max} w całym teście",
+        "downloadPeak": "Pobieranie: średnia {rate}, minimum {min} i maksimum {max} w całym teście, szczyt {peak} p90, ostatnia godzina",
+        "upload": "Wysyłanie: średnia {rate}, minimum {min} i maksimum {max} w całym teście",
+        "uploadPeak": "Wysyłanie: średnia {rate}, minimum {min} i maksimum {max} w całym teście, szczyt {peak} p90, ostatnia godzina",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Pobierania nie wykonano.",
+        "uploadNotRun": "Wysyłania nie wykonano."
+      },
+      "partial": "częściowy, zatrzymany przed czasem",
+      "lowConfidence": "niska pewność: {reasons}",
+      "idle": "Opóźnienie w spoczynku {median}.",
+      "idleJitter": "Opóźnienie w spoczynku {median}, jitter {jitter}.",
+      "idleUnavailable": "Opóźnienie w spoczynku niedostępne.",
+      "grade": "Ocena {grade}, {words}, plus {increase} pod obciążeniem.",
+      "notGraded": "Bufferbloat bez oceny: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "brak opóźnienia w spoczynku",
+        "noLoaded": "brak opóźnienia pod obciążeniem",
+        "noGradable": "żadnego kierunku nie można ocenić",
+        "incomplete": "test niekompletny"
+      },
+      "grades": {
+        "aPlus": "minimalny bufferbloat",
+        "a": "niski bufferbloat",
+        "b": "łagodny bufferbloat",
+        "c": "umiarkowany bufferbloat",
+        "d": "wysoki bufferbloat",
+        "f": "poważny bufferbloat"
+      },
+      "responsiveness": "Responsywność HTTP pod obciążeniem, nie można potwierdzić współdzielenia połączenia, przez {protocol}: {directions}.",
+      "responsivenessNotReported": "Responsywność HTTP pod obciążeniem, nie można potwierdzić współdzielenia połączenia, protokół nie został podany: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "pobieranie {state}",
+        "upload": "wysyłanie {state}",
+        "measured": "{rpm} obiegów na minutę, wartość zmierzona",
+        "uncertain": "{rpm} obiegów na minutę, wartość niepewna",
+        "needsH2": "niedostępne, wymaga HTTP/2 lub HTTP/3 na odwrotnym proxy",
+        "treatedH1": "niedostępne, nie podano protokołu – traktowany jak HTTP/1.1",
+        "insufficient": "niedostępne, za mało próbek"
+      },
+      "quality": "Oceny jakości, górna granica, bo utrata pakietów nie jest mierzona: {experiences}.",
+      "qualityBasis": "Oceny jakości, {basis}, górna granica, bo utrata pakietów nie jest mierzona: {experiences}.",
+      "experience": "{name}: {value}",
+      "experiences": {
+        "streaming": "streaming",
+        "gaming": "gry",
+        "rtc": "wideorozmowy"
+      },
+      "bands": {
+        "great": "świetnie",
+        "good": "dobrze",
+        "average": "średnio",
+        "poor": "słabo",
+        "bad": "źle"
+      },
+      "data": "Użyte dane: {data}.",
+      "notices": "Powiadomienie: {titles}. | Powiadomienia: {titles}. | Powiadomienia: {titles}."
+    }
+  }
+}

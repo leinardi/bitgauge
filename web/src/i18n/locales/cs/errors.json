@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "nastavení testu není platné",
+    "requests-failed": "3 neúspěšné požadavky za sebou",
+    "rate-limited": "{server} odmítl požadavek kvůli limitu požadavků během {phase}; test se zastavil po 3 neúspěšných požadavcích za sebou.",
+    "server-busy": "{server} byl zaneprázdněn a odmítl požadavek během {phase}; test se zastavil po 3 neúspěšných požadavcích za sebou.",
+    "network-changed": "síť se změnila",
+    "server-restarted": "server se restartoval",
+    "server-unreachable": "server přestal odpovídat"
+  }
+}

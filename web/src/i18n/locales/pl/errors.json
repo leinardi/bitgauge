@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "invalid-settings": "ustawienia testu są nieprawidłowe",
+    "requests-failed": "3 nieudane żądania z rzędu",
+    "rate-limited": "{server} odrzucił żądanie z powodu limitu żądań (faza: {phase}); test zatrzymał się po 3 nieudanych żądaniach z rzędu.",
+    "server-busy": "{server} był zajęty i odrzucił żądanie (faza: {phase}); test zatrzymał się po 3 nieudanych żądaniach z rzędu.",
+    "network-changed": "sieć się zmieniła",
+    "server-restarted": "serwer uruchomił się ponownie",
+    "server-unreachable": "serwer przestał odpowiadać"
+  }
+}

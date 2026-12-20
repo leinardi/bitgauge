@@ -1,0 +1,111 @@
+{
+  "a11y": {
+    "skip": "Přejít k hlavnímu obsahu",
+    "notifications": "Oznámení",
+    "lessThan": "méně než {value}",
+    "live": {
+      "phase": {
+        "info": "Připojování k serveru",
+        "idle": "Měření latence v klidu",
+        "download": "Měření stahování",
+        "upload": "Měření odesílání",
+        "continuousDownload": "Probíhá nepřetržité stahování.",
+        "continuousUpload": "Probíhá nepřetržité odesílání."
+      },
+      "rate": {
+        "download": "Stahování, {rate}",
+        "upload": "Odesílání, průběh na straně klienta, {rate}"
+      },
+      "headline": {
+        "download": "Výsledek stahování: {rate}",
+        "upload": "Výsledek odesílání: {rate}"
+      },
+      "stoppedNothing": "Test zastaven; nic se nezměřilo.",
+      "noHeadline": {
+        "download": "Stahování skončilo bez hodnoty",
+        "upload": "Odesílání skončilo bez hodnoty"
+      }
+    },
+    "summary": {
+      "status": {
+        "complete": "Test dokončen.",
+        "partial": "Částečný výsledek: test byl předčasně zastaven.",
+        "error": "Test selhal. Fáze dokončené před chybou zůstávají."
+      },
+      "download": {
+        "measured": "Stahování {rate}.",
+        "qualified": "Stahování {rate}, {qualifiers}.",
+        "insufficient": "Stahování: málo dat.",
+        "skipped": "Stahování přeskočeno.",
+        "error": "Stahování selhalo."
+      },
+      "upload": {
+        "measured": "Odesílání {rate}.",
+        "qualified": "Odesílání {rate}, {qualifiers}.",
+        "insufficient": "Odesílání: málo dat.",
+        "skipped": "Odesílání přeskočeno.",
+        "error": "Odesílání selhalo."
+      },
+      "continuous": {
+        "download": "Stahování: průměr {rate}, minimum {min} a maximum {max} za celý běh",
+        "downloadPeak": "Stahování: průměr {rate}, minimum {min} a maximum {max} za celý běh, špička {peak} p90, poslední hodina",
+        "upload": "Odesílání: průměr {rate}, minimum {min} a maximum {max} za celý běh",
+        "uploadPeak": "Odesílání: průměr {rate}, minimum {min} a maximum {max} za celý běh, špička {peak} p90, poslední hodina",
+        "sentence": "{figures}.",
+        "qualified": "{figures}, {qualifiers}.",
+        "downloadNotRun": "Stahování neproběhlo.",
+        "uploadNotRun": "Odesílání neproběhlo."
+      },
+      "partial": "částečný, předčasně zastavený",
+      "lowConfidence": "málo spolehlivé: {reasons}",
+      "idle": "Latence v klidu {median}.",
+      "idleJitter": "Latence v klidu {median}, jitter {jitter}.",
+      "idleUnavailable": "Latence v klidu nedostupná.",
+      "grade": "Známka {grade}, {words}, plus {increase} při zátěži.",
+      "notGraded": "Bufferbloat bez známky: {reason}.",
+      "notGradedReasons": {
+        "noIdle": "chybí latence v klidu",
+        "noLoaded": "chybí latence při zátěži",
+        "noGradable": "žádný směr nelze hodnotit",
+        "incomplete": "neúplný test"
+      },
+      "grades": {
+        "aPlus": "minimální bufferbloat",
+        "a": "nízký bufferbloat",
+        "b": "mírný bufferbloat",
+        "c": "střední bufferbloat",
+        "d": "vysoký bufferbloat",
+        "f": "závažný bufferbloat"
+      },
+      "responsiveness": "Odezva HTTP při zátěži, sdílení spojení nelze ověřit, přes {protocol}: {directions}.",
+      "responsivenessNotReported": "Odezva HTTP při zátěži, sdílení spojení nelze ověřit, přes neuvedený protokol: {directions}.",
+      "rpm": {
+        "pair": "{first}; {second}",
+        "download": "stahování {state}",
+        "upload": "odesílání {state}",
+        "measured": "{rpm} zpátečních cest za minutu, změřená hodnota",
+        "uncertain": "{rpm} zpátečních cest za minutu, nejistá hodnota",
+        "needsH2": "nedostupné, vyžaduje HTTP/2 nebo HTTP/3 na reverzní proxy",
+        "treatedH1": "nedostupné, protokol neuveden – považován za HTTP/1.1",
+        "insufficient": "nedostupné, málo vzorků"
+      },
+      "quality": "Hodnocení kvality, horní mez, protože se ztráta paketů neměří: {experiences}.",
+      "qualityBasis": "Hodnocení kvality, {basis}, horní mez, protože se ztráta paketů neměří: {experiences}.",
+      "experience": "{name}: {value}",
+      "experiences": {
+        "streaming": "streamování",
+        "gaming": "hry",
+        "rtc": "videohovory"
+      },
+      "bands": {
+        "great": "výborné",
+        "good": "dobré",
+        "average": "průměrné",
+        "poor": "slabé",
+        "bad": "špatné"
+      },
+      "data": "Použitá data: {data}.",
+      "notices": "Oznámení: {titles}. | Oznámení: {titles}. | Oznámení: {titles}."
+    }
+  }
+}

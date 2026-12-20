@@ -1,0 +1,69 @@
+{
+  "share": {
+    "title": "Sdílet výsledek",
+    "open": "Sdílet",
+    "description": "Jen rychlosti a latence. Vaše IP adresa a poznámky se nikdy nepřikládají.",
+    "close": "Zavřít",
+    "grade": "Známka {grade} · {word} bufferbloat",
+    "overhead": "kompenzace režie +{percent}",
+    "image": {
+      "title": "Obrázek ke sdílení",
+      "size": "PNG 1200 × 630",
+      "preview": "Obrázek ke sdílení: {summary}",
+      "download": "↓ Stahování",
+      "upload": "↑ Odesílání",
+      "idle": "{ms} ms v klidu",
+      "jitter": "jitter {ms} ms",
+      "loaded": "+{ms} ms při zátěži ({qualifier})",
+      "bufferbloat": "bufferbloat",
+      "save": "Stáhnout obrázek",
+      "saved": "Obrázek stažen.",
+      "failed": "Prohlížeč nedokázal obrázek vytvořit.",
+      "share": "Sdílet",
+      "shareVia": "Sdílet přes…",
+      "shareHint": "Předá obrázek systémové nabídce sdílení",
+      "shareTitle": "Výsledek BitGauge",
+      "basisDownload": "jen stahování",
+      "basisUpload": "jen odesílání"
+    },
+    "text": {
+      "heading": "Textový souhrn",
+      "copy": "Kopírovat souhrn",
+      "copyShort": "Kopírovat",
+      "copied": "Souhrn zkopírován.",
+      "denied": "Přístup ke schránce byl odepřen",
+      "deniedBody": "Text níže je vybraný – zkopírujete ho klávesami Ctrl+C (na Macu ⌘C).",
+      "title": "BitGauge",
+      "titleLabel": "BitGauge · {label}",
+      "downloadRate": "Stahování {rate}",
+      "uploadRate": "Odesílání {rate}",
+      "qualified": "{value} ({qualifier})",
+      "idle": "Latence v klidu {ms} ms",
+      "jitter": "Jitter {ms} ms",
+      "loaded": "Latence při zátěži +{ms} ms ({qualifier})",
+      "download": "stahování",
+      "upload": "odesílání",
+      "server": "Server: {server}",
+      "vsIdle": "oproti klidu přes {path}"
+    },
+    "include": {
+      "label": "Zahrnout štítek",
+      "note": "Přidá „{label}“ do obrázku a textu. IP adresa a poznámka se nikdy nesdílejí.",
+      "none": "štítek není nastaven"
+    },
+    "qualifiers": {
+      "partial": "částečné",
+      "insufficient": "málo dat",
+      "skipped": "přeskočeno",
+      "error": "chyba",
+      "lowConfidence": "málo spolehlivé",
+      "cpuBound": "omezeno procesorem tohoto zařízení",
+      "lowConfidenceReasons": "málo spolehlivé: {reasons}",
+      "reasons": {
+        "rampUnsettled": "náběh se neustálil",
+        "insufficientSamples": "málo vzorků",
+        "unstable": "nestabilní"
+      }
+    }
+  }
+}
