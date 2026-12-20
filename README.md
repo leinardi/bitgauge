@@ -70,7 +70,8 @@ to check an image or a binary before you run it.
 Open `http://<host>:8080/` in a browser on the device you want to test, and press Start test. Every
 setting is a key in a YAML file or a `BITGAUGE_` environment variable
 ([Configuration][configuration]). For TLS and HTTP/2, put BitGauge behind your reverse proxy:
-[Deployment][deployment] has Traefik, Caddy and nginx setups and what each proxy must not do.
+[Deployment][deployment] has Traefik, Caddy, nginx and Tailscale setups and what each proxy must not
+do.
 
 ## 📖 Documentation
 
