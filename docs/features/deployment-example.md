@@ -169,7 +169,9 @@ proxy's part: it serves HTTPS and HTTP/2 at `https://bitgauge.<tailnet>.ts.net` 
   connection or a DERP relay, plus Serve itself. Serve ends TLS and proxies every request inside
   `tailscaled`, so on fast links its CPU use can lower the result. Compare with the same test
   against the node's tailnet address on port 8080, which skips Serve and speaks plain HTTP/1.1
-  inside the WireGuard tunnel (see the HTTP/2 item of §5).
+  inside the WireGuard tunnel (see the HTTP/2 item of §5). The tailnet access rules must then allow
+  TCP 8080 to the node: the default policy allows every port, but a policy that allows only 443
+  blocks this comparison while Serve keeps working, since Serve reaches BitGauge on `127.0.0.1`.
 - **Metrics.** Serve forwards every path, `/metrics` included, and has no per-path allow list.
   With `metrics.enabled` on, every device that tailnet access rules let reach the node can read
   the endpoint.
