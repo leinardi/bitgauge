@@ -65,8 +65,15 @@ test('opens in English when the catalog of the chosen language cannot be loaded'
 test('loads the stored language when it is chosen again after its catalog failed', async ({ page }) => {
   await page.goto('/settings')
   await page.evaluate(() => localStorage.setItem('bitgauge.settings.v1', JSON.stringify({ lang: 'de' })))
-  await page.route(/\/assets\/de-[^/]*\.js$/, (route) => route.abort())
+  const catalog = /\/assets\/de-[^/]*\.js$/
+  let failures = 0
+  page.on('requestfailed', (request) => {
+    failures += catalog.test(request.url()) ? 1 : 0
+  })
+  await page.route(catalog, (route) => route.abort())
   await page.reload()
+  // At startup, and again as the language field mounts; only a choice asks for it from then on.
+  await expect.poll(() => failures).toBe(2)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
   await page.unrouteAll()
   await page.getByRole('combobox', { name: 'Language' }).click()
