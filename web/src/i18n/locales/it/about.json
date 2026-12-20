@@ -1,16 +1,16 @@
 {
   "about": {
-    "tagline": "Test di velocità della rete sul tuo server",
+    "tagline": "Test di velocità di rete self-hosted",
     "clients": {
-      "title": "Usa altri client",
+      "title": "Usa con altri client",
       "intro": "Questo server supporta i protocolli LibreSpeed e OpenSpeedTest e può fornire una configurazione per Apple networkQuality: puoi quindi eseguire test dal terminale o da un'altra interfaccia. L'amministratore sceglie quali abilitare."
     },
     "unreachable": "I comandi qui sotto usano l'indirizzo di questa pagina, {origin}. Finché il server non risponde, BitGauge non può verificare quali client siano abilitati né conoscere il nome del server.",
     "layers": {
-      "off": "Disabilitato", "notConfirmed": "Da verificare", "offTitle": "Non abilitato su questo server: può abilitarlo l'amministratore.",
+      "off": "Disabilitato", "notConfirmed": "Non confermato", "offTitle": "Non abilitato su questo server: può abilitarlo l'amministratore.",
       "openspeedtest": {
         "name": "Interfaccia web OpenSpeedTest™", "tag": "Interfaccia web",
-        "desc": "Apri la tua interfaccia OpenSpeedTest e indirizzala a questo server con il parametro Host.",
+        "desc": "Apri la tua interfaccia OpenSpeedTest self-hosted e indirizzala a questo server con il parametro Host.",
         "offWhat": "Gli endpoint del protocollo OpenSpeedTest sono disabilitati: l'interfaccia OpenSpeedTest non può eseguire test su questo server.",
         "note": "Il link ai risultati nell'interfaccia OpenSpeedTest contatta OpenSpeedTest, non questo server."
       },

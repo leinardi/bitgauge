@@ -14,13 +14,13 @@
       "continuous": "{streams}, incremento come nel profilo Standard · una direzione fino all'arresto · {pings}"
     },
     "phases": {
-      "title": "Fasi", "idle": "Latenza", "download": "Download", "upload": "Upload", "order": "Ordine", "orderLabel": "Ordine delle fasi", "downloadFirst": "Prima download", "uploadFirst": "Prima upload",
+      "title": "Fasi", "idle": "Latenza", "download": "Download", "upload": "Upload", "order": "Ordine", "orderLabel": "Ordine delle fasi", "downloadFirst": "Prima il download", "uploadFirst": "Prima l'upload",
       "help": "La latenza a riposo viene misurata per prima. Disattiva una fase per testare solo le altre; almeno una deve restare attiva.",
       "helpContinuous": "Il profilo Continuo misura solo la direzione scelta sopra. Se attiva, la latenza a riposo viene misurata per prima."
     },
     "continuous": {
       "direction": "Direzione", "directionCaption": "Il profilo Continuo misura una sola direzione finché non lo fermi.", "directionLabel": "Direzione del test continuo",
-      "runLength": "Durata del test", "runLengthCaption": "Facoltativa, non impostata per default. Un numero intero di minuti, ore o giorni, da 1 minuto a 7 giorni.",
+      "runLength": "Durata del test", "runLengthCaption": "Facoltativa. Nessuna durata predefinita. Un numero intero di minuti, ore o giorni, da 1 minuto a 7 giorni.",
       "switch": "Ferma dopo un tempo prestabilito", "unit": "Unità della durata: {unit}", "units": { "minutes": "minuti", "hours": "ore", "days": "giorni" },
       "none": "nessuna", "noLimit": "Nessun limite", "noRunLength": "nessuna durata impostata"
     },
