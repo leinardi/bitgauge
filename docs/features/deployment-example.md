@@ -150,6 +150,32 @@ labels:
 - BitGauge's server is light (no database, no disk I/O), but at Gbit rates its CPU use is real;
   watch the host's CPU (BitGauge exports no process metrics).
 
+## 8. Tailscale
+
+To reach BitGauge from devices on a tailnet, use the
+[ScaleTail stack](https://github.com/tailscale-dev/ScaleTail/tree/main/services/bitgauge). It is
+maintained in the ScaleTail repository, not here. BitGauge has no Tailscale mode of its own,
+because the server never opens an outbound connection. Instead, a Tailscale sidecar container
+joins the tailnet, BitGauge shares its network namespace, and Tailscale Serve plays the reverse
+proxy's part: it serves HTTPS and HTTP/2 at `https://bitgauge.<tailnet>.ts.net` and forwards to
+`http://127.0.0.1:8080`.
+
+- **Trusted proxy.** Serve connects from `127.0.0.1` and sends the tailnet device's address in
+  `X-Forwarded-For`, so the stack sets `BITGAUGE_SERVER__TRUSTED_PROXIES=127.0.0.1/32`. Without
+  it, every device shares one address and one set of rate limits (§5). Tailscale addresses get the
+  suggested label `VPN` without any `server.labels` entry
+  ([wire-protocol.md §5](wire-protocol.md#5-get-apiv1info)).
+- **What the test measures.** Through Serve, the result covers the tailnet path, a direct
+  connection or a DERP relay, plus Serve itself. Serve ends TLS and proxies every request inside
+  `tailscaled`, so on fast links its CPU use can lower the result. Compare with the same test
+  against the node's tailnet address on port 8080, which skips Serve and speaks plain HTTP/1.1
+  inside the WireGuard tunnel (see the HTTP/2 item of §5). The tailnet access rules must then allow
+  TCP 8080 to the node: the default policy allows every port, but a policy that allows only 443
+  blocks this comparison while Serve keeps working, since Serve reaches BitGauge on `127.0.0.1`.
+- **Metrics.** Serve forwards every path, `/metrics` included, and has no per-path allow list.
+  With `metrics.enabled` on, every device that tailnet access rules let reach the node can read
+  the endpoint.
+
 ## Related
 
 - [Configuration](configuration.md)
