@@ -39,6 +39,22 @@ fn mixed_case_yaml_booleans_are_text() {
     );
 }
 
+/// `08` is no octal number, so the file holds it as text.
+#[test]
+fn a_decimal_with_a_leading_zero_is_text() {
+    let loaded = super::load(
+        "limits:\n  requests_per_minute: 0800\ntest_defaults:\n  data_cap: 08000000\n  \
+         overhead_compensation_percent: 08\n",
+        &[],
+    );
+    assert_eq!(
+        super::problem_keys(&loaded.problems),
+        ["limits.requests_per_minute"]
+    );
+    assert_eq!(loaded.config.test_defaults.data_cap.bytes(), 8_000_000);
+    assert!((loaded.config.test_defaults.overhead_compensation_percent - 8.0).abs() < f64::EPSILON);
+}
+
 #[test]
 fn literal_dots_in_separated_environment_names_still_nest() {
     let loaded = super::load("", &["BITGAUGE_TEST_DEFAULTS.STREAMS__MAX=7"]);
