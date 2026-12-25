@@ -45,6 +45,7 @@
 ########################
 FROM --platform=$BUILDPLATFORM dhi.io/node:24-alpine3.23-dev AS web
 WORKDIR /src/web
+# droast ignore=DF092 reason="web/.npmrc holds one npm setting, strict-allow-scripts, and no credentials; this stage is not shipped"
 COPY web/package.json web/package-lock.json web/.npmrc ./
 RUN --mount=type=cache,target=/root/.npm,id=npmcache \
 	npm ci --no-audit --no-fund
