@@ -77,6 +77,9 @@ yours; once it is green it is merged, and your pull request is closed with a lin
 path is **unverified**: it has not yet been tested with a real fork from a second account. See
 [`docs/internal/release.md`](docs/internal/release.md#required-checks-and-fork-pull-requests).
 
+An automatic reviewer comments on pull requests. On one from a fork, a maintainer starts it. If one
+of its findings is wrong, say why in its conversation.
+
 ## Commit Messages
 
 All commits follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)

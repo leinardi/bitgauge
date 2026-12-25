@@ -236,7 +236,8 @@ exactly what each includes before anything is downloaded, copied or shared.
 
 ## 8. Supply Chain
 
-- **Pinned CI actions:** every GitHub Action is pinned to a full commit SHA.
+- **Pinned CI actions:** every GitHub Action is pinned to a full commit SHA, except
+  the maintainer's own reviewer, `leinardi/ai-code-review@v1`.
 - **Pinned base images:** build stages and the `dhi.io/static` runtime are pinned by an explicit
   tag, never `latest`, and not by digest, because `dhi.io` republishes its tags with security fixes
   ([build-packaging.md §1](technical-stack/build-packaging.md#1-container-image)).

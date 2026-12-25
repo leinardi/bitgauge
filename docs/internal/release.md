@@ -495,7 +495,10 @@ moves, or whose repository is compromised, would execute inside the release job,
 `github-actions` ecosystem updates the pins and rewrites the comment. The one tool deliberately not
 pinned is Trivy, which `trivy-gate` installs at its latest release. svu, ShellCheck and cargo-deny
 are pinned with their checksums inside the gh-composite-actions that install them; the zig and
-cargo-zigbuild versions and checksums are written out in the workflows.
+cargo-zigbuild versions and checksums are written out in the workflows. The other exception is the
+maintainer's own reviewer in `ai-review.yaml`, called at `leinardi/ai-code-review@v1` so that its
+releases reach every repository; that workflow runs on `pull_request_target`, and runs no code of
+the pull request.
 
 **Every image the release job runs is pinned by digest, except the `dhi.io` bases**: the job-local
 registry and skopeo in the workflow's `env`, the QEMU emulator, and the
@@ -514,15 +517,16 @@ tag records. The image's `prebuilt` target never runs the web or build stages: i
 binaries, so `dhi.io/node` and `dhi.io/rust` are not part of a release at all.
 
 **Workflow tokens are read-only by default.** Every workflow sets `permissions: contents: read` at
-the top, and only the jobs that need more say so: the release job adds `contents: write`,
-`packages: write`, `id-token: write`, `attestations: write` and `actions: read`, in the `release`
-environment, and no build runs there: the `build` job compiles the SPA and the binaries with
-`contents: read` alone; `ci-green` adds `actions: read`; the reviewdog jobs in `ci.yaml` add
-`pull-requests: write`; the scheduled scan's image and `ignorefile` jobs add `packages: read`; the
-warm-ups' prune jobs add `actions: write`. The `ignorefile` job writes through a GitHub App
+the top, and only the jobs that need more say so: the release job adds `contents: write`, `packages:
+write`, `id-token: write`, `attestations: write` and `actions: read`, in the `release` environment,
+and no build runs there: the `build` job compiles the SPA and the binaries with `contents: read`
+alone; `ci-green` adds `actions: read`; the reviewdog jobs in `ci.yaml` add `pull-requests: write`;
+the scheduled scan's image and `ignorefile` jobs add `packages: read`; the warm-ups' prune jobs add
+`actions: write`; `ai-review.yaml`'s `resolve` job adds `contents: write` and `pull-requests:
+write`, and its `review` job `pull-requests: read`. The `ignorefile` job writes through a GitHub App
 installation token instead, with contents and pull requests write, to push its branch and open its
-pull request. No checkout keeps credentials: the release passes the token to the git
-commands that need it, step by step.
+pull request. No checkout keeps credentials: the release passes the token to the git commands that
+need it, step by step.
 
 **Caches.** The release's Rust build cache is its own (`prefix-key: release`) and its npm cache is
 setup-node's, both restored and saved only by its `build` job, which runs on `main` only. CI's Rust
@@ -573,7 +577,7 @@ module of `stacks/github-repos/repos.tf`, never by hand or with `gh api`: the ru
 (pull requests only, no force push, no deletion) and the immutable `v*` tag ruleset. A change to
 either is a pull request there.
 
-The one required check is `ci-result`, set there as
+The one required check of CI is `ci-result`, set there as
 `default_branch_required_checks = ["ci-result"]`. It needs every other job of `ci.yaml` (`changes`,
 `pre-commit-all`, `conventional-commits`, `repo-gates`, `rust`, `web`, `audit`, `credentials`,
 `image` and `e2e`; the accuracy harness is dispatched by hand) and fails unless each one succeeded
