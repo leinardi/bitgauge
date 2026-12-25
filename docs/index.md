@@ -66,13 +66,13 @@ page.
 
 <div class="grid screenshots" markdown>
 
-[![Download in progress, with the throughput and the latency under load](assets/screenshots/download-light.png#only-light)](assets/screenshots/download-light.png)
-[![Download in progress, with the throughput and the latency under load](assets/screenshots/download-dark.png#only-dark)](assets/screenshots/download-dark.png)
+![Download in progress, with the throughput and the latency under load](assets/screenshots/download-light.png#only-light)
+![Download in progress, with the throughput and the latency under load](assets/screenshots/download-dark.png#only-dark)
 
-[![The Result detail: bufferbloat grade, responsiveness and the share image](assets/screenshots/detail-light.png#only-light)](assets/screenshots/detail-light.png)
-[![The Result detail: bufferbloat grade, responsiveness and the share image](assets/screenshots/detail-dark.png#only-dark)](assets/screenshots/detail-dark.png)
+![The Result detail: bufferbloat grade, responsiveness and the share image](assets/screenshots/detail-light.png#only-light)
+![The Result detail: bufferbloat grade, responsiveness and the share image](assets/screenshots/detail-dark.png#only-dark)
 
-[![History, kept in the browser, with trends and filters](assets/screenshots/history-light.png#only-light)](assets/screenshots/history-light.png)
-[![History, kept in the browser, with trends and filters](assets/screenshots/history-dark.png#only-dark)](assets/screenshots/history-dark.png)
+![History, kept in the browser, with trends and filters](assets/screenshots/history-light.png#only-light)
+![History, kept in the browser, with trends and filters](assets/screenshots/history-dark.png#only-dark)
 
 </div>
