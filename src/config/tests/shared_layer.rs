@@ -20,12 +20,39 @@
 //! Compatibility edges at the shared loader's profile and BitGauge's schema boundary.
 
 #[test]
-fn mixed_case_yaml_booleans_keep_their_type() {
-    let loaded = super::load("metrics:\n  enabled: tRuE\nlog:\n  level: FaLsE\n", &[]);
-    assert!(loaded.config.metrics.enabled);
-    assert_eq!(loaded.problems.len(), 1);
-    assert_eq!(loaded.problems[0].key, "log.level");
-    assert_eq!(loaded.problems[0].rule, "expected text, got a boolean");
+fn mixed_case_yaml_booleans_are_text() {
+    let loaded = super::load("metrics:\n  enabled: tRuE\nlog:\n  level: False\n", &[]);
+    let problems: Vec<_> = loaded
+        .problems
+        .iter()
+        .map(|problem| (problem.key.as_str(), problem.rule.as_str()))
+        .collect();
+    assert_eq!(
+        problems,
+        [
+            ("log.level", "expected text, got a boolean"),
+            (
+                "metrics.enabled",
+                "invalid boolean: \"tRuE\" (want true or false)"
+            ),
+        ]
+    );
+}
+
+/// `08` is no octal number, so the file holds it as text.
+#[test]
+fn a_decimal_with_a_leading_zero_is_text() {
+    let loaded = super::load(
+        "limits:\n  requests_per_minute: 0800\ntest_defaults:\n  data_cap: 08000000\n  \
+         overhead_compensation_percent: 08\n",
+        &[],
+    );
+    assert_eq!(
+        super::problem_keys(&loaded.problems),
+        ["limits.requests_per_minute"]
+    );
+    assert_eq!(loaded.config.test_defaults.data_cap.bytes(), 8_000_000);
+    assert!((loaded.config.test_defaults.overhead_compensation_percent - 8.0).abs() < f64::EPSILON);
 }
 
 #[test]

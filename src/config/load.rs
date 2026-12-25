@@ -23,7 +23,7 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-use config_layer::yaml::{self, Booleans, YamlError};
+use config_layer::yaml::{self, YamlError};
 use config_layer::{EmptyValue, EnvOverlay, ItemTrim, ListSplit, Map, Node, Raw, Unseparated};
 
 use super::decode::{LABEL_KEYS, decode, field, is_section};
@@ -140,7 +140,7 @@ pub fn load_from(
 
 /// Loads a configuration from the file's text and the environment.
 pub(super) fn from_text(text: &str, environment: &[(String, String)]) -> Result<Loaded, YamlError> {
-    let mut tree = yaml::parse(text, Booleans::AnyCase)?;
+    let mut tree = yaml::parse(text)?;
     let overlay = environment_tree(environment);
     let ignored_env = overlay.ignored;
     let mut problems: Vec<Problem> = overlay

@@ -219,7 +219,7 @@ by release tag (`tag`, with `version` the tag's `<major>.<minor>`) in `[workspac
 its files carry rust-common's headers, not this ledger's. `make rust-pin-bump TAG=vX.Y.Z` moves
 the pin and the line below.
 
-The current pin is `v4.2.0`. <!-- rust-pin-current -->
+The current pin is `v5.0.0`. <!-- rust-pin-current -->
 
 A crate whose types cross rust-common's API comes through rust-common's re-export, never a
 declaration of BitGauge's own: tokio-util and tower-service as `service_kit::tokio_util` and
@@ -230,7 +230,7 @@ own declaration: service-kit's `process-metrics`, which would bring rust-common'
 
 | Crate | Replaces | What BitGauge parameterises |
 | --- | --- | --- |
-| `config-layer` | `src/config/raw.rs`, `text.rs`, and generic YAML/environment/scalar/duration handling in `load.rs`, `decode.rs` and `types.rs` | `yaml::Booleans::AnyCase`; quoted scalar parsing with exact boolean text; the `BITGAUGE_` / `__` environment profile, comma lists with trimmed items and empty lists; friendly durations. Schema, label entries, error wrappers, validation, warnings, effective config and `report.rs` stay local. Environment adapters retain literal-dot nesting and input order for repeated unknown paths. Existing config test expectations are unchanged. |
+| `config-layer` | `src/config/raw.rs`, `text.rs`, and generic YAML/environment/scalar/duration handling in `load.rs`, `decode.rs` and `types.rs` | Quoted scalar parsing with exact boolean text; the `BITGAUGE_` / `__` environment profile, comma lists with trimmed items and empty lists; friendly durations. Schema, label entries, error wrappers, validation, warnings, effective config and `report.rs` stay local. Environment adapters retain literal-dot nesting and input order for repeated unknown paths. From `v5.0.0` a mixed-case boolean (`tRuE`) and a decimal with a leading zero (`08`) are text in the file. |
 | `service-kit` (feature `http`) | The `option_env!` reads in `src/buildinfo.rs`; the accept loop, connection driver, deadlines and shutdown sequence of `src/server/` (the former `conn.rs` and `timeouts.rs`, with `http-framing`) | `buildinfo!("BITGAUGE", …)` with `dev`, `unknown`, `unknown` and an empty stamp unstamped; for the server, 10 s head, 30 s write stall, 16 KiB and 100 headers, upgrades, and the `Abort` wrapper in `src/server/http.rs`; the runtime, signals and exit codes stay BitGauge's |
 | `tracing-setup` | The subscriber build in `src/logger.rs`; the unit tests' capture writer | Target and JSON span fields off; the log settings, `LogError`, the stdout or stderr choice and the fallback stay in `src/logger.rs`; the unit tests log into `tracing_setup::testing::Capture` (dev feature `testing`) |
 | `repo-meta` (meta only) | `meta/src/repo.rs` and the Dockerfile reader | This repository's parameters for each check: the lint members, the vacuous flags, the toolchain and release pins (`one_value` over the files that write each), the stage and syntax rules of the image. The clippy configuration checks, the test-support `cfg` rule, the test images and the web pins stay local |

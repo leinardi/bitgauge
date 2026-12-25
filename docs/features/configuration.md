@@ -80,7 +80,10 @@ metrics:
 
 **Value syntax.** Sizes accept a plain integer (bytes) or a number with a unit: `KiB`, `MiB`,
 `GiB` (binary) or `kB`, `MB`, `GB` (decimal). Durations use jiff's friendly duration syntax
-(`500ms`, `10s`, `2m`, `1 minute`). Lists in the file are YAML sequences.
+(`500ms`, `10s`, `2m`, `1 minute`). Lists in the file are YAML sequences. A boolean in the file is
+`true`, `True` or `TRUE`, or the same of `false`; another case (`tRuE`) is refused. Write a number
+in the file without a leading zero: `010` is octal (8), and `08` is text, which an integer key
+refuses and a size or a percentage reads as decimal.
 
 ## 2. Keys
 
