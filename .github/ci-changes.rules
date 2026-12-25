@@ -58,11 +58,11 @@ code       web/design/*
 # The rest of web/, and the configuration of the tools: rarely changed, so they run the audit too
 # instead of each being shown to be no input of it.
 code,deps  web/*
+code,deps  .ai-code-review.yaml
 code,deps  .claude/*
 code,deps  .idea/*
 code,deps  .serena/*
 code,deps  .chunk-budget
-code,deps  .coderabbit.yaml
 code,deps  .dist-url-allowlist
 code,deps  .dockerignore
 code,deps  .editorconfig

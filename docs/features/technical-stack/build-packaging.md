@@ -83,16 +83,17 @@ instead; `RUN_DIST_PROFILE` sets `make run`'s profile alone, and wins over `RUST
 
 ## 4. CI Workflows
 
-All GitHub Actions are pinned to full commit SHAs, every workflow is `contents: read` at the top and
-widens permissions per job only, and the Rust toolchain comes from `rust-toolchain.toml`. A
-workflow or job whose inputs do not exist yet is not written until they do: it lands in the commit
-that adds its inputs, and a meta-test fails both when it is missing after that point and when it
-appears before.
+All GitHub Actions are pinned to full commit SHAs (except `leinardi/ai-code-review@v1`), every
+workflow is `contents: read` at the top and widens permissions per job only, and the Rust toolchain
+comes from `rust-toolchain.toml`. A workflow or job whose inputs do not exist yet is not written
+until they do: it lands in the commit that adds its inputs, and a meta-test fails both when it is
+missing after that point and when it appears before.
 
 | Workflow | Trigger | Does |
 | --- | --- | --- |
 | `ci.yaml` | pull request, push to `main`, manual dispatch | `changes` (classifies a pull request's paths by `.github/ci-changes.rules`, with gh-composite-actions' `ci-changes`: a documentation-only one skips `rust`, `web`, `credentials`, `image` and `e2e`, one with no dependency change skips `audit`; a push or a dispatch skips only `audit`); `pre-commit-all` (every pre-commit hook on all files but the npm audit, fails if a hook modifies a file); `rust` (rustfmt check, clippy over every target and feature, `cargo test` over the workspace with the `meta` crate's meta-tests, rustdoc, cargo-deny without advisories, offline, and the shipped graph's bans); `repo-gates` (the meta-tests with every tool they drive); `audit` (`make audit-deps`: cargo-deny with advisories and npm audit); `conventional-commits` (pull requests only); reviewdog annotation jobs (pull requests only, not required); `credentials` (decides whether a run may pull `dhi.io`; fails a trusted run without a token); `web` (calls `web.yaml`); `e2e` (Playwright on Chromium, Firefox and WebKit, one job per browser); `image` (the release's packaging path: the SPA and the static binaries built with `make rust-release-binaries`, the `prebuilt` image of both platforms from them, the full image tier on amd64 and the reduced one on arm64 under QEMU, [../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md#what-ci-proves)); and the `ci-result` aggregate (gh-composite-actions' `ci-result`), which the release gates on. |
 | `web.yaml` | called by `ci.yaml` and `web-cache-warmup.yaml` | `npm ci`, then the web steps whose inputs exist: API type drift, ESLint and `vue-tsc`, vitest, the build with its demo-free check, the dist URL allowlist and the engine chunk size. |
+| `ai-review.yaml` | pull request (`pull_request_target`), `/review` comment | [ai-code-review](https://github.com/leinardi/ai-code-review) reviews the pull request, with the settings of `.ai-code-review.yaml`; it runs no code of the pull request. |
 | `harness.yaml` | monthly, and manual dispatch (by hand before a release) | The accuracy harness's CI tier on the three browsers; a dispatch can name a subset of the profiles and browsers. |
 | `release.yaml` | manual dispatch on `main` (`version`, `dry_run`) | Requires `ci-result` green on the commit's push run and audits alongside the build; builds once, in a `build` job that can only read the repository and holds no secret, the web app and the two static binaries that embed it. The `release` job, the only one that can write, compiles nothing: it checks those binaries by sha256, writes `checksums.txt` and builds the multi-arch `prebuilt` image from exactly them, pushed by digest to a job-local registry. Smoke-tests and scans both platform images with Trivy, records the base digests they were built on, and only then pushes the git tag, copies the image to GHCR, attests and signs it, attests the binaries and creates the GitHub release ([../../internal/release.md](https://github.com/leinardi/bitgauge/blob/main/docs/internal/release.md#why-the-build-happens-before-the-tag)). |
 | `scheduled-scan.yaml` | weekly, and manual dispatch | `make audit-deps` over `main`, and Trivy over each platform image of `:latest` once releases exist; on `main`, a pull request that refreshes the `.trivyignore.yaml` entries about to expire (`ignorefile`). |

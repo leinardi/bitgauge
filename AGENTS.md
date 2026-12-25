@@ -83,6 +83,29 @@ every file. Beyond that, run what the hooks cannot:
   `[patch."https://github.com/leinardi/rust-common"]` table (the `Cargo.toml` comment); never
   commit it or build a release or image with it.
 
+## Pull request reviews
+
+[ai-code-review](https://github.com/leinardi/ai-code-review) reviews every pull request with Claude
+(`.github/workflows/ai-review.yaml`, settings in `.ai-code-review.yaml`; the versions on `main`
+count). The App `leinardi-ai-review-public` posts the results. It replaces CodeRabbit: do not comment
+`@coderabbitai` any more.
+
+- **It starts by itself** when a pull request is opened, marked ready or pushed to. Comment `/review`,
+  with nothing else in the comment, to get a review again or after a failed one. Every review uses the
+  maintainer's Claude plan, so push finished work, not every small step.
+- **One comment is the summary**, edited after each round: the result, the open findings and a prompt
+  with all of them. New findings on the diff also get inline comments. Older reviews are hidden.
+- **Check each finding against the code.** Fix it, or answer in its conversation why it does not hold:
+  the next round reads the answer. Conversations about fixed findings are resolved automatically.
+- **The required check `ai-code-review (main)`** is green when nothing blocks the merge, yellow while
+  there is no result, and red for blocking findings or a failed review; its text gives the reason.
+- **Approvals:** the App approves the maintainer's pull requests when nothing blocks them. It never
+  approves those of bots, such as Dependabot, or from forks: they get the comment, the check and,
+  where something blocks, a request for changes, and the maintainer decides. A fork's pull request
+  needs a `/review` from the maintainer for each commit.
+- A push makes the approval outdated, and a pull request has to be up to date with `main`: update it
+  once, right before the merge.
+
 ## Commit messages
 
 Conventional Commits **with a scope**: `<type>(<scope>)[!]: <description>`, enforced by the
@@ -171,7 +194,8 @@ counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colo
   So CI's `image` job must keep testing the release's packaging path (the same make target, the same
   Dockerfile target, both platforms), and a recovery uses "Re-run all jobs"
   ([`docs/internal/release.md`](docs/internal/release.md#what-ci-proves)). Workflows follow the
-  shared conventions: actions pinned by SHA, `contents: read` at the top, `persist-credentials:
+  shared conventions: actions pinned by SHA (except
+  `leinardi/ai-code-review@v1`), `contents: read` at the top, `persist-credentials:
   false`, a timeout on every job, caches written from `main` only, Trivy never pinned.
 
 Read the matching skill in `.agents/skills/` before editing an area it covers; each skill's
