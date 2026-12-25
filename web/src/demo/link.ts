@@ -58,7 +58,7 @@ export interface LinkProfile {
 }
 
 /** The change a link announces at its instant, so the transport can end what was in flight. */
-export type LinkEvent = 'restart' | 'unreachable' | 'websocket-closed'
+type LinkEvent = 'restart' | 'unreachable' | 'websocket-closed'
 
 /** Mulberry32: a small, fast 32-bit generator, plenty for a demo's draws. */
 function generator(seed: number): () => number {

@@ -23,7 +23,7 @@
 // for each date part, then fill() splits it into runs, which TimeText.vue renders.
 
 /** A run of text; one with a datetime is a date, rendered in a <time> element. */
-export interface TimeRun {
+interface TimeRun {
   text: string
   datetime?: string
 }

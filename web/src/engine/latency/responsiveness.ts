@@ -36,7 +36,7 @@ const TRIM_SHARE = 0.05
 const MS_PER_MINUTE = 60_000
 
 /** Whether a probe opened a new connection, reused one, or does not say (section 12.3). */
-export type ConnectionEvidence = 'reused' | 'new' | 'unknown'
+type ConnectionEvidence = 'reused' | 'new' | 'unknown'
 
 /** A valid path B probe, its instants on the client clock. */
 export interface PathBSample {

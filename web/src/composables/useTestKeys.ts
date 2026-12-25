@@ -56,7 +56,7 @@ function dialogOpen(): boolean {
   return document.querySelector(DIALOG) !== null
 }
 
-export interface TestKeys {
+interface TestKeys {
   /** Whether Enter may start, or start now: Start is usable and no test runs. */
   canEnter: () => boolean
   enter: () => void

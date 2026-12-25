@@ -59,7 +59,7 @@ export function plainSettings(settings: RunSettings): TestSettings {
   return plain
 }
 
-export type Resolution =
+type Resolution =
   | { ok: true; settings: RunSettings }
   /** `field` names the first invalid setting, for diagnostics; the UI words only the code. */
   | { ok: false; code: 'invalid-settings'; field: string }

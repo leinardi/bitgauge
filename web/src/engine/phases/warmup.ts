@@ -50,7 +50,7 @@ export interface RampView {
   settle: number
 }
 
-export interface WarmupOptions {
+interface WarmupOptions {
   direction: Direction
   /** The phase's maximum duration; null in Continuous, which has none. */
   maxMs: number | null

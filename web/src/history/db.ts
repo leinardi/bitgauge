@@ -29,7 +29,7 @@ import type { Result } from '@/engine/messages'
 export const DB_NAME = 'bitgauge'
 export const DB_VERSION = 1
 
-export interface BitGaugeDB extends DBSchema {
+interface BitGaugeDB extends DBSchema {
   results: {
     key: string
     value: Result

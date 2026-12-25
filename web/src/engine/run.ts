@@ -51,7 +51,7 @@ import { UploadPhase } from '@/engine/upload/phase'
 
 const MEASURING: readonly MeasuringPhase[] = ['idle', 'download', 'upload']
 
-export interface RunOptions {
+interface RunOptions {
   clock: Clock
   transport: Transport
   settings: RunSettings

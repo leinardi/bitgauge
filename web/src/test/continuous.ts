@@ -25,7 +25,7 @@ import { resultFixture } from '@/test/fixtures'
 // buckets, the coarse cells they close, the live figures and a ping every `pingS` seconds. The
 // upload's buckets sit on the server grid from `origin`, P_start, with its failure gaps unknown.
 
-export interface StreamOptions {
+interface StreamOptions {
   direction: Direction
   /** Seconds of the direction's run. */
   seconds: number
@@ -63,7 +63,7 @@ export function continuousResultSettings(direction: Direction): Result['settings
   return { preset: 'continuous', phases: ['idle', 'download', 'upload'], streams: { mode: 'auto', max: 6 }, download: { minMs: null, maxMs: null }, upload: { minMs: null, maxMs: null }, continuousDirection: direction, dataCapBytes: null, overheadCompensationPercent: 0, warmup: 'auto', pingCount: 20 }
 }
 
-export interface ContinuousResultOptions {
+interface ContinuousResultOptions {
   direction?: Direction
   /** When the direction's series ends, from its phase start. */
   endMs: number

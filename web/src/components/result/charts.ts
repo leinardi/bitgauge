@@ -37,7 +37,7 @@ import { punctuation } from '@/lib/punctuation'
 
 const DASH = '—'
 
-export interface ChartCard {
+interface ChartCard {
   key: Direction | 'idle'
   title: string
   icon: Component

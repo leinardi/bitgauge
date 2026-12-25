@@ -21,7 +21,7 @@ import type { BoundedPreset, DurationBounds, NoBounds, Preset } from '@/engine/m
 
 // The presets of measurement.md section 8.5: Continuous has no bounds and runs one direction.
 
-export interface PresetDefinition<Bounds extends DurationBounds | NoBounds = DurationBounds | NoBounds> {
+interface PresetDefinition<Bounds extends DurationBounds | NoBounds = DurationBounds | NoBounds> {
   /** Quick runs three fixed streams; the others ramp (measurement.md section 4). */
   streams: { mode: 'fixed'; fixed: number } | { mode: 'auto' }
   download: Bounds

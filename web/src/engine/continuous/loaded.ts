@@ -34,13 +34,13 @@ const SECOND_MS = 1000
 const MIN_LOADED_SAMPLES = 10
 
 /** The pinger's counters, which restart with the counted source. */
-export interface LoadedCounters {
+interface LoadedCounters {
   skippedTicks: number
   lost: number
 }
 
 /** The run-wide aggregates over the per-second medians, in milliseconds. */
-export interface SecondAggregates {
+interface SecondAggregates {
   minMs: number | null
   averageMs: number | null
   maxMs: number | null

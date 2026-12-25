@@ -84,7 +84,7 @@ export type LoadedLatency =
   | { status: 'unavailable'; reason: LoadedLatencyReason; source?: LoadedSource; samples: number; skippedTicks: number; lost: number }
 
 /** How far a direction's HTTP loaded responsiveness can be trusted (measurement.md section 12.4). */
-export type ResponsivenessState = 'measured' | 'uncertain' | 'unavailable_h1' | 'unavailable_insufficient'
+type ResponsivenessState = 'measured' | 'uncertain' | 'unavailable_h1' | 'unavailable_insufficient'
 
 /**
  * A direction's HTTP loaded responsiveness, path B (measurement.md section 12.6): `protocol` is the

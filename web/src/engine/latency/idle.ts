@@ -38,7 +38,7 @@ const PHASE_LIMIT_MS = 30_000
 const MIN_SAMPLES = 5
 
 /** A ping's answer: its RTT, a loss, or no sample at all (a fallback answer without timing). */
-export type PingAnswer = { rttMs: number } | 'lost' | 'unmeasured'
+type PingAnswer = { rttMs: number } | 'lost' | 'unmeasured'
 
 /** One ping path: sends ping `seq` and calls `answer` once it is answered. */
 export interface Pinger {

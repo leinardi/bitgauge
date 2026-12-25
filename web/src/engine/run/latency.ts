@@ -33,7 +33,7 @@ function httpSource(protocol: string | null): HttpSource {
   return protocol === 'h2' ? 'http-h2' : protocol === 'h3' ? 'http-h3' : 'http-h1-reserved'
 }
 
-export interface LoadedProbesOptions {
+interface LoadedProbesOptions {
   clock: Clock
   /** The path the connection offers now; null before it opened, or while its close sequence runs. */
   path: () => LoadedPath | null

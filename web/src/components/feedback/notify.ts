@@ -32,7 +32,7 @@ const DONE_MS = 4000
 
 export type ToastTone = 'ok' | 'info' | 'warn' | 'danger'
 
-export interface Notice {
+interface Notice {
   tone: ToastTone
   icon?: Component
   title: string

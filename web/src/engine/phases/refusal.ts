@@ -34,7 +34,7 @@ const TOO_MANY_REQUESTS = 429
 const RETRY_AFTER_FALLBACK_MS = 1000
 
 /** Which rate limit refused a request: the per-minute rate, or a full rate-limit table. */
-export type RefusalReason = 'rate' | 'table-full'
+type RefusalReason = 'rate' | 'table-full'
 
 /** The run error three failures raise when the last was a rate-limit refusal of this reason. */
 const FAILURE_CODES = { rate: 'rate-limited', 'table-full': 'server-busy' } as const
@@ -123,7 +123,7 @@ export class RateLimitWaits {
 }
 
 /** What a failed request asks of its phase. */
-export interface FailureVerdict {
+interface FailureVerdict {
   /** A stream-limit 429: the phase lowers its effective cap by one (measurement.md section 4). */
   lowerCap: boolean
   /** The third in a row: the phase ends with this error code; null while it continues. */

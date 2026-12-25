@@ -66,7 +66,7 @@ export function windowStable(cells: readonly Cell[]): boolean {
 }
 
 /** What a phase does next: keep going, or end (on upload: stop issuing requests). */
-export type DurationVerdict = 'continue' | 'end'
+type DurationVerdict = 'continue' | 'end'
 
 /** The duration rule of one direction. */
 export class DurationRule {

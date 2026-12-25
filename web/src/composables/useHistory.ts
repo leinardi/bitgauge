@@ -30,10 +30,10 @@ import { createHistoryStore, type HistoryStore, type ResultEdit } from '@/histor
 // cannot, or a write finds the quota spent, history is unavailable for the session
 // (edge-cases.md section 7).
 
-export type HistoryStatus = 'loading' | 'available' | 'unavailable'
+type HistoryStatus = 'loading' | 'available' | 'unavailable'
 
 /** An import's summary, or why the file was refused, `unavailable` when there is no history to import into. */
-export type ImportOutcome = { ok: false; refused: RefusedFile | 'unavailable' | 'cancelled' } | ({ ok: true } & ImportSummary)
+type ImportOutcome = { ok: false; refused: RefusedFile | 'unavailable' | 'cancelled' } | ({ ok: true } & ImportSummary)
 
 export interface History {
   status: Readonly<Ref<HistoryStatus>>

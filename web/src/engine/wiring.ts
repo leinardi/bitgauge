@@ -122,7 +122,7 @@ export const TIMING_PROBE_WAIT_MS = 250
  * After a miss: `once` stops waiting until an entry is found at once again; `sticky` stops only
  * while the browser has not reported any entry yet, and keeps waiting once it has.
  */
-export type TimingPolicy = 'once' | 'sticky'
+type TimingPolicy = 'once' | 'sticky'
 
 /**
  * Finds a request's timing entry once the request has ended. The browser adds the entry on its

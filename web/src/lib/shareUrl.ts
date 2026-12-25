@@ -30,7 +30,7 @@ import { SECOND, type Test, testPhases } from '@/lib/urlValues'
 /** A changed setting the link cannot carry, in the order the Settings screen shows them. */
 export type NotInLink = 'phases' | 'durations' | 'countdown' | 'warmup' | 'pingCount' | 'overhead'
 
-export interface SettingsLink {
+interface SettingsLink {
   url: string
   notInLink: NotInLink[]
 }

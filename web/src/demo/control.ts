@@ -116,7 +116,7 @@ export async function demoInfo(): Promise<Info> {
  * The panel's History choice: the variant, the protocol the compared B result ran over, and the
  * Continuous result the Result detail opens, if any, with its path B case.
  */
-export interface HistoryChoice {
+interface HistoryChoice {
   variant: DemoHistory
   compareB: DemoCompareB
   continuous?: { length: ContinuousLength; responsiveness: DemoResponsiveness }
@@ -133,7 +133,7 @@ export function chooseHistory(choice: HistoryChoice): void {
 }
 
 /** What the page's history starts from: the results to write, and whether they replace what it holds. */
-export interface HistorySeed {
+interface HistorySeed {
   results: Result[]
   replace: boolean
 }

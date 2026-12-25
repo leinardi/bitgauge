@@ -71,7 +71,7 @@ function stored(loaded: LoadedLatency, resolutionMs: number, place: (atMs: numbe
   }
 }
 
-export interface WithLoaded {
+interface WithLoaded {
   download: DirectionResult
   upload: UploadResult
   bufferbloat?: Bufferbloat

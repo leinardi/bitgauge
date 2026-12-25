@@ -33,7 +33,7 @@ import { validSeriesExtent } from '@/lib/resultSeries'
 const WINDOW_MS = 2000
 const IDLE_GROUP = 5
 
-export interface WindowRow {
+interface WindowRow {
   fromMs: number
   toMs: number
   knownMs: number
@@ -43,7 +43,7 @@ export interface WindowRow {
   latencyMs: number | null
 }
 
-export interface WindowTable {
+interface WindowTable {
   /** The size of a stored cell when rows are cells, coarser than the windows; null for 2 s windows. */
   cellMs: number | null
   rows: WindowRow[]
@@ -53,7 +53,7 @@ export function median(values: readonly number[]): number | null {
   return percentile(values, 50)
 }
 
-export interface SeriesCell {
+interface SeriesCell {
   fromMs: number
   toMs: number
   /** The cell's bytes; null when none of it is known. */
@@ -102,7 +102,7 @@ export function windowTable(series: ResultSeries, latency: readonly LoadedPing[]
   return { cellMs: null, rows: windows.map((window, index) => row(window.fromMs, window.toMs, window.cells, latency, index === count - 1)) }
 }
 
-export interface PingGroup {
+interface PingGroup {
   /** The first and last ping of the group, counted from 1 in send order. */
   first: number
   last: number

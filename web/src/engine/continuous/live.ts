@@ -28,7 +28,7 @@ import { bitsPerSecond } from '@/engine/stats/units'
 const SECOND_MS = 1000
 
 /** What the run adds to the retention's figures. */
-export interface LiveContext {
+interface LiveContext {
   elapsedMs: number
   runLengthMs: number | null
   dataBytes: number

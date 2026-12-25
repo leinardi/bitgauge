@@ -25,7 +25,7 @@ import type { Result } from '@/engine/messages'
 // they change, and Download JSON first saves every edit typed and waits for its write, then exports
 // the result as history holds it, so the file carries the note just typed.
 
-export interface ResultEdits {
+interface ResultEdits {
   /** Registers a field's flush, which saves its edit at once; returns its removal. */
   register(flush: () => Promise<unknown> | void): () => void
   /** Tracks a write to history until it ends. */

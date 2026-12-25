@@ -66,7 +66,7 @@ export interface UploadOutcome {
 }
 
 /** What the phase knows when it ends. */
-export interface PhaseRecord {
+interface PhaseRecord {
   /** Every reason the phase halted for: a stop or a restart can cut a grace short. */
   halts: ReadonlySet<Halt>
   warmup: WarmupEnd | null

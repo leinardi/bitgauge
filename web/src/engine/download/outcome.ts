@@ -52,7 +52,7 @@ export interface DownloadOutcome {
 export type EndReason = 'duration' | 'run-length' | 'data-cap' | 'failures' | 'stopped'
 
 /** What the phase knows when it ends. */
-export interface DownloadRecord {
+interface DownloadRecord {
   reason: EndReason | null
   endMs: number
   window: (DownloadWindow & { holds: boolean }) | null

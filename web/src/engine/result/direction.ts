@@ -37,7 +37,7 @@ const MAX_POINTS = 2000
 const PEAK_PERCENTILE = 90
 const SECOND_MS = 1000
 
-export interface DirectionContext {
+interface DirectionContext {
   overheadCompensationPercent: number
   /** The Worker's busy fraction between two client instants; null without samples. */
   busy: (from: number, to: number) => number | null
