@@ -92,7 +92,8 @@ not expect.
   values in every case. The rule texts differ only where a library wrote them (`netip`,
   `strconv`, mapstructure, `net`), as row 4 allows, and in one of ours: the duration rule no longer
   says "is not a Go duration", since the syntax is jiff's (row 3). Remaining differences, all on
-  input that fails closed either way: `tRuE` is a boolean to serde-saphyr and text to yaml.v3; a
+  input that fails closed either way: `tRuE` is a boolean to serde-saphyr and text to yaml.v3 (text
+  to both from rust-common v5.0.0); a
   file with a second YAML document, or a non-text mapping key, is refused where Go read the first
   document or converted the key; a byte size of more than 38 digits before its unit reads "is too
   large" rather than "is not a whole number of bytes".

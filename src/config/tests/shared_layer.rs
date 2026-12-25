@@ -20,12 +20,23 @@
 //! Compatibility edges at the shared loader's profile and BitGauge's schema boundary.
 
 #[test]
-fn mixed_case_yaml_booleans_keep_their_type() {
-    let loaded = super::load("metrics:\n  enabled: tRuE\nlog:\n  level: FaLsE\n", &[]);
-    assert!(loaded.config.metrics.enabled);
-    assert_eq!(loaded.problems.len(), 1);
-    assert_eq!(loaded.problems[0].key, "log.level");
-    assert_eq!(loaded.problems[0].rule, "expected text, got a boolean");
+fn mixed_case_yaml_booleans_are_text() {
+    let loaded = super::load("metrics:\n  enabled: tRuE\nlog:\n  level: False\n", &[]);
+    let problems: Vec<_> = loaded
+        .problems
+        .iter()
+        .map(|problem| (problem.key.as_str(), problem.rule.as_str()))
+        .collect();
+    assert_eq!(
+        problems,
+        [
+            ("log.level", "expected text, got a boolean"),
+            (
+                "metrics.enabled",
+                "invalid boolean: \"tRuE\" (want true or false)"
+            ),
+        ]
+    );
 }
 
 #[test]
