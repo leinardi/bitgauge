@@ -79,7 +79,6 @@ code,deps  .yamllint.yaml
 code,deps  checkmake.ini
 code,deps  clippy.toml
 code,deps  droast.toml
-code,deps  lychee.toml
 code,deps  rustfmt.toml
 code,deps  skills-lock.json
 code,deps  zensical.toml

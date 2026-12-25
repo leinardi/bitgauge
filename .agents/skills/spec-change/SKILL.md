@@ -4,7 +4,7 @@ description: >
   How to change BitGauge's specification without letting it disagree with itself: update every page
   that states a number, probe-path name or the upload JSON shape together; keep each locked decision
   in decisions.md exactly once; keep the open items in docs/features/README.md current; run the link
-  check (pre-commit run lychee --all-files) and know what it does not catch; leave the design
+  check (pre-commit run markdownlint-cli2 --all-files) and know what it does not catch; leave the design
   export alone; wrap prose at about 100 columns. Use when editing
   docs/features/**, when a behavior change is about to start (it starts here, and code follows), or
   when a decision or open item is settled.
@@ -47,14 +47,14 @@ leaves that list, and the page that relies on it states the answer plainly.
 ## 4. Run the link check, and know what it does not catch
 
 ```bash
-pre-commit run lychee --all-files
+pre-commit run markdownlint-cli2 --all-files
 ```
 
-The `lychee` hook runs on every commit and checks every relative link and `#fragment` in the
-Markdown (GitHub slug rules: a renamed heading breaks its links). It does **not** catch a number,
-a probe-path name, an endpoint beyond `download`, `upload`, `ping`, `small`, `ws` and `info`, the
-upload telemetry key set or a decision stated twice: nothing but this section's review checks
-those, so grep the other pages for every value you change.
+The `markdownlint-cli2` hook runs on every commit and checks every relative link and `#fragment`
+in the Markdown (GitHub slug rules: a renamed heading breaks its links), but not the ones in HTML
+tags. It does **not** catch a number, a probe-path name, an endpoint beyond `download`, `upload`,
+`ping`, `small`, `ws` and `info`, the upload telemetry key set or a decision stated twice: nothing
+but this section's review checks those, so grep the other pages for every value you change.
 
 ## 5. The design export
 
@@ -80,5 +80,5 @@ The spec lives only in `docs/features/`; the design export carries no spec page.
 - [ ] Every page stating the fact updated together; code that states it moved with it
 - [ ] Each locked decision appears once in decisions.md
 - [ ] Open items in docs/features/README.md still current
-- [ ] `pre-commit run lychee --all-files` green
+- [ ] `pre-commit run markdownlint-cli2 --all-files` green
 - [ ] No hand-edit of the design export

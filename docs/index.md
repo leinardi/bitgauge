@@ -12,8 +12,10 @@ home:
 
 <div class="rdt-showcase" markdown>
 
-![A finished test: 598 Mbit/s down and 425 Mbit/s up on a LAN](assets/screenshots/result-light.png#only-light)
-![A finished test: 598 Mbit/s down and 425 Mbit/s up on a LAN](assets/screenshots/result-dark.png#only-dark)
+![A finished test: 598 Mbit/s down and 425 Mbit/s up on a
+LAN](assets/screenshots/result-light.png){ .only-light }
+![A finished test: 598 Mbit/s down and 425 Mbit/s up on a
+LAN](assets/screenshots/result-dark.png){ .only-dark }
 
 </div>
 
@@ -66,13 +68,19 @@ page.
 
 <div class="grid screenshots" markdown>
 
-![Download in progress, with the throughput and the latency under load](assets/screenshots/download-light.png#only-light)
-![Download in progress, with the throughput and the latency under load](assets/screenshots/download-dark.png#only-dark)
+![Download in progress, with the throughput and the latency under
+load](assets/screenshots/download-light.png){ .only-light }
+![Download in progress, with the throughput and the latency under
+load](assets/screenshots/download-dark.png){ .only-dark }
 
-![The Result detail: bufferbloat grade, responsiveness and the share image](assets/screenshots/detail-light.png#only-light)
-![The Result detail: bufferbloat grade, responsiveness and the share image](assets/screenshots/detail-dark.png#only-dark)
+![The Result detail: bufferbloat grade, responsiveness and the share
+image](assets/screenshots/detail-light.png){ .only-light }
+![The Result detail: bufferbloat grade, responsiveness and the share
+image](assets/screenshots/detail-dark.png){ .only-dark }
 
-![History, kept in the browser, with trends and filters](assets/screenshots/history-light.png#only-light)
-![History, kept in the browser, with trends and filters](assets/screenshots/history-dark.png#only-dark)
+![History, kept in the browser, with trends and
+filters](assets/screenshots/history-light.png){ .only-light }
+![History, kept in the browser, with trends and
+filters](assets/screenshots/history-dark.png){ .only-dark }
 
 </div>
