@@ -220,7 +220,7 @@ function duration(run: RunView, elapsed: number | null, context: Wording): TileV
 }
 
 /** What the tiles need of the settings: the units and overhead, and when known the phases and bounds. */
-export type TileSettings = Pick<TestSettings, 'units' | 'overheadCompensationPercent'> & Partial<Pick<TestSettings, 'phases' | 'download' | 'upload'>>
+type TileSettings = Pick<TestSettings, 'units' | 'overheadCompensationPercent'> & Partial<Pick<TestSettings, 'phases' | 'download' | 'upload'>>
 
 /** Idle latency for its two tiles: live while it runs, its part of the result once it finished. */
 function idleInput(run: RunView, result: Result | null): IdleInput | null {

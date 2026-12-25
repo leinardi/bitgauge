@@ -29,7 +29,7 @@ import { punctuation } from '@/lib/punctuation'
 // the result: it only places what the engine sent.
 
 /** How the run ended in idle latency, for the mark at its end. */
-export type LatencyMark = 'cancelled' | 'error'
+type LatencyMark = 'cancelled' | 'error'
 
 export interface LatencyChartInput {
   state: ChartState
@@ -43,7 +43,7 @@ export interface LatencyChartInput {
   readout: string | null
 }
 
-export interface LatencyModel {
+interface LatencyModel {
   /** x in seconds from the phase start, then each ping's RTT in ms. */
   data: [number[], (number | null)[]]
   /** The last ping, or how long a failed phase ran: the "now" of a live chart, where a stop is marked. */

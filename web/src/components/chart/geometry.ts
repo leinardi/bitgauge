@@ -67,7 +67,7 @@ export function valueMax(largest: number): number {
   return niceMax(Math.max(1, largest) * 1.08)
 }
 
-export interface Label {
+interface Label {
   x: number
   y: number
   text: string
@@ -92,7 +92,7 @@ export interface ChartGeometry {
   y: (value: number) => number
 }
 
-export interface GeometryInput {
+interface GeometryInput {
   width: number
   height: number
   /** The time axis's start, in seconds: 0, or where a Continuous tier's oldest retained cell sits. */

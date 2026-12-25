@@ -30,7 +30,7 @@ import { peekRunAgain } from '@/composables/useRunAgain'
 // pending Run again drops it: that run starts at once instead. Whether the result was kept is read
 // back from history, as the Result detail reads it.
 
-export interface EndedRunInput {
+interface EndedRunInput {
   run: ReturnType<typeof useRun>
   state: ComputedRef<ScreenState>
   /** The screen's Keep in history state, set from history for a restored result. */

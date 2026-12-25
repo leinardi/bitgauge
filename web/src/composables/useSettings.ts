@@ -30,7 +30,7 @@ import { pruned, readStored, type SettingsStorage, storedContinuous, type Stored
 // The effective settings are the URL parameters over the stored fields over the server defaults
 // (ui/url-params.md section 1).
 
-export interface Settings {
+interface Settings {
   /** The stored fields this version applies, the theme's included. */
   stored: ComputedRef<StoredSettings>
   /** False once the browser refused a write: the changes still apply to this page. */
@@ -46,7 +46,7 @@ export interface Settings {
 }
 
 /** What the settings read and write; tests pass their own, the application uses `useSettings`. */
-export interface SettingsEnvironment {
+interface SettingsEnvironment {
   storage: SettingsStorage
   theme: Pick<Theme, 'stored' | 'setTheme' | 'resetTheme'>
 }

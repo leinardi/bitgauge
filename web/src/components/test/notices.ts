@@ -39,14 +39,14 @@ import type { Wording } from '@/components/test/wording'
 export type Tone = 'info' | 'warn' | 'danger' | 'neutral' | 'ok'
 
 /** A notice's action: an event for the page, or a link into the docs. */
-export type NoticeAction =
+type NoticeAction =
   | { kind: 'retry'; label: string }
   | { kind: 'preset'; preset: Preset; label: string }
   | { kind: 'link'; href: string; label: string }
   /** Hides an ignored URL parameter's notice for the page load. */
   | { kind: 'dismiss'; parameter: string; label: string }
 
-export interface NoticeView {
+interface NoticeView {
   tone: Tone
   icon: Component
   title: string
@@ -58,7 +58,7 @@ export interface NoticeView {
  * The wording, the result the notices belong to, which the stop notice is worded from, and the
  * settings and theme an ignored URL parameter stays on.
  */
-export type NoticeContext = Wording & IgnoredContext & InsufficientContext & StopContext
+type NoticeContext = Wording & IgnoredContext & InsufficientContext & StopContext
 
 function preset(value: Preset, t: Wording['t']): string {
   return value === 'quick' ? t('test.summary.quick') : value === 'standard' ? t('test.summary.standard') : t('test.summary.extended')

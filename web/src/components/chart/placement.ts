@@ -38,7 +38,7 @@ export interface LabelMetrics {
   heights: Readonly<Record<string, number>>
 }
 
-export interface PlacedLabel {
+interface PlacedLabel {
   /** The label's left edge, or its right edge when `end` is true. */
   x: number
   y: number

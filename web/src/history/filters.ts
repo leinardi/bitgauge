@@ -34,7 +34,7 @@ export interface HistoryFilter {
   q: string
 }
 
-export type Query = Record<string, string | null | (string | null)[] | undefined>
+type Query = Record<string, string | null | (string | null)[] | undefined>
 
 export const NO_FILTER: HistoryFilter = { labels: [], contexts: [], range: { kind: 'all' }, q: '' }
 

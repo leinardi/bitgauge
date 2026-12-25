@@ -45,7 +45,7 @@ const SLOW_BEFORE_MS = 2000
 /** How long, in real time, a scripted stop waits for the page to press Stop before the run goes on. */
 const PRESS_STOP_WAIT_MS = 1000
 
-export interface SessionOptions {
+interface SessionOptions {
   /** The real-time clock the demo clock runs on. */
   base: Clock
   /** The panel's choices; the scenario it names is resolved by the caller into the next three. */

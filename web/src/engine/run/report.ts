@@ -65,7 +65,7 @@ export interface RunReport {
 }
 
 /** What the run saw that no single phase reports. */
-export interface RunConditions {
+interface RunConditions {
   /** The URL parameters the page ignored, from the run's settings. */
   url: readonly Notice[]
   connection: readonly Notice[]

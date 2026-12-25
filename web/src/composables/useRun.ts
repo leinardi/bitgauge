@@ -39,7 +39,7 @@ interface Connection extends EventTarget {
   readonly type?: string
 }
 
-export interface RunOptions {
+interface RunOptions {
   /** The settings the Worker is configured with, from the server defaults; the defaults themselves without it. */
   base?: (defaults: TestSettings) => TestSettings
   /** The URL parameters' settings over the configured ones, which the engine resolves at configure. */
@@ -70,7 +70,7 @@ export const lastRunResult: Readonly<ShallowRef<Result | null>> = shallowReadonl
  * An ended run's whole view: the run state's view and the per-instance series derived from its
  * events, the loaded latency and a Continuous run's rings.
  */
-export interface EndedRun {
+interface EndedRun {
   view: CompleteSnapshot
   loaded: LoadedSnapshot
   continuous: ContinuousSnapshot

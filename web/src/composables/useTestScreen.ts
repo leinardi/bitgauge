@@ -29,7 +29,7 @@ import type { IgnoredParameter, Notice } from '@/engine/messages'
 // The Test screen's view of the run (ui/screens.md section 1): the run's live state gathered for
 // the screen's states, the notices it lists, and why Start is disabled (ui/flows.md section 1).
 
-export interface TestScreenInput {
+interface TestScreenInput {
   run: ReturnType<typeof useRun>
   info: Pick<ReturnType<typeof useInfo>, 'info' | 'reachability'>
   /** Whether the auto-start countdown runs. */

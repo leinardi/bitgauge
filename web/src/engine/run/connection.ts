@@ -33,9 +33,9 @@ const MIN_TIMEOUT_MS = 2000
 const TIMEOUT_MEDIANS = 4
 
 /** What the close sequence concluded, for the run to act on. */
-export type CloseVerdict = { kind: 'error'; code: Extract<EngineErrorCode, 'network-changed' | 'server-restarted'> } | { kind: 'continued' }
+type CloseVerdict = { kind: 'error'; code: Extract<EngineErrorCode, 'network-changed' | 'server-restarted'> } | { kind: 'continued' }
 
-export interface ConnectionOptions {
+interface ConnectionOptions {
   clock: Clock
   transport: Pick<Transport, 'ws' | 'info' | 'probe'>
   /** The epoch GET /info reported at the start of the run. */

@@ -32,7 +32,7 @@ import { protocolLabel } from '@/lib/protocol'
 // grade, or "Not graded" with its one reason, and the status; an absent number is null, which the views show as a dash. Each speed
 // carries its qualifiers (status, confidence, overhead compensation), shown as a caption under it.
 
-export interface RateView {
+interface RateView {
   number: string
   unit: string
 }

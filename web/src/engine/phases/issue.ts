@@ -72,7 +72,7 @@ export class IssueGaps {
 }
 
 /** A request in flight, as the early issue of its successor watches it. */
-export interface Watched {
+interface Watched {
   /** Resolves with the instant of its first byte: the first chunk, or the first byte reported sent. */
   firstByte: Promise<number>
   /** Settles when the request has ended, however it ended. */

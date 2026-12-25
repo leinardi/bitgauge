@@ -74,7 +74,7 @@ export function arcPath(cx: number, cy: number, r: number, from: number, to: num
   return `M${a.x.toFixed(2)} ${a.y.toFixed(2)}A${r} ${r} 0 ${large} 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`
 }
 
-export interface Tick {
+interface Tick {
   value: number
   at: number
   /** The decade's 1, which carries a label. */

@@ -35,9 +35,9 @@ import type { ShareContent, ShareRate } from '@/share/content'
 
 export type { QualifierTone } from '@/components/result/qualifiers'
 
-export type ShareQualifier = Qualifier
+type ShareQualifier = Qualifier
 
-export interface ShareBlock {
+interface ShareBlock {
   direction: Direction
   label: string
   /** The number, or "—" without one. */

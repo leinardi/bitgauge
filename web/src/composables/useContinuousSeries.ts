@@ -33,11 +33,11 @@ import { FixedRing } from '@/lib/ring'
 // buffer of the open bin alone. Every ring is allocated whole at the phase start and never grows;
 // the chart draws the tier the run's elapsed time picks. Display only.
 
-export type Tier = keyof typeof RING_LENGTHS
+type Tier = keyof typeof RING_LENGTHS
 type CoarseTier = Exclude<Tier, 'native'>
 
 /** One retained cell: its bytes and the time its known native cells cover. */
-export interface TierCell {
+interface TierCell {
   bytes: number
   knownMs: number
 }

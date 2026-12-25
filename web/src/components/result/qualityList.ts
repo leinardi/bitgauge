@@ -29,7 +29,7 @@ export type ExperienceName = 'streaming' | 'gaming' | 'rtc'
 
 export const EXPERIENCES: readonly ExperienceName[] = ['streaming', 'gaming', 'rtc']
 
-export interface QualityRow {
+interface QualityRow {
   experience: ExperienceName
   name: string
   /** The band, or null when the experience is missing an input. */

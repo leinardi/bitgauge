@@ -96,7 +96,7 @@ function raised(fields: Pick<Sample, 'continuous' | 'cells' | 'notices'>, live: 
   return { ...fields, ...(notices.length === 0 ? {} : { notices }), ...(live.events.length === 0 ? {} : { events: live.events }) }
 }
 
-export interface LiveOptions {
+interface LiveOptions {
   runLengthMs: number | null
   loadedMs: () => number | null
 }

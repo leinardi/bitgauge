@@ -26,8 +26,8 @@ import { createAppI18n } from '@/i18n'
 import { createAppRouter } from '@/router'
 
 // Mounts a component with the application's i18n and router, on a memory history at `path`, with
-// its props and, for portals, the element it attaches to. jsdom has no matchMedia, which the theme
-// reads: a query that never matches stands in.
+// its props and, for portals, the element it attaches to. No media query matches, whatever the test
+// environment's window: the theme reads one.
 
 export async function mountApp(component: Component, path = '/', options: { props?: Record<string, unknown>; attachTo?: HTMLElement } = {}) {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => undefined, removeEventListener: () => undefined }))

@@ -23,7 +23,7 @@
 // number is derived from it. Values are in the display unit, bit/s or B/s.
 
 /** What the gauge shows: a rate in bits or bytes, or the fixed milliseconds scale. */
-export type GaugeUnit = 'bits' | 'bytes' | 'ms'
+type GaugeUnit = 'bits' | 'bytes' | 'ms'
 
 /** How long a value must stay in the bottom or top decade before the window moves. */
 export const DWELL_MS = 2000

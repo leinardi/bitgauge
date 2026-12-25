@@ -41,7 +41,7 @@ export interface ScriptPoint {
 export type DemoErrorKind = 'requests' | 'unreachable' | 'restarted' | 'network'
 
 /** A scripted failure: of the panel's kind, unless the scenario fixes its own. */
-export interface ScriptFault extends ScriptPoint {
+interface ScriptFault extends ScriptPoint {
   kind?: DemoErrorKind
   /** For kind `requests`: only this many upload requests fail, rather than every request. */
   uploads?: number

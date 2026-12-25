@@ -102,7 +102,7 @@ function errorCause(result: DirectionResult, t: Wording['t']): string {
 }
 
 /** What a direction tile is given: the run's live numbers while it runs, then its part of the result. */
-export interface DirectionInput {
+interface DirectionInput {
   direction: Direction
   units: 'bits' | 'bytes'
   /** While the direction runs: its steady numbers so far, null while warming up, and whether a request has confirmed. */

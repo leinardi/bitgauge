@@ -27,7 +27,7 @@ import { midSentence } from '@/lib/midSentence'
 // direction's duration bounds (a Continuous run's length in their place), the warm-up and the ping
 // count. They show both values and mark a difference, without keeping the results apart.
 
-export interface SettingRow {
+interface SettingRow {
   key: string
   name: string
   of: (result: Result) => string

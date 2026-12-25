@@ -79,7 +79,7 @@ const ENDED: readonly PhaseState[] = ['finished', 'failed', 'skipped']
  * to the Worker, not the run): what Back from an unsaved result's Details restores (ui/flows.md
  * section 4). `CompleteSnapshot` below fails to compile while a view ref is missing from it.
  */
-export interface RunSnapshot {
+interface RunSnapshot {
   status: RunStatus
   phase: PhaseName | null
   phases: Record<PhaseName, PhaseView>

@@ -24,7 +24,7 @@
 
 export const LOGO_BOX = 64
 
-export interface LogoGeometry {
+interface LogoGeometry {
   paths: { track: string; download: string; upload: string }
   /** The track's opacity and the arcs' width, in the box's units. */
   trackOpacity: number

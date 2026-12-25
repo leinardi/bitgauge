@@ -31,7 +31,7 @@ import { IDLE_SHARE } from '@/engine/upload/streams'
 // timer resolution and cross-origin isolation (edge-cases.md section 9). A field with nothing to
 // report is absent, never null-filled.
 
-export interface ResultContext {
+interface ResultContext {
   report: RunReport
   /** The wall-clock start, and the run's duration on the monotonic clock. */
   startedAt: Date

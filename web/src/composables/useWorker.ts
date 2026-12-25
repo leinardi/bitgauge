@@ -70,7 +70,7 @@ function loadingWorker(loading: Promise<Worker>): EngineWorker {
   }
 }
 
-export interface WorkerBridge {
+interface WorkerBridge {
   post(command: EngineCommand): void
   /** Calls `handler` with every event; returns the function that stops it. */
   onEvent(handler: (event: EngineEvent) => void): () => void

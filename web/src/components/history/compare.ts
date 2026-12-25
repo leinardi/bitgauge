@@ -47,7 +47,7 @@ import { punctuation } from '@/lib/punctuation'
 
 type Translate = ReturnType<typeof useI18n>['t']
 
-export type Verdict = 'better' | 'worse' | 'same' | 'not-comparable'
+type Verdict = 'better' | 'worse' | 'same' | 'not-comparable'
 
 /** The share of A's rate within which B's reads the same. */
 const SAME_RATE = 0.02
@@ -101,7 +101,7 @@ export function bandChange(a: ScoreBand | undefined, b: ScoreBand | undefined): 
   return order === 0 ? 'same' : order > 0 ? 'better' : 'worse'
 }
 
-export type Difference = 'preset' | 'protocol' | 'label' | 'overhead'
+type Difference = 'preset' | 'protocol' | 'label' | 'overhead'
 
 /** What keeps the two from being directly comparable, in that order. */
 export function differences(a: Result, b: Result): Difference[] {

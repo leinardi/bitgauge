@@ -35,7 +35,7 @@ export interface LinkModel {
   gridOffsetMs?: number
 }
 
-export interface Transfer {
+interface Transfer {
   direction: Direction
   /** The bytes this transfer moves: the request's size, or fewer for a short body. */
   target: number

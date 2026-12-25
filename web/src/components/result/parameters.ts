@@ -39,7 +39,7 @@ export function overheadText(percent: number, { t, locale }: Wording): string {
   return percent > 0 ? `+${formatPercent(percent, locale)}` : t('result.parameters.overheadNone')
 }
 
-export interface ParameterRow {
+interface ParameterRow {
   key: string
   label: string
   value: string

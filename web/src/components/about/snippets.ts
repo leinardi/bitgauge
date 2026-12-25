@@ -24,7 +24,7 @@
 export type Layer = 'openspeedtest' | 'librespeed' | 'networkquality'
 
 /** A run of a snippet line, in the terminal's command color or its plain text. */
-export interface SnippetPart {
+interface SnippetPart {
   text: string
   kind?: 'command'
 }

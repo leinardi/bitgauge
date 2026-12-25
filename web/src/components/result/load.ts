@@ -51,7 +51,7 @@ export interface GradeView {
   pending?: boolean
 }
 
-export interface ResponsivenessRow {
+interface ResponsivenessRow {
   direction: Direction
   /** The whole RPM, or null without one. */
   value: string | null

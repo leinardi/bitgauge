@@ -32,10 +32,10 @@ import { BUCKET_MS } from '@/engine/stats/units'
 export const RING_LENGTHS = { native: 6000, hour: 3600, day: 1440, long: 1008 } as const
 
 export type Tier = keyof typeof RING_LENGTHS
-export type CoarseTier = Exclude<Tier, 'native'>
+type CoarseTier = Exclude<Tier, 'native'>
 
 /** A coarse cell closed, as the live sample carries it. */
-export interface ClosedCell extends RingCell {
+interface ClosedCell extends RingCell {
   tier: CoarseTier
 }
 
@@ -50,7 +50,7 @@ export const MEASURED_SECONDS = 3
 const PEAK_PERCENTILE = 90
 
 /** The run-wide aggregates over the fully known 1 s cells since the steady start, in bytes per second. */
-export interface Aggregates {
+interface Aggregates {
   /** How many fully known 1 s cells exist, and their bytes. */
   seconds: number
   bytes: number

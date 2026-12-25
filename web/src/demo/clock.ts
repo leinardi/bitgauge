@@ -32,7 +32,7 @@ import type { Clock, TimerId } from '@/engine/types'
 /** The grid a scheduled clock's sync lands on, a whole multiple of every grid the demo counts on. */
 const SYNC_GRID_MS = 1000
 
-export interface DemoClockOptions {
+interface DemoClockOptions {
   /** How many demo milliseconds pass per real one. */
   speed: number
   /** A coarser timer: every reading is a multiple of it, and it is the reported resolution. */
