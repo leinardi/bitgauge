@@ -62,5 +62,10 @@
     "vue-i18n": "^11.4.24",
     "vue-router": "^5.5.3",
     "vue-sonner": "^2.0.9"
+  },
+  "overrides": {
+    "@intlify/eslint-plugin-vue-i18n": {
+      "parse5": "^8.1.1"
+    }
   }
 }
