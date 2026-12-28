@@ -200,6 +200,3 @@ counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colo
 
 Read the matching skill in `.agents/skills/` before editing an area it covers; each skill's
 description says when it applies.
-
-The server was ported from Go to Rust
-([`docs/features/technical-stack/rust.md`](docs/features/technical-stack/rust.md)).

@@ -18,6 +18,9 @@ composables, laid out as
 [frontend.md §1](../../../docs/features/technical-stack/frontend.md#1-spa-layout) says, and the
 rules are enforced by `web/eslint.config.ts`.
 
+The vendored `vue-best-practices` skill asks for its four core references on every Vue task. Here,
+scale that to the change: open only the references for what it touches.
+
 ---
 
 ## 1. Mock the `@/api` helper, never `fetch`

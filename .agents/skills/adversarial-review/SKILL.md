@@ -5,7 +5,7 @@ description: >
   vs main, a commit range, or a PR. Language-agnostic (Rust, TS/Vue, bash, YAML, Dockerfile,
   docs). Loads the skills and spec pages that own the changed paths, hunts for real defects and
   broken invariants (spec first, stateless server, no outbound calls, engine purity, honest
-  numbers), runs the gates, then reports ranked findings. Use when the user asks to review
+  numbers), checks the gate evidence, then reports ranked findings. Use when the user asks to review
   changes, a diff, a PR, a branch or a commit, "check my work before committing", "is this ready
   to merge", or "poke holes in this" — even if they don't name a language or say "review".
 ---
