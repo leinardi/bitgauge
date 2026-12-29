@@ -17,9 +17,9 @@
  * along with BitGauge.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// The screenshots docs/index.md shows, each in the light and the dark theme: a finished run on the
-// Test screen, a download in progress, the Result detail and History. The demo panel's choice
-// (src/demo/choice.ts) picks the scenario through localStorage, and the panel itself is hidden.
+// The screenshot docs/index.md and README.md show, in the light and the dark theme: a finished run on
+// the Test screen. The demo panel's choice (src/demo/choice.ts) picks the scenario through
+// localStorage, and the panel itself is hidden.
 
 import { join } from 'node:path'
 
@@ -56,28 +56,5 @@ for (const scheme of SCHEMES) {
     await open(page, scheme, { scenario: 'complete', speed: 4 })
     await expect(page.getByRole('button', { name: /Run again/ }).first()).toBeVisible({ timeout: 60_000 })
     await shoot(page, 'result', scheme)
-  })
-
-  test(`download ${scheme}`, async ({ page }) => {
-    // The download scenario holds 7.5 s into the download, past the warm-up.
-    await open(page, scheme, { scenario: 'download' })
-    await expect(page.getByText(/s left/).first()).toBeVisible({ timeout: 30_000 })
-    await page.waitForTimeout(8_000)
-    await shoot(page, 'download', scheme)
-  })
-
-  test(`detail ${scheme}`, async ({ page }) => {
-    await open(page, scheme, { scenario: 'complete', speed: 4 })
-    await page.getByRole('link', { name: 'Details' }).or(page.getByRole('button', { name: 'Details' })).first().click({ timeout: 60_000 })
-    await expect(page.getByText('Bufferbloat', { exact: false }).first()).toBeVisible()
-    await shoot(page, 'detail', scheme)
-  })
-
-  test(`history ${scheme}`, async ({ page }) => {
-    await open(page, scheme, { scenario: 'idle', history: 'populated' }, 'history')
-    await expect(page.getByRole('heading', { name: 'History' })).toBeVisible()
-    // The heading renders before the stored results load; wait for the rows.
-    await expect(page.getByTestId('history-row').first()).toBeVisible()
-    await shoot(page, 'history', scheme)
   })
 }
