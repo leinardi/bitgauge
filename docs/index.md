@@ -13,7 +13,7 @@ home:
 
 <div class="rdt-showcase" markdown>
 
-**Within 5 % of iperf3, from 500 kbit/s to 1 Gbit/s.**
+**Within 5 % of iperf3 in Chromium, Firefox and WebKit, from 500 kbit/s to 1 Gbit/s.**
 
 | Link, download / upload | iperf3 | BitGauge |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ home:
 | 100 Mbit/s, 50 ms ping | 96.0 / 96.0 Mbit/s | 95.6 / 95.6 Mbit/s |
 | 1 Gbit/s | 956 / 956 Mbit/s | 956 / 956 Mbit/s |
 
+Chromium on emulated links, v0.1.0.
 [See the full results](https://github.com/leinardi/bitgauge/blob/main/docs/internal/qa/harness-runs/0.1.0.md)
 
 </div>
@@ -48,7 +49,8 @@ grades bufferbloat, and tells you whether the link is good for streaming, gaming
 grade](assets/screenshots/result-light.png){ .only-light }
 ![A finished test: download and upload speed, the throughput chart and the bufferbloat
 grade, dark theme](assets/screenshots/result-dark.png){ .only-dark }
-Speed and latency in one chart. Open the image to see the full result.
+Speed and latency in one chart, here on the demo's simulated link. Open the image to see the full
+result.
 
 </div>
 
@@ -68,5 +70,5 @@ OpenSpeedTest web UI, LibreSpeed clients and Apple's `networkQuality` test again
 
 ## Your results stay with you
 
-The server stores nothing and never calls out: no accounts, no telemetry, no ads. Your history stays
-in your browser until you clear its data, and you can export it as JSON or CSV.
+The server stores nothing and never calls out: no accounts, no telemetry, no ads. Your history is
+kept only in your browser, and you can export it as JSON or CSV.
