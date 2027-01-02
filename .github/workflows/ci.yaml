@@ -26,7 +26,8 @@ jobs:
   # Decides which jobs the change can affect (AGENTS.md, No gate passes on nothing), from the merge
   # commit this run checked out and the rules of its first parent, the base
   # (.github/ci-changes.rules), so it needs both parents (fetch-depth: 2). A pull request that
-  # changes only documentation skips rust, web, credentials, image and e2e, and one that changes no
+  # changes only documentation, the documentation site's tooling or settings that none of them reads
+  # (the rules' none paths) skips rust, web, credentials, image and e2e, and one that changes no
   # dependency input skips audit; anything the action cannot establish runs every job. A push or a
   # dispatch runs everything but audit, which the weekly scheduled-scan.yaml and the release's own
   # audit job run. ci-result accepts a skip only when this job asked for it.
@@ -707,7 +708,7 @@ jobs:
   # to gate on: GitHub counts a skipped required job as passing, so this job runs always and
   # decides. Every needed job must succeed, except the skips the run allows: conventional-commits on
   # a push or a dispatch (pull requests only), the code jobs on a pull request the changes job found
-  # to change only documentation, and audit when it found no dependency change. An image job skipped
+  # to change nothing they read, and audit when it found no dependency change. An image job skipped
   # for a fork's missing credentials is not one of them. The reviewdog jobs only annotate pull
   # requests and are not needed: pre-commit-all is the gate they annotate for.
   # meta/tests/ci_gates.rs checks the wiring.
