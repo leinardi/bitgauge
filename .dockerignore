@@ -36,7 +36,7 @@ target
 web/.cache
 web/test-results
 web/playwright-report
-.fallow
+web/.fallow
 
 # A developer's local frontend build must never be what an image embeds; the web stage builds its
 # own. The tracked .gitkeep stays, so the embed directory exists for build.rs.
