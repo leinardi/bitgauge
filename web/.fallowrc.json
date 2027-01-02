@@ -1,0 +1,56 @@
+{
+  "entry": ["src/engine/worker.ts", "src/demo/worker.ts", "e2e/**/*.spec.ts", "harness/run.spec.ts", "harness/openspeedtest.spec.ts", "harness/continuous.spec.ts", "parity/*.parity.ts", "parity/reporter.ts", "parity/prototypeServer.ts", "screenshots/*.shots.ts"],
+  "ignorePatterns": ["dist/**", "dist-demo/**", "coverage/**"],
+  "ignoreExports": [
+    {
+      "file": "src/components/ui/**/index.ts",
+      "exports": ["*"]
+    }
+  ],
+  "duplication": {
+    "minOccurrences": 3,
+    "ignore": ["src/api/types.gen.ts"]
+  },
+  "health": {
+    "ignore": ["src/api/types.gen.ts"]
+  },
+  "overrides": [
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "unused-file": "off",
+        "unused-export": "off",
+        "unused-type": "off",
+        "circular-dependency": "off",
+        "unrendered-component": "off"
+      }
+    },
+    {
+      "files": ["src/api/types.gen.ts"],
+      "rules": {
+        "unused-file": "off",
+        "unused-type": "off",
+        "unused-export": "off"
+      }
+    }
+  ],
+  "rules": {
+    "dev-dependency-in-production": "error",
+    "duplicate-export": "error",
+    "dynamic-segment-name-conflict": "error",
+    "misconfigured-dependency-override": "error",
+    "route-collision": "error",
+    "test-only-dependency": "error",
+    "type-only-dependency": "error",
+    "unlisted-binary": "error",
+    "unlisted-dependency": "error",
+    "unresolved-catalog-reference": "error",
+    "unresolved-import": "error",
+    "unused-class-member": "error",
+    "unused-dependency": "error",
+    "unused-dependency-override": "error",
+    "unused-dev-dependency": "error",
+    "unused-enum-member": "error",
+    "unused-optional-dependency": "error"
+  }
+}
