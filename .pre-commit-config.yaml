@@ -110,17 +110,18 @@ repos:
       # --no keeps npm from fetching one when the workspace has not been installed; the workspace
       # has to be installed (npm --prefix web ci) for this hook to mean what it says.
       #
-      # Dead code only: duplication and complexity are not gated here. Expressed as --skip rather
-      # than as the dead-code subcommand so the gate stays the default command's.
+      # Dead code and architecture only: duplication and complexity are not gated here. Expressed as
+      # --skip-analyses rather than as the dead-code subcommand, which since fallow 4 reports no
+      # import or re-export cycle.
       #
       # No baseline: any finding fails the commit, so a fallow bump that reports a real finding
       # fails its Dependabot PR and a bump that does not merges untouched. Fix the finding, or
-      # suppress it in place with a reasoned fallow-ignore comment. --fail-on-issues makes that
-      # hold for the rules fallow defaults to warn (unused dev dependencies, Vue props and emits),
-      # which otherwise report and exit 0.
+      # suppress it in place with a reasoned fallow-ignore comment. --fail-on-findings makes that
+      # hold for the rules fallow defaults to warn (Vue props and emits, re-export cycles), which
+      # otherwise report and exit 0. .fallowrc.json sets to error the rules fallow 4 lowered to warn.
       - id: web-fallow
         name: web fallow
-        entry: npm --prefix web exec --no -- fallow --quiet --skip dupes --skip health --fail-on-issues
+        entry: npm --prefix web exec --no -- fallow --quiet --skip-analyses duplication,health --fail-on-findings
         language: system
         pass_filenames: false
         require_serial: true
