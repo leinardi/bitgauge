@@ -145,7 +145,7 @@ Before accepting a new helper, search by *behavior* for the one that already exi
 `src/handlers` (random buffer, drainer, grid), `src/clientip`, `web/src/engine/` (statistics),
 `web/src/composables/`, `testenv/src/`. A compat layer that reimplements the
 download or upload path, or two percentile helpers that round differently, drift apart, and the
-copy nobody reads keeps the bug. `npm --prefix web exec --no -- fallow dupes --changed-since
+copy nobody reads keeps the bug. `npm --prefix web exec --no -- fallow duplication --changed-since
 <base>` surfaces the frontend half: evidence, not the finding.
 
 ### (e) Docs and spec drift, for config, the API and the numbers
