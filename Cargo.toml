@@ -127,10 +127,10 @@ include_dir = "0.7.4"
 jiff = { version = "1.0.3", default-features = false, features = ["std"] }
 # SIGTERM and SIGINT blocked and taken with sigwait on a thread of their own; an IPv6 zone named
 # by its interface (if_nametoindex).
-nix = { version = "0.31.3", default-features = false, features = ["net", "signal"] }
+nix = { version = "0.32.0", default-features = false, features = ["net", "signal"] }
 pin-project-lite = "0.2.17"
 # The metric set of backend.md section 7, written as OpenMetrics text.
-prometheus-client = { version = "0.25.2", default-features = false }
+prometheus-client = { version = "0.26.0", default-features = false }
 # index.html rendered once at startup: the base-path meta element and the relative asset URLs.
 regex = { version = "1.13.1", default-features = false, features = ["std"] }
 serde = { version = "1.0.228", default-features = false, features = ["derive", "std"] }
@@ -156,7 +156,7 @@ serde-saphyr = { version = "3.2.0", default-features = false, features = ["deser
 hyper = { version = "1.13.0", default-features = false, features = ["client", "http1"] }
 # The second-signal test sends its child the signals; the listener-failure test shuts a
 # listening socket down.
-nix = { version = "0.31.3", default-features = false, features = ["net", "process", "signal", "socket"] }
+nix = { version = "0.32.0", default-features = false, features = ["net", "process", "signal", "socket"] }
 # Capture, the writer the unit tests log into.
 tracing-setup = { workspace = true, features = ["testing"] }
 # The paused clock (start_paused) and the test I/O.
