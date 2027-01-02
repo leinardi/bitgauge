@@ -331,8 +331,8 @@ fn files_the_code_reads_are_code() {
     }
 
     // Negative control: a real source of each kind altered to read a file no rule gives code: a
-    // configuration at the root of web/, a format string after the crate's directory, and an import
-    // with a query.
+    // configuration at the root of web/, a format string after the crate's directory, a path that
+    // follows a string with a space, and an import with a query.
     for (source, from, to, want) in [
         (
             "web/vite.config.ts",
@@ -345,6 +345,12 @@ fn files_the_code_reads_are_code() {
             "{}/src/command/testdata/empty.yaml",
             "{}/zensical.toml",
             "tests/process_mode.rs reads zensical.toml",
+        ),
+        (
+            "tests/process_mode.rs",
+            "fn child() -> ExitCode {",
+            "fn child() -> ExitCode {\n    root().expect(\"a root\").join(\"docs/credits.md\");",
+            "tests/process_mode.rs reads docs/credits.md",
         ),
         (
             "web/src/main.ts",
@@ -372,13 +378,18 @@ fn quoted_files(text: &str, tracked: &BTreeSet<String>) -> Vec<String> {
     let quoted = pattern(r#"["'](?:\{\w*\})?([^"'\s?]+)(?:\?[^"'\s]*)?["']"#);
     let markdown = pattern(r"^([^/]*/.*|[A-Z][A-Z0-9_-]*)\.md$");
     let steps = pattern(r"^(?:\.{0,2}/)+");
-    quoted
-        .captures_iter(text)
-        .filter_map(|capture| {
-            let document = steps.replace(&capture[1], "").into_owned();
-            (tracked.contains(&document) || markdown.is_match(&capture[1])).then_some(document)
-        })
-        .collect()
+    let mut files = Vec::new();
+    let mut position = 0;
+    while let Some(capture) = quoted.captures_at(text, position) {
+        // The next search starts at the closing quote, not after it: the match can be the code
+        // between two strings, whose closing quote opens the second.
+        position = capture.get(0).map_or(text.len(), |whole| whole.end() - 1);
+        let document = steps.replace(&capture[1], "").into_owned();
+        if tracked.contains(&document) || markdown.is_match(&capture[1]) {
+            files.push(document);
+        }
+    }
+    files
 }
 
 fn pattern(text: &str) -> Regex {
