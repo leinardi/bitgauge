@@ -182,9 +182,9 @@ counts as `fix:`), so avoid a word ending in `feat` or `fix` right before a colo
   commit's `.github/ci-changes.rules`; it fails closed (a path no rule matches, a diff it cannot
   establish or a change of the rules themselves runs everything), and `ci-result` accepts a skip
   only on an explicit `false` from `changes`. A path under a `none` rule must be one no skipped job
-  reads, and a new top-level file needs a rule (`meta/tests/ci_gates.rs`). Pushes to `main` skip
-  nothing but `audit`, which the release runs itself. Tests outside testenv's
-  `image` and `harness` features never need Docker.
+  reads or embeds, and a new top-level file needs a rule (`meta/tests/ci_gates.rs`). Pushes to
+  `main` skip nothing but `audit`, which the release runs itself. Tests outside testenv's `image`
+  and `harness` features never need Docker.
 - **Lean release:** `release.yaml` re-runs no test. It requires `ci-result` green on the commit's
   push run (`require-ci-green`), audits alongside the build, builds the SPA and the binaries once
   and the image's `prebuilt` target from exactly those binaries, and only smoke-tests and scans it.

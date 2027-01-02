@@ -24,6 +24,9 @@ code       docs/features/configuration.md
 code       docs/features/security.md
 code       docs/design_system/*
 
+# A source file is code wherever it is.
+code       *.rs
+
 # Documentation no skipped job reads. The root files are named one by one: a *.md here would also
 # match the Markdown of every other directory, which counts as code.
 none       docs/*
@@ -35,6 +38,26 @@ none       LICENSE
 none       RELEASING.md
 none       SECURITY.md
 
+# The documentation site's tooling, which docs.yaml builds with on every pull request: by kind, so
+# that another file beside it matches no rule.
+none       overrides/*.html
+none       tools/docs/pyproject.toml
+none       tools/docs/uv.lock
+none       zensical.toml
+
+# The agents', the editor's and the pull request reviewer's settings, and the exceptions of the
+# release's and the weekly scan's Trivy: no job of ci.yaml but the hooks and the meta-tests, which
+# run on every pull request, reads them.
+none       .ai-code-review.yaml
+none       .claude/settings.json
+none       .claude/skills
+none       .idea/*.xml
+none       .serena/*.md
+none       .serena/*.yml
+none       .serena/.gitignore
+none       .trivyignore.yaml
+none       skills-lock.json
+
 code       src/*
 code       tests/*
 code       build.rs
@@ -42,12 +65,9 @@ code       api/*
 code       testenv/*
 code       meta/*
 code       test/*
-code       tools/*
 code       scripts/*
 code       deployments/*
-code       overrides/*
 code       .github/*
-code       .serena/memories/*
 code       web/src/*
 code       web/e2e/*
 code       web/parity/*
@@ -58,10 +78,6 @@ code       web/design/*
 # The rest of web/, and the configuration of the tools: rarely changed, so they run the audit too
 # instead of each being shown to be no input of it.
 code,deps  web/*
-code,deps  .ai-code-review.yaml
-code,deps  .claude/*
-code,deps  .idea/*
-code,deps  .serena/*
 code,deps  .chunk-budget
 code,deps  .dist-url-allowlist
 code,deps  .dockerignore
@@ -73,11 +89,8 @@ code,deps  .parity-baseline
 code,deps  .pre-commit-config.yaml
 code,deps  .prettierignore
 code,deps  .prettierrc.json
-code,deps  .trivyignore.yaml
 code,deps  .yamllint.yaml
 code,deps  checkmake.ini
 code,deps  clippy.toml
 code,deps  droast.toml
 code,deps  rustfmt.toml
-code,deps  skills-lock.json
-code,deps  zensical.toml

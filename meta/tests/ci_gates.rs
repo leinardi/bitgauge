@@ -22,7 +22,9 @@
 //! gh-composite-actions' `ci-changes` and `ci-result`. A skip is allowed only on an explicit
 //! `false`; anything that cannot be judged runs every check. The checks are `repo_meta::ci`'s, which
 //! holds their negative controls; the ones here show that each reads this repository's own files.
-//! BitGauge's own are the documents its code reads, and the reason a fork's pull request fails.
+//! BitGauge's own are the files its code embeds or reads, and the reason a fork's pull request fails.
+
+use std::collections::BTreeSet;
 
 use regex::Regex;
 use repo_meta::ci::{
@@ -208,6 +210,18 @@ fn every_tracked_file_has_a_rule() {
         ("docs/features/measurement.md", Some(none)),
         ("AGENTS.md", Some(none)),
         (".github/PULL_REQUEST_TEMPLATE.md", Some(none)),
+        ("overrides/home.html", Some(none)),
+        ("tools/docs/uv.lock", Some(none)),
+        ("zensical.toml", Some(none)),
+        (".ai-code-review.yaml", Some(none)),
+        (".serena/memories/core.md", Some(none)),
+        // A source file or a manifest keeps its checks wherever it is, and another kind of file
+        // beside the site's tooling or the agents' settings is known to no rule.
+        ("docs/example.rs", Some(code)),
+        ("tools/docs/Cargo.toml", Some(both)),
+        ("tools/docs/build.py", None),
+        ("overrides/home.js", None),
+        (".claude/hook.sh", None),
         ("docs/design_system/tokens.css", Some(code)),
         ("web/e2e/README.md", Some(code)),
         ("web/src/App.vue", Some(code)),
@@ -228,17 +242,21 @@ fn every_tracked_file_has_a_rule() {
     );
 }
 
-/// Every Markdown path a source file that a skippable job runs quotes (a test reading a
-/// document, as `src/config/tests/load.rs` reads `docs/features/configuration.md`) classifies
-/// as code, so a pull request that changes only that document still runs the job that reads it.
-/// A quoted path counts when it holds a `/` or is a bare upper-case root name such as
-/// `"README.md"`; a lower-case bare name is a file a test writes (`"report.md"`).
+/// Every path a source file that a skippable job runs quotes (a test reading a document, as
+/// `src/config/tests/load.rs` reads `docs/features/configuration.md`) classifies as code, so a
+/// pull request that changes only that file still runs the job that reads it. A quoted path counts
+/// when it is a tracked file's, from the root, or a Markdown one that holds a `/` or is a bare
+/// upper-case root name such as `"README.md"`; a lower-case bare name is a file a test writes
+/// (`"report.md"`). The check cannot see a path built from parts (`join("docs").join("x.md")`, a
+/// variable, a template literal), one that holds a space, or a directory a source lists: such a
+/// reader needs its `code` rule written by hand.
 #[test]
-fn documents_the_code_reads_are_code() {
+fn files_the_code_reads_are_code() {
     let repo = meta::repo();
-    let quoted = Regex::new(r#"["']([^"'\s]*/[^"'\s]*\.md|[A-Z][A-Z0-9_-]*\.md)["']"#)
-        .unwrap_or_else(|error| panic!("pattern: {error}"));
+    let tracked: BTreeSet<String> = repo.tracked(&[]).into_iter().collect();
     let mut files = vec!["build.rs".to_owned()];
+    // The configuration of Vite, ESLint and Playwright, which the web, image and e2e jobs run.
+    files.extend(repo.tracked_or_new(&[":(glob)web/*.ts"]));
     for (directory, suffixes) in [
         ("src", &[".rs"][..]),
         ("tests", &[".rs"][..]),
@@ -254,34 +272,30 @@ fn documents_the_code_reads_are_code() {
         assert!(!found.is_empty(), "no source file under {directory}");
         files.extend(found);
     }
-    let mut documents = Vec::new();
-    for (path, text) in repo.read_all(&files) {
-        for capture in quoted.captures_iter(&text) {
-            let mut document = &capture[1];
-            loop {
-                let trimmed = document
-                    .trim_start_matches('/')
-                    .trim_start_matches("./")
-                    .trim_start_matches("../");
-                if trimmed == document {
-                    break;
-                }
-                document = trimmed;
-            }
-            documents.push((path.clone(), document.to_owned()));
-        }
-    }
+    let sources = repo.read_all(&files);
+    let read = |sources: &[(String, String)]| -> Vec<(String, String)> {
+        sources
+            .iter()
+            .flat_map(|(path, text)| {
+                quoted_files(text, &tracked)
+                    .into_iter()
+                    .map(|document| (path.clone(), document))
+            })
+            .collect()
+    };
+    let documents = read(&sources);
     for known in [
         "README.md",
         "docs/features/configuration.md",
         "docs/features/security.md",
+        "web/package.json",
     ] {
         assert!(
             documents.iter().any(|(_, document)| document == known),
             "no source file quotes {known}; the scan finds nothing, or the rules are stale"
         );
     }
-    let missed = |content: &str| -> Vec<String> {
+    let missed = |content: &str, documents: &[(String, String)]| -> Vec<String> {
         let rules = parse_rules(content);
         documents
             .iter()
@@ -294,17 +308,229 @@ fn documents_the_code_reads_are_code() {
             .collect()
     };
     let content = repo.read(RULES);
-    let found = missed(&content);
+    let found = missed(&content, &documents);
     assert!(
         found.is_empty(),
-        "{RULES} gives these documents no code, so a change to one alone would skip the job that \
+        "{RULES} gives these files no code, so a change to one alone would skip the job that \
          reads it; give each a code rule there:\n{}",
         found.join("\n")
     );
 
-    // Negative control: without its rule, a document a Rust test reads is documentation.
-    let rule = "code       docs/features/security.md\n";
-    let altered = content.replacen(rule, "", 1);
-    assert_ne!(altered, content, "{rule:?} is gone");
-    assert!(!missed(&altered).is_empty(), "the scan misses {rule:?}");
+    // Negative control: without its rule, a document a Rust test reads is documentation, and a file
+    // of another kind is found too.
+    for (from, to) in [
+        ("code       docs/features/security.md\n", ""),
+        ("code,deps  web/package.json\n", "none  web/package.json\n"),
+    ] {
+        let altered = content.replacen(from, to, 1);
+        assert_ne!(altered, content, "{from:?} is gone");
+        assert!(
+            !missed(&altered, &documents).is_empty(),
+            "the scan misses {from:?}"
+        );
+    }
+
+    // Negative control: a real source of each kind altered to read a file no rule gives code: a
+    // configuration at the root of web/, a format string after the crate's directory, and an import
+    // with a query.
+    for (source, from, to, want) in [
+        (
+            "web/vite.config.ts",
+            "new URL('design/', import.meta.url)",
+            "new URL('../docs/credits.md', import.meta.url)",
+            "web/vite.config.ts reads docs/credits.md",
+        ),
+        (
+            "tests/process_mode.rs",
+            "{}/src/command/testdata/empty.yaml",
+            "{}/zensical.toml",
+            "tests/process_mode.rs reads zensical.toml",
+        ),
+        (
+            "web/src/main.ts",
+            "import ",
+            "import credits from '../../docs/credits.md?raw'\nimport ",
+            "web/src/main.ts reads docs/credits.md",
+        ),
+    ] {
+        let mut sources = sources.clone();
+        let (_, text) = sources
+            .iter_mut()
+            .find(|(path, _)| path == source)
+            .unwrap_or_else(|| panic!("the scan leaves out {source}"));
+        let altered = text.replacen(from, to, 1);
+        assert_ne!(altered, *text, "{from:?} is gone from {source}");
+        *text = altered;
+        assert_eq!(missed(&content, &read(&sources)), [want]);
+    }
+}
+
+/// The files a source's `text` quotes, as `files_the_code_reads_are_code` counts them: without a
+/// format string's leading placeholder (`"{}/README.md"`), an import's query (`'./a.md?raw'`) and
+/// the steps up to the root.
+fn quoted_files(text: &str, tracked: &BTreeSet<String>) -> Vec<String> {
+    let quoted = pattern(r#"["'](?:\{\w*\})?([^"'\s?]+)(?:\?[^"'\s]*)?["']"#);
+    let markdown = pattern(r"^([^/]*/.*|[A-Z][A-Z0-9_-]*)\.md$");
+    let steps = pattern(r"^(?:\.{0,2}/)+");
+    quoted
+        .captures_iter(text)
+        .filter_map(|capture| {
+            let document = steps.replace(&capture[1], "").into_owned();
+            (tracked.contains(&document) || markdown.is_match(&capture[1])).then_some(document)
+        })
+        .collect()
+}
+
+fn pattern(text: &str) -> Regex {
+    Regex::new(text).unwrap_or_else(|error| panic!("pattern: {error}"))
+}
+
+/// The file or directory `relative` names from the directory `base`, as a path from the root;
+/// `None` when it leaves the repository.
+fn resolve(base: &str, relative: &str) -> Option<String> {
+    let mut parts: Vec<&str> = Vec::new();
+    for part in base.split('/').chain(relative.split('/')) {
+        match part {
+            "" | "." => {}
+            ".." => {
+                parts.pop()?;
+            }
+            name => parts.push(name),
+        }
+    }
+    Some(parts.join("/"))
+}
+
+/// What the Rust source `path` embeds when it is compiled, as paths from the root: a literal is
+/// relative to the source's directory, one after `CARGO_MANIFEST_DIR` to its crate's. An argument
+/// of another form is an `Err` with the text of the call, for this cannot tell what it embeds.
+fn embedded(path: &str, text: &str) -> Vec<Result<String, String>> {
+    let call = pattern(r"\b(include|include_str|include_bytes|include_dir)!\s*[(\[{]\s*");
+    let literal = pattern(r#"^"(\$CARGO_MANIFEST_DIR/)?([^"\\$]+)"\s*,?\s*[)\]}]"#);
+    let manifest = pattern(
+        r#"^concat!\s*\(\s*env!\s*\(\s*"CARGO_MANIFEST_DIR"\s*\)\s*,\s*"/([^"\\]+)"\s*,?\s*\)\s*,?\s*[)\]}]"#,
+    );
+    let package = ["meta", "testenv"]
+        .into_iter()
+        .find(|member| path.starts_with(&format!("{member}/")))
+        .unwrap_or("");
+    let directory = path.rsplit_once('/').map_or("", |(directory, _)| directory);
+    call.captures_iter(text)
+        .map(|found| {
+            let argument = found.get(0).map_or("", |whole| &text[whole.end()..]);
+            let target = if let Some(parts) = manifest.captures(argument) {
+                resolve(package, &parts[1])
+            } else if let Some(parts) = literal.captures(argument) {
+                match (parts.get(1), &found[1]) {
+                    (Some(_), "include_dir") => resolve(package, &parts[2]),
+                    (None, "include" | "include_str" | "include_bytes") => {
+                        resolve(directory, &parts[2])
+                    }
+                    _ => None,
+                }
+            } else {
+                None
+            };
+            target.ok_or_else(|| {
+                let line = argument.lines().next().unwrap_or_default();
+                format!("{}{line}", &found[0])
+            })
+        })
+        .collect()
+}
+
+/// A file the code embeds is code: the rust, image and e2e jobs compile it into what they test, so
+/// no rule may let a change to it skip them. Every Rust source of the repository counts, and a call
+/// whose argument cannot be resolved is a problem, never ignored.
+#[test]
+fn files_the_code_embeds_are_code() {
+    let repo = meta::repo();
+    let tracked = repo.tracked(&[]);
+    let sources = repo.read_all(&repo.tracked_or_new(&["*.rs"]));
+    let problems = |content: &str, sources: &[(String, String)]| -> Vec<String> {
+        let rules = parse_rules(content);
+        let skippable = |file: &str| {
+            rules
+                .outputs(file)
+                .is_some_and(|outputs| !outputs.contains(&Output::Code))
+        };
+        let mut problems = Vec::new();
+        for (path, text) in sources {
+            for target in embedded(path, text) {
+                match target {
+                    Err(call) => problems.push(format!("{path}: cannot resolve {call}")),
+                    // A directory is embedded with every file under it.
+                    Ok(target) => {
+                        let inside = format!("{target}/");
+                        if skippable(&target)
+                            || tracked
+                                .iter()
+                                .any(|file| file.starts_with(&inside) && skippable(file))
+                        {
+                            problems.push(format!("{path} embeds {target}"));
+                        }
+                    }
+                }
+            }
+        }
+        problems
+    };
+    let targets: BTreeSet<String> = sources
+        .iter()
+        .flat_map(|(path, text)| embedded(path, text))
+        .flatten()
+        .collect();
+    for known in [
+        "api/openapi.yaml",
+        "testenv/src/harness/testdata/report.json",
+        "web/dist",
+    ] {
+        assert!(targets.contains(known), "no source embeds {known}");
+    }
+    let content = repo.read(RULES);
+    let found = problems(&content, &sources);
+    assert!(
+        found.is_empty(),
+        "{RULES} must give every embedded file code:\n{}",
+        found.join("\n")
+    );
+
+    // Negative controls: an embedded file and a file of an embedded directory marked as skippable,
+    // then real calls altered to embed a document, by either form, and to name no literal.
+    for (rule, want) in [
+        (
+            "none  api/*\n",
+            "src/server/tests/openapi.rs embeds api/openapi.yaml",
+        ),
+        ("none  web/dist/.gitkeep\n", "src/web.rs embeds web/dist"),
+    ] {
+        let found = problems(&format!("{rule}{content}"), &sources);
+        assert!(found.iter().any(|problem| problem == want), "{found:#?}");
+    }
+    let source = "src/server/tests/openapi.rs";
+    let text = repo.read(source);
+    let real = r#""../../../api/openapi.yaml""#;
+    for (argument, want) in [
+        (
+            r#""../../../docs/credits.md""#,
+            "src/server/tests/openapi.rs embeds docs/credits.md",
+        ),
+        (
+            r#"concat!(env!("CARGO_MANIFEST_DIR"), "/docs/credits.md")"#,
+            "src/server/tests/openapi.rs embeds docs/credits.md",
+        ),
+        ("DOCUMENT", "src/server/tests/openapi.rs: cannot resolve "),
+        (
+            r#""../../../../outside.md""#,
+            "src/server/tests/openapi.rs: cannot resolve ",
+        ),
+    ] {
+        let altered = text.replacen(real, argument, 1);
+        assert_ne!(altered, text, "{real} is gone from {source}");
+        let found = problems(&content, &[(source.to_owned(), altered)]);
+        assert!(
+            found.len() == 1 && found[0].starts_with(want),
+            "{argument}: {found:#?}"
+        );
+    }
 }

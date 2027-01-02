@@ -68,9 +68,11 @@ with a notice on every fork pull request that changes code, and the `ci-result` 
 request that changes only documentation needs no secrets and can pass. Documentation, for CI
 (`.github/ci-changes.rules`), is `AGENTS.md`, `CONTRIBUTING.md`, `RELEASING.md`, `SECURITY.md` and
 `LICENSE` at the root, `docs/`, `.agents/` and the Markdown under `.github/`, except two documents
-its tests read (`docs/features/configuration.md` and `docs/features/security.md`) and the design
-snapshot (`docs/design_system/`). Every other path counts as code, `README.md` and a new Markdown
-file at the root included. For a pull
+its tests read (`docs/features/configuration.md` and `docs/features/security.md`), the design
+snapshot (`docs/design_system/`) and any Rust or Cargo file. The documentation site's tooling
+(`zensical.toml`, `overrides/home.html`, `tools/docs/`) and the settings of the agents, the editor,
+the pull request reviewer and Trivy's exceptions are treated the same. Every other path counts as
+code, `README.md` and a new Markdown file at the root included. For a pull
 request that changes code, a maintainer pushes your commits unchanged, with their authorship
 preserved, to a branch of this repository and opens a replacement pull request that references
 yours; once it is green it is merged, and your pull request is closed with a link to it. This merge

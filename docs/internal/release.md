@@ -584,11 +584,13 @@ The one required check of CI is `ci-result`, set there as
 or was skipped for a reason the run allows (gh-composite-actions' `ci-result`), so a new job becomes
 required by joining `ci-result`'s `needs` and the `jobs` it passes the action, not the ruleset. The
 `changes` job classifies a pull request's paths with gh-composite-actions' `ci-changes` and the base
-commit's `.github/ci-changes.rules`: one that changes only documentation skips `rust`, `web`,
-`credentials`, `image` and `e2e`, and one whose paths do not set `deps` skips `audit`: the audit's
-inputs set it, and so do the paths the rules do not know to be apart from them. A path no rule
-matches, or a change of the rules themselves, runs everything (`meta/tests/ci_gates.rs` checks the
-rules and the wiring). A push or a dispatch skips only `audit`. GitHub counts a skipped required
+commit's `.github/ci-changes.rules`: one that changes only documentation, the documentation site's
+tooling (`docs.yaml` builds the site on every pull request) or settings that none of them reads
+skips `rust`, `web`, `credentials`, `image` and `e2e`, and one whose paths do not set `deps` skips
+`audit`: the audit's inputs set it, and so do the paths the rules do not know to be apart from
+them. A path no rule matches, or a change of the rules themselves, runs everything
+(`meta/tests/ci_gates.rs` checks the rules, against the files the code embeds or reads too, and the
+wiring). A push or a dispatch skips only `audit`. GitHub counts a skipped required
 job as passing, which is why the jobs themselves are not listed. The reviewdog annotation jobs are
 not needed by `ci-result`; they duplicate `pre-commit-all` as inline comments. The release does not
 depend on the rule: it reads `ci-result` of the commit's `ci.yaml` push run itself
